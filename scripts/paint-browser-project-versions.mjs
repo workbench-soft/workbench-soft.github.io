@@ -14,13 +14,17 @@ const recentStatus = 'Recent project opened with its edit history.';
 
 async function openRecord(page, id) {
   await page.reload();
-  await page.locator('#layerList .layer-row').first().waitFor();
+  // The editor first reopens the last project, and ignores Open until that ends.
+  await page.locator('#status', { hasText: recentStatus }).waitFor();
   await page.locator('#recentFiles').click();
+  // The list redraws once it has loaded, and a click during that redraw is lost.
+  await page.waitForFunction(() => document.querySelector('#recentMessage')?.textContent === '');
   await page
     .locator('#recoveryPanel')
     .getByRole('button', { name: /^Open / })
     .and(page.locator(`[data-project="${id}"]`))
     .click();
+  await page.locator('#recoveryStatus', { hasText: `Saved locally: ${id}.` }).waitFor();
   await page.locator('#status', { hasText: recentStatus }).waitFor();
 }
 
@@ -46,14 +50,15 @@ async function verifyRecord(page, id, { file, opened: project }, pixels) {
   // The first edit rewrites the older record in the current storage form.
   await page.locator('[data-tool="brush"]').click();
   await page.locator('#size').fill('4');
-  await drag(page, { x: 5, y: 16 }, { x: 32, y: 16 });
+  // Two strokes give three Undo steps, a count that no earlier autosave of this record has.
+  for (const y of [16, 22]) await drag(page, { x: 5, y }, { x: 32, y });
   const edited = [await saveAdmissionProject(page), await readAdmissionPixels(page)];
   assert.notDeepEqual(edited[1], pixels, id + ' stroke changes the artwork');
-  await savedSteps(page, 2, 0);
+  await savedSteps(page, 3, 0);
   await page.reload();
   await page.locator('#status', { hasText: recentStatus }).waitFor();
   await assertArtwork(page, ...edited, id + ' after the rewrite');
-  await page.locator('#undo').click();
+  for (let i = 0; i < 2; i++) await page.locator('#undo').click();
   await assertArtwork(page, project, pixels, id + ' Undo after the rewrite');
 }
 
