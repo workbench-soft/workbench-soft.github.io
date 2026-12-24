@@ -10,7 +10,7 @@ Issue: [#1474](https://github.com/workbench-soft/workbench-soft.github.io/issues
 - **Fix** draw each layer the same way in a small update and in a full redraw. Save project pixels with the exact PNG writer that autosave already uses.
 - **How** a test edits translucent layers through the compiled editor in 3 engines and compares every channel with no tolerance.
 - **Risks** a saved project is written after a short wait, so an edit during the wait must stay marked as unsaved.
-- **Next** X04, then X05.
+- **Next** X05.
 
 ## Scope and non-goals
 
@@ -60,6 +60,15 @@ Autosave and the WebKit redraw were repaired later. The table shows what is left
 - **Rotated layers in WebKit** WebKit 18.4 can store color above alpha when it smooths a rotated translucent layer. Neither `getImageData` nor a PNG can hold such a pixel. The audit project with one layer turned by 15 degrees reopens with 270 of 12,000 pixels changed. The check detects this and compares only moves there. Chromium and Firefox are exact.
 - **Merge down** 8-bit Canvas rounds each blend once, so merging translucent layers above other layers can round differently from the live stack. This is the same engine limit. Undo restores both layers exactly.
 
+### Calculated pixels
+
+The check paints known pixels and compares them with the W3C blend formulas and the geometry of each tool. The unit is one level of 255, on premultiplied channels, since a canvas stores and rounds those.
+
+- **Blend modes** all 16 modes at 100% and 60% opacity stay within 3.5 levels, on opaque and on translucent layers. Color dodge, Color burn and Hue are steep for faint colors. A pixel there may also move by what half a level of its stored input changes in the formula.
+- **Tools** the feathered brush and the eraser stay within 3 levels. The brush, the fill and Clear in a soft selection stay within 7, since a browser approximates the Gaussian of the soft edge on both axes.
+- **Sensitivity** in a copy of the built editor, the check fails for a stroke opacity 3% too high, a soft edge 1 px too narrow, an ignored selection mask and a layer opacity 4% too high. It does not notice a layer opacity 2% too high, which is as small as the rounding.
+- **Not covered** Firefox and WebKit, since their limits are not measured. The pencil, shapes and Clone stamp only have the Undo and Redo comparison.
+
 ## Acceptance and verification
 
 - `node scripts/paint-browser-exact-raster.mjs <engine>` passes in `chromium`, `firefox` and `webkit` against the compiled build with a zero tolerance.
@@ -72,17 +81,21 @@ Autosave and the WebKit redraw were repaired later. The table shows what is left
 - [x] X01: a gesture and a full redraw give the same pixels. Depends on: none. Paths: `src/paint/engine/layer-compositor.ts`, compositor tests. Acceptance: the Redo rows above are exact in 3 engines. State: implemented, main checks pending. Evidence: 21 steps match with zero tolerance in Chromium 134, Firefox 135 and WebKit 18.4 on Windows.
 - [x] X02: a saved project reopens with the same pixels. Depends on: the W04 claim on `project-*.ts`. Paths: `project-format.ts`, `project-commands.ts`, `project-retained-png.ts`, `raster-transform-storage.ts`, `project-save.ts`. Acceptance: the save row is exact in 3 engines, and an edit during a save stays unsaved. State: implemented, main checks pending. Evidence: `paint-browser-exact-raster.mjs` and `paint-browser-cold-restart.mjs` pass in Chromium 134, Firefox 135 and WebKit 18.4 on Windows on 2026-12-24. A rotated layer in WebKit stays open, see "Design and decisions".
 - [x] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser.yml`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: implemented, main checks pending. Evidence: the baseline audit above and the X01 runs.
-- [ ] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: planned. Evidence: none.
+- [x] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-calculated.mjs` passes 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. See "Calculated pixels". Firefox and WebKit are open.
 - [ ] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: planned. Evidence: none.
 
 ## Continuation
 
 - Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `20cfe625`.
 - Active ownership: none.
-- Next: X04, then X05.
+- Next: X05, then the X04 limits in Firefox and WebKit.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-24 X04
+
+- Blend modes, brush, eraser, fill and Clear are compared with calculated pixels in Chromium. No editor code changed.
 
 ### 2026-12-24 X02
 
