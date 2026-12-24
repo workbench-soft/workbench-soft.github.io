@@ -1600,23 +1600,29 @@ superseded by #800.
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                                                |
-| ----- | -------- | ------------------------------------------------------------------------------------------------ |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                              |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                          |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                         |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                             |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                    |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                               |
-| W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates          |
-| W08   | PARTIAL  | Manual art comparison, real-GPU phone frame times, physical listening, native audio interruption |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                               |
-| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance         |
-| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity               |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                  |
-| W13   | PARTIAL  | Coding done; native-speaker review, screen readers and real-device parity                        |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                      |
+Срез 2026-12-24. Обязательный код написан во всех пакетах. Осталась приёмка,
+для которой нужны люди, устройства или доступ к аккаунту.
+
+| Пакет | Статус   | Что осталось                                                               |
+| ----- | -------- | -------------------------------------------------------------------------- |
+| W01   | PARTIAL  | Репетиция отката, запросы к журналам рабочего Worker, эталонные устройства |
+| W02   | PARTIAL  | Финальная приёмка в рабочей версии                                         |
+| W03   | PARTIAL  | Физические телефоны и программы чтения с экрана                            |
+| W04   | PARTIAL  | Физические телефоны и независимая ручная приёмка                           |
+| W05   | PARTIAL  | Плейтесты C02: не менее 5 новых игроков на главу                           |
+| W06   | VERIFIED | Ничего                                                                     |
+| W07   | PARTIAL  | Касания на физических телефонах                                            |
+| W08   | PARTIAL  | Сравнение графики, частота кадров на телефоне, прослушивание звука         |
+| W09   | PARTIAL  | 2, 4 и 12 игроков в рабочих комнатах                                       |
+| W10   | PARTIAL  | Жизненный цикл приложения на физических устройствах                        |
+| W11   | PARTIAL  | Прохождение P01 новым игроком                                              |
+| W12   | PARTIAL  | Ручная приёмка личных миссий; публикация снята решением владельца          |
+| W13   | PARTIAL  | Вычитка переводов носителями, NVDA, VoiceOver, TalkBack                    |
+| W14   | PARTIAL  | Нагрузка и квоты в рабочей версии                                          |
+| W15   | OPEN     | Независимая приёмка после пунктов выше                                     |
+| W16   | PARTIAL  | S3D08: телефон, касания, дикторы, плейтесты                                |
+| W17   | PARTIAL  | Плейтесты C02 по главе; CH06 решено не делать                              |
+| W18   | PARTIAL  | Плейтесты; сезонные детали P2 после выпуска                                |
 
 ## Текущий стек и границы
 
@@ -1636,8 +1642,9 @@ state допускается, не дублировать серверный blu
 симуляция и победа, независимая камера, курсоры, link invite.
 Серверная participant identity, owner/editor/viewer access и revocation
 реализованы для браузерных комнат, включая private room UI;
-нативные credentials, owner recovery, специализации/ходы/competition
-ещё не завершены.
+специализации, ходы и соревнование тоже работают. Профили, восстановление
+владельца и нативные credentials сняты
+[решением владельца](../kinetic-device-only-progress.md).
 Мультиплеерные режимы N05–N08 — обязательный новый scope, не готовые
 функции. Ни один исходный критерий P/M/C/U/V/A/N/S/E/Q/R не снят.
 

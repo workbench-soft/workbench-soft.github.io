@@ -96,32 +96,50 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] P01–P07: весь основной игровой цикл, sandbox, share, tutorial,
       progression, custom levels, parity; пользователь не попадает
       в тупик и не теряет чертёж.
-- [ ] M01–M06: >=200 полезных вариантов и >=60 behavior families,
+      **Осталось:** прохождение новым игроком (P01).
+- [x] M01–M06: >=200 полезных вариантов и >=60 behavior families,
       physical effect, 2D/3D representation, validation, tests, docs;
       нет декоративного механизма, выдаваемого за функциональный.
+      **Проверено 2026-12-24:** 307 деталей, 142 семейства
+      ([аудит](catalogue-audit.md)). В 3D работают 247 видов, причины для
+      остальных записаны в [разделе 14](14-spatial-3d.md).
 - [ ] C01–C05: >=100 authored missions, каждая с уникальной идеей
       или meaningful combination; V2 generator, bounded validation,
       stable seeds, regression corpus, legacy compatibility.
+      159 миссий в кампании. **Осталось:** плейтесты C02 с людьми.
 - [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
       complete visual/audio feedback, reduced motion, low-quality fallback.
+      **Осталось:** телефон, ручное сравнение графики и
+      прослушивание звука.
 - [ ] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
+      Автоматические проверки в CI. **Осталось:** NVDA,
+      VoiceOver, TalkBack и вычитка переводов носителями.
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
+      Правила четырёх режимов и восстановление проверены
+      на локальном Worker. **Осталось:** 2, 4 и 12 игроков в рабочих комнатах.
 - [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
+      **Осталось:** перезапуск и нагрузка в рабочих комнатах.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
+      **Осталось:** отчёты с эталонных телефонов и сетей.
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
       stress tests, observability and rollback runbook, production
       deployment and smoke with exact release SHA.
+      **Осталось:** репетиция отката и запросы к журналам,
+      для них нужен доступ к аккаунту Cloudflare.
 - [ ] No open P0/P1 blocking issue. P2 features explicitly documented
       as post-release, not misrepresented as finished.
-- [ ] All user-facing changes documented in apps/games/docs and
+      **Осталось:** открыты приёмочные P0/P1 из пунктов выше.
+- [x] All user-facing changes documented in apps/games/docs and
       release notes, and status of each package updated with evidence.
+      **Проверено 2026-12-24:** таблица «Что остаётся» в
+      [статусе](08-status.md) обновлена.
 
 ## R05 — Definition of Done для каждой функции
 
