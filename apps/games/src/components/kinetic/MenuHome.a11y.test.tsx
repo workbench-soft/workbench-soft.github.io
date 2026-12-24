@@ -16,6 +16,8 @@ describe('Main menu without saved work', () => {
   beforeEach(() => {
     render(<MenuHome canContinue={false} busy={false} onSelect={select} onContinue={resume} />, document.body);
     document.querySelector<HTMLButtonElement>('.menu-mode')?.click();
+    document.querySelector<HTMLButtonElement>('[data-menu-mode="workshop"]')?.click();
+    document.querySelector<HTMLButtonElement>('[data-menu-mode="workshop3d"]')?.click();
   });
 
   it('offers five clear modes without an editor or Continue', () => {
@@ -26,16 +28,9 @@ describe('Main menu without saved work', () => {
     expect(modes).toEqual(['campaigns', 'workshop', 'workshop3d', 'lessons', 'challenges']);
     expect(document.querySelector('.menu-continue')).toBeNull();
     expect(document.querySelector('canvas, #editor-layout')).toBeNull();
-    expect(select).toHaveBeenCalledWith('campaigns');
-    for (const [mode, label] of [
-      ['workshop', '2D'],
-      ['workshop3d', '3D'],
-    ] as const) {
-      const button = document.querySelector<HTMLButtonElement>(`[data-menu-mode="${mode}"]`)!;
-      expect(button.textContent).toContain(label);
-      button.click();
-      expect(select).toHaveBeenLastCalledWith(mode);
-    }
+    expect(select.mock.calls).toEqual([['campaigns'], ['workshop'], ['workshop3d']]);
+    expect(document.querySelector('[data-menu-mode="workshop"]')?.textContent).toContain('2D');
+    expect(document.querySelector('[data-menu-mode="workshop3d"]')?.textContent).toContain('3D');
   });
 
   it('is accessible', async () => {

@@ -1,21 +1,26 @@
 // @vitest-environment jsdom
-import { h, render } from 'preact';
+import { render } from 'preact';
 import { act } from 'preact/test-utils';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WorkbenchNotice } from './SessionFeedback.tsx';
+
+const disconnect = vi.fn<() => void>();
+let resize: () => void;
+let scrollable: (string | undefined)[] = [];
+let tabIndex: number;
+const output = () => document.getElementById('notice')!;
 
 afterEach(() => {
   render(null, document.body);
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  disconnect.mockClear();
 });
 
 describe('Workbench notice interaction', () => {
-  it('only captures pointer input when text needs scrolling', () => {
+  beforeEach(async () => {
     let height = 40;
     let contentHeight = 40;
-    let resize: () => void = vi.fn<() => void>();
-    const disconnect = vi.fn<() => void>();
     vi.stubGlobal(
       'ResizeObserver',
       class {
@@ -28,19 +33,53 @@ describe('Workbench notice interaction', () => {
     );
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => height);
     vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => contentHeight);
-    act(() => render(h(WorkbenchNotice, { notice: 'Gesture cancelled.' }), document.body));
-    const output = document.getElementById('notice')!;
-    expect(output.dataset.scrollable).toBe('false');
-    expect(output.tabIndex).toBe(0);
+    await act(() => {
+      render(<WorkbenchNotice notice="Gesture cancelled." />, document.body);
+    });
+    scrollable = [output().dataset.scrollable];
+    tabIndex = output().tabIndex;
     height = 20;
-    act(() => resize());
-    expect(output.dataset.scrollable).toBe('true');
+    await act(() => resize());
+    scrollable = [...scrollable, output().dataset.scrollable];
     contentHeight = 20;
-    act(() => render(h(WorkbenchNotice, { notice: 'Ready.' }), document.body));
-    expect(output.dataset.scrollable).toBe('false');
-    expect(output.textContent).toBe('Ready.');
-    expect(disconnect).toHaveBeenCalled();
-    act(() => render(null, document.body));
-    expect(disconnect).toHaveBeenCalledTimes(2);
+    await act(() => {
+      render(<WorkbenchNotice notice="Ready." />, document.body);
+    });
+    scrollable = [...scrollable, output().dataset.scrollable];
+  });
+
+  it('only captures pointer input when text needs scrolling', () => {
+    expect(scrollable).toEqual(['false', 'true', 'false']);
+    expect(tabIndex).toBe(0);
+    expect(output().textContent).toBe('Ready.');
+    expect(disconnect).toHaveBeenCalledOnce();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Workbench notice removed', () => {
+  beforeEach(async () => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        disconnect = disconnect;
+      },
+    );
+    await act(() => {
+      render(<WorkbenchNotice notice="Ready." />, document.body);
+    });
+    render(<p>Closed</p>, document.body);
+  });
+
+  it('stops watching its size', () => {
+    expect(disconnect).toHaveBeenCalledOnce();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

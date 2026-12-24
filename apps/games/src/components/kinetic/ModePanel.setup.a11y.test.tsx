@@ -51,15 +51,31 @@ describe('Free cooperation hosted by someone else', () => {
   });
 });
 
-describe.each([false, true])('Lobby ready toggle, ready %s', (ready) => {
+describe('Lobby toggle when not ready', () => {
   beforeEach(() => {
-    const player = { participantId: 'b', ready, joined: 1 };
-    show({ ...freeMode(-1), host: 'h', mode: 'turns', phase: 'lobby', players: [player] });
+    const players = [{ participantId: 'b', ready: false, joined: 1 }];
+    show({ ...freeMode(-1), host: 'h', mode: 'turns', phase: 'lobby', players });
   });
 
   it('keeps its name and reports the state through aria-pressed', () => {
     const toggle = document.querySelector('[aria-pressed]');
-    expect([toggle?.textContent, toggle?.getAttribute('aria-pressed')]).toEqual([text.ready, String(ready)]);
+    expect([toggle?.textContent, toggle?.getAttribute('aria-pressed')]).toEqual([text.ready, 'false']);
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Lobby toggle when ready', () => {
+  beforeEach(() => {
+    const players = [{ participantId: 'b', ready: true, joined: 1 }];
+    show({ ...freeMode(-1), host: 'h', mode: 'turns', phase: 'lobby', players });
+  });
+
+  it('keeps its name and reports the state through aria-pressed', () => {
+    const toggle = document.querySelector('[aria-pressed]');
+    expect([toggle?.textContent, toggle?.getAttribute('aria-pressed')]).toEqual([text.ready, 'true']);
   });
 
   it('is accessible', async () => {
