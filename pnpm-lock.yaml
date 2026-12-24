@@ -185,8 +185,8 @@ importers:
         specifier: file:vendor/workbench-soft-drawing-core-0.2.0.tgz
         version: file:vendor/workbench-soft-drawing-core-0.2.0.tgz
       '@workbench-soft/web-ui':
-        specifier: file:vendor/workbench-soft-web-ui-0.9.0.tgz
-        version: file:vendor/workbench-soft-web-ui-0.9.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:vendor/workbench-soft-web-ui-0.33.0.tgz
+        version: file:vendor/workbench-soft-web-ui-0.33.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       astro:
         specifier: 7.4.13
         version: 7.4.13(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)
@@ -2411,13 +2411,6 @@ packages:
   '@workbench-soft/web-ui@file:vendor/workbench-soft-web-ui-0.33.0.tgz':
     resolution: {integrity: sha512-rQ82vpE/631TBu/qebRab2O8uQZqPoaWiURGfnc+8DqRcjs6qJhs9j9CItmYUPzv9pNcnXf8WeBs9Ikdcspsvg==, tarball: file:vendor/workbench-soft-web-ui-0.33.0.tgz}
     version: 0.33.0
-    peerDependencies:
-      react: '>=19 <20'
-      react-dom: '>=19 <20'
-
-  '@workbench-soft/web-ui@file:vendor/workbench-soft-web-ui-0.9.0.tgz':
-    resolution: {integrity: sha512-qu1YoJb1AXXsapxQ2dQq3cnBDts3bxgetp6POMGxbZpBgMwo9M/kxOBilEuvbqt3iHyvbf4IAT9Thn12Ck13iQ==, tarball: file:vendor/workbench-soft-web-ui-0.9.0.tgz}
-    version: 0.9.0
     peerDependencies:
       react: '>=19 <20'
       react-dom: '>=19 <20'
@@ -5427,18 +5420,6 @@ snapshots:
       '@radix-ui/react-tabs': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-toast': 1.3.6(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-tooltip': 1.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      clsx: 2.1.1
-      cmdk: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-
-  '@workbench-soft/web-ui@file:vendor/workbench-soft-web-ui-0.9.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@radix-ui/react-dialog': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-popover': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       cmdk: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
