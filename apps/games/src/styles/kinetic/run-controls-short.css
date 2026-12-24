@@ -4,7 +4,7 @@
   }
   .studio-layout[data-layout='compact'] .transport {
     flex-direction: row;
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
   }
   .studio-layout[data-layout='compact'] .transport-mode {
     flex: 0 0 54px;
@@ -15,11 +15,11 @@
     text-align: center;
   }
   .studio-layout[data-layout='compact'] .transport-main button {
-    width: 44px;
+    width: var(--wbs-component-button-minimum);
     padding-inline: 2px;
   }
   .studio-layout[data-layout='compact'] .transport-main {
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
   }
   .studio-layout[data-layout='compact'] .run-options > summary {
     width: 50px;

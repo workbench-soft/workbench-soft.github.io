@@ -43,7 +43,7 @@
   display: block;
   font-size: 11px;
   color: #b4c6d5;
-  margin-top: 4px;
+  margin-top: var(--wbs-spacing-xs);
 }
 .tutorial-tip {
   color: #d7e1eb;
@@ -52,7 +52,7 @@
 .tutorial-tip summary {
   cursor: pointer;
   width: fit-content;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   display: flex;
   align-items: center;
 }

@@ -6,7 +6,7 @@
   width: min(960px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: 24px;
+  padding: var(--wbs-layout-dialog-padding);
   overflow: auto;
   overscroll-behavior: contain;
   box-shadow: 0 24px 80px #0008;
@@ -18,7 +18,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--wbs-layout-section-gap);
 }
 .replay-heading h2 {
   margin: 4px 0 12px;
@@ -39,7 +39,7 @@
 #replay-dialog summary,
 #replay-dialog select,
 #replay-dialog input {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #replay-dialog button {
   white-space: normal;
@@ -50,7 +50,7 @@
 .replay-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   align-items: flex-end;
 }
 #replay-dialog label {
@@ -63,7 +63,7 @@
   min-width: 0;
   max-width: 100%;
   border: 1px solid #7d92a6;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: #233343;
   color: #edf1f7;
   padding: 10px;

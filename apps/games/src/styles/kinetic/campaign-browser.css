@@ -11,23 +11,23 @@
   overflow: auto;
   border: 1px solid #638477;
   border-radius: 14px;
-  padding: 24px;
+  padding: var(--wbs-layout-dialog-padding);
   background: #15222e;
   color: #edf1f7;
-  font-size: 1rem;
+  font-size: var(--wbs-typography-body-size);
 }
 .campaign-dialog::backdrop {
   background: #07111cbb;
 }
 .campaign-dialog-head {
   display: flex;
-  gap: 16px;
+  gap: var(--wbs-layout-section-gap);
   justify-content: space-between;
   align-items: center;
 }
 .campaign-dialog h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--wbs-typography-heading-size);
 }
 .campaign-dialog h3 {
   margin-bottom: 6px;
@@ -38,14 +38,14 @@
   font-size: 1.1rem;
 }
 .campaign-dialog button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 .campaign-dialog input,
 .campaign-dialog select {
   width: 100%;
   max-width: none;
-  min-height: 44px;
-  padding: 8px;
+  min-height: var(--wbs-size-control-minimum);
+  padding: var(--wbs-spacing-sm);
   border: 1px solid #687d90;
   border-radius: 6px;
   background: #253746;
@@ -59,10 +59,10 @@
 }
 .campaign-tabs {
   display: flex;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin-top: 20px;
   border-bottom: 1px solid #4d677a;
-  padding-bottom: 12px;
+  padding-bottom: var(--wbs-spacing-md);
 }
 .campaign-tabs [aria-selected='true'] {
   background: #314a40;
@@ -71,12 +71,12 @@
 }
 .campaign-status {
   display: block;
-  margin-top: 12px;
+  margin-top: var(--wbs-spacing-md);
   color: #bdd0df;
 }
 .campaign-dialog label {
   color: #edf1f7;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: var(--wbs-typography-body-size);
+  font-weight: var(--wbs-weight-medium);
   letter-spacing: normal;
 }

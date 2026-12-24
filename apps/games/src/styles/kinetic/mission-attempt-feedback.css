@@ -2,7 +2,7 @@
   background: #244b61;
   border-color: #8bd4ff;
   color: #f5fbff;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 
 #mission-attempt-mount {
@@ -15,7 +15,7 @@
   padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid currentColor;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   text-align: center;
   background: #192b3d;
   color: #ffb5b5;

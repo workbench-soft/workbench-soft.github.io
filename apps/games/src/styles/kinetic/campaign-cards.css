@@ -1,5 +1,5 @@
 .campaign-chapters > section {
-  margin-top: 24px;
+  margin-top: var(--wbs-spacing-xl);
 }
 .campaign-chapters > section > p {
   color: #bdd0df;
@@ -11,7 +11,7 @@
 .campaign-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
 }
 .campaign-card {
   display: flex;
@@ -50,13 +50,13 @@
   margin: 8px 0;
 }
 #mission-hint li + li {
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }
 #mission-hint output {
   display: block;
 }
 .campaign-run-summary p + p {
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }
 @media (max-width: 560px) {
   .campaign-recommendation button {
@@ -65,7 +65,7 @@
 }
 .objective-requirements ul,
 .objective-requirements ol {
-  padding-left: 16px;
+  padding-left: var(--wbs-spacing-lg);
 }
 .objective-requirements p,
 .objective-requirements li {

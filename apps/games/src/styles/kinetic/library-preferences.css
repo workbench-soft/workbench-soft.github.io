@@ -20,7 +20,7 @@
   align-self: start;
 }
 .part-favorite {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   color: #dbe7f1;
   font-size: 19px;
 }

@@ -2,10 +2,10 @@
   position: absolute;
   z-index: 5;
   top: 64px;
-  left: 16px;
+  left: var(--wbs-spacing-lg);
   width: min(350px, calc(100% - 32px));
   max-height: max(44px, calc(100% - 148px));
-  padding: 16px;
+  padding: var(--wbs-spacing-lg);
   border: 1px solid #a2c2d7;
   border-radius: 14px;
   background: #192b3d;
@@ -36,7 +36,7 @@
   flex-wrap: wrap;
 }
 .starter-hint button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   border: 1px solid #8fa5b8;
   border-radius: 9px;
   padding: 8px 14px;
@@ -52,10 +52,10 @@
 @container workbench (max-width: 500px) {
   .starter-hint {
     top: 78px;
-    left: 8px;
+    left: var(--wbs-spacing-sm);
     width: calc(100% - 16px);
     max-height: max(44px, calc(100% - 162px));
-    padding: 12px;
+    padding: var(--wbs-spacing-md);
   }
 }
 @container workbench (max-width: 351px) {

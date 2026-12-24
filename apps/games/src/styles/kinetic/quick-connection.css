@@ -3,10 +3,10 @@
 }
 #quick-connection {
   flex: 0 0 auto;
-  min-width: 44px;
+  min-width: var(--wbs-size-control-minimum);
 }
 .panel-controls #quick-connect {
-  min-width: 44px;
+  min-width: var(--wbs-size-control-minimum);
   max-width: none;
   padding: 4px 6px;
   border-color: #70879c;

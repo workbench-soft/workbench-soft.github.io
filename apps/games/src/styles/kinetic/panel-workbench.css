@@ -10,7 +10,7 @@
   pointer-events: auto;
 }
 .transport button {
-  min-width: 44px;
+  min-width: var(--wbs-component-button-minimum);
 }
 #notice {
   overflow-wrap: anywhere;
@@ -30,9 +30,9 @@
     display: none;
   }
   .canvas-top {
-    top: 8px;
-    left: 8px;
-    right: 8px;
+    top: var(--wbs-spacing-sm);
+    left: var(--wbs-spacing-sm);
+    right: var(--wbs-spacing-sm);
     justify-content: flex-end;
   }
   .tools {
@@ -48,11 +48,11 @@
   }
   .transport {
     max-width: calc(100% - 16px);
-    padding: 4px;
-    gap: 8px;
+    padding: var(--wbs-spacing-xs);
+    gap: var(--wbs-layout-control-gap);
   }
   .transport button {
-    padding-inline: 8px;
+    padding-inline: var(--wbs-spacing-sm);
   }
 }
 

@@ -9,12 +9,12 @@
 .saved-groups input {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   font: inherit;
   color: inherit;
   background: #263544;
   border: 1px solid #70879c;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   padding: 6px;
 }
 select:focus-visible,
@@ -28,14 +28,14 @@ select:focus-visible,
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(44px, 1fr));
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
   margin: 8px 0;
 }
 .nudge button,
 .tools button,
 #share {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--wbs-component-button-minimum);
+  min-height: var(--wbs-component-button-minimum);
 }
 @media (max-width: 560px) {
   .session #status {

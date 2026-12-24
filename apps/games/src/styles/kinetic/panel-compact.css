@@ -32,7 +32,7 @@
 }
 
 .studio-layout[data-layout='compact'] .panel-header {
-  padding-top: 16px;
+  padding-top: var(--wbs-spacing-lg);
 }
 
 .studio-layout[data-layout='compact'] .panel-header .panel-grip {
@@ -57,7 +57,7 @@
   inset: 6px 14px auto;
   height: 4px;
   background: #95adbf;
-  border-radius: 4px;
+  border-radius: var(--wbs-radius-small);
 }
 
 .studio-layout[data-swiping='library'] #library-panel,

@@ -2,7 +2,7 @@
   margin: 16px 0;
   padding: 14px;
   border: 1px solid #4d677a;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   background: #192a37;
 }
 .campaign-map-progress {
@@ -20,8 +20,8 @@
 .campaign-map-nodes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--wbs-layout-control-gap);
+  margin-top: var(--wbs-spacing-md);
 }
 .campaign-map-nodes button {
   display: grid;
@@ -29,7 +29,7 @@
   gap: 4px 8px;
   min-width: 0;
   min-height: 56px;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
   text-align: left;
 }
 .campaign-map-nodes button[aria-pressed='true'] {

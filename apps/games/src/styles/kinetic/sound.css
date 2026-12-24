@@ -2,9 +2,9 @@
   min-width: 0;
   width: 100%;
   margin: 0;
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
   border: 1px solid #788c9e;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   background: #17232f;
 }
 .sound-settings legend {
@@ -26,14 +26,14 @@
 .sound-enabled {
   min-width: 32px;
   color: #d7e5f0;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .sound-settings button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   border-color: #788c9e;
 }
 .sound-channel {
-  margin-top: 12px;
+  margin-top: var(--wbs-spacing-md);
   padding-top: 10px;
   border-top: 1px solid #506779;
 }
@@ -43,11 +43,11 @@
 }
 .sound-channel output {
   flex: none;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 #sound-panel input[type='range'] {
   display: block;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   width: 100%;
   margin: 8px 0;
   accent-color: #b7f5c4;
@@ -62,7 +62,7 @@
   margin: 14px 0 10px;
   padding: 10px;
   border: 1px solid #506779;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: #213342;
 }
 .sound-feedback output {
@@ -76,8 +76,8 @@
 }
 .sound-actions {
   display: grid;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--wbs-layout-control-gap);
+  margin-bottom: var(--wbs-spacing-sm);
 }
 .sound-settings :is(button, input):focus-visible {
   outline: 3px solid #fff0b3;

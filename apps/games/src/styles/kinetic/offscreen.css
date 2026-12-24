@@ -3,11 +3,11 @@
   min-width: 1.4em;
   margin-inline-start: 6px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: var(--wbs-radius-pill);
   background: #ffdc9b;
   color: #1b2533;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   line-height: 1.4;
   text-align: center;
 }

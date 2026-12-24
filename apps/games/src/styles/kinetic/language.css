@@ -1,13 +1,13 @@
 .language-setting {
   display: grid;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
   margin-bottom: 10px;
   color: #dce7f1;
   font-size: 12px;
 }
 
 .language-setting select {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   font: inherit;
 }
 

@@ -3,7 +3,7 @@
 }
 .history-buttons {
   display: flex;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin: 0;
   padding: 0;
   border: 0;
@@ -16,12 +16,12 @@
 .panel-controls .history-buttons button {
   flex: none;
   width: 52px;
-  min-width: 44px;
+  min-width: var(--wbs-component-button-minimum);
   padding: 6px 3px;
 }
 .history-details {
   margin-bottom: 14px;
-  padding-bottom: 12px;
+  padding-bottom: var(--wbs-spacing-md);
   border-bottom: 1px solid #354353;
 }
 .history-details h3 {
@@ -33,7 +33,7 @@
   grid-template-columns: repeat(2, minmax(44px, 1fr));
 }
 .history-details button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #history-status,
 .history-reasons {
@@ -49,7 +49,7 @@
 }
 @container studio (max-width: 380px) {
   .panel-controls {
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
   }
   .panel-controls > button {
     padding-inline: 6px;

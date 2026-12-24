@@ -15,7 +15,7 @@
 }
 .selection-actions button,
 #clipboard-fallback summary {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 .selection-actions p,
 #clipboard-status {
@@ -47,7 +47,7 @@
   border-radius: 6px;
   background: #1c2936;
   color: #edf1f7;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
   font: 12px/1.5 monospace;
 }
 #clipboard-fallback summary:focus-visible,

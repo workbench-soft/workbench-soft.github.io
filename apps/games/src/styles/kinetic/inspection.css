@@ -1,12 +1,12 @@
 .inspection-panel,
 .replay-launcher {
   border-top: 1px solid #405163;
-  margin-top: 16px;
-  padding-top: 4px;
+  margin-top: var(--wbs-spacing-lg);
+  padding-top: var(--wbs-spacing-xs);
 }
 .inspection-panel summary,
 .replay-launcher summary {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 12px 0;
   color: #edf1f7;
   font-weight: 650;
@@ -22,7 +22,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   cursor: pointer;
 }
 .inspection-option input {
@@ -84,7 +84,7 @@
   color: #a9f3ba;
 }
 .replay-launcher button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   width: 100%;
   margin: 4px 0;
 }

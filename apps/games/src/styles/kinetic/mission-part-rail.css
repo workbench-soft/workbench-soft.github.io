@@ -14,14 +14,14 @@
   display: grid;
   place-items: center;
   flex: 0 0 44px;
-  min-width: 44px;
-  max-width: 44px;
+  min-width: var(--wbs-component-button-minimum);
+  max-width: var(--wbs-component-button-minimum);
   padding: 0;
 }
 .studio-layout[data-layout='compact'] .panel-controls :is(#quick-place, #quick-starter-part) {
-  min-width: 44px;
-  max-width: 44px;
-  padding: 4px;
+  min-width: var(--wbs-size-control-minimum);
+  max-width: var(--wbs-size-control-minimum);
+  padding: var(--wbs-spacing-xs);
 }
 .studio-layout[data-layout='compact'][data-dock='bottom'][data-open-panel='library']:has(.mission-part-rail) {
   --compact-dock-height: min(116px, calc((100% - var(--panel-rail)) * 0.4));
@@ -32,7 +32,7 @@
 .mission-part-rail-list {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   max-width: 100%;
   min-inline-size: 0;
   overflow-x: auto;
@@ -44,7 +44,7 @@
 .mission-part-rail-item {
   display: flex;
   flex: none;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   align-items: center;
 }
 .mission-part-choice,
@@ -52,12 +52,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 4px;
+  min-height: var(--wbs-size-control-minimum);
+  min-width: var(--wbs-size-control-minimum);
+  padding: var(--wbs-spacing-xs);
 }
 .mission-part-choice {
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
 }
 .mission-part-choice svg {
   width: 32px;
@@ -66,7 +66,7 @@
 .mission-part-choice small {
   font-variant-numeric: tabular-nums;
   color: #c6fbd1;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .mission-part-about {
   font-size: 20px;
@@ -77,10 +77,10 @@
   color: #c6fbd1;
 }
 #mission-part-detail {
-  margin-top: 8px;
-  padding: 8px;
+  margin-top: var(--wbs-spacing-sm);
+  padding: var(--wbs-spacing-sm);
   border: 1px solid #61768a;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
 }
 .studio-layout[data-layout='compact'][data-library-expanded='false'] #library-panel #mission-part-detail .part-info {
   display: block;

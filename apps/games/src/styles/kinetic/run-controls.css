@@ -9,7 +9,7 @@
 .transport-main {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .restart-icon {
   display: inline-block;
@@ -24,7 +24,7 @@
   position: static;
 }
 .run-options > summary {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   min-width: 64px;
   padding: 12px 8px;
   box-sizing: border-box;
@@ -42,9 +42,9 @@
   width: min(290px, calc(100cqw - 32px));
   max-height: min(350px, 50dvh);
   overflow: auto;
-  padding: 16px;
+  padding: var(--wbs-layout-panel-padding);
   border: 1px solid #61758a;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   background: #172534;
   box-shadow: 0 12px 36px #0008;
   white-space: normal;
@@ -54,11 +54,11 @@
 }
 .run-options-panel label {
   display: block;
-  margin-bottom: 8px;
-  font-weight: 700;
+  margin-bottom: var(--wbs-spacing-sm);
+  font-weight: var(--wbs-weight-bold);
 }
 .run-options-panel select {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   width: 100%;
 }
 .run-options-panel p {
@@ -68,7 +68,7 @@
 }
 #run-clock {
   display: block;
-  margin-top: 12px;
+  margin-top: var(--wbs-spacing-md);
   color: #c6f3d0;
   font-variant-numeric: tabular-nums;
 }
@@ -83,7 +83,7 @@
     display: none;
   }
   .transport-main {
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
   }
 }
 @media (forced-colors: active) {

@@ -2,7 +2,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 #mission-selector > label {
   color: #a9f3ba;
@@ -16,8 +16,8 @@
   color: #edf1f7;
   background: #263544;
   border: 1px solid #43566a;
-  border-radius: 8px;
-  padding: 8px;
+  border-radius: var(--wbs-radius-control);
+  padding: var(--wbs-spacing-sm);
   max-width: 200px;
 }
 .victory {
@@ -30,7 +30,7 @@
   max-height: calc(100% - 16px);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 24px;
+  padding: var(--wbs-spacing-xl);
   text-align: center;
   border: 1px solid #a9f3ba;
   border-radius: 20px;
@@ -44,15 +44,15 @@
   color: #a9f3ba;
   font-size: 44px;
   line-height: 1;
-  margin-bottom: 8px;
+  margin-bottom: var(--wbs-spacing-sm);
 }
 .victory strong {
   display: block;
   font-size: 24px;
   letter-spacing: -0.05em;
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }
 .victory button {
   margin-top: 10px;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }

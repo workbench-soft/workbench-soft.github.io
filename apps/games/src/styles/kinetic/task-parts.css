@@ -1,9 +1,9 @@
 .mission-parts-summary {
   margin: 0 0 6px;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
   background: #20352f;
   border: 1px solid #709b83;
-  border-radius: 8px;
+  border-radius: var(--wbs-component-button-radius);
 }
 .mission-parts-summary h2 {
   margin: 0 0 4px;
@@ -15,7 +15,7 @@
   display: block;
   color: #c6fbd1;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .mission-parts-summary p {
   margin: 4px 0 0;
@@ -23,7 +23,7 @@
 }
 .mission-parts-summary button {
   margin-top: 6px;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   width: 100%;
 }
 .mission-parts .part {
@@ -39,12 +39,12 @@
   color: #ffdcaa;
 }
 .mission-parts + .library-availability-help {
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }
 .tools #zoom-reset {
   border-color: #83b5a0;
   color: #c6fbd1;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   white-space: nowrap;
 }
 @container studio (max-height: 220px) and (width < 600px) {

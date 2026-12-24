@@ -1,6 +1,6 @@
 .campaign-selector {
   display: grid;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   margin-top: 20px;
 }
 .campaign-selector h3,
@@ -11,8 +11,8 @@
 .campaign-trophy-count {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 700;
+  gap: var(--wbs-layout-control-gap);
+  font-weight: var(--wbs-weight-bold);
   color: #f3db96;
 }
 .campaign-device-label {
@@ -22,7 +22,7 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   padding: 0;
   margin: 0;
 }
@@ -35,7 +35,7 @@
   padding: 18px;
   text-align: start;
   border: 1px solid #638477;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   background: #20313e;
   color: #edf1f7;
   overflow-wrap: anywhere;
@@ -52,7 +52,7 @@
 .campaign-series-meter {
   display: block;
   height: 8px;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: #415968;
   overflow: hidden;
 }
@@ -65,13 +65,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   color: #b9f1cb;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .campaign-earned {
   color: #f3db96;
 }
 #campaign-back-to-list {
-  margin-top: 16px;
+  margin-top: var(--wbs-spacing-lg);
 }

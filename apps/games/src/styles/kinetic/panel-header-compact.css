@@ -33,10 +33,10 @@
     display: none;
   }
   body > header {
-    gap: 4px;
-    padding-inline: 4px;
+    gap: var(--wbs-spacing-xs);
+    padding-inline: var(--wbs-spacing-xs);
   }
   #campaign-open {
-    padding-inline: 4px;
+    padding-inline: var(--wbs-spacing-xs);
   }
 }

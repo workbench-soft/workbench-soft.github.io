@@ -8,7 +8,7 @@
   gap: 6px;
 }
 .library-accordion-actions button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 6px;
 }
 .library-accordion-actions[hidden],
@@ -18,18 +18,18 @@
 .library-category {
   min-width: 0;
   border: 1px solid #61768a;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: #182532;
 }
 .library-category > summary {
   box-sizing: border-box;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 10px;
   border-radius: 7px;
   background: #263544;
   color: #e3ecf5;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   line-height: 1.5;
   cursor: pointer;
   list-style-position: inside;
@@ -51,7 +51,7 @@
 }
 .library-category-count {
   float: right;
-  margin-inline-start: 4px;
+  margin-inline-start: var(--wbs-spacing-xs);
   font-variant-numeric: tabular-nums;
 }
 .library-category-body {

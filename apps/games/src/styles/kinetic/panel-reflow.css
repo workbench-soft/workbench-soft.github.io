@@ -4,7 +4,7 @@
     display: none;
   }
   .studio-layout[data-layout='compact'] .panel-header {
-    min-height: 44px;
+    min-height: var(--wbs-size-control-minimum);
     padding: 0 8px;
   }
   .studio-layout[data-layout='compact'] .panel-grip {
@@ -17,7 +17,7 @@
     max-height: 24px;
     max-width: calc(100% - 80px);
     padding: 2px 6px;
-    left: 8px;
+    left: var(--wbs-spacing-sm);
     transform: none;
     width: max-content;
   }

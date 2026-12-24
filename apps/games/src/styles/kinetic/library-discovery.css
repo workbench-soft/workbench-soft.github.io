@@ -54,7 +54,7 @@
 }
 .library-results {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--wbs-spacing-sm);
   color: #d0dce7;
   font-size: 12px;
   line-height: 1.5;

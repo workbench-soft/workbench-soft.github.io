@@ -1,16 +1,16 @@
 @media (max-width: 520px) {
   .main-menu {
-    gap: 12px;
+    gap: var(--wbs-layout-group-gap);
   }
   .menu-modes {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
   }
   .menu-mode {
     grid-template-columns: 36px minmax(0, 1fr);
     align-items: center;
     column-gap: 10px;
-    row-gap: 4px;
+    row-gap: var(--wbs-spacing-xs);
     min-height: 72px;
     padding: 10px 12px;
   }

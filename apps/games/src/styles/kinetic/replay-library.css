@@ -1,11 +1,11 @@
 .replay-save {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin: 20px 0;
 }
 .replay-library {
   border-top: 1px solid #52677b;
-  margin-top: 24px;
+  margin-top: var(--wbs-spacing-xl);
   padding-top: 10px;
 }
 .replay-library summary {
@@ -19,13 +19,13 @@
 }
 .replay-library li {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   border: 1px solid #43596e;
-  padding: 16px;
+  padding: var(--wbs-spacing-lg);
   border-radius: 10px;
 }
 .replay-library li + li {
-  margin-top: 12px;
+  margin-top: var(--wbs-spacing-md);
 }
 .replay-library strong {
   overflow-wrap: anywhere;
@@ -48,11 +48,11 @@
   #replay-dialog {
     width: calc(100% - 16px);
     max-height: calc(100dvh - 16px);
-    padding: 16px;
-    border-radius: 12px;
+    padding: var(--wbs-spacing-lg);
+    border-radius: var(--wbs-radius-panel);
   }
   .replay-heading {
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
   }
   #replay-close {
     max-width: 110px;

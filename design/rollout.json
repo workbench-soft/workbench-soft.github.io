@@ -1196,6 +1196,2208 @@
         "prop": "padding-inline",
         "old": "8px",
         "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#part-picker,\n.saved-groups select,\n.saved-groups input",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#part-picker,\n.saved-groups select,\n.saved-groups input",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".nudge",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".nudge button,\n.tools button,\n#share",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".nudge button,\n.tools button,\n#share",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".arrange-panel summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".arrange-panel button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".arrange-rotation input",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".brand small",
+        "prop": "margin-top",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".session",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".kinetic-privacy-link",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".campaign-filters",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".campaign-workshops li",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".campaign-dialog",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".campaign-dialog-head button",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".campaign-tabs button",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".campaign-dialog",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-layout-dialog-padding"
+      },
+      {
+        "selector": ".campaign-dialog",
+        "prop": "font-size",
+        "old": "1rem",
+        "role": "--wbs-typography-body-size"
+      },
+      {
+        "selector": ".campaign-dialog-head",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".campaign-dialog h2",
+        "prop": "font-size",
+        "old": "1.5rem",
+        "role": "--wbs-typography-heading-size"
+      },
+      {
+        "selector": ".campaign-dialog button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".campaign-dialog input,\n.campaign-dialog select",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".campaign-dialog input,\n.campaign-dialog select",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".campaign-tabs",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".campaign-tabs",
+        "prop": "padding-bottom",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".campaign-status",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".campaign-dialog label",
+        "prop": "font-size",
+        "old": "1rem",
+        "role": "--wbs-typography-body-size"
+      },
+      {
+        "selector": ".campaign-dialog label",
+        "prop": "font-weight",
+        "old": "500",
+        "role": "--wbs-weight-medium"
+      },
+      {
+        "selector": ".campaign-chapters > section",
+        "prop": "margin-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".campaign-cards",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "#mission-hint li + li",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".campaign-run-summary p + p",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".objective-requirements ul,\n.objective-requirements ol",
+        "prop": "padding-left",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".campaign-map",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".campaign-map-nodes",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".campaign-map-nodes",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".campaign-map-nodes button",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".campaign-path",
+        "prop": "margin-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".campaign-path-progress",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".campaign-path-next",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".campaign-dialog .campaign-path-play,\n.main-menu .campaign-path-play",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".campaign-path-levels",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".campaign-path-levels li",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".campaign-path-levels li",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".campaign-path-levels li > div",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".campaign-selector",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".campaign-trophy-count",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".campaign-trophy-count",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".campaign-series-list",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".campaign-dialog .campaign-series-card,\n.main-menu .campaign-series-card",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".campaign-series-meter",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".campaign-series-action",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".campaign-series-action",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#campaign-back-to-list",
+        "prop": "margin-top",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": "#mission-jump",
+        "prop": "padding-block",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#mission-number",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#mission-number",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": "#mission-number",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#mission-jump button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#share",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#share",
+        "prop": "height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "body > header",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "button",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-component-button-radius"
+      },
+      {
+        "selector": ".inspection-stop",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#current-mission",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "body.kinetic-focused > header",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "body.kinetic-focused > header",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".kinetic-focused #tutorial-help",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".main-menu details > summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".grid-snap-setting,\n.mechanical-snap-setting",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".grid-snap-setting,\n.mechanical-snap-setting",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#grid-snap",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#grid-snap",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".group-selection .two",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".group-selection button,\n#group-selection summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#duplicate,\n#delete",
+        "prop": "min-inline-size",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#duplicate,\n#delete",
+        "prop": "min-block-size",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".group-selection-row",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".group-selection-row",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".history-buttons",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".panel-controls .history-buttons button",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".history-details",
+        "prop": "padding-bottom",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".history-details button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".panel-controls",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".inspection-panel,\n.replay-launcher",
+        "prop": "margin-top",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".inspection-panel,\n.replay-launcher",
+        "prop": "padding-top",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".inspection-panel summary,\n.replay-launcher summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".inspection-option",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".replay-launcher button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".inspector-body",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".inspector-group",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".inspector-group > summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".inspector-group > summary",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".inspector-group-body",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#selection",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".two",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "kbd",
+        "prop": "border-radius",
+        "old": "4px",
+        "role": "--wbs-radius-small"
+      },
+      {
+        "selector": ".precise-panel summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#precise-edit",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".precise-field",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".shortcut-setting",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#sound-volume",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".kinetic-landing",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".kinetic-landing",
+        "prop": "margin-bottom",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".landing-hero",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".landing-preview figcaption",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".landing-actions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".language-setting",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".language-setting select",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".library-accordion-actions button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".library-category",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".library-category > summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".library-category > summary",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".library-category-count",
+        "prop": "margin-inline-start",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .part",
+        "prop": "column-gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .part svg",
+        "prop": "margin-right",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".library-results",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] #library-panel .panel-header .panel-grip",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] #library-panel .library-filter",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'][data-library-expanded='false'] #library-panel .parts",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'][data-library-expanded='false'] #library-panel .part:not([hidden])",
+        "prop": "column-gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".library-entry",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": "#quick-placement",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".panel-controls :is(#quick-place, #quick-starter-part)",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".basic-parts-notice",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".basic-parts-notice",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".basic-parts-notice button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".basic-parts-notice button",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".repeat-placement",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".repeat-placement",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".repeat-placement",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#quick-starter-part",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".library-options > summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".library-options > summary",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-component-button-radius"
+      },
+      {
+        "selector": ".library-options[open] > summary:not([hidden]) ~ .library-options-body",
+        "prop": "padding-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".part-favorite",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".eyebrow",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".parts",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".part",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".connect button,\n.inspector > button,\n#place-panel > button,\n#edit-panel > button,\n#connection-panel > button",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".library-filter",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".library-filter input[type='search'],\n.library-filter select",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".library-filter input[type='search'],\n.library-filter select",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".available-filter",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ":is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) label",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ":is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) :is(input, select)",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ":is(#local-drafts-panel, #blueprint-backups-panel, #progress-backups-panel) :is(button, summary)",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".main-menu",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".menu-mode-icon",
+        "prop": "font-size",
+        "old": "2rem",
+        "role": "--wbs-typography-title-size"
+      },
+      {
+        "selector": ".menu-secondary",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".menu-secondary button,\n.main-menu > button,\n.menu-projects button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".menu-projects",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".main-menu .starter-card",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".main-menu :is(input, select)",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".main-menu :is(input, select)",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".main-menu :is(input, select)",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".main-menu .campaign-path-levels button,\n.main-menu .campaign-generated button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#kinetic-home",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#kinetic-home",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".main-menu",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".menu-modes",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".menu-mode",
+        "prop": "row-gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "#toggle-library",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#mission-attempt-announcement:not(:empty)",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".mission-attempt",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".mission-attempt",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".mission-attempt",
+        "prop": "font-size",
+        "old": "1rem",
+        "role": "--wbs-typography-body-size"
+      },
+      {
+        "selector": ".mission-attempt",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls > :is(#toggle-library, #toggle-inspector)",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls > :is(#toggle-library, #toggle-inspector)",
+        "prop": "max-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls :is(#quick-place, #quick-starter-part)",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls :is(#quick-place, #quick-starter-part)",
+        "prop": "max-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls :is(#quick-place, #quick-starter-part)",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".mission-part-rail-list",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".mission-part-rail-item",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".mission-part-choice,\n.mission-part-about",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".mission-part-choice,\n.mission-part-about",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".mission-part-choice,\n.mission-part-about",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".mission-part-choice",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".mission-part-choice small",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#mission-part-detail",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#mission-part-detail",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#mission-part-detail",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".mission-reset",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".mission",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#mission-selector > select",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": "#mission-selector > select",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".victory",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".victory-icon",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".victory strong",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".victory button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "body > header",
+        "prop": "padding-inline",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "right",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true']",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true'] button",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true'] .history-buttons button",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true'] .history-buttons button",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true'] > :is(button, #quick-placement, #quick-connection)",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true'] :is(#quick-place, #quick-starter-part, #quick-connect)",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".panel-controls[data-narrow='true'] #quick-connect",
+        "prop": "padding-inline",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".objective",
+        "prop": "left",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".objective",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".objective-header strong",
+        "prop": "font-size",
+        "old": "1rem",
+        "role": "--wbs-typography-body-size"
+      },
+      {
+        "selector": "#goal-progress",
+        "prop": "font-size",
+        "old": "0.875rem",
+        "role": "--wbs-typography-label-size"
+      },
+      {
+        "selector": "#objective-details",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#objective-details:not([hidden])",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".objective-list",
+        "prop": "padding-inline-start",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".campaign-run-actions",
+        "prop": "margin-block",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#mission-hint button",
+        "prop": "margin-block-start",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".objective",
+        "prop": "left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".offscreen-badge",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".offscreen-badge",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".tools > #orbit",
+        "prop": "min-inline-size",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-header",
+        "prop": "padding-top",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".panel-grip::after",
+        "prop": "border-radius",
+        "old": "4px",
+        "role": "--wbs-radius-small"
+      },
+      {
+        "selector": "body > header",
+        "prop": "padding-inline",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "#campaign-open",
+        "prop": "padding-inline",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".panel-controls button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-header",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] #notice",
+        "prop": "left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".studio-layout[data-dock='short'] #clipboard-text",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-dock='side'][data-open-panel='none'] .transport",
+        "prop": "right",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".studio-layout[data-dock='side'][data-open-panel='none'] #notice",
+        "prop": "left",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".studio-layout[data-dock='side'][data-open-panel='none'] #notice",
+        "prop": "bottom",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".panel-header",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".panel-header button",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".panel-header button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".panel-header button",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".panel-body .field,\n.panel-body .part-properties dl div",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".transport button",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".transport",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".transport",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".transport button",
+        "prop": "padding-inline",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".part-suggestions button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".part-suggestions button",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".placement-panel",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".placement-panel",
+        "prop": "padding-block",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".placement-angle-row",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".placement-angle-row button,\n#placement-angle,\n.placement-panel > button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#placement-angle",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".port-authoring",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".port-authoring",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".port-field select,\n#connection-picker",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".port-field select,\n#connection-picker",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".port-authoring button,\n#unlink-selected",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".canvas-connection",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "#connection-on-board",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#connection-on-board",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".pose-readout",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".pose-readout dd",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".selection-action-help summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".campaign-continue",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".campaign-chapter-status",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".mission-skipped",
+        "prop": "margin-left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".victory-best",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#quick-connection",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".panel-controls #quick-connect",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#replay-dialog",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-layout-dialog-padding"
+      },
+      {
+        "selector": ".replay-heading",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": "#replay-dialog button,\n#replay-dialog summary,\n#replay-dialog select,\n#replay-dialog input",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".replay-buttons",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#replay-dialog input,\n#replay-dialog select",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".replay-save",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".replay-library",
+        "prop": "margin-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".replay-library li",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".replay-library li",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".replay-library li + li",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#replay-dialog",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": "#replay-dialog",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".replay-heading",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".replay-player",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "#replay-canvas",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".replay-controls",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".replay-controls",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".replay-controls",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".replay-part-readout",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#room-access-panel label",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "#room-access-panel input,\n#room-access-panel select",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#room-access-panel button,\n#room-access-panel summary,\n#recent-projects-panel button,\n#recent-projects-panel summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .transport",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .transport-main button",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .transport-main",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".transport-main",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".run-options > summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".run-options-panel",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-layout-panel-padding"
+      },
+      {
+        "selector": ".run-options-panel",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".run-options-panel label",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".run-options-panel label",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".run-options-panel select",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#run-clock",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".run-outcome-actions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".run-outcome-actions button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".saved-groups:has(button, select)",
+        "prop": "padding-block",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".saved-groups button",
+        "prop": "min-block-size",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#group-context-menu button",
+        "prop": "min-block-size",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#group-context-menu:popover-open",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".selected-part-card",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".selected-part-card",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".selected-part-heading",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".selected-part-card button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".selected-part-card #context-fit",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".selection-actions button,\n#clipboard-fallback summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#clipboard-text",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".part-properties summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".part-properties dl div",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#connect-action > button,\n#disconnect-action > button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#connect-action > button,\n#disconnect-action > button",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".sound-settings",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".sound-settings",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".sound-enabled",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".sound-settings button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".sound-channel",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".sound-channel output",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#sound-panel input[type='range']",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".sound-feedback",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".sound-actions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".sound-actions",
+        "prop": "margin-bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".starter-hint",
+        "prop": "left",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".starter-hint",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".starter-hint button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".starter-hint",
+        "prop": "left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".starter-hint",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".starter-example-grid",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".starter-guide-options summary",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".starter-guide-options summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#library-panel:has(.mission-parts) .panel-body",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".mission-parts .part",
+        "prop": "column-gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".mission-parts-single .part",
+        "prop": "column-gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".mission-parts-summary",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".mission-parts-summary",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-component-button-radius"
+      },
+      {
+        "selector": ".mission-parts-summary output",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".mission-parts-summary button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".mission-parts + .library-availability-help",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".tools #zoom-reset",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".tutorial-status",
+        "prop": "margin-top",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".tutorial-tip summary",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": "#tutorial-help",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#tutorial-help",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#mission-selector select",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#campaign-open",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#tutorial-help,\n  #campaign-open,\n  #share",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "#tutorial-help,\n  #campaign-open,\n  #share",
+        "prop": "padding-inline",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".tutorial-preview",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".tutorial-guide-actions",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#tutorial-help",
+        "prop": "padding-inline",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".tutorial-dialog button,\n.tutorial-dialog select,\n.tutorial-guide button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".tutorial-reset",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".tutorial-reset",
+        "prop": "margin-block",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".tools .view-options",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".tools .view-options",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".tools .view-options",
+        "prop": "height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".tools .view-options",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".tools .view-options",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".tools",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#quick-placement:not(:empty)",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls #quick-cancel-place",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".studio-layout[data-layout='compact'] .panel-controls #quick-cancel-place",
+        "prop": "padding-inline",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "left",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "right",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".canvas-top",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".tools",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".tools button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".transport button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".transport-mode",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
       }
     ]
   },

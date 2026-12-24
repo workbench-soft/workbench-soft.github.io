@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-inline-size: 44px;
+  min-inline-size: var(--wbs-size-control-minimum);
   padding: 0;
   touch-action: none;
   --compass-north: #a9f3ba;

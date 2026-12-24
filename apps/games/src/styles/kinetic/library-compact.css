@@ -6,7 +6,7 @@
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr);
     align-items: center;
-    column-gap: 8px;
+    column-gap: var(--wbs-layout-control-gap);
     row-gap: 2px;
     padding: 6px;
   }
@@ -23,7 +23,7 @@
   }
   .studio-layout[data-layout='compact'] .part svg {
     float: left;
-    margin-right: 8px;
+    margin-right: var(--wbs-spacing-sm);
   }
   .studio-layout[data-layout='compact'] .part > span {
     display: block;

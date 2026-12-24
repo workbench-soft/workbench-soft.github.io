@@ -77,7 +77,7 @@
   align-content: center;
   flex-wrap: wrap;
   min-height: var(--panel-rail);
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   padding: 4px 8px;
   min-width: 0;
   background: #17232f;
@@ -87,7 +87,7 @@
 .panel-controls button {
   flex: 0 1 160px;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 6px 12px;
 }
 .panel-controls button[aria-expanded='true'] {

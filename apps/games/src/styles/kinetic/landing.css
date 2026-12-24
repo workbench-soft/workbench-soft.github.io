@@ -1,13 +1,13 @@
 /* W11 landing at the top of the start dialog. */
 .kinetic-landing {
   display: grid;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--wbs-layout-group-gap);
+  margin-bottom: var(--wbs-spacing-lg);
 }
 .landing-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   align-items: center;
 }
 .landing-hero h2 {
@@ -63,14 +63,14 @@
 }
 .landing-preview figcaption {
   display: flex;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   align-items: center;
   margin-top: 6px;
 }
 .landing-actions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .landing-actions button {
   display: grid;

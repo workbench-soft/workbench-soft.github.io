@@ -5,16 +5,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin: 0 0 8px;
   padding: 8px 12px;
   border: 1px solid var(--attempt-tone);
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: var(--wbs-color-raised, #192b3d);
   color: var(--attempt-tone);
-  font-size: 1rem;
+  font-size: var(--wbs-typography-body-size);
   line-height: 1.43;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   text-align: center;
   overflow-wrap: anywhere;
 }

@@ -1,7 +1,7 @@
 .campaign-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   margin: 20px 0;
 }
 .campaign-filters label,
@@ -31,7 +31,7 @@
 }
 .campaign-workshops li {
   display: flex;
-  gap: 16px;
+  gap: var(--wbs-layout-section-gap);
   justify-content: space-between;
   align-items: center;
   padding: 12px 0;

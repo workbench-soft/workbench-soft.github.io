@@ -1,6 +1,6 @@
 #selection {
   color: #a9f3ba;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   min-height: 20px;
 }
 .field {
@@ -19,7 +19,7 @@ output {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: var(--wbs-spacing-md);
 }
 .danger {
   color: #ffaaaa;
@@ -38,7 +38,7 @@ kbd {
   background: #293544;
   border: 1px solid #405369;
   padding: 2px 5px;
-  border-radius: 4px;
+  border-radius: var(--wbs-radius-small);
 }
 
 .precise-panel {
@@ -46,17 +46,17 @@ kbd {
 }
 .precise-panel summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 14px 0;
 }
 #precise-edit {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   min-width: 0;
 }
 .precise-field {
   display: grid;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
 }
 #precise-edit input,
 #connection-picker {
@@ -81,7 +81,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   color: #dce7f1;
   font-size: 12px;
 }
@@ -95,6 +95,6 @@ kbd {
 }
 #sound-volume {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   accent-color: #a9f3ba;
 }

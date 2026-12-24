@@ -14,13 +14,13 @@ canvas {
 }
 .canvas-top {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: var(--wbs-spacing-md);
+  left: var(--wbs-spacing-md);
+  right: var(--wbs-spacing-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   pointer-events: none;
 }
 .canvas-top > * {
@@ -45,8 +45,8 @@ canvas {
 }
 .tools {
   display: flex;
-  padding: 4px;
-  gap: 8px;
+  padding: var(--wbs-spacing-xs);
+  gap: var(--wbs-layout-control-gap);
 }
 .tools,
 .transport {
@@ -56,7 +56,7 @@ canvas {
 .tools button {
   border-color: transparent;
   padding: 7px 12px;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 .transport {
   position: absolute;
@@ -65,17 +65,17 @@ canvas {
   transform: translateX(-50%);
   padding: 6px;
   display: flex;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   white-space: nowrap;
 }
 .transport button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 .transport-mode {
   align-self: center;
   color: #a9f3ba;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   padding: 0 3px;
 }
 

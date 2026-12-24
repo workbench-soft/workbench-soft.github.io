@@ -1,7 +1,7 @@
 .tutorial-preview {
   margin-block: 20px;
   border: 1px solid #405365;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   padding: 10px;
 }
 .tutorial-preview svg {

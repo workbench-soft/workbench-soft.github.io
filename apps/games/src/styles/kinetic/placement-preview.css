@@ -1,7 +1,7 @@
 .placement-panel {
   display: grid;
-  gap: 8px;
-  padding-block: 12px;
+  gap: var(--wbs-layout-control-gap);
+  padding-block: var(--wbs-spacing-md);
   border-block: 1px solid #405064;
 }
 .placement-panel h3,
@@ -16,18 +16,18 @@
 .placement-angle-row {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
 }
 .placement-angle-row button,
 #placement-angle,
 .placement-panel > button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #placement-angle {
   min-width: 0;
   width: 100%;
   border: 1px solid #70879c;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   padding: 6px;
   background: #253544;
   color: #e7eef8;

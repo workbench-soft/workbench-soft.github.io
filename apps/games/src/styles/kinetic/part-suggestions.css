@@ -39,8 +39,8 @@
   color: #d5f7df;
 }
 .part-suggestions button {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--wbs-component-button-minimum);
+  min-width: var(--wbs-component-button-minimum);
   max-width: 100%;
   padding: 4px 8px;
   border-color: #84ab9c;

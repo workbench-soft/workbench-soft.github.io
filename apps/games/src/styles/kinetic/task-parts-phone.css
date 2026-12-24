@@ -1,7 +1,7 @@
 /* Keep the first illustrated task part reachable on a short portrait phone. */
 @container studio (max-width: 420px) and (min-height: 321px) {
   #library-panel:has(.mission-parts) .panel-body {
-    padding: 8px;
+    padding: var(--wbs-spacing-sm);
   }
   .mission-parts {
     grid-template-columns: minmax(0, 1fr);
@@ -10,7 +10,7 @@
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr);
     align-items: center;
-    column-gap: 8px;
+    column-gap: var(--wbs-layout-control-gap);
     row-gap: 2px;
     padding: 6px;
   }
@@ -37,7 +37,7 @@
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
-  column-gap: 8px;
+  column-gap: var(--wbs-layout-control-gap);
   row-gap: 2px;
   padding: 6px;
 }
