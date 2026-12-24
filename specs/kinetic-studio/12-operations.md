@@ -102,8 +102,46 @@ measuring runtime CPU and eviction/recovery.
    explicit recovery policy instead of claiming exact resume.
 6. Repeat isolated-room HTTP, join/play/pause/reset/reconnect smoke and
    verify the new deployment version. Record results and unresolved
-   limitations on #379. No rollback rehearsal or time objective has
-   been established yet.
+   limitations on #379.
+
+### Local rollback rehearsal, 2026-12-24
+
+The current release wrote room storage and a browser profile, release
+`744198fd` (one week older) ran on both, then the current release returned.
+
+- **Rooms:** 306 part types in two rooms read back identical in the older
+  release. An edit made there survived the return.
+- **Paused run:** it kept its phase and run ID in both directions, and its
+  live state matched in the older release.
+- **Local project:** it opened, took another part and saved in the older
+  release, and the current release showed that part.
+- **Newer part type:** a room with a drawn chute does not open in a release
+  that lacks this part. The older release does not overwrite the room: it
+  opened unchanged after the return.
+
+So a rollback is safe for stored rooms, but rooms with parts newer than the
+target release stay closed until the next forward deployment. Each local
+server restart took about 2 s. This is not a production time objective: the
+Cloudflare rollback itself still needs a person with account access.
+
+### Ten-minute local load, 2026-12-24
+
+One room with 240 parts, six people and twelve sockets ran 37 times. In every
+run ten sockets dropped together and rejoined the same run.
+
+| Measure                                | Result               |
+| -------------------------------------- | -------------------- |
+| Rejoins, unexpected closes, errors     | 370, 0, 0            |
+| Slowest rejoin of ten sockets together | 83 ms                |
+| Slowest Run, Pause or Reset for all    | 22 ms                |
+| Longest gap between frames             | 296 ms               |
+| Frames per socket                      | 1.87 MB per minute   |
+| Worker JavaScript heap, 8 minute run   | 21 to 66 MB, no leak |
+
+The heap returned to 27 MB after each full collection, against the 128 MB
+isolate limit. The local runtime process itself grew to about 370 MB, which
+is not the isolate figure. This ran on one computer, so it says nothing
+about production CPU, networks or capacity.
 
 ## Remaining acceptance
 
@@ -115,7 +153,7 @@ measuring runtime CPU and eviction/recovery.
   measure reference desktop and actual Android/iPhone rendering, startup,
   input latency and GPU/audio cleanup, including the 100-cycle test.
 - Establish production join/save/crash-free baselines, alert thresholds,
-  retention, dashboard and rollback rehearsal with account access.
+  retention, dashboard and a production rollback with account access.
 - Verify dependencies W02/W09 and recovery acceptance #403/#408 before
   closing #379. Do not use local smoke as proof of production SLOs.
 
