@@ -50,7 +50,7 @@ The inspector shows the shared server-confirmed output; it does not activate a c
 
 ## Limits
 
-Not every catalogue part has a spatial collider yet. The spatial catalogue only exposes supported parts; unsupported mechanisms remain planned or available only in 2D. Automated geometry and physics checks do not replace touch, accessibility and human mission playtests.
+Not every catalogue part has a spatial collider yet. The 3D library lists only supported parts. The others are available in 2D. Automated geometry and physics checks do not replace touch, accessibility and human mission playtests.
 
 ## Implementation references
 

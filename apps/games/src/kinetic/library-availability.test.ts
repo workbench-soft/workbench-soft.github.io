@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { PARTS } from '../shared/machine.ts';
+import type { Space } from '../shared/machine-space.ts';
+import { spatialSupport } from '../shared/spatial/spatial-catalog.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import { authoredId } from '../shared/machine-authored-public.ts';
 import { defaultLibraryFilter, libraryMatches, libraryOrder, libraryRows } from './library-model.ts';
+
+const kindsIn = (space?: Space) => new Set(libraryRows([], -1, space).map((row) => row.kind));
 
 describe('Mission availability discovery', () => {
   it('reveals unavailable parts for inspection while preserving server-backed stock', () => {
@@ -14,6 +19,15 @@ describe('Mission availability discovery', () => {
     expect(libraryMatches(ball, { ...defaultLibraryFilter, showUnavailable: true })).toBe(true);
     expect(libraryMatches(ball, { ...defaultLibraryFilter, showUnavailable: true, availableOnly: true })).toBe(false);
     expect(ball.available).toBe(0);
+  });
+
+  it('leaves parts without 3D physics out of the spatial library only', () => {
+    const spatial = kindsIn('spatial');
+    expect(spatial.has('ball')).toBe(true);
+    expect(spatial.has('longPendulum')).toBe(true);
+    expect([...spatial].filter((kind) => spatialSupport(kind).state !== 'ready')).toEqual([]);
+    expect(kindsIn().size).toBe(Object.keys(PARTS).length);
+    expect(kindsIn('planar')).toEqual(kindsIn());
   });
 
   it('orders available, exhausted and mission-unavailable parts without changing catalogue data', () => {

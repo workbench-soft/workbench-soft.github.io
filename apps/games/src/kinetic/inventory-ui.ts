@@ -22,7 +22,7 @@ export function updateInventory(s: EditorState, onSelect: (kind: Kind) => void) 
 export function refreshInventory(s: EditorState) {
   const onSelect = handlers.get(s);
   if (!onSelect) return;
-  const rows = libraryRows(s.design.parts, s.level);
+  const rows = libraryRows(s.design.parts, s.level, s.design.space);
   const reason = reasonFor(s);
   const repeat = repeatPlacement(s);
   const key = JSON.stringify([rows, reason, s.placement, s.level, repeat]);
