@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addPaintStyles } from './paint-browser-styles.mjs';
 import { verifyGenerationRecovery } from './paint-browser-generation-recovery.mjs';
 import { verifyGenerationManagement } from './paint-browser-generation-management.mjs';
 import { verifyGenerationDrafts } from './paint-browser-generation-drafts.mjs';
@@ -30,11 +30,9 @@ export async function verifyGenerationControls(browser) {
   page.setDefaultTimeout(10000);
   try {
     await page.setContent(
-      '<!doctype html><html lang="en"><head><title>Paint version UI test</title></head><body><header></header><main><button id="stage">Artwork canvas</button></main></body></html>',
+      '<!doctype html><html lang="en"><head><title>Paint version UI test</title></head><body data-wbs-theme="paint-dark"><header></header><main><button id="stage">Artwork canvas</button></main></body></html>',
     );
-    await page.addStyleTag({
-      content: await readFile(new URL('../public/paint/styles/paint.css', import.meta.url), 'utf8'),
-    });
+    await addPaintStyles(page, build);
     await page.addScriptTag({ content: result.outputFiles[0].text });
     await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
     await page.getByRole('button', { name: 'Saved shared projects' }).waitFor();
