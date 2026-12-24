@@ -1,15 +1,7 @@
 import assert from 'node:assert/strict';
-import { drag } from './paint-browser-move.mjs';
 import { verifyV3RetouchParity } from './paint-browser-v3-retouch-parity.mjs';
+import { chooseSource } from './paint-browser-v3-retouch-strokes.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
-
-// Picks a clean area through Set anchor, as a touch user would.
-async function chooseSource(page, at = { x: 48, y: 24 }) {
-  await page.locator('#sample').click();
-  await drag(page, at, at);
-  assert.match(await page.locator('#status').textContent(), /Source set/);
-  await page.locator('#cloneAnchor').waitFor({ state: 'visible' });
-}
 
 const repaired = (before, after) => assert.ok(after[0] > before[0] + 60, 'The peer sees the blemish repaired');
 

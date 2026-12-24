@@ -170,17 +170,22 @@ Baseline: main `7051ad78`. These tasks need no staging, real account or physical
 device. Order: R07i, R07h, then R07f and R07g, so that the saved room holds a
 stroke of every retouch tool.
 
-- [ ] R07f: Save, reopen and export a v3 room with retouch strokes. Depends on:
+- [x] R07f: Save, reopen and export a v3 room with retouch strokes. Depends on:
       R07h. Paths: `scripts/paint-browser-v3-retouch-persistence.mjs`.
       Acceptance: against the local Worker, the reopened room, the saved project
       file and the exported PNG hold the exact pixels. The locked layer keeps
-      its pixels and settings. No step sends a room write. State: planned.
-      Evidence: none.
-- [ ] R07g: Restore that room in a new browser profile after a service restart.
-      Depends on: R07f. Paths: same script. Acceptance: a separate browser
+      its pixels and settings. No step sends a room write. State: implemented.
+      Evidence: the script passes locally in Chromium 159, 3 runs of 3 on
+      2026-12-24. The room holds one stroke of each of the 7 retouch tools. The
+      request for a connection ticket is not counted as a room write.
+- [x] R07g: Restore that room in a new browser profile after a service restart.
+      Depends on: R07f. Paths: `scripts/paint-browser-v3-retouch-restore.mjs`.
+      Acceptance: a separate browser
       process with an empty profile gets the exact pixels and layers, and can
       paint on. This is local evidence and does not replace a physical device.
-      State: planned. Evidence: none.
+      State: implemented. Evidence: the same runs. All earlier browsers close
+      before the restart. The new profile joins with an invitation, matches each
+      layer, adds one operation and restores the pixels with Undo.
 - [x] R07h: Clone Stamp in v3 rooms. Depends on: R07b. Paths:
       `src/paint/collaboration/room-v3-editor-commands.ts`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: the Healing Brush
