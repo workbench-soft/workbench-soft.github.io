@@ -14,11 +14,15 @@ export const ARRANGE_OPERATIONS: ArrangeOperation[] = [
   { t: 'distribute', axis: 'y' },
   { t: 'rotate', angle: Math.PI / 2 },
 ];
-const diagonal = (i: number) => 100 + i * 90 + i * i * 4;
-/** The fragment on an uneven diagonal, so that no alignment stacks one part on another. */
+const diagonal = (i: number) => 100 + i * 68 + i * i * 2;
+/**
+ * The fragment on an uneven diagonal, so that no alignment stacks one part on another. The last part, which
+ * tests leave unselected, comes first: that keeps the rotation handle below the view toolbar.
+ */
 export function spreadFragment(): Blueprint {
   const design = fragmentDesign();
-  design.parts = design.parts.map((part, i) => ({ ...part, x: diagonal(i), y: diagonal(i) }));
+  const place = (i: number) => diagonal((i + 1) % design.parts.length);
+  design.parts = design.parts.map((part, i) => ({ ...part, x: place(i), y: place(i) }));
   return design;
 }
 export const arrangementParts = (): Part[] => [
