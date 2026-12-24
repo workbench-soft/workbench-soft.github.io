@@ -5,7 +5,7 @@
   width: min(380px, calc(100vw - 16px));
   padding: 14px;
   overflow: auto;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   box-shadow: 0 12px 36px #0009;
 }
 #recoveryPanel[data-paint-modal] {
@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin-bottom: 10px;
 }
 .recent-heading h2 {
@@ -44,7 +44,7 @@
   align-items: center;
 }
 #recentList button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #recentList .recent-open {
   flex: 1;
@@ -57,7 +57,7 @@
   overflow-wrap: anywhere;
 }
 .recent-open strong {
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 .recent-open small {
   font-size: 11px;
@@ -67,8 +67,8 @@
   display: grid;
   gap: 10px;
   border-top: 1px solid var(--rule);
-  padding-top: 12px;
-  margin-top: 12px;
+  padding-top: var(--wbs-spacing-md);
+  margin-top: var(--wbs-spacing-md);
 }
 .recent-settings .check {
   min-height: 32px;
@@ -80,5 +80,5 @@
 }
 #recentMore {
   width: 100%;
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }

@@ -54,7 +54,7 @@
     display: none;
   }
   .zoom-controls {
-    gap: 4px;
+    gap: var(--wbs-spacing-xs);
   }
   .zoom-controls button {
     padding-inline: 5px;

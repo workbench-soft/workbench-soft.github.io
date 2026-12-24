@@ -14,7 +14,7 @@
   }
   .shared-room-controls > .commands button {
     min-width: 0;
-    padding-inline: 8px;
+    padding-inline: var(--wbs-spacing-sm);
     line-height: 1.2;
     white-space: normal;
   }

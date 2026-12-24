@@ -26,7 +26,7 @@ header,
 footer {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   padding: 12px 20px;
   background: var(--panel);
 }
@@ -80,7 +80,7 @@ footer #status {
 }
 .history {
   border-left: 1px solid var(--rule);
-  padding-left: 12px;
+  padding-left: var(--wbs-spacing-md);
 }
 .spacer {
   flex: 1;

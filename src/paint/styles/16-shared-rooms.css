@@ -8,7 +8,7 @@
   right: 0;
   z-index: 151;
   width: min(340px, calc(100vw - 24px));
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--panel);
@@ -41,7 +41,7 @@
   border: 1px solid var(--rule);
   border-radius: 5px;
   margin: 0;
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
 }
 .shared-identity legend {
   padding: 0 5px;
@@ -65,7 +65,7 @@
 .shared-upload-preview dl > div {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   margin: 6px 0;
 }
 .shared-upload-preview dd {

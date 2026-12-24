@@ -21,9 +21,9 @@
   max-height: calc(100dvh - 130px);
   overflow: auto;
   overflow-wrap: anywhere;
-  padding: 16px;
+  padding: var(--wbs-layout-panel-padding);
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: var(--panel);
   box-shadow: 0 12px 36px #0008;
   font-size: 13px;
@@ -37,7 +37,7 @@
 .shared-project-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 @media (max-width: 850px) {
   header:has(.shared-project) {
@@ -48,6 +48,6 @@
   .shared-project-panel {
     position: fixed;
     top: 100px;
-    right: 12px;
+    right: var(--wbs-spacing-md);
   }
 }

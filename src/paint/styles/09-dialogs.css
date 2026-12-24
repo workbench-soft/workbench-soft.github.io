@@ -6,18 +6,18 @@
   padding: 4px 8px;
 }
 #zoom {
-  min-width: 44px;
+  min-width: var(--wbs-size-control-minimum);
   text-align: center;
 }
 dialog {
   width: min(440px, calc(100% - 24px));
   max-height: calc(100dvh - 24px);
   overflow: auto;
-  padding: 24px;
+  padding: var(--wbs-layout-dialog-padding);
   background: var(--panel);
   color: inherit;
   border: 1px solid var(--gold);
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   box-shadow: 0 24px 100px #000b;
 }
 dialog::backdrop {
@@ -39,7 +39,7 @@ dialog .check {
 .export-sizes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
 }
 .presets button {
   flex: 1;
@@ -68,11 +68,11 @@ progress {
   transform: none;
   margin: 0;
   width: min(320px, calc(100% - 16px));
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
   max-height: calc(100dvh - 16px);
 }
 :is(.inpaint-floating, .paint-modal-content.inpaint-floating) form {
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .inpaint-floating #aiTitle {
   cursor: grab;
