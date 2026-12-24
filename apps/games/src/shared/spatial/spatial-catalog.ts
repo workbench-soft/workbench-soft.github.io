@@ -4,40 +4,20 @@ import { isStatefulSignal } from '../machine-stateful-kinds.ts';
 import { fieldProfile } from '../machine-field-force.ts';
 import { transmissionType, validSpacing } from '../machine-transmission-rules.ts';
 import { isLogicGate } from '../machine-logic-gates.ts';
+import { PLANNED, type PlannedReason } from './spatial-planned.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
 /** Depth of a flat part in the W08 model; a sphere is as deep as it is wide. */
 export const SLAB_DEPTH = 15;
 export type SpatialShape = 'ball' | 'cylinder' | 'box' | 'compound';
-/** Why a kind has no spatial physics yet; the editor shows the reason beside the hidden card. */
-export type PlannedReason = 'surface' | 'fluid' | 'winch' | 'drive' | 'signal' | 'device';
 export type SpatialSupport = { state: 'ready' } | { state: 'planned'; reason: PlannedReason };
 export type SpatialIssue = { part: string; reason: PlannedReason } | { link: string; reason: 'link' };
 
-// Each key names a planar mechanism the spatial world doesn't simulate yet.
-const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
-  ['buoyancy', 'fluid'],
-  ['pneumatic', 'fluid'],
-  ['winch', 'winch'],
-  ['hoistRatio', 'winch'],
-  ['ropeSlack', 'winch'],
-  ['rack', 'drive'],
-  ['ratchet', 'drive'],
-  ['releaseLatch', 'drive'],
-  ['catapult', 'drive'],
-  ['reciprocating', 'drive'],
-  ['chainLink', 'drive'],
-  ['signal', 'signal'],
-  ['sensorMode', 'signal'],
-  ['remoteSensor', 'signal'],
-  ['timerTicks', 'signal'],
-  ['countTarget', 'signal'],
-  ['toy', 'device'],
-  ['runner', 'device'],
-  ['compliant', 'device'],
-];
 /** Physical joints and the shared signal graph. */
 const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'gear', 'belt']);
+
+// Pipes and containers are plain shapes. The other props act on what they touch.
+const activeProp = ({ prop }: PartSpec) => !!prop && (prop.mode === 'pipe' ? !!prop.flow : prop.mode !== 'container');
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
@@ -67,7 +47,8 @@ export function spatialSupport(kind: Kind): SpatialSupport {
     if ((remote && key === 'remoteSensor') || (generator && key === 'runner')) return false;
     return spec[key] !== undefined && spec[key] !== false;
   });
-  return planned ? { state: 'planned', reason: planned[1] } : { state: 'ready' };
+  if (planned) return { state: 'planned', reason: planned[1] };
+  return activeProp(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
 }
 
 export function spatialShape(spec: PartSpec): SpatialShape {
