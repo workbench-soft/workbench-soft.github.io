@@ -1,0 +1,67 @@
+/* Lobby */
+
+.mode {
+  border: 0;
+  border-radius: 20px;
+  padding: 14px 8px;
+  background: var(--solid);
+  box-shadow: 0 0 0 1.5px var(--line) inset;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.mode:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.mode.on {
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  color: #fff;
+  box-shadow: 0 12px 28px -12px var(--g1);
+}
+
+.mode.on .tag {
+  background: rgb(255 255 255 / 25%);
+  color: #fff;
+}
+
+.mode .mode-pic {
+  display: inline-block;
+  font-size: 42px;
+}
+
+.howto li {
+  border-radius: 16px;
+}
+
+.invite {
+  background:
+    linear-gradient(var(--solid), var(--solid)) padding-box,
+    linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent)) border-box;
+  border: 2px solid transparent;
+}
+
+/* Join */
+
+.animal {
+  border: 0;
+  border-radius: 22px;
+  background: var(--solid);
+  box-shadow: 0 0 0 1.5px var(--line) inset;
+  transition:
+    transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.15s;
+}
+
+.animal:hover,
+.animal:focus-visible {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.animal.on {
+  background: linear-gradient(135deg, var(--brand-soft), rgb(236 72 153 / 18%));
+  box-shadow:
+    0 0 0 3px var(--brand) inset,
+    0 10px 24px -10px var(--brand);
+}

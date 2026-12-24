@@ -1,0 +1,55 @@
+@media (max-width: 1000px) {
+  .lobby,
+  .play-grid,
+  .duel {
+    grid-template-columns: 1fr;
+  }
+
+  .play-players {
+    order: 2;
+  }
+
+  .duel .team {
+    order: 2;
+  }
+
+  .chat {
+    height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  main,
+  .room-main {
+    padding: var(--wbs-spacing-sm);
+  }
+
+  .duel-board {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .duel-card {
+    min-height: 54px;
+    font-size: 14px;
+  }
+
+  .site-nav {
+    font-size: 14px;
+  }
+
+  .tools {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: var(--wbs-component-button-minimum);
+    height: var(--wbs-component-button-minimum);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

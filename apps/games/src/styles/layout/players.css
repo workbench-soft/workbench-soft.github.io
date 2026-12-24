@@ -1,0 +1,36 @@
+.players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  padding: 6px 0;
+}
+
+.player-off {
+  opacity: 0.5;
+}
+
+.player-me .player-name {
+  font-weight: var(--wbs-weight-bold);
+}
+
+.player-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.player-mark {
+  color: var(--ok);
+  font-weight: var(--wbs-weight-bold);
+}
+
+.player-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--wbs-weight-semibold);
+}

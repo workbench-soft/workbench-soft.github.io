@@ -1,0 +1,59 @@
+/* Content pages */
+
+.hero {
+  padding: 32px 0 16px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 48px);
+}
+
+.lead {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.create {
+  display: grid;
+  justify-items: center;
+  gap: var(--wbs-layout-section-gap);
+}
+
+.join-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wbs-layout-control-gap);
+}
+
+.join-code label {
+  color: var(--muted);
+}
+
+.join-code input {
+  width: 120px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.facts {
+  display: flex;
+  justify-content: center;
+  gap: var(--wbs-layout-region-gap);
+  margin: 0 0 24px;
+}
+
+.facts dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: var(--wbs-weight-semibold);
+}

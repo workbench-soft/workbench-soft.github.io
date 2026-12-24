@@ -1,0 +1,94 @@
+/* Players and chat */
+
+.avatar {
+  box-shadow:
+    0 0 0 2px var(--solid),
+    0 4px 10px -4px rgb(0 0 0 / 40%);
+}
+
+.player {
+  border-radius: 14px;
+}
+
+.player-me {
+  background: var(--brand-soft);
+}
+
+.player-score {
+  color: var(--brand);
+  font-weight: var(--wbs-weight-semibold);
+}
+
+.msg-guessed {
+  font-weight: var(--wbs-weight-semibold);
+  color: var(--ok);
+}
+
+/* Play */
+
+.play-bar {
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  color: #fff;
+  box-shadow: 0 14px 30px -16px var(--g1);
+}
+
+.play-bar .muted {
+  color: rgb(255 255 255 / 80%);
+}
+
+.word {
+  font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: 0.08em;
+}
+
+.board {
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 50px -24px rgb(40 10 90 / 60%);
+}
+
+.icon-btn,
+.choice,
+.option {
+  border-radius: 16px;
+  transition: transform 0.12s;
+}
+
+.icon-btn:active,
+.choice:active,
+.option:active {
+  transform: scale(0.94);
+}
+
+.choice {
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.got-it {
+  animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.overlay {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.duel-card {
+  border-radius: 16px;
+  font-family: var(--display);
+  transition: transform 0.15s;
+}
+
+.duel-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+}

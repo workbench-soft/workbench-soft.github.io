@@ -1,0 +1,61 @@
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  color: var(--text);
+  font-weight: var(--wbs-weight-bold);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: var(--wbs-weight-medium);
+}
+
+.site-nav a[aria-current='page'],
+.site-nav a:hover {
+  color: var(--brand);
+}
+
+.lang-hint {
+  margin: 0;
+  padding: 6px 16px;
+  background: var(--brand-soft);
+  text-align: center;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--wbs-spacing-lg);
+}
+
+.site-footer {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding: var(--wbs-spacing-lg);
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}

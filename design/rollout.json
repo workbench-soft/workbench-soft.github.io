@@ -3398,6 +3398,510 @@
         "prop": "font-weight",
         "old": "700",
         "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".logo",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".logo",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".site-nav a",
+        "prop": "font-weight",
+        "old": "500",
+        "role": "--wbs-weight-medium"
+      },
+      {
+        "selector": "main",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".site-footer",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".btn",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".btn",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".btn",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "input,\nselect,\ntextarea",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".field",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".check",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".row",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".tag",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".card",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".create",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".join-code",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".facts",
+        "prop": "gap",
+        "old": "24px",
+        "role": "--wbs-layout-region-gap"
+      },
+      {
+        "selector": ".facts dd",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".game-cards",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".game-art",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": "summary",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".room-main",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".room-code",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".lang-pick",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".header-tools",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".avatar",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".player",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".player-me .player-name",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".player-mark",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".player-score",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".lobby",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".invite-row",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".modes",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".mode",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".settings legend",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".start",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".teams",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".team",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".msg-guessed",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".chat-form",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".play",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".play-bar",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".timer",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".hint",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".hint-cell",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".play-grid",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".board",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".tools",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".tool-group",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".tools .swatches",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".board-simple .tools .swatch",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".board-simple .tools .swatch",
+        "prop": "height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".overlay",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".overlay",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".choices",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".task",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".task-form",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".album",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".bubble",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".duel",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".duel-center",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".duel-board",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".duel-card",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".duel-card",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".duel-card",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".place",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".big",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "main,\n  .room-main",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".icon-btn",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".icon-btn",
+        "prop": "height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".animals",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".howto",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".howto ol",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".howto li",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".wait-host",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".settings-fold summary",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".word-now",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".choice",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".options-title",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".options-grid",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".option",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".got-it",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "h2,\nh3",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".room-code,\n.lang-pick",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
       }
     ]
   },

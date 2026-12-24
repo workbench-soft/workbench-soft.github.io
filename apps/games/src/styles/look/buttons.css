@@ -1,0 +1,96 @@
+/* Buttons with a pressed edge */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  min-height: 48px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  box-shadow:
+    0 4px 0 var(--edge),
+    0 10px 24px -8px rgb(124 58 237 / 60%);
+  font-weight: var(--wbs-weight-semibold);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    filter 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--edge),
+    0 4px 10px -6px rgb(124 58 237 / 60%);
+}
+
+.btn-ghost {
+  background: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: 0 0 0 1.5px var(--line) inset;
+}
+
+.btn-ghost:active:not(:disabled) {
+  box-shadow: 0 0 0 1.5px var(--line) inset;
+}
+
+.btn-big {
+  min-height: 58px;
+  padding: 0 34px;
+  font-size: 20px;
+}
+
+.btn-small {
+  min-height: 34px;
+  box-shadow: 0 2px 0 var(--edge);
+}
+
+.btn-play,
+.hero .btn-big {
+  background: linear-gradient(135deg, #ff4d8d, #ff9a3c 55%, #ffd23f);
+  box-shadow:
+    0 5px 0 #c2410c,
+    0 16px 34px -10px rgb(255 100 60 / 70%);
+}
+
+.btn-play::after,
+.hero .btn-big::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 45%) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 3.2s ease-in-out infinite;
+}
+
+.btn:disabled {
+  filter: grayscale(0.7);
+  opacity: 0.45;
+}
+
+.btn-play:disabled::after {
+  display: none;
+}
+
+@keyframes shine {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.room-code,
+.lang-pick {
+  border-radius: var(--wbs-radius-pill);
+  background: var(--solid);
+}
+
+.room-code b {
+  color: var(--brand);
+  font-size: 15px;
+}

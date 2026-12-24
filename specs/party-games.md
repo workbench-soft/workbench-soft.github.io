@@ -262,7 +262,7 @@ score, since the browser keeps a secret token.
   - `apps/games/src/game/` join grid, lobby, timer, guess cards, confetti,
     speech, microphone, confirmations, telephone and duel fixes.
   - `apps/games/src/drawing/Board.tsx` the toolbar.
-  - `apps/games/src/styles/global.css` sizes and the new parts.
+  - `apps/games/src/styles/global.css` and its parts in `styles/layout/` sizes and the new parts.
   - `apps/games/src/components/Home.astro` game pictures.
 - **Steps** this entry, then the server with tests, then the room app, then
   the docs.
@@ -352,7 +352,7 @@ score, since the browser keeps a secret token.
 - **Library** `@fontsource-variable/fredoka`, since the `stack` skill names
   no font package. It is free under the OFL.
 - **Changes**
-  - `apps/games/src/styles/look.css` new, loaded after `global.css`.
+  - `apps/games/src/styles/look.css` and its parts in `styles/look/`, new, loaded after `global.css`.
   - `apps/games/src/layouts/Page.astro`, `src/pages/room.astro` load it.
   - `apps/games/src/game/` a `data-game` mark on the room for the colors.
   - `apps/games/package.json` the font.
@@ -398,7 +398,7 @@ score, since the browser keeps a secret token.
     each shape, with a test.
   - `apps/games/src/drawing/Board.tsx` the 3 shape buttons, the drag and a
     preview canvas over the board.
-  - `apps/games/src/styles/global.css` the preview canvas sits over the board.
+  - `apps/games/src/styles/layout/stage.css` the preview canvas sits over the board.
   - `apps/games/src/game/i18n.ts`, `locales/` the 3 button names in 9
     languages.
 - **Limits** no protocol change, so an old app sees each shape as a stroke.

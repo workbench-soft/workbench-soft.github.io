@@ -1,0 +1,60 @@
+/* Game cards on the home page */
+
+.game-card {
+  position: relative;
+  padding: 22px;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow:
+    var(--shadow),
+    0 26px 50px -22px var(--g1);
+}
+
+.game-card h2 {
+  font-size: 24px;
+}
+
+.game-art,
+.game-card .game-art {
+  position: relative;
+  height: 140px;
+  border-radius: 18px;
+  font-size: 76px;
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 45%), transparent 45%),
+    linear-gradient(135deg, var(--g1), var(--g2));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 40%) inset;
+}
+
+.game-emoji,
+.mode-pic,
+.howto-pic {
+  display: inline-block;
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+.game-card:hover .game-emoji {
+  animation-duration: 1.2s;
+}
+
+.game-card:nth-child(2) .game-emoji,
+.mode:nth-child(2) .mode-pic {
+  animation-delay: -1.2s;
+}
+
+.game-card:nth-child(3) .game-emoji,
+.mode:nth-child(3) .mode-pic {
+  animation-delay: -2.4s;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
