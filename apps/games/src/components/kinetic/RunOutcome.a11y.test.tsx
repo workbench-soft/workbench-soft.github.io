@@ -28,13 +28,22 @@ describe('Accessible run outcome', () => {
     ]);
   });
 
-  it('preserves separate objectives that have the same localized label', () => {
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Run outcome with equal objective labels', () => {
+  beforeEach(() => {
     const unmet = [
       { index: 0, label: 'Goal' },
       { index: 2, label: 'Goal' },
     ];
     render(<RunOutcome model={timeout} copy={de} unmet={unmet} {...h} />, document.body);
-    expect([...document.querySelectorAll('li')].map((item) => item.textContent)).toEqual(['Goal', 'Goal']);
+  });
+
+  it('keeps both objectives', () => {
+    expect(Array.from(document.querySelectorAll('li'), (item) => item.textContent)).toEqual(['Goal', 'Goal']);
   });
 
   it('is accessible', async () => {

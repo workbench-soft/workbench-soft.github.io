@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { compactLibrary } from '../../kinetic/library-presentation.ts';
 import { transportModel, type TransportAction } from '../../kinetic/transport-model.ts';
-import type { MachinePhase } from '../../shared/machine-phase.ts';
 import { SimulationTransport } from './SimulationTransport.tsx';
 
 const run = {
@@ -21,20 +20,15 @@ const run = {
 const onAction = vi.fn<(action: TransportAction) => void>();
 const noop = () => {};
 
-function show(phase: MachinePhase, canControl = true) {
-  render(
-    <SimulationTransport
-      model={transportModel(true, phase, canControl)}
-      run={run}
-      onAction={onAction}
-      onStep={noop}
-      onSpeed={noop}
-      onTiming={noop}
-    />,
-    document.body,
-  );
-  return document.querySelector<HTMLButtonElement>('#play, #pause')!;
-}
+const edit = transportModel(true, 'edit', true);
+const running = transportModel(true, 'running', true);
+const paused = transportModel(true, 'paused', true);
+const viewer = transportModel(true, 'running', false);
+type Model = ReturnType<typeof transportModel>;
+const transport = (model: Model) => (
+  <SimulationTransport model={model} run={run} onAction={onAction} onStep={noop} onSpeed={noop} onTiming={noop} />
+);
+const button = () => document.querySelector<HTMLButtonElement>('#play, #pause')!;
 
 afterEach(() => {
   render(null, document.body);
@@ -43,31 +37,49 @@ afterEach(() => {
 });
 
 describe('Compact simulation transport', () => {
-  it('keeps one focused button and changes its action as the acknowledged phase changes', async () => {
+  let first: HTMLButtonElement;
+  let ids: string[] = [];
+
+  beforeEach(() => {
     compactLibrary.value = true;
-    const button = show('edit');
-    expect(document.querySelectorAll('#play, #pause')).toHaveLength(1);
-    expect(button.id).toBe('play');
-    button.focus();
-    button.click();
-    expect(onAction).toHaveBeenLastCalledWith('play');
-    expect(show('running')).toBe(button);
-    expect(button.id).toBe('pause');
-    expect(document.activeElement).toBe(button);
-    button.click();
-    expect(onAction).toHaveBeenLastCalledWith('pause');
-    expect(show('paused')).toBe(button);
-    expect(button.id).toBe('play');
-    expect(onAction).toHaveBeenCalledTimes(2);
-    await expect(document.body).toBeAccessible();
+    render(transport(edit), document.body);
+    first = button();
+    first.focus();
+    ids = [first.id];
+    first.click();
+    render(transport(running), document.body);
+    ids = [...ids, button().id];
+    button().click();
+    render(transport(paused), document.body);
+    ids = [...ids, button().id];
   });
 
-  it('keeps the appropriate action unavailable for a viewer', () => {
+  it('keeps one focused button and changes its action as the acknowledged phase changes', () => {
+    expect(ids).toEqual(['play', 'pause', 'play']);
+    expect(button()).toBe(first);
+    expect(document.activeElement).toBe(first);
+    expect(onAction.mock.calls).toEqual([['play'], ['pause']]);
+    expect(document.querySelectorAll('#play, #pause')).toHaveLength(1);
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Compact simulation transport for a viewer', () => {
+  beforeEach(() => {
     compactLibrary.value = true;
-    const button = show('running', false);
-    expect(button.id).toBe('pause');
-    expect(button.disabled).toBe(true);
-    button.click();
+    render(transport(viewer), document.body);
+    button().click();
+  });
+
+  it('keeps the action unavailable', () => {
+    expect(document.querySelector<HTMLButtonElement>('#pause')?.disabled).toBe(true);
     expect(onAction).not.toHaveBeenCalled();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

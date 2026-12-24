@@ -50,11 +50,24 @@ describe('Orbit actions in 3D (en-US)', () => {
     expect(document.activeElement).toBe(menu());
   });
 
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Orientation reset in 3D (en-US)', () => {
+  beforeEach(() => {
+    action.mockClear();
+    render(<WorkbenchTools model={orbit} onAction={action} locale="en-US" />, document.body);
+    const options = document.querySelector<HTMLSelectElement>('#view-options')!;
+    options.focus();
+    options.value = 'reset-orientation';
+    options.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
   it('resets orientation through the menu without changing mode', () => {
     expect(menu().querySelector('[value="reset-orientation"]')?.textContent).toBe('Reset orientation');
-    menu().value = 'reset-orientation';
-    menu().dispatchEvent(new Event('change', { bubbles: true }));
-    expect(action).toHaveBeenLastCalledWith('reset-orientation');
+    expect(action.mock.calls).toEqual([['reset-orientation']]);
     expect(menu().value).toBe('');
     expect(document.activeElement).toBe(menu());
   });

@@ -1,29 +1,67 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'preact';
 import { MissionResetButton } from './MissionResetButton.tsx';
 
+const confirm = vi.fn<() => boolean>();
+const reset = vi.fn<() => void>();
+const button = () => document.querySelector<HTMLButtonElement>('#reset-mission')!;
+
 afterEach(() => {
   render(null, document.body);
-  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  confirm.mockReset();
+  reset.mockClear();
 });
 
-it('requires confirmation and does not submit when cancelled or busy', async () => {
-  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-  const reset = vi.fn<() => void>();
-  render(<MissionResetButton enabled onReset={reset} />, document.body);
-  const button = document.querySelector<HTMLButtonElement>('#reset-mission')!;
-  await expect(document.body).toBeAccessible();
-  button.click();
-  expect(confirm).toHaveBeenCalledOnce();
-  expect(reset).not.toHaveBeenCalled();
-  confirm.mockReturnValue(true);
-  button.click();
-  expect(reset).toHaveBeenCalledOnce();
-  render(<MissionResetButton enabled={false} onReset={reset} />, document.body);
-  button.click();
-  expect(button.getAttribute('aria-disabled')).toBe('true');
-  expect(confirm).toHaveBeenCalledTimes(2);
-  expect(reset).toHaveBeenCalledOnce();
-  await expect(document.body).toBeAccessible();
+describe('Mission reset cancelled', () => {
+  beforeEach(() => {
+    vi.stubGlobal('confirm', confirm.mockReturnValue(false));
+    render(<MissionResetButton enabled onReset={reset} />, document.body);
+    document.querySelector<HTMLButtonElement>('#reset-mission')!.click();
+  });
+
+  it('asks first and does not submit', () => {
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(reset).not.toHaveBeenCalled();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Mission reset confirmed', () => {
+  beforeEach(() => {
+    vi.stubGlobal('confirm', confirm.mockReturnValue(true));
+    render(<MissionResetButton enabled onReset={reset} />, document.body);
+    document.querySelector<HTMLButtonElement>('#reset-mission')!.click();
+  });
+
+  it('submits once', () => {
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(reset).toHaveBeenCalledOnce();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Mission reset while busy', () => {
+  beforeEach(() => {
+    vi.stubGlobal('confirm', confirm.mockReturnValue(true));
+    render(<MissionResetButton enabled={false} onReset={reset} />, document.body);
+    document.querySelector<HTMLButtonElement>('#reset-mission')!.click();
+  });
+
+  it('neither asks nor submits', () => {
+    expect(button().getAttribute('aria-disabled')).toBe('true');
+    expect(confirm).not.toHaveBeenCalled();
+    expect(reset).not.toHaveBeenCalled();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
 });
