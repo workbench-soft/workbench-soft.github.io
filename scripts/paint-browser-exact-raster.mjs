@@ -52,6 +52,16 @@ for (const opaque of [true, false]) await attempt('blend', async (page) => {
     }
   }
 });
+await attempt('pointer', async (page) => {
+  await openKnownLayers(page, [knownPixels(1, false)]);
+  await page.evaluate(() => { window.pts = []; for (const t of ['pointerdown', 'pointerup']) addEventListener(t, (e) => window.pts.push([t, e.clientX, e.clientY]), true); });
+  console.log('POINTER stage', JSON.stringify(await page.locator('#stage').boundingBox()));
+  await page.locator('[data-tool="brush"]').click();
+  await page.evaluate(() => (window.pts = []));
+  const box = await page.locator('#stage').boundingBox();
+  await page.mouse.move(box.x + 15.3, box.y + 25.3); await page.mouse.down(); await page.mouse.move(box.x + 40.6, box.y + 40.6); await page.mouse.up();
+  console.log('POINTER sent', box.x + 15.3, box.y + 25.3, box.x + 40.6, box.y + 40.6, 'got', JSON.stringify(await page.evaluate(() => window.pts)));
+});
 await attempt('load', async (page) => {
   const s = knownPixels(1, false);
   await openKnownLayers(page, [s]);
