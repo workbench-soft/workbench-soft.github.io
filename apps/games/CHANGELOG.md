@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic on phones with a notch: buttons, panels and dialogs stay clear of the status bar, the camera cutout and the home indicator in portrait and landscape.
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
 - Android app: with large text, the animals and the button pictures stay in place and the game names keep their words whole.
 - Android app: a change of the text size keeps you in the room, and the status bar icons follow a change of the theme.
