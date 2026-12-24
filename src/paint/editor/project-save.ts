@@ -4,34 +4,30 @@ import { recovery } from './state-recovery.js';
 import { surfaces } from './state-surfaces.js';
 import { ui } from './state-ui.js';
 import { settleOpacity } from './document-raster.js';
-import { markSaved } from './document-capture.js';
+import { documentState, markSaved } from './document-capture.js';
 import { say } from './tool-settings.js';
 import { saveLayeredProject } from '../engine/project-commands.js';
 import { encodeCompositionProject } from '../engine/color-correction-composition-project.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
-import { encodeProject } from '../engine/project-format.js';
+import { createProjectEncoder } from '../engine/project-encoding.js';
+import { portableProject } from '../engine/project-format.js';
+import { encodeRecoveryRaster } from '../engine/recovery-encoder.js';
 import { downloadBlob } from './download-blob.js';
 import { runRecoveryTransaction } from '../engine/recovery-transaction.js';
 import { pausedRecoveryStatus } from '../engine/recovery-preference.js';
 import type { RecoveryMode, RecoveryStore } from './recovery-types.js';
 
 export function saveProject() {
+  const { generation } = model.documentRevisions;
+  const encode = createProjectEncoder(model.resizeHistory, surfaces.rasterTransforms, encodeRecoveryRaster);
   return saveLayeredProject({
     busy: () => Boolean(input.gesture || model.loadingProject),
     settleOpacity,
-    encode: () =>
+    capture: documentState,
+    encode: async (state) =>
       encodeCompositionProject(
-        versionCorrectionProject(
-          encodeProject(
-            surfaces.image.width,
-            surfaces.image.height,
-            model.layers,
-            model.activeId,
-            surfaces.rasterTransforms,
-          ),
-          model.layers,
-        ),
-        model.compositionCorrection,
+        versionCorrectionProject(await portableProject(await encode(state, new Map())), state.layers),
+        state.compositionCorrection,
       ),
     download: (contents) =>
       downloadBlob(
@@ -39,7 +35,9 @@ export function saveProject() {
         'artwork.paint.json',
         surfaces.image.ownerDocument,
       ),
-    markSaved,
+    markSaved(state) {
+      if (generation === model.documentRevisions.generation) markSaved(state.revision);
+    },
     say,
   });
 }

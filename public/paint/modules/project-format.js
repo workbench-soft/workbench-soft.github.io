@@ -1,24 +1,21 @@
 // Generated from src/paint/engine/project-format.ts. Do not edit directly.
 import { validText } from './text-metadata.js';
 import { objectMetadata } from './smart-object-layers.js';
-import { encodeRasterSource } from './raster-transform-storage.js';
-import { projectHeader, validLayerKey } from './project-validation.js';
-import { retainedPngs } from './project-retained-png.js';
+import { validLayerKey } from './project-validation.js';
+import { prepareRetainedPng } from './project-retained-png.js';
 export { projectHeader, validateProject, validateLayer } from './project-validation.js';
-export function encodeProject(width, height, layers, activeId, cache) {
+async function portableLayer(layer) {
+  const { originalRaster, pixelId: _pixelId, png, ...rest } = layer;
   return {
-    ...projectHeader(width, height, layers, activeId),
-    layers: layers.map(({ canvas, id: _id, ...metadata }) => {
-      const originalRaster = encodeRasterSource(canvas, cache);
-      const retained = retainedPngs.get(canvas)?.url;
-      return {
-        ...metadata,
-        png: retained ?? canvas.toDataURL('image/png'),
-        ...(retained ? { retainedSourcePng: true } : {}),
-        ...(originalRaster ? { originalRaster } : {}),
-      };
-    }),
+    ...rest,
+    png: (await prepareRetainedPng(png)).url,
+    ...(originalRaster ? { originalRaster: await portableLayer(originalRaster) } : {}),
   };
+}
+export async function portableProject({ layers: inputLayers, resized: _resized, ...project }) {
+  const layers = [];
+  for (const layer of inputLayers) layers.push(await portableLayer(layer));
+  return { ...project, layers };
 }
 export function layerMetadata(m) {
   return {

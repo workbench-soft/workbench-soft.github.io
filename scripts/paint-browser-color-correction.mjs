@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { verifyAutoProposal, verifyAutoInteractions } from './paint-browser-correction-auto.mjs';
 import { verifyBacklitAuto } from './paint-browser-correction-auto-proposal.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifyColorCorrection(browser, url, axe) {
   await verifyAutoInteractions(browser, url, axe);
@@ -82,7 +83,7 @@ export async function verifyColorCorrection(browser, url, axe) {
     const saved = JSON.parse((await readFile(await (await downloading).path())).toString());
     assert.equal(saved.version, 2);
     assert.equal(saved.layers[0].colorCorrection.recipe.values.exposure, 0.5);
-    assert.equal(saved.layers[0].png, fixture.layers[0].png, 'original raster preserved');
+    await assertSamePng(page, saved.layers[0].png, fixture.layers[0].png, 'original raster preserved');
     await open(saved);
     assert.deepEqual(await pixel(), corrected);
     await page.locator('#colorCorrection').click();

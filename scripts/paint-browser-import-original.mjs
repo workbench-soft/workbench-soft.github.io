@@ -1,33 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { importFixture } from './paint-browser-import-original-fixture.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifyImportOriginal(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-    const fixture = await page.evaluate(() => {
-      const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = 100;
-      const project = {
-        format: 'workbench-paint',
-        version: 1,
-        width: 100,
-        height: 100,
-        active: 0,
-        layers: [
-          { name: 'Base', visible: true, locked: false, opacity: 1, blend: 'source-over', png: canvas.toDataURL() },
-        ],
-      };
-      canvas.width = 200;
-      canvas.height = 100;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#f00';
-      ctx.fillRect(0, 0, 200, 100);
-      ctx.fillStyle = '#00f';
-      ctx.fillRect(100, 0, 100, 100);
-      return { project, png: canvas.toDataURL() };
-    });
+    const fixture = await importFixture(page);
     const open = async (buffer) => {
       await page
         .locator('#projectFile')
@@ -51,7 +32,7 @@ export async function verifyImportOriginal(browser, url) {
     assert.equal(source.width, 200);
     assert.equal(source.height, 100);
     assert.deepEqual(source.matrix, [0.5, 0, 0, 0.5, 0, 25]);
-    assert.equal(source.png, fixture.png);
+    await assertSamePng(page, source.png, fixture.png);
     await open(saved);
     const reopened = JSON.parse((await save()).toString()).layers[1].originalRaster;
     assert.deepEqual(reopened, source);

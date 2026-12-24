@@ -27,8 +27,8 @@ export function createUnsavedProjectGuard(options: GuardOptions) {
     return hasUnsavedChanges() || (options.hasOriginal() && !options.isRecoveryCurrent());
   }
 
-  function markSaved() {
-    savedRevision = options.getRevision();
+  function markSaved(revision = options.getRevision()) {
+    savedRevision = revision;
   }
 
   async function confirmDiscard(message: string) {

@@ -2,18 +2,8 @@
 import { recoveryRasterByteBudget, standardRasterPixels } from './raster-limits.js';
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
-import { drawProjectPng, retainedPngs } from './project-retained-png.js';
+import { drawProjectPng } from './project-retained-png.js';
 export { validateRasterSource } from './raster-transform-storage-validation.js';
-export function encodeRasterSource(canvas, cache) {
-  const source = cache?.record(canvas);
-  if (!source) return undefined;
-  const retained = retainedPngs.get(source.canvas)?.url;
-  return {
-    ...sourceMetadata(source, canvas),
-    png: retained ?? source.canvas.toDataURL('image/png'),
-    ...(retained ? { retainedSourcePng: true } : {}),
-  };
-}
 export async function encodeRecoverySource(canvas, cache, pixels, encode) {
   const source = cache?.record(canvas);
   if (!source) return undefined;

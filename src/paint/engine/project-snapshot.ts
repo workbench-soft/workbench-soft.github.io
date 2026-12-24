@@ -13,14 +13,15 @@ export async function encodeProjectSnapshot<L extends Layer, E, R, H>(
   state: State<L>,
   pixels: Pixels,
   ports: Ports<L, E, R, H>,
-) {
-  const encoded = [];
+): Promise<H & { layers: Array<E & { pixelId: number; originalRaster?: R }>; resized: boolean }> {
+  const encoded: Array<E & { pixelId: number; originalRaster?: R }> = [];
   for (const item of state.layers) {
     if (!pixels.has(item.canvas)) pixels.set(item.canvas, pixels.size);
+    const pixelId = pixels.get(item.canvas)!;
     const originalRaster = await ports.encodeSource(item.canvas, pixels);
     encoded.push({
       ...(await ports.encodeLayer(item)),
-      pixelId: pixels.get(item.canvas),
+      pixelId,
       ...(originalRaster ? { originalRaster } : {}),
     });
   }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint saved projects:** a saved project reopens with the same colors in Chrome, Edge, Firefox and Safari. Before, translucent artwork changed color in Firefox and Safari. An edit made while the file is being written stays marked as unsaved. A few pixels of a rotated translucent layer can still change in Safari.
 - **App Store links:** Consdr, Property Trends and SpotTheCam open on the App Store. Before, the links led to a missing page. Consdr and Property Trends also list iOS as a platform.
 - **Paint recovery:** a project with a damaged Undo or Redo step opens with its artwork and each readable step. The damaged project stays in Recent. Before, it could not be opened.
 - **Paint in two tabs:** a project open in two tabs keeps both results. The second tab saves its work as a separate copy and says so. Before, the last save replaced the other tab's work.

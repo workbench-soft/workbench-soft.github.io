@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifyCompositionEditing(browser, url, axe) {
   const f = await openStackFixture(browser, url, axe);
@@ -51,8 +52,8 @@ export async function verifyCompositionEditing(browser, url, axe) {
     assert.equal(saved.version, 3);
     assert.equal(saved.compositionCorrection.records.length, 1);
     assert.equal(saved.compositionCorrection.records[0].recipe.values.exposure, 0.5);
-    assert.equal(saved.layers[0].png, project.layers[0].png);
-    assert.equal(saved.layers[1].png, project.layers[1].png);
+    await assertSamePng(f.page, saved.layers[0].png, project.layers[0].png);
+    await assertSamePng(f.page, saved.layers[1].png, project.layers[1].png);
     assert.equal(saved.layers[1].colorCorrection, undefined);
     assert.equal(saved.layers[1].locked, true);
     await f.page.locator('#undo').click();

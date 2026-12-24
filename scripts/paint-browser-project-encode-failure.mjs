@@ -10,7 +10,7 @@ import {
 const status = (page, text) =>
   page.waitForFunction((text) => document.querySelector('#status').textContent === text, text);
 
-// W04.1: a canvas that encodes to an empty image must not become a project file.
+// W04.1: a canvas whose pixels cannot be read must not become a project file.
 export async function verifyProjectEncodeFailure(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const errors = [];
@@ -24,16 +24,18 @@ export async function verifyProjectEncodeFailure(browser, url) {
     await status(page, 'Layered project opened.');
     const { before } = await prepareCancellationHistory(page);
     await page.evaluate(() => {
-      const encode = HTMLCanvasElement.prototype.toDataURL;
-      window.restoreCanvasEncoding = () => (HTMLCanvasElement.prototype.toDataURL = encode);
-      HTMLCanvasElement.prototype.toDataURL = () => 'data:,';
+      const read = CanvasRenderingContext2D.prototype.getImageData;
+      window.restoreCanvasEncoding = () => (CanvasRenderingContext2D.prototype.getImageData = read);
+      CanvasRenderingContext2D.prototype.getImageData = () => {
+        throw new RangeError('Out of memory');
+      };
     });
     await page.locator('#projectSave').click();
     await status(page, 'Could not save the layered project.');
     assert.equal(downloads, 0, 'a failed encode downloads no file');
     assert.match(await page.title(), /^\* /, 'a failed encode leaves the project unsaved');
-    assert.deepEqual(await readAdmissionPixels(page), before);
     await page.evaluate(() => window.restoreCanvasEncoding());
+    assert.deepEqual(await readAdmissionPixels(page), before);
     const saved = await saveAdmissionProject(page);
     assert.ok(saved.layers.every((layer) => layer.png.startsWith('data:image/png;base64,')));
     assert.doesNotMatch(await page.title(), /^\* /);

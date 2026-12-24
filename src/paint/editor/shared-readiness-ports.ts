@@ -43,8 +43,8 @@ export function createSharedReadinessPorts(): Pick<
           throw new Error('Save your local project before joining. Its recovery checkpoint could not be saved.');
       }
     },
-    exportProject() {
-      if (!saveProject()) throw new Error('Could not export the shared project.');
+    async exportProject() {
+      if (!(await saveProject())) throw new Error('Could not export the shared project.');
     },
     async loadV3Attachment() {
       await loadV3Editor();
