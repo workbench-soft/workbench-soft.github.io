@@ -1,6 +1,7 @@
 // Astro writes the pages to dist/games/. This adds the files that sit above them in dist/.
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { BASE, DEFAULT_SITE } from '../src/shared/paths.ts';
+import { appEntry } from './app-entry.ts';
 import { writeOfflineWorker } from './kinetic-offline-assets.ts';
 import { markKineticRelease } from './kinetic-release-markup.ts';
 import { staticHeaders } from './kinetic-static-headers.ts';
@@ -31,10 +32,7 @@ Sitemap: ${site}${BASE}/sitemap-index.xml
 );
 
 // The Android and iOS apps start at dist/index.html. On the web the Worker sends / to /games/ first.
-writeFileSync(
-  'dist/index.html',
-  '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=games/index.html"><title>Workbench Games</title>\n',
-);
+writeFileSync('dist/index.html', appEntry);
 
 // Android App Links: the file proves the app may open /games/r/ links. It holds the Play app signing certificates.
 cpSync('well-known', 'dist/.well-known', { recursive: true });

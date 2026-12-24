@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
+- Android and iPhone apps: each game, room and menu link opens its page. Before, a tap on one left a blank screen.
 - Rooms on small phones: the drawing tools, a long word and the Russian lobby fit a 320 px screen. Before, the page scrolled sideways by up to 78 px, and more with a long word. Send shows its whole label.
 - Rooms: the room code, the small text buttons and the setting rows are at least 44 px high, so a finger hits them.
 - Kinetic at 400% zoom: Run stays visible with a part selected, the inspector scrolls as a whole, and the speed menu fits. Screen readers hear the run phase on short screens too.
