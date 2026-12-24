@@ -55,6 +55,13 @@ tokens and the shared sizes.
 | Correction panels and Liquify             | Local. The catalog has no slider, and the panel rows are compact                                   |
 | Generated `public/paint/styles/paint.css` | Written by `scripts/sync-paint-css.mjs` from `src/paint/styles/`. Change the source, not this file |
 
+## Text on gradients
+
+Each text on a gradient of the party look has a contrast of 4.5 or more along the
+whole gradient, in both themes and under the pointer. Large gradient headings have
+3 or more. `apps/games/src/styles/gradient-contrast.test.ts` checks this, and a new
+gradient fails the test until it is on one of its lists.
+
 ## Evidence
 
 At revision `e984ef92`, against the pin before it, in Chromium 134.0.6998.35:

@@ -4,21 +4,29 @@
   --surface: rgb(255 255 255 / 78%);
   --solid: #ffffff;
   --text: #24123f;
-  --muted: #6d5c8a;
+  --muted: #66557f;
   --line: rgb(120 80 200 / 16%);
   --brand: #7c3aed;
-  --brand-2: #ec4899;
+  --brand-2: #c81e6b;
   --brand-ink: #ffffff;
   --brand-soft: rgb(124 58 237 / 12%);
   --accent: #ffb020;
+  --heading-end: #c2410c;
+  /* The same hues for small text, dark enough on the glow and on tinted panels. */
+  --brand-text: #6d28d9;
+  --red-text: #b91c2b;
+  --blue-text: #1d57b8;
+  --ok-text: #1a6b3c;
   --edge: #5b21b6;
   --radius: 22px;
   --shadow: 0 1px 0 rgb(255 255 255 / 70%) inset, 0 18px 40px -18px rgb(90 30 160 / 35%);
   --glow-1: rgb(255 120 200 / 45%);
   --glow-2: rgb(120 140 255 / 40%);
   --glow-3: rgb(255 200 90 / 40%);
-  --g1: #7c3aed;
-  --g2: #ec4899;
+  --g1: #a78bfa;
+  --g2: #f472b6;
+  /* The text on a bright gradient, in both themes. */
+  --bright-ink: #160b33;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,6 +42,11 @@
     --brand-ink: #160b33;
     --brand-soft: rgb(167 139 250 / 16%);
     --edge: #6d28d9;
+    --heading-end: #ffb020;
+    --brand-text: #c4b5fd;
+    --red-text: #ff9ea2;
+    --blue-text: #93bfff;
+    --ok-text: #5fd693;
     --shadow: 0 1px 0 rgb(255 255 255 / 8%) inset, 0 24px 50px -20px rgb(0 0 0 / 70%);
     --glow-1: rgb(236 72 153 / 42%);
     --glow-2: rgb(56 189 248 / 32%);
@@ -55,13 +68,13 @@
 .hero-telephone,
 [data-game='telephone'] {
   --g1: #14d6b4;
-  --g2: #3b82f6;
+  --g2: #4c8df7;
 }
 
 .game-duel,
 .mode-duel,
 .hero-duel,
 [data-game='duel'] {
-  --g1: #8b5cf6;
-  --g2: #f43f5e;
+  --g1: #a78bfa;
+  --g2: #fb5a76;
 }

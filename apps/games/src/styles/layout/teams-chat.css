@@ -32,7 +32,7 @@
 }
 
 .team-red h3 {
-  color: var(--red);
+  color: var(--red-text);
 }
 
 .team-blue {
@@ -40,7 +40,7 @@
 }
 
 .team-blue h3 {
-  color: var(--blue);
+  color: var(--blue-text);
 }
 
 .chat {
@@ -74,7 +74,7 @@
 }
 
 .msg-guessed {
-  color: var(--ok);
+  color: var(--ok-text);
   font-weight: var(--wbs-weight-semibold);
   font-style: normal;
 }

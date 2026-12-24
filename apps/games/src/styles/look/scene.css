@@ -50,7 +50,7 @@ h3 {
 
 .hero h1,
 .join h1 {
-  background: linear-gradient(100deg, var(--brand) 10%, var(--brand-2) 55%, var(--accent));
+  background: linear-gradient(100deg, var(--brand) 10%, var(--brand-2) 55%, var(--heading-end));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
