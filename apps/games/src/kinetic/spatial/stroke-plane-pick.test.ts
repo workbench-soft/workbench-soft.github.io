@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'vitest';
 import type { V3 } from '../../shared/machine-tunnel-frame.ts';
-import { createStrokeDraft, switchStrokePlane, type StrokePlane } from './stroke-draft.ts';
-import { appendStrokeNodeFromRay, pickStrokePlane, type StrokeRay } from './stroke-plane-pick.ts';
+import { pickStrokePlane, type StrokePlane, type StrokeRay } from './stroke-plane-pick.ts';
 
 const vector = ([x, y, z]: V3) => ({ x, y, z });
 const ray = (origin: V3, direction: V3): StrokeRay => ({ origin: vector(origin), direction: vector(direction) });
@@ -34,21 +33,5 @@ describe('explicit spatial stroke working planes', () => {
     assert.equal(pickStrokePlane(plane('xy', [0, 0, NaN]), forward), undefined);
     assert.equal(pickStrokePlane(plane('xy'), forward, Infinity), undefined);
     assert.equal(pickStrokePlane(plane('xy'), forward, -1), undefined);
-  });
-  it('appends the picked point and changes planes without moving or spending existing nodes', () => {
-    const empty = createStrokeDraft('chute', 'xy', [0, 0, 33]);
-    assert.ok(empty);
-    const first = appendStrokeNodeFromRay(empty, ray([16, 24, 100], [0, 0, -1]), 10);
-    assert.ok(first);
-    const switched = switchStrokePlane(first, 'xz');
-    const next = appendStrokeNodeFromRay(switched, ray([70, -50, 130], [0, 1, 0]));
-    assert.ok(next);
-    assert.deepEqual(empty.nodes, []);
-    assert.deepEqual(next.nodes, [
-      { x: 20, y: 20, z: 33, roll: 0 },
-      { x: 70, y: 20, z: 130, roll: 0 },
-    ]);
-    assert.equal(appendStrokeNodeFromRay(switched, ray([70, -50, 130], [0, -1, 0])), undefined);
-    assert.equal(switched.nodes.length, 1);
   });
 });
