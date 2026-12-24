@@ -15,6 +15,7 @@ import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.m
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
 import { verifyFilePickers } from './paint-browser-file-pickers.mjs';
 import { verifyModalShortcuts } from './paint-browser-modal-shortcuts.mjs';
+import { verifyPaintAccessibility } from './paint-browser-a11y-checks.mjs';
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
 import { verifyLocalRecovery } from './paint-browser-recovery-check.mjs';
@@ -76,6 +77,7 @@ try {
   await verifyLargePortraitPhoto(browser, url);
   await verifyPhotoDropZone(browser, url);
   await verifyFilePickers(browser, url);
+  await verifyPaintAccessibility(browser, url);
   const audit = await createPaintAudit(page, axe);
   await verifyPaintFunctionalChecks({ browser, url, page, axe, audit });
   await verifyPaintInteractionChecks(page, audit);
