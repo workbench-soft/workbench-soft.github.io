@@ -1,6 +1,7 @@
 import type { V3 } from '../../shared/machine-tunnel-frame.ts';
 import { snapToGrid } from './snap.ts';
-import { appendStrokeNode, type StrokeDraft, type StrokePlane } from './stroke-draft.ts';
+
+export type StrokePlane = 'xy' | 'xz' | 'yz';
 
 type Vector = Readonly<{ x: number; y: number; z: number }>;
 /** Compatible with the physics-frame ray returned by pointerRay. */
@@ -10,7 +11,11 @@ const PARALLEL_EPSILON = 1e-7;
 const coordinates = ({ x, y, z }: Vector): V3 => [x, y, z];
 
 /** Pick only the explicit work plane, without inventing a depth for a grazing ray. */
-export function pickStrokePlane(plane: StrokeDraft['plane'], ray: StrokeRay, gridStep = 0): V3 | undefined {
+export function pickStrokePlane(
+  plane: Readonly<{ axes: StrokePlane; anchor: V3 }>,
+  ray: StrokeRay,
+  gridStep = 0,
+): V3 | undefined {
   const origin = coordinates(ray.origin);
   const direction = coordinates(ray.direction);
   const axis = NORMAL_AXIS[plane.axes];
@@ -33,10 +38,4 @@ export function pickStrokePlane(plane: StrokeDraft['plane'], ray: StrokeRay, gri
   const result: [number, number, number] = [...snapToGrid(point, gridStep)];
   result[axis] = fixed;
   return result.every(Number.isFinite) ? result : undefined;
-}
-
-/** Commit the same picked point that the draft preview can display. */
-export function appendStrokeNodeFromRay(draft: StrokeDraft, ray: StrokeRay, gridStep = 0): StrokeDraft | undefined {
-  const point = pickStrokePlane(draft.plane, ray, gridStep);
-  return point ? appendStrokeNode(draft, point) : undefined;
 }
