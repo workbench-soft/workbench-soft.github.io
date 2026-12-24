@@ -181,12 +181,16 @@ stroke of every retouch tool.
       process with an empty profile gets the exact pixels and layers, and can
       paint on. This is local evidence and does not replace a physical device.
       State: planned. Evidence: none.
-- [ ] R07h: Clone Stamp in v3 rooms. Depends on: R07b. Paths:
+- [x] R07h: Clone Stamp in v3 rooms. Depends on: R07b. Paths:
       `src/paint/collaboration/room-v3-editor-commands.ts`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: the Healing Brush
       list above, and choosing a source sends no write. V1 and V2 rooms keep
       refusing it. If it can't be made safe, it stays refused and the reason is
-      recorded here. State: planned. Evidence: none.
+      recorded here. State: implemented.
+      Evidence: `paint-browser-v3-retouch-parity.mjs` passes locally for Clone
+      Stamp, 3 runs of 3 on 2026-12-23 and once on main `73694708` on 2026-12-24.
+      A clear source area stands in for zero
+      strength, since Opacity starts at 1%.
 - [x] R07i: `document-v3-worker-admission.test.ts` fails on a PC with the
       `apps/paint` packages installed. Depends on: none. Cause: the test built a
       document with the root Yjs and gave the object to the worker, which loads

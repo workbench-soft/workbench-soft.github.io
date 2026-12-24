@@ -4,9 +4,9 @@ import { verifyV3RetouchParity } from './paint-browser-v3-retouch-parity.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
 
 // Picks a clean area through Set anchor, as a touch user would.
-async function chooseSource(page) {
+async function chooseSource(page, at = { x: 48, y: 24 }) {
   await page.locator('#sample').click();
-  await drag(page, { x: 48, y: 24 }, { x: 48, y: 24 });
+  await drag(page, at, at);
   assert.match(await page.locator('#status').textContent(), /Source set/);
   await page.locator('#cloneAnchor').waitFor({ state: 'visible' });
 }
@@ -39,6 +39,19 @@ const scenarios = [
     check: (before, after) => assert.ok(after[0] < before[0], 'The peer sees a darker area'),
   },
 ];
+
+// Clone Stamp has Opacity, which starts at 1%, in place of Strength. A clear source area copies no pixels.
+scenarios.push({
+  name: 'Clone Stamp',
+  tool: 'clone',
+  settings: { amount: 'opacity' },
+  source: chooseSource,
+  async idle(page, stroke) {
+    await chooseSource(page, { x: 28, y: 61 });
+    await stroke();
+  },
+  check: repaired,
+});
 
 // A service accepts 10 new rooms an hour, so these rooms use a service of their own.
 export async function verifyV3RetouchTools(browser, url) {

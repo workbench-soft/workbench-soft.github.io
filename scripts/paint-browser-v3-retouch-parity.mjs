@@ -10,6 +10,7 @@ import {
   assertViewerRefused,
   chooseRetouch,
   watchCommits,
+  zeroStrengthStroke,
 } from './paint-browser-v3-retouch-guards.mjs';
 import { openV3RetouchProject } from './paint-browser-v3-retouch-project.mjs';
 import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
@@ -20,7 +21,7 @@ const rasterBytes = 96 * 64 * 4;
 
 /** Runs one retouch tool through a real local v3 room with an owner, an editor and a viewer. */
 export async function verifyV3RetouchParity({ client, content, serviceOrigin, errors }, url, scenario) {
-  const { name, tool, source, check, at = { x: 30, y: 24 } } = scenario;
+  const { name, tool, source, check, at = { x: 30, y: 24 }, idle = zeroStrengthStroke } = scenario;
   const settings = { strength: 100, ...scenario.settings };
   const owner = await client();
   const editor = await client({ joinOnly: true });
@@ -45,12 +46,10 @@ export async function verifyV3RetouchParity({ client, content, serviceOrigin, er
       await source(owner);
       await assertRoomUntouched(owner, before, original, commits, 'Choosing a source');
     }
-    await owner.locator('#strength').fill('0');
-    await drag(owner, from, to);
-    await assertRoomUntouched(owner, before, original, commits, 'A zero-strength stroke');
+    await idle(owner, () => drag(owner, from, to), settings.strength);
+    await assertRoomUntouched(owner, before, original, commits, 'A stroke that changes no pixel');
 
     const sample = await pixel(owner, at.x, at.y);
-    await owner.locator('#strength').fill(String(settings.strength));
     if (source) await source(owner);
     await drag(owner, from, to);
     await waitRoomSaved(owner);
