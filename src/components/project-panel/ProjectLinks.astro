@@ -46,7 +46,7 @@ const guide = guideLinkFor(p.id, lang);
 }
 
 <style>
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--wbs-layout-control-gap); }
   .links a {
     font: 600 13px var(--sans);
     text-decoration: none;
@@ -58,7 +58,7 @@ const guide = guideLinkFor(p.id, lang);
     transition: background 0.2s, color 0.2s;
   }
   .links a:hover { background: var(--acc); color: var(--bg); }
-  .links .store-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--text); }
+  .links .store-link { display: inline-flex; align-items: center; justify-content: center; width: var(--wbs-size-control-minimum); height: var(--wbs-size-control-minimum); padding: 0; color: var(--text); }
   .links .tuner-link { width: auto; padding: 0 10px; gap: 6px; }
   .links .store-link:hover { background: var(--acc-a); color: var(--text); }
   .links .store-link:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }

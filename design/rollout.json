@@ -1,0 +1,1982 @@
+{
+  "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981",
+  "plan": {
+    "css": [
+      {
+        "selector": ".toc li",
+        "prop": "margin-bottom",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".skip:focus",
+        "prop": "left",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".skip:focus",
+        "prop": "top",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".bar a",
+        "prop": "font-weight",
+        "old": "500",
+        "role": "--wbs-weight-medium"
+      },
+      {
+        "selector": ".bar nav",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".app",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".buttons",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".note",
+        "prop": "padding-left",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".foot",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".foot",
+        "prop": "padding-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".now",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".pick",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".sw",
+        "prop": "border-radius",
+        "old": "4px",
+        "role": "--wbs-radius-small"
+      },
+      {
+        "selector": ".sw",
+        "prop": "margin-left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".conn a, .conn b",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".top",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "form",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": "textarea, input",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".copy",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".fab",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".fab",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".grid",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": "h3",
+        "prop": "font-size",
+        "old": "1.25rem",
+        "role": "--wbs-typography-heading-small-size"
+      },
+      {
+        "selector": "li",
+        "prop": "padding-left",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".dependencies > summary",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".tiles",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".bar",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".legend b",
+        "prop": "font-weight",
+        "old": "500",
+        "role": "--wbs-weight-medium"
+      },
+      {
+        "selector": "dt",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".hud b",
+        "prop": "font-weight",
+        "old": "500",
+        "role": "--wbs-weight-medium"
+      },
+      {
+        "selector": ".status",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": "h1",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "ul",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".nav .brand",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".nav .mark",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".nav .lang summary",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".nav .menu ul",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".nav .menu a",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".nav .wrap",
+        "prop": "padding-inline",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "dialog",
+        "prop": "border-radius",
+        "old": "16px",
+        "role": "--wbs-component-dialog-radius"
+      },
+      {
+        "selector": ".field",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "ul :global(li)",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".steps",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".runner-setup-link",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".runner-setup-link",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".runner-setup-link",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".chip",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".index",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".group-title",
+        "prop": "padding-bottom",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".runner-restriction",
+        "prop": "font-size",
+        "old": "0.875rem",
+        "role": "--wbs-typography-label-size"
+      },
+      {
+        "selector": ".runner-link",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".runner-link",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".runner-link",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".ico",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".ico",
+        "prop": "height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".ico",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".proof a",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": "h2",
+        "prop": "font-size",
+        "old": "1.5rem",
+        "role": "--wbs-typography-heading-size"
+      },
+      {
+        "selector": "dl > div",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": "dl > div",
+        "prop": "padding-block",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".install-link",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": "dl > div",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "summary",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "summary",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-component-button-radius"
+      },
+      {
+        "selector": "ul",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".feats",
+        "prop": "column-gap",
+        "old": "24px",
+        "role": "--wbs-layout-region-gap"
+      },
+      {
+        "selector": ".feat",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".feat b",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".more",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".more",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".links",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".links .store-link",
+        "prop": "width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".links .store-link",
+        "prop": "height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".shots",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".shots img, .shots video",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".oss",
+        "prop": "margin-left",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".oss",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": "dl",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "dt",
+        "prop": "margin-bottom",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".guide",
+        "prop": "padding-top",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": ".guide",
+        "prop": "padding-bottom",
+        "old": "64px",
+        "role": "--wbs-spacing-4xl"
+      },
+      {
+        "selector": ".guide-header",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".languages ul",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".languages ul",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".languages a[aria-current]",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".guide :global(h2)",
+        "prop": "font-size",
+        "old": "1.5rem",
+        "role": "--wbs-typography-heading-size"
+      },
+      {
+        "selector": ".contents",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".contents p",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": ".contents li.nested",
+        "prop": "margin-inline-start",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ".shot-grid",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": "figure",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".back-top",
+        "prop": "margin-top",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": ".brand",
+        "prop": "font-weight",
+        "old": "500",
+        "role": "--wbs-weight-medium"
+      },
+      {
+        "selector": "ul",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "li",
+        "prop": "padding-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".product",
+        "prop": "padding-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".product",
+        "prop": "padding-bottom",
+        "old": "64px",
+        "role": "--wbs-spacing-4xl"
+      },
+      {
+        "selector": "header",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".lead",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "h2",
+        "prop": "margin-top",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": "dt",
+        "prop": "margin-top",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": "footer",
+        "prop": "margin-top",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": "footer",
+        "prop": "padding-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".directory",
+        "prop": "padding-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".directory",
+        "prop": "padding-bottom",
+        "old": "64px",
+        "role": "--wbs-spacing-4xl"
+      },
+      {
+        "selector": ".apps",
+        "prop": "margin-block",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": ".app",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".code",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".code",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".action",
+        "prop": "padding-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".action",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".directory",
+        "prop": "padding-top",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": "details ul",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "details ul",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": "article",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".btn",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".runner-navigation",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".runner-command-heading",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": ".runner-page button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".runner-source",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".runner-source",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ".runner-status",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".runner-notes h2",
+        "prop": "font-size",
+        "old": "1.5rem",
+        "role": "--wbs-typography-heading-size"
+      },
+      {
+        "selector": ".runner-notes summary",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".runner-page footer",
+        "prop": "margin-top",
+        "old": "48px",
+        "role": "--wbs-spacing-3xl"
+      },
+      {
+        "selector": ".runner-page footer",
+        "prop": "padding-top",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".runner-page nav",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".runner-steps",
+        "prop": "gap",
+        "old": "24px",
+        "role": "--wbs-layout-region-gap"
+      },
+      {
+        "selector": ".runner-steps li::before",
+        "prop": "margin-bottom",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".skip",
+        "prop": "top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".skip:focus",
+        "prop": "left",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".cta",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".btn",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".eyebrow",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".go",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".go",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "summary",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold",
+        "file": "src/components/EngineeringTechnology.astro"
+      }
+    ]
+  },
+  "skipped": [
+    {
+      "prop": "margin",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "border",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".btn-small",
+      "prop": "min-height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "outline-offset",
+      "old": "2px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "prop": "padding",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".check input",
+      "prop": "width",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".check input",
+      "prop": "min-height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "font-size",
+      "old": "12px",
+      "reason": "A px type size has no equal rem role, so the move would change text scaling"
+    },
+    {
+      "prop": "letter-spacing",
+      "old": "2px",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "padding",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "letter-spacing",
+      "old": "1px",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "flex",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "min-width",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "min-height",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".timer",
+      "prop": "width",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".timer",
+      "prop": "height",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".hint-gap",
+      "prop": "width",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "inset",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".icon-btn",
+      "prop": "width",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".icon-btn",
+      "prop": "height",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "font-size",
+      "old": "20px",
+      "reason": "A px type size has no equal rem role, so the move would change text scaling"
+    },
+    {
+      "prop": "opacity",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".duel-card",
+      "prop": "min-height",
+      "old": "64px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".place",
+      "prop": "width",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "order",
+      "old": "2",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "aspect-ratio",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".animal",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "line-height",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".option",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "font-size",
+      "old": "24px",
+      "reason": "A px type size has no equal rem role, so the move would change text scaling"
+    },
+    {
+      "selector": "#people",
+      "prop": "border-radius",
+      "old": "20px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "grid-row",
+      "old": "2",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "margin-top",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "padding-left",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "margin-left",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".campaign-map-progress progress",
+      "prop": "height",
+      "old": "8px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "grid-column",
+      "old": "2",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".campaign-series-meter",
+      "prop": "height",
+      "old": "8px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "z-index",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "min-inline-size",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".control-name",
+      "prop": "inline-size",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".control-name",
+      "prop": "block-size",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".session #status",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".session #status",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "grid-template-rows",
+      "old": "44px",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "grid-row",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "grid-column",
+      "old": "3",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".kinetic-focused .expanded-help-label,\n  .kinetic-focused .session #status[data-connected='true']",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".kinetic-focused .expanded-help-label,\n  .kinetic-focused .session #status[data-connected='true']",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "padding-block",
+      "old": "2px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "z-index",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "z-index",
+      "old": "2",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "z-index",
+      "old": "3",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".mechanical-snap-setting input",
+      "prop": "width",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".mechanical-snap-setting input",
+      "prop": "height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".group-selection-row input",
+      "prop": "width",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".group-selection-row input",
+      "prop": "height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "scroll-padding-top",
+      "old": "48px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "prop": "top",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": "#selection",
+      "prop": "min-height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "margin-top",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "stroke-width",
+      "old": "3",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "gap",
+      "old": "2px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "row-gap",
+      "old": "2px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] #library-panel .panel-header .panel-grip",
+      "prop": "height",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] #library-panel .panel-grip::after",
+      "prop": "width",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "top",
+      "old": "2px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] #library-panel label[for='parts-search']",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] #library-panel label[for='parts-search']",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "row-gap",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'][data-library-expanded='false'] #library-panel .part svg",
+      "prop": "width",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'][data-library-expanded='false'] #library-panel .part svg",
+      "prop": "height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".repeat-placement input",
+      "prop": "width",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".repeat-placement input",
+      "prop": "height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "margin-bottom",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "letter-spacing",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": "#kinetic-home > .kinetic-home-label",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#kinetic-home > .kinetic-home-label",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#mission-attempt-announcement:empty",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#mission-attempt-announcement:empty",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "opacity",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".mission-attempt-icon::after",
+      "prop": "--sparkle-x",
+      "old": "1rem",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "prop": "padding",
+      "old": "2px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "selector": ".mission-part-choice svg",
+      "prop": "width",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".mission-part-choice svg",
+      "prop": "height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'][data-open-panel='library']:has(.mission-part-rail):not(\n    :has(#mission-part-detail)\n  )",
+      "prop": "--compact-dock-height",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "prop": "grid-column",
+      "old": "1",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "border-block-start",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "border-inline-start",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "font-size",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".victory",
+      "prop": "border-radius",
+      "old": "20px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "font-size",
+      "old": "44px",
+      "reason": "A px type size has no equal rem role, so the move would change text scaling"
+    },
+    {
+      "prop": "padding-inline",
+      "old": "2px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact']",
+      "prop": "--compact-dock-height",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] .panel-header .panel-grip",
+      "prop": "width",
+      "old": "64px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] .panel-header .panel-grip",
+      "prop": "height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".panel-grip::after",
+      "prop": "height",
+      "old": "4px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout",
+      "prop": "--library-divider",
+      "old": "8px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".studio-layout",
+      "prop": "--inspector-divider",
+      "old": "8px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".studio-layout[data-library-open='false']",
+      "prop": "--library-track",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".studio-layout[data-library-open='false']",
+      "prop": "--library-divider",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".studio-layout[data-inspector-open='false']",
+      "prop": "--inspector-track",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".studio-layout[data-inspector-open='false']",
+      "prop": "--inspector-divider",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".panel-resizer",
+      "prop": "width",
+      "old": "8px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".panel-resizer::after",
+      "prop": "width",
+      "old": "2px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".panel-resizer::after",
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'] #notice",
+      "prop": "max-height",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "bottom",
+      "old": "4px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".studio-layout[data-dock='short'] .panel-header,\n.studio-layout[data-dock='short'] #library-panel > .panel-header",
+      "prop": "min-height",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "padding-block",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".studio-layout[data-dock='short'] .panel-grip",
+      "prop": "height",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-dock='short'] #notice",
+      "prop": "max-height",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-dock='short'] #clipboard-text",
+      "prop": "height",
+      "old": "64px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".studio-layout[data-dock='side']:not([data-open-panel='none'])",
+      "prop": "--compact-dock-height",
+      "old": "0px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "prop": "right",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "font-size",
+      "old": "16px",
+      "reason": "A px type size has no equal rem role, so the move would change text scaling"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact']:not([data-open-panel='none']) .objective",
+      "prop": "--objective-top",
+      "old": "8px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "prop": "grid-row",
+      "old": "3",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "prop": "bottom",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "padding-inline",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".run-options > summary",
+      "prop": "min-width",
+      "old": "64px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".sound-enabled",
+      "prop": "min-width",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "scroll-margin-block",
+      "old": "12px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "prop": "inset-inline-end",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "top",
+      "old": "64px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "prop": "stroke-width",
+      "old": "2",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".library-results-quiet",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".library-results-quiet",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "flex-shrink",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "margin-block",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "selector": ".tutorial-dialog",
+      "prop": "border-radius",
+      "old": "20px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".studio-layout[data-open-panel='none'] .objective",
+      "prop": "--objective-top",
+      "old": "64px",
+      "reason": "A local calculation input keeps its own value"
+    },
+    {
+      "selector": ".transport-mode",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".transport-mode",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".btn",
+      "prop": "min-height",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".mode",
+      "prop": "border-radius",
+      "old": "20px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".howto li",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".icon-btn,\n.choice,\n.option",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".duel-card",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".place",
+      "prop": "border-radius",
+      "old": "20px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "left",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".paint-ruler-horizontal",
+      "prop": "height",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".paint-ruler-vertical",
+      "prop": "width",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".alignment-x",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".alignment-y",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "margin-top",
+      "old": "2px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "selector": "#transformFrame .resize-handle",
+      "prop": "width",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#transformFrame .resize-handle",
+      "prop": "height",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".resize-handle",
+      "prop": "width",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".resize-handle",
+      "prop": "height",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".resize-handle",
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "border-left",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".layer-thumb",
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".shortcut-help-heading button",
+      "prop": "width",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".shortcut-help-heading button",
+      "prop": "min-height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "inset-inline",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".liquify-status",
+      "prop": "min-height",
+      "old": "20px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".recent-settings .check",
+      "prop": "min-height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "gap",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "selector": ".app",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "left",
+      "old": "20px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".flow li:not(:last-child)::after",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".design li::before",
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".contact",
+      "prop": "border-radius",
+      "old": "24px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "outline",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".honey",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".honey",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".fab span",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".fab span",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "li::before",
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "border-bottom",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "selector": ".bar",
+      "prop": "height",
+      "old": "12px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".dot",
+      "prop": "width",
+      "old": "8px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".dot",
+      "prop": "height",
+      "old": "8px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".stats",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "vertical-align",
+      "old": "2px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".nav",
+      "prop": "height",
+      "old": "64px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".nav .brand .name",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".nav .brand .name",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".close",
+      "prop": "min-width",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".close",
+      "prop": "min-height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".line",
+      "prop": "height",
+      "old": "2px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".line",
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "text-underline-offset",
+      "old": "4px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "prop": "outline-offset",
+      "old": "4px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".install",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "selector": ".sr-only",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".sr-only",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "padding-top",
+      "old": "0",
+      "reason": "Zero is a reset, not a design size"
+    },
+    {
+      "prop": "padding-inline-start",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "scroll-margin-top",
+      "old": "20px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".code",
+      "prop": "min-width",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".code",
+      "prop": "height",
+      "old": "48px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "article",
+      "prop": "border-radius",
+      "old": "16px",
+      "reason": "The product shape has no shared corner role"
+    },
+    {
+      "prop": "order",
+      "old": "3",
+      "reason": "A layout order, a ratio or a drawing value has no shared role"
+    },
+    {
+      "selector": ".options input[type='range']",
+      "prop": "min-height",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "input[type='color']",
+      "prop": "height",
+      "old": "32px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#transformFrame [data-transform-rotate]::after",
+      "prop": "width",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#transformFrame [data-transform-rotate]::after",
+      "prop": "height",
+      "old": "16px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": "#axisCursor::before,\n#axisCursor::after,\n#cloneCursor[data-sampling='true']::before,\n#cloneCursor[data-sampling='true']::after,\n#cloneAnchor::before,\n#cloneAnchor::after",
+      "prop": "height",
+      "old": "2px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".runner-notes summary",
+      "prop": "min-height",
+      "old": "24px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "prop": "padding-top",
+      "old": "20px",
+      "reason": "Off the shared scale for this purpose, so the product value stays"
+    },
+    {
+      "prop": "border-bottom-width",
+      "old": "2px",
+      "reason": "An offset or a line detail has no shared role"
+    },
+    {
+      "selector": ".progress",
+      "prop": "height",
+      "old": "2px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "selector": ".eyebrow::after",
+      "prop": "height",
+      "old": "1px",
+      "reason": "The size belongs to this drawing or layout, not to a shared control"
+    }
+  ]
+}

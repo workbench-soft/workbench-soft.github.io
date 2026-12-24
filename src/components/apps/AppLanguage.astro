@@ -10,8 +10,8 @@ const { lang, path } = Astro.props;
 </details>
 <style>
   details { position: relative; }
-  summary { cursor: pointer; padding: 8px; border-radius: 8px; }
-  ul { position: absolute; right: 0; z-index: 2; min-width: 180px; list-style: none; margin: 4px 0; padding: 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); box-shadow: 0 12px 32px #0003; }
+  summary { cursor: pointer; padding: var(--wbs-spacing-sm); border-radius: var(--wbs-component-button-radius); }
+  ul { position: absolute; right: 0; z-index: 2; min-width: 180px; list-style: none; margin: 4px 0; padding: var(--wbs-spacing-sm); border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); background: var(--bg-2); box-shadow: 0 12px 32px #0003; }
   a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--soft); text-decoration: none; }
   a[aria-current], a:hover { color: var(--cyan); background: rgb(var(--tint) / 0.05); }
   :is(a, summary):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }

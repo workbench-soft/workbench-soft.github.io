@@ -9,7 +9,7 @@
 .runner-page nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   font-size: 14px;
 }
 .runner-hero {
@@ -37,7 +37,7 @@
 .runner-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: var(--wbs-layout-region-gap);
   padding: 24px 0 32px;
   margin: 0;
   counter-reset: steps;
@@ -53,7 +53,7 @@
   display: block;
   font: 500 12px var(--mono);
   color: var(--cyan);
-  margin-bottom: 12px;
+  margin-bottom: var(--wbs-spacing-md);
 }
 .runner-steps strong {
   font-size: 1.05rem;

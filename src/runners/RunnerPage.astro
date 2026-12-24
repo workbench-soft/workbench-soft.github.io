@@ -55,6 +55,6 @@ const href = (locale: Lang) => locale === 'en' ? path : `/${locale}${path}`;
 
 <script>import './client';</script>
 <style>
-  .runner-navigation { align-items: center; justify-content: space-between; min-height: 44px; }
+  .runner-navigation { align-items: center; justify-content: space-between; min-height: var(--wbs-size-control-minimum); }
   .runner-navigation a { color: var(--text); }
 </style>

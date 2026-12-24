@@ -44,7 +44,7 @@ const nameOf = (id: string) => projects.find((p) => p.id === id)?.name ?? id;
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--wbs-layout-section-gap); }
   .card {
     border: 1px solid var(--line);
     border-radius: 18px;
@@ -56,9 +56,9 @@ const nameOf = (id: string) => projects.find((p) => p.id === id)?.name ?? id;
   h3 { font-size: 1.35rem; letter-spacing: -0.02em; margin: 26px 0 10px; }
   p { color: var(--muted); margin: 0 0 20px; font-size: 0.98rem; }
   .ico {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: var(--wbs-size-control-minimum);
+    height: var(--wbs-size-control-minimum);
+    border-radius: var(--wbs-radius-panel);
     display: grid;
     place-items: center;
     border: 1px solid var(--line-2);
@@ -73,7 +73,7 @@ const nameOf = (id: string) => projects.find((p) => p.id === id)?.name ?? id;
     color: var(--soft);
     text-decoration: none;
     padding: 4px 9px;
-    border-radius: 999px;
+    border-radius: var(--wbs-radius-pill);
     border: 1px solid var(--line-2);
   }
   .proof a:hover { border-color: var(--cyan); color: var(--cyan); }

@@ -40,18 +40,18 @@ const title = `${t.tools.title} | Workbench Soft`;
 </Base>
 
 <style>
-  .directory { max-width: 980px; padding-top: 32px; padding-bottom: 64px; }
-  header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .directory { max-width: 980px; padding-top: var(--wbs-spacing-2xl); padding-bottom: var(--wbs-spacing-4xl); }
+  header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--wbs-layout-section-gap); align-items: center; }
   header a { color: var(--cyan); }
   details { position: relative; }
   summary { cursor: pointer; }
-  details ul { position: absolute; right: 0; z-index: 2; list-style: none; padding: 12px; margin: 8px 0; min-width: 180px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; }
+  details ul { position: absolute; right: 0; z-index: 2; list-style: none; padding: var(--wbs-spacing-md); margin: 8px 0; min-width: 180px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); }
   details a { display: block; padding: 6px; }
   h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 48px 0 16px; }
   .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
-  article { max-width: 520px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg-2); padding: 24px; }
+  article { max-width: 520px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg-2); padding: var(--wbs-spacing-xl); }
   article svg { color: var(--cyan); }
   h2 { font-size: 1.6rem; margin: 12px 0; }
   article p { color: var(--soft); }
-  .btn { margin-top: 12px; }
+  .btn { margin-top: var(--wbs-spacing-md); }
 </style>

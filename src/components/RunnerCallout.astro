@@ -30,21 +30,21 @@ const href = lang === 'en' ? '/runners/' : `/${lang}/runners/`;
     background: linear-gradient(120deg, rgb(var(--panel-2) / 0.95), rgb(var(--panel) / 0.8));
   }
   .runner-copy { flex: 1 1 330px; }
-  h3 { margin: 0 0 8px; font-size: 1.25rem; letter-spacing: -0.02em; }
+  h3 { margin: 0 0 8px; font-size: var(--wbs-typography-heading-small-size); letter-spacing: -0.02em; }
   p { margin: 0 0 8px; color: var(--soft); }
-  .runner-restriction { margin: 0; color: var(--muted); font-size: 0.875rem; }
+  .runner-restriction { margin: 0; color: var(--muted); font-size: var(--wbs-typography-label-size); }
   .runner-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
     flex: 0 0 auto;
     max-width: 100%;
     padding: 12px 16px;
     border: 1px solid var(--line-2);
-    border-radius: 12px;
+    border-radius: var(--wbs-radius-panel);
     color: var(--text);
     background: rgb(var(--tint) / 0.06);
-    font-weight: 600;
+    font-weight: var(--wbs-weight-semibold);
     text-decoration: none;
   }
   .runner-link:hover { border-color: var(--cyan); color: var(--cyan); }

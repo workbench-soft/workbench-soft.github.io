@@ -56,14 +56,14 @@ const t = text(lang);
 
 <style is:global>
   .skip { position: absolute; left: -999px; }
-  .skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--bg-3); padding: 8px 12px; }
+  .skip:focus { left: var(--wbs-spacing-lg); top: var(--wbs-spacing-lg); z-index: 10; background: var(--bg-3); padding: 8px 12px; }
   .astro-page, .top .wrap, .foot { max-width: 820px; margin: 0 auto; padding: 0 var(--gutter); }
   .top { border-bottom: 1px solid var(--line); background: rgb(var(--bg-rgb) / 0.8); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(8px); }
   .bar { display: flex; align-items: center; gap: 20px; min-height: 56px; }
-  .bar a { color: var(--soft); text-decoration: none; font-weight: 500; }
+  .bar a { color: var(--soft); text-decoration: none; font-weight: var(--wbs-weight-medium); }
   .bar a:hover { color: var(--text); }
   .brand { font-family: var(--mono); letter-spacing: 0.04em; color: var(--text) !important; }
-  .bar nav { display: flex; gap: 16px; margin-right: auto; }
+  .bar nav { display: flex; gap: var(--wbs-layout-section-gap); margin-right: auto; }
   /* At 320 px the brand, both links and the language button fit on one line. */
   @media (max-width: 480px) { .bar, .bar nav { gap: 10px; } }
   .astro-page { padding-top: 40px; padding-bottom: 40px; }
@@ -75,10 +75,10 @@ const t = text(lang);
   .lede { font-size: 20px !important; color: var(--text) !important; }
   .crumbs { font: 500 13px var(--mono); color: var(--dim); }
   .crumbs a { color: var(--muted); text-decoration: none; }
-  .app { margin: 48px 0 24px; padding: 24px; border: 1px solid var(--line-2); border-radius: 16px; background: linear-gradient(135deg, rgb(169 139 255 / 0.12), rgb(92 242 255 / 0.06)); }
+  .app { margin: 48px 0 24px; padding: var(--wbs-spacing-xl); border: 1px solid var(--line-2); border-radius: 16px; background: linear-gradient(135deg, rgb(169 139 255 / 0.12), rgb(92 242 255 / 0.06)); }
   .app h2 { margin-top: 0 !important; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .note { font-size: 14px !important; color: var(--muted) !important; border-left: 3px solid var(--violet); padding-left: 12px; }
-  .foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--dim); font: 500 12px var(--mono); }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--wbs-layout-group-gap); }
+  .note { font-size: 14px !important; color: var(--muted) !important; border-left: 3px solid var(--violet); padding-left: var(--wbs-spacing-md); }
+  .foot { display: flex; justify-content: space-between; gap: var(--wbs-layout-section-gap); padding-top: var(--wbs-spacing-xl); padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--dim); font: 500 12px var(--mono); }
   .foot a { color: var(--muted); padding: 4px 0; }
 </style>

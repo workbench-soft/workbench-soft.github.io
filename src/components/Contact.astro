@@ -150,7 +150,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
       radial-gradient(40rem 24rem at 0 100%, rgb(92 242 255 / 0.12), transparent 60%),
       var(--bg-2);
   }
-  .top { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--dim); }
+  .top { display: flex; align-items: center; gap: var(--wbs-layout-control-gap); padding: 12px 18px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--dim); }
   .top i { width: 11px; height: 11px; border-radius: 50%; }
   .top i:nth-child(1) { background: #ff5f57; }
   .top i:nth-child(2) { background: #febc2e; }
@@ -158,11 +158,11 @@ const [orBefore, orAfter] = t.or.split("{email}");
   .top span { margin-left: 10px; }
   .term { padding: clamp(28px, 5vw, 56px); }
   h2 { max-width: none; }
-  form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin-top: 28px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wbs-layout-section-gap); max-width: 760px; margin-top: 28px; }
   .wide { grid-column: 1 / -1; }
   label { display: grid; gap: 6px; }
   label span { font: 500 12px var(--mono); letter-spacing: 0.04em; color: var(--soft); }
-  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: rgb(2 3 8 / 0.5); color: var(--text); font: 400 15px var(--sans); }
+  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); background: rgb(2 3 8 / 0.5); color: var(--text); font: 400 15px var(--sans); }
   textarea { resize: vertical; min-height: 130px; }
   textarea::placeholder { color: var(--dim); }
   textarea:focus, input:focus { outline: 0; border-color: var(--cyan); box-shadow: 0 0 0 3px rgb(92 242 255 / 0.15); }
@@ -174,7 +174,7 @@ const [orBefore, orAfter] = t.or.split("{email}");
   .err a { color: inherit; }
   .alt { margin: 28px 0 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
   .alt a { color: var(--soft); white-space: nowrap; }
-  .copy { margin-left: 6px; padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--muted); font: 500 12px var(--mono); cursor: pointer; }
+  .copy { margin-left: 6px; padding: 3px 10px; border: 1px solid var(--line-2); border-radius: var(--wbs-radius-pill); background: none; color: var(--muted); font: 500 12px var(--mono); cursor: pointer; }
   .copy:hover { color: var(--text); }
   .fab {
     position: fixed;
@@ -183,9 +183,9 @@ const [orBefore, orAfter] = t.or.split("{email}");
     z-index: 39;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
     padding: 12px 18px;
-    border-radius: 999px;
+    border-radius: var(--wbs-radius-pill);
     background: linear-gradient(120deg, var(--cyan), var(--violet));
     color: var(--bg);
     font: 700 14px var(--sans);

@@ -40,15 +40,15 @@ const guide = guideLinkFor(app.id, lang);
   </main>
 </Base>
 <style>
-  .product { max-width: 860px; padding-top: 24px; padding-bottom: 64px; }
-  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .product { max-width: 860px; padding-top: var(--wbs-spacing-xl); padding-bottom: var(--wbs-spacing-4xl); }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--wbs-layout-section-gap); }
   nav, footer { font-size: 14px; color: var(--muted); }
   a { color: var(--cyan); }
   a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   h1 { margin-top: 40px; font-size: clamp(2rem, 5vw, 3.6rem); }
-  .lead { font-size: 1.3rem; font-weight: 600; }
-  h2 { font-size: 1.5rem; max-width: none; margin-top: 32px; }
-  dt { font-weight: 600; margin-top: 16px; }
+  .lead { font-size: 1.3rem; font-weight: var(--wbs-weight-semibold); }
+  h2 { font-size: var(--wbs-typography-heading-size); max-width: none; margin-top: var(--wbs-spacing-2xl); }
+  dt { font-weight: var(--wbs-weight-semibold); margin-top: var(--wbs-spacing-lg); }
   dd { margin: 4px 0 0; color: var(--soft); }
-  footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 24px; }
+  footer { margin-top: var(--wbs-spacing-2xl); border-top: 1px solid var(--line); padding-top: var(--wbs-spacing-xl); }
 </style>

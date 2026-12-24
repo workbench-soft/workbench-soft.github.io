@@ -51,15 +51,15 @@ const share = (n: number) => new Intl.NumberFormat(tag, { style: "percent", maxi
   .stats { margin: 0 0 56px; }
   h3 { font-size: 1.2rem; margin: 0 0 18px; letter-spacing: -0.02em; }
   h4 { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 28px 0 12px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px; margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: var(--wbs-layout-group-gap); margin: 0; }
   .tile { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgb(var(--panel) / 0.7); }
   dt { font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   dd { margin: 8px 0 6px; font: 700 1.7rem/1.1 var(--mono); color: var(--text); }
   .tile p { margin: 0; font-size: 0.82rem; color: var(--dim); }
-  .bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; }
+  .bar { display: flex; height: 12px; border-radius: var(--wbs-radius-pill); overflow: hidden; gap: 2px; }
   .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; margin: 12px 0 0; padding: 0; font: 500 12px var(--mono); color: var(--soft); }
   .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 7px; }
-  .legend b { color: var(--muted); font-weight: 500; }
+  .legend b { color: var(--muted); font-weight: var(--wbs-weight-medium); }
   .b0 { background: var(--cyan); }
   .b1 { background: var(--violet); }
   .b2 { background: var(--lime); }
