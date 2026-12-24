@@ -3,7 +3,7 @@ import { PARTS } from '../shared/machine.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { modelFasteners } from './model-fasteners.ts';
-import { paintFasteners, paintMotorMark } from './reference-detail.ts';
+import { paintFasteners, paintLeverMount, paintMotorMark } from './reference-detail.ts';
 import { paintAcceleratedLabel } from './accelerated-labels.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { graphics } from './reference-detail-test-context.ts';
@@ -51,6 +51,17 @@ describe('Reference Canvas details', () => {
     expect(fake.rotate).toHaveBeenCalledTimes(3);
     expect(fake.arc).toHaveBeenNthCalledWith(1, 0, 0, PARTS.wheel.w / 2 - 3, 0, Math.PI * 2);
     expect(fake.arc).toHaveBeenNthCalledWith(2, 0, 0, 7, 0, Math.PI * 2);
+    expect(fake.restore).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the lever stand upright when its arm rotates', () => {
+    const { g, fake } = graphics();
+    const p = { ...part('lever', 'lever', 0, 0), a: Math.PI / 4 };
+    paintLeverMount(g, p);
+    expect(fake.rotate).toHaveBeenCalledExactlyOnceWith(-p.a);
+    expect(fake.moveTo).toHaveBeenCalledWith(-3, 0);
+    expect(fake.lineTo).toHaveBeenNthCalledWith(2, 10, 20);
+    expect(fake.fillRect).toHaveBeenCalledExactlyOnceWith(-13, 18, 26, 4);
     expect(fake.restore).toHaveBeenCalledTimes(1);
   });
 

@@ -45,9 +45,12 @@ Both renderers use the same catalogue material classifier. `gpu-model-family.ts`
 - **Fasteners** tracks, walls and circuit boxes carry round bolt heads on the front face. Both renderers use the same anchors and scale them with the part.
 - **Function first** each part shows how it works: gear teeth, a grooved pulley rim, a tyre with three spokes, a belt with slats. The reference motor wheel has the same rotation cues in Canvas and WebGL.
 - **Footprint** a model stays inside the part's physics rectangle, so what the player sees is what collides.
+- **2D/3D parity** the domino groove and end marks, track bolts and circuit terminals use the same registry anchors in both views. The lever's fulcrum stand stays upright while its arm rotates.
 - **Fallback** an unknown kind gets a bevelled block, track or wall by its proportions.
 
 ## Ten reference parts
+
+The [ten-model visual review](kinetic-reference-model-review.md) lists what was compared and corrected.
 
 Manual comparison uses these parts. Each one MUST read as the object named here at 100% zoom in 3D and 2D.
 
