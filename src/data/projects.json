@@ -105,7 +105,7 @@
           },
           {
             "name": "Organize",
-            "text": "Step cards sort the photos on the phone, move them to dated folders on the NAS and free up the phone. On Android, the sort and transfer cards show the active step, file count and final result, with a fresh phone scan before transfer."
+            "text": "Step cards sort the photos on the phone, move them to dated folders on the NAS and free up the phone. On Android, the sort and transfer cards show the active step, file count and final result, with a fresh phone scan before transfer. Stop works at once. Resume goes on with the files that are left, also after the NAS drops out."
           },
           {
             "name": "Import from Google Photos",
@@ -2266,11 +2266,11 @@
           },
           {
             "name": "Moves",
-            "text": "Confirmed files move, with pause, resume and cleanup."
+            "text": "Confirmed files move, with pause, cancel and cleanup, even in the middle of a long copy. After a lost connection, Resume goes on with the files that are left."
           },
           {
             "name": "History, undo and redo",
-            "text": "Each run goes in a log and replays either way."
+            "text": "Each run goes in a log and replays either way. Stop an undo or redo at any point and go on later."
           },
           {
             "name": "Settings",
