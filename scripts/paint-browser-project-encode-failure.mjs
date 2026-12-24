@@ -34,8 +34,8 @@ export async function verifyProjectEncodeFailure(browser, url) {
     await status(page, 'Could not save the layered project.');
     assert.equal(downloads, 0, 'a failed encode downloads no file');
     assert.match(await page.title(), /^\* /, 'a failed encode leaves the project unsaved');
-    assert.deepEqual(await readAdmissionPixels(page), before);
     await page.evaluate(() => window.restoreCanvasEncoding());
+    assert.deepEqual(await readAdmissionPixels(page), before);
     const saved = await saveAdmissionProject(page);
     assert.ok(saved.layers.every((layer) => layer.png.startsWith('data:image/png;base64,')));
     assert.doesNotMatch(await page.title(), /^\* /);

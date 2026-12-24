@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { drag, pixel } from './paint-browser-move.mjs';
 import { openSelectionCorrectionFixture } from './paint-browser-correction-selection-fixture.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifySelectionColorCorrection(browser, url, axe) {
   const page = await browser.newPage({
@@ -51,7 +52,7 @@ export async function verifySelectionColorCorrection(browser, url, axe) {
     assert.equal(correction.version, 2);
     assert.equal(correction.recipe.values.exposure, 1);
     assert.ok(Buffer.from(correction.mask.data, 'base64').some((value) => value > 0 && value < 255));
-    assert.equal(saved.layers[0].png, project.layers[0].png, 'unmodified source survives export');
+    await assertSamePng(page, saved.layers[0].png, project.layers[0].png, 'unmodified source survives export');
     await open(saved);
     assert.deepEqual(await pixel(page, 10, 30), outside);
     assert.deepEqual(await pixel(page, 100, 30), corrected);

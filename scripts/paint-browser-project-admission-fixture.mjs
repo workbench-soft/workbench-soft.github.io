@@ -1,5 +1,11 @@
+// The PNGs come from Paint's own writer, so an unchanged layer is saved as the same bytes.
 export async function projectAdmissionFixture(page) {
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
+    const { encodeRgbaPng } = await import('/paint/modules/export-rgba-png.js');
+    const png = async (canvas) => {
+      const blob = await encodeRgbaPng(canvas.getContext('2d'), canvas.width, canvas.height);
+      return 'data:image/png;base64,' + btoa(String.fromCharCode(...new Uint8Array(await blob.arrayBuffer())));
+    };
     const source = document.createElement('canvas');
     source.width = 80;
     source.height = 60;
@@ -18,17 +24,17 @@ export async function projectAdmissionFixture(page) {
       height: 60,
       bounds: { x: 0, y: 0, w: 80, h: 60 },
       matrix: [0.5, 0, 0, 0.5, 0, 0],
-      png: source.toDataURL('image/png'),
+      png: await png(source),
     };
     const base = {
       ...metadata,
       name: 'Retained original',
       layerKey: '1'.repeat(32),
-      png: raster.toDataURL('image/png'),
+      png: await png(raster),
       originalRaster,
     };
     raster.getContext('2d').clearRect(0, 0, 40, 30);
-    const ink = { ...metadata, name: 'Ink', layerKey: '2'.repeat(32), png: raster.toDataURL('image/png') };
+    const ink = { ...metadata, name: 'Ink', layerKey: '2'.repeat(32), png: await png(raster) };
     return { format: 'workbench-paint', version: 1, width: 40, height: 30, active: 1, layers: [base, ink] };
   });
 }

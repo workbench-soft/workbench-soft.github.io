@@ -7,7 +7,9 @@ export function smoothingKeepsValidPixels(page) {
       Object.assign(document.createElement('canvas'), { width, height }).getContext('2d', { willReadFrequently: true });
     const source = context();
     const pixels = new ImageData(width, height);
-    for (let i = 0; i < width * height; i++) pixels.data.set([255, 255, 255, (i * 89) % 256], i * 4);
+    // White cannot show the overshoot, since its color and alpha rise together.
+    for (let i = 0; i < width * height; i++)
+      pixels.data.set([(i * 37) % 256, (i * 53) % 256, (i * 71) % 256, (i * 89) % 256], i * 4);
     source.putImageData(pixels, 0, 0);
     const layer = context();
     layer.translate(60, 50);

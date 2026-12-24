@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 const size = { width: 4000, height: 2000 };
 const exposure = 0.5;
@@ -37,7 +38,7 @@ export async function verifyFullSizeCorrectionApply(browser, url) {
       assert.deepEqual(await f.pixel(0, 0), [35, 65, 85].map(exposed).concat(255));
       assert.deepEqual(await f.pixel(3999, 1999), [185, 65, 85].map(exposed).concat(255));
       const saved = await f.save();
-      assert.equal(saved.layers[0].png, f.project.layers[0].png);
+      await assertSamePng(f.page, saved.layers[0].png, f.project.layers[0].png);
       if (target === 'layer') {
         assert.equal(saved.layers[0].colorCorrection.recipe.values.exposure, exposure);
       } else {

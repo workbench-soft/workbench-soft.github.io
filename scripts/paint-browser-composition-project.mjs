@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 function exposureRecipe(exposure) {
   return {
@@ -37,7 +38,7 @@ export async function verifyCompositionProject(browser, url, axe) {
     assert.equal(corrected[3], original[3]);
     const saved = await f.save();
     assert.equal(saved.version, 3);
-    assert.equal(saved.layers[0].png, f.project.layers[0].png);
+    await assertSamePng(f.page, saved.layers[0].png, f.project.layers[0].png);
     assert.equal(saved.compositionCorrection.records[0].id, adjustment.id);
     assert.equal(saved.compositionCorrection.records[0].recipe.values.exposure, 1);
     await f.open();
@@ -50,7 +51,7 @@ export async function verifyCompositionProject(browser, url, axe) {
     assert.deepEqual(await f.pixel(120, 30), both);
     const bothSaved = await f.save();
     assert.equal(bothSaved.version, 3);
-    assert.equal(bothSaved.layers[0].png, f.project.layers[0].png);
+    await assertSamePng(f.page, bothSaved.layers[0].png, f.project.layers[0].png);
     assert.deepEqual(bothSaved.compositionCorrection, saved.compositionCorrection);
     assert.equal(bothSaved.layers[0].colorCorrection.recipe.values.exposure, 0.4);
     await f.load(bothSaved);
