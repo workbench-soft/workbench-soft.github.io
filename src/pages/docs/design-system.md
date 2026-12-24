@@ -53,7 +53,9 @@ A sheet holds tools beside visible work, and a panel keeps a secondary view next
 
 Use the single-open Accordion to reveal sections in a list. Opening one section closes the previous one. Activating the open header closes it. The web and Android View adapters expose the current state on each header. Compose and SwiftUI sources follow the same rules. The app holds the open section and supplies the localized state names. Device acceptance remains open.
 
-Expo apps get React Native controls for each component in the catalog. The shared Expo Date Picker lets a person choose a date or jump directly to a month or year. It keeps large-text layouts scrollable and preserves the previous value when the picker closes without a selection.
+Expo apps get React Native controls for each component in the catalog. The shared Expo Date Picker lets a person choose a date or jump directly to a month or year. It keeps large-text layouts scrollable and preserves the previous value when the picker closes without a selection. It can also return a whole month from one press and close the dates outside an allowed period.
+
+A few choices can show as one joined group or as separate chips. Chips suit longer labels and more choices, and a check mark shows the chosen one beside its color. A search field may hide its label from sight. Its name is still read aloud and a search icon shows.
 
 ## Documentation from source
 
@@ -131,7 +133,7 @@ Long-form content stays at a readable line length, numeric values align for comp
 
 ## Themes and product identity
 
-Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
+Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. In the Expo, Compose and SwiftUI controls, a product may map the corners of its buttons, cards, dialogs and fields to one of the shared radius steps, so its shape stays its own. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
 
 ## Design review and evidence
 
