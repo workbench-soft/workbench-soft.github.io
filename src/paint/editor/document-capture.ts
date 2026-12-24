@@ -34,9 +34,9 @@ export function refreshDirtyState() {
   recovery.scheduleRecovery();
 }
 
-export function markSaved() {
+export function markSaved(revision?: symbol) {
   if (shared.sharedEditor?.active) return;
-  recovery.unsavedProject.markSaved();
+  recovery.unsavedProject.markSaved(revision);
   refreshDirtyState();
 }
 

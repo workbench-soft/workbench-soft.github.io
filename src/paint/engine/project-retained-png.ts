@@ -29,14 +29,13 @@ export async function drawProjectPng(
 ) {
   let target: HTMLCanvasElement | undefined;
   const acquire = () => (target ??= createCanvas());
-  if (retained || typeof png !== 'string') {
-    const path = '/paint/modules/project-png-archive-read.js';
-    const reader: typeof import('./project-png-archive-read.js') | null = await import(path).catch(() => null);
-    if (await reader?.drawArchiveRaster(png, acquire).catch(() => false)) {
-      const canvas = acquire();
-      if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
-      return canvas;
-    }
+  // Native decoders round translucent colors, so Paint's own PNGs are read exactly first.
+  const path = '/paint/modules/project-png-archive-read.js';
+  const reader: typeof import('./project-png-archive-read.js') | null = await import(path).catch(() => null);
+  if (await reader?.drawArchiveRaster(png, acquire).catch(() => false)) {
+    const canvas = acquire();
+    if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
+    return canvas;
   }
   const image = new Image();
   const url = typeof png === 'string' ? png : URL.createObjectURL(png);

@@ -2,16 +2,18 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { createProjectEncoder } from './engine/project-encoding';
-import { encodeProject, layerMetadata } from './engine/project-format';
+import { layerMetadata } from './engine/project-format';
 import { createRasterTransformCache } from './engine/raster-transform-source';
+import { encodePortable, stubFileReader } from './portable-project-fixture';
 
 function raster(label: string, width = 2, height = 3) {
   const png = new Blob([label], { type: 'image/png' });
   const toBlob = vi.fn((callback: BlobCallback) => callback(png));
-  const toDataURL = vi.fn(() => 'data:image/png;base64,' + btoa(label));
-  const canvas = { width, height, toBlob, toDataURL } as unknown as HTMLCanvasElement;
-  return { canvas, png, toBlob, toDataURL };
+  const canvas = { width, height, toBlob } as unknown as HTMLCanvasElement;
+  return { canvas, png, toBlob };
 }
+
+const dataUrl = (label: string) => 'data:image/png;base64,' + btoa(label);
 
 function fixture() {
   const current = raster('current');
@@ -37,18 +39,21 @@ function fixture() {
 }
 
 describe('Paint canonical project serialization', () => {
-  it('retains portable metadata and original raster without canvas or transient layer identity', () => {
-    const { state, layer, cache, original, bounds, matrix } = fixture();
-    const project = encodeProject(2, 3, [layer], state.activeId, cache);
+  it('retains portable metadata and original raster without canvas or transient layer identity', async () => {
+    stubFileReader();
+    const { state, layer, cache, bounds, matrix } = fixture();
+    const project = await encodePortable(state, cache);
     expect(project).toMatchObject({ version: 1, active: 0, width: 2, height: 3 });
     expect(project.layers[0]).toMatchObject({
       name: layer.name,
       layerKey: layer.layerKey,
       objectOrigin: 'source',
-      originalRaster: { width: 1, height: 2, bounds, matrix, png: original.toDataURL() },
+      png: dataUrl('current'),
+      originalRaster: { width: 1, height: 2, bounds, matrix, png: dataUrl('original') },
     });
     expect(project.layers[0]).not.toHaveProperty('canvas');
     expect(project.layers[0]).not.toHaveProperty('id');
+    expect(JSON.stringify(project)).not.toMatch(/pixelId|resized/);
     expect(layerMetadata({ ...layer, layerKey: 'invalid' })).not.toHaveProperty('layerKey');
   });
 

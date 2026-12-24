@@ -24,7 +24,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: '사이트를 호스팅하고 리디렉션과 Web Analytics를 돌립니다.' },
     { to: 'Google AdSense', text: '웹사이트의 자동 광고입니다. 앱은 AdSense를 불러오지 않습니다.' },
     { to: 'Google Play', text: 'Android 앱의 AdMob 배너와 광고 제거 구매.' },
-    { to: 'App Store', text: 'iPhone 앱이 App Store에 오르면 StoreKit이 광고 제거를 팝니다.' },
+    { to: 'App Store', text: 'iPhone 앱에서 StoreKit이 광고 제거를 팝니다.' },
   ],
   design: {
     scale: [

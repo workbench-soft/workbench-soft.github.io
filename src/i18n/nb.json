@@ -246,7 +246,7 @@
             ],
             [
               "Sorter på NAS-en",
-              "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig. Mens sorteringen går, viser kortet mappene som behandles. I gjennomgangen vises gammel bane i rødt og ny bane i grønt. Når du sorterer en måned, samles mapper som 2025/5 og 2025/05 i 2025/05."
+              "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig. Mens sorteringen går, viser kortet mappene som behandles. I gjennomgangen vises gammel bane i rødt og ny bane i grønt. Når du sorterer en måned, samles mapper som 2025/5 og 2025/05 i 2025/05. Når du sorterer gamle reiseeksporter, samles byer og samlinger i én reisemappe. Nummererte albumkopier slås sammen."
             ],
             ["Visning", "Bilder og videoer i fullskjerm, med sveip til neste. Videoer spilles rett fra NAS-en."],
             ["Koble til NAS-en", "Appen finner NAS-en på Wi-Fi. Én pålogging åpner bildemappen over WebDAV."],
