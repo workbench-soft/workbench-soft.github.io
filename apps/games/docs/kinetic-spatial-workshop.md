@@ -42,6 +42,8 @@ Place a counterweighted lever from **Structure** and drop a load on its light ar
 
 Wire a button or sensor to a trapdoor, latch, catapult or spring glove. A trapdoor and a latch hold until the first signal. A catapult and a glove follow their input. Cycling pushers and lifts need no wire. Turn any of them to act into depth. A balloon always rises, whatever its rotation. A rush pipe pushes loose parts along its arrow.
 
+A vase, aquarium or bird cage breaks when something hits it hard enough. A belt fan blows only while its shaft turns, so connect it to a running wheel or hand crank with a belt.
+
 ## Transfer rotation between axles
 
 Place two gears or two pulleys with parallel axles and align their faces in the same plane. Mesh gears at their outer edges or leave a gap between pulleys. In **Connections**, select the two axle ports and connect them. The preview follows the parts in depth. Gear pairs reverse the direction of rotation. An open belt turns both pulleys in the same direction, with the larger pulley turning more slowly.

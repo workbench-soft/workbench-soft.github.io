@@ -4,6 +4,8 @@ import { PARTS, type Body } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { spatialAirForces } from './spatial-air-forces.ts';
 import type { SpatialEntry } from './spatial-body.ts';
+import { spatialImpacts } from './spatial-impacts.ts';
+import { spatialRunners } from './spatial-runners.ts';
 import { spatialSlides } from './spatial-slides.ts';
 import { spatialStrikes } from './spatial-strikes.ts';
 
@@ -29,6 +31,8 @@ export function spatialMechanisms(
     spatialSlides(entries, items),
     spatialAirForces(entries, items),
     spatialStrikes(world, entries, items, colliders),
+    spatialImpacts(world, entries, items, colliders),
+    spatialRunners(world, entries, items, colliders),
   ];
   return () => {
     for (const update of updates) update();

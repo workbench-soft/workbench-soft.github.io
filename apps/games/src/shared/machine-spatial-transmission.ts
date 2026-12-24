@@ -13,9 +13,8 @@ export function spatialAxle(part: Part) {
 export function spatialTransmissionSpan(a: Part, b: Part): number | undefined {
   const first = PARTS[a.kind];
   const second = PARTS[b.kind];
-  // The legacy wheel has no anchored rotor. Of the belt runners, only the generator is ready.
+  // The legacy wheel has no anchored rotor.
   if (!first.transmission || !second.transmission) return undefined;
-  if ([first, second].some(({ runner }) => runner && runner.mode !== 'generator')) return undefined;
   const aAxis = spatialAxle(a);
   const bAxis = spatialAxle(b);
   const alignment = aAxis.x * bAxis.x + aAxis.y * bAxis.y + aAxis.z * bAxis.z;
