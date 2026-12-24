@@ -82,3 +82,16 @@
     grid-template-columns: repeat(3, var(--wbs-component-button-android-minimum)) !important;
   }
 }
+
+/* At 400% zoom a framed second row would push Run out of the board. */
+@container studio (max-height: 220px) and (width < 600px) {
+  #context-part-tools[data-docked='true'] {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  #context-part-tools[data-docked='true'] button {
+    width: var(--wbs-size-control-minimum);
+    height: var(--wbs-size-control-minimum);
+  }
+}
