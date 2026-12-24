@@ -1,12 +1,13 @@
 import { useState } from 'preact/hooks';
 import { PARTS, type Kind } from '../../shared/machine.ts';
+import type { PartSpec } from '../../shared/machine-materials.ts';
 import type { CustomStock } from '../../shared/machine-custom-stock.ts';
 import { partName } from '../../kinetic/part-name.ts';
 import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = { stock: CustomStock; onChange: (stock: CustomStock) => void };
-const allKinds = Object.keys(PARTS) as Kind[];
+const allKinds = (Object.keys(PARTS) as Kind[]).filter((kind) => !(PARTS[kind] as PartSpec).drawn);
 
 export function CustomMissionStockFields({ stock, onChange }: Props) {
   const [selected, setSelected] = useState<Kind | ''>('');

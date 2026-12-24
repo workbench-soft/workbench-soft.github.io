@@ -3,7 +3,7 @@ import { LANGS } from '../langs.ts';
 import { authoredLevelAt } from '../machine-authored-public.ts';
 import type { CuratedMission } from '../machine-curated-types.ts';
 import { WALLED3D_FINAL } from './builder.ts';
-import { WALLED3D_MISSIONS } from './missions.ts';
+import { WALLED3D_LATE_MISSIONS, WALLED3D_MISSIONS } from './missions.ts';
 import { idOf, outcome } from './outcome.ts';
 import { WALLED3D_TEXT } from './text.ts';
 
@@ -38,7 +38,8 @@ describe('W17 CH05 spatial missions of chapter 11', () => {
   });
 
   it('ships every title and hint in all nine languages', () => {
-    expect(WALLED3D_TEXT.map((text) => text.en[0])).toEqual(WALLED3D_MISSIONS.map(({ level }) => level.title));
+    const missions = [...WALLED3D_MISSIONS, ...WALLED3D_LATE_MISSIONS];
+    expect(WALLED3D_TEXT.map((text) => text.en[0])).toEqual(missions.map(({ level }) => level.title));
     for (const text of WALLED3D_TEXT) {
       for (const lang of LANGS) expect(text[lang].every((line) => line.length > 0)).toBe(true);
     }

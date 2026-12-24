@@ -86,7 +86,7 @@ export function selectionDetails(part: Part | undefined, links: readonly Link[] 
   return {
     name: partName(part.kind),
     locked: locked(part.id),
-    size: fill(partMotionCopy().size, { w: p.w, h: p.h }),
+    size: fill(partMotionCopy().size, { w: Math.round(p.w), h: Math.round(p.h) }),
     movement: movement(part, links),
     friction: contract.material.friction,
     restitution: contract.material.restitution,

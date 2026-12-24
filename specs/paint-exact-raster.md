@@ -93,8 +93,8 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 ## Continuation
 
 - Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `6c289f6e`.
-- Active ownership: branches `paint/w03-exact-raster-engines` (X08) and `paint/w03-exact-raster-all-engines` (X06, X07).
-- Next: merge X08, then X06 and X07. After that, calculated pixels for the pencil, shapes and Clone stamp.
+- Active ownership: none.
+- Next: calculated pixels for the pencil, shapes and Clone stamp.
 - Blockers: none.
 
 ## Changes

@@ -7,11 +7,11 @@ import { selectOnly, selectionCount, toggleSelection } from '../selection-state.
 import type { EditorState } from '../state.ts';
 import { axisParameter } from './axis-drag.ts';
 import { hitMoveHandle } from './move-handles.ts';
-import { placeSpatial } from './commit.ts';
 import { centerOf, onPlane } from './drag.ts';
 import { captureSpatialGroup } from './group-drag.ts';
 import { HANDLE_RADIUS, toScreen } from './overlay-2d.ts';
-import { caster, pickPart, rayAt, updateGhost } from './pick.ts';
+import { caster, pickPart, rayAt } from './pick.ts';
+import { placeUnder } from './place-under.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { spatialSession, type Drag } from './session.ts';
 
@@ -67,8 +67,7 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   }
   const ray = rayAt(s, camera, e);
   if (s.placement && editable) {
-    const ghost = updateGhost(s, ray);
-    if (ghost) placeSpatial(s, ghost.center, ghost.q);
+    placeUnder(s, ray);
     return null;
   }
   const id = pickPart(s, ray);

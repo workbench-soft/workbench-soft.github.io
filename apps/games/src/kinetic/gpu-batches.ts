@@ -1,14 +1,15 @@
 import { Color, type Camera, type Scene } from 'three';
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { DrawnParts } from './gpu-drawn-parts.ts';
 import { Hamsters } from './gpu-hamster-batch.ts';
 import { CAPACITY, createBatch, disposeBatch, type Batch } from './gpu-batch-factory.ts';
 import { MaterialLibrary } from './gpu-materials.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
-import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
+import { detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
 import { placeSpatial } from './gpu-spatial-pose.ts';
 import { flushInstances, writeInstanceColor } from './gpu-instance-upload.ts';
-import { placeInstance as place } from './gpu-instance-place.ts';
+import { placePlanar } from './gpu-planar-pose.ts';
 
 /** Per-frame inputs: zoom for detail, played time for belts, parts a spatial pass draws see-through. */
 export type FrameInput = { scale?: number; playedMs?: number; skip?: ReadonlySet<string> };
@@ -16,6 +17,7 @@ export type SpatialPass = { camera: Camera; skip?: ReadonlySet<string> };
 
 export class PartBatches {
   private hamsters?: Hamsters;
+  private drawn?: DrawnParts;
   private readonly batches = new Map<Kind, Batch>();
   private readonly tint = new Color();
   readonly materials = new MaterialLibrary();
@@ -33,6 +35,10 @@ export class PartBatches {
     this.hamsters?.reset();
     for (const part of parts) {
       if (frame.skip?.has(part.id)) continue;
+      if (part.path) {
+        (this.drawn ??= new DrawnParts(this.scene, this.tier === 'high')).add(part);
+        continue;
+      }
       let batch = this.batches.get(part.kind);
       if (!batch) {
         batch = createBatch(this.scene, part.kind, this.materials, this.tier);
@@ -49,29 +55,16 @@ export class PartBatches {
       writeInstanceColor(batch.mesh, index, this.tint);
       const shaped = shapedSpec(part);
       batch.span = Math.max(batch.span, shaped.w, shaped.h);
-      if (part.q) {
+      // A level may give a spatial part no turn, such as a ball, so depth alone marks it too.
+      if (part.q || part.z !== undefined) {
         placeSpatial(batch, index, part, frame.playedMs ?? 0, shaped);
         continue;
       }
-      const sx = shaped.w / spec.w;
-      const sy = shaped.h / spec.h;
-      place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
-      const shift = batch.family === 'conveyor' ? beltShift(part, frame.playedMs ?? 0) : 0;
-      if (batch.detail) {
-        const [x, y] = alongPart(part, shift);
-        const turn = spec.mirror && part.flip ? -1 : 1;
-        place(batch.detail, index, x, y, 2, -part.a, sx * turn, sy, turn);
-      }
-      if (batch.mount) {
-        // A conveyor's bottom run returns against its top run; a lever's stand stays upright behind it.
-        const belt = batch.family === 'conveyor';
-        const [x, y] = alongPart(part, belt ? -shift : (spec.pivotOffset ?? 0));
-        if (belt) place(batch.mount, index, x, y, 2, -part.a, sx, sy);
-        else place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
-      }
+      placePlanar(batch, index, part, frame.playedMs ?? 0, shaped);
     }
     for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale, batch.span));
     this.hamsters?.flush();
+    this.drawn?.flush();
   }
 
   private flush(batch: Batch, level: 'near' | 'far') {
@@ -84,7 +77,7 @@ export class PartBatches {
 
   /** Number of live instanced nodes, for budget tests and diagnostics. */
   get nodes() {
-    let total = this.hamsters?.nodes ?? 0;
+    let total = (this.hamsters?.nodes ?? 0) + (this.drawn?.size ?? 0);
     for (const batch of this.batches.values()) total += 1 + Number(!!batch.detail) + Number(!!batch.mount);
     return total;
   }
@@ -93,6 +86,7 @@ export class PartBatches {
     for (const batch of this.batches.values()) disposeBatch(batch);
     this.batches.clear();
     this.hamsters?.dispose();
+    this.drawn?.dispose();
     this.materials.dispose();
   }
 }

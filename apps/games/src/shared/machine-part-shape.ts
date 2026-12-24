@@ -1,8 +1,9 @@
 import { PARTS } from './machine-catalog.ts';
+import { drawnMesh, type DrawnPath } from './machine-drawn-path.ts';
 import type { PartSpec } from './machine-materials.ts';
 
 type Kind = keyof typeof PARTS;
-type Shaped = { kind: Kind; size?: number; flip?: boolean };
+type Shaped = { kind: Kind; size?: number; flip?: boolean; path?: DrawnPath };
 
 /** Grid step of the stretch handles, in world px. */
 export const SIZE_STEP = 10;
@@ -49,6 +50,8 @@ export function snapSize(length: number): number {
 /** The catalogue spec with this part's length and mirror applied. */
 export function shapedSpec(part: Shaped): PartSpec {
   const spec: PartSpec = PARTS[part.kind];
+  const mesh = part.path && drawnMesh(part.path);
+  if (mesh) return { ...spec, w: 2 * mesh.half[0], h: 2 * mesh.half[1], mesh };
   if (part.size === undefined && !part.flip) return spec;
   const axis = stretchAxis(part.kind);
   if (!axis) return spec;

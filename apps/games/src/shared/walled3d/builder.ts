@@ -11,6 +11,8 @@ type Setup = Omit<Recipe, 'space'> & {
   level?: Partial<Level>;
   /** A construction step for a part other than a ramp, before the ramps. */
   note?: Record<Lang, string>;
+  /** Connections the reference makes between its own and the given parts. */
+  wires?: CuratedMission['solutionWires'];
 };
 
 const nudge = { position: 4, angle: 0.03 };
@@ -20,7 +22,7 @@ export const WALLED3D_FINAL = new Map<Level, readonly string[]>();
 
 // A CH05 mission: chapter 11 rules (walls, zones, niches, doors) in the spatial world.
 export function walled3d(meta: Omit<Meta, 'perturbation'>, text: Record<Lang, WalledLine>, setup: Setup) {
-  const { level, note, ...recipe } = setup;
+  const { level, note, wires, ...recipe } = setup;
   const ramps = recipe.solution.filter((part) => part.kind === 'ramp').map(rampPose);
   const finals = spatialFinal(ramps).map((line, index) => {
     const lang = LANGS[index];
@@ -31,6 +33,7 @@ export function walled3d(meta: Omit<Meta, 'perturbation'>, text: Record<Lang, Wa
     ...recipe,
   });
   Object.assign(mission.level, level);
+  if (wires) mission.solutionWires = wires;
   WALLED3D_FINAL.set(mission.level, finals);
   return mission;
 }

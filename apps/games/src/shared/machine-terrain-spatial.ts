@@ -1,11 +1,12 @@
-import { PARTS, type Part } from './machine.ts';
+import type { Part } from './machine.ts';
 import { shapedSpec } from './machine-part-shape.ts';
 import { quatFromAngle, type Quat } from './machine-space.ts';
 import type { TerrainPiece } from './machine-terrain-types.ts';
-import { boxesOverlap, type OrientedBox } from './spatial/oriented-overlap.ts';
+import { solidsOverlap, type OverlapSolid } from './spatial/drawn-overlap.ts';
+import type { OrientedBox } from './spatial/oriented-overlap.ts';
+import { spatialDepth } from './spatial/spatial-catalog.ts';
 
-/** Depth of a non-sphere part and of a wall without an authored depth, as the spatial editor draws them. */
-const BODY_DEPTH = 15;
+/** Depth of a wall without an authored depth, as the spatial editor draws it. */
 const WALL_DEPTH = 24;
 /** A part resting on a floor or a ramp touches it; only a deeper overlap counts as inside. */
 const TOUCH = 0.5;
@@ -21,17 +22,24 @@ export function partBox(part: Part): OrientedBox {
   const spec = shapedSpec(part);
   return box(
     [part.x, part.y, part.z ?? 0],
-    [spec.w / 2, spec.h / 2, (PARTS[part.kind].sphere ? spec.w : BODY_DEPTH) / 2],
+    [spec.w / 2, spec.h / 2, spatialDepth(spec) / 2],
     part.q ?? quatFromAngle(part.a),
   );
 }
 
+const solidOf = (part: Part): OverlapSolid => {
+  const { mesh, sphere } = shapedSpec(part);
+  return { ...partBox(part), mesh, ball: sphere };
+};
+
+/** True when two parts stand inside each other; the open channel of a drawn chute stays free. */
+export const partsOverlap = (a: Part, b: Part) => solidsOverlap(solidOf(a), solidOf(b), TOUCH);
+
 /** A rigidly translated group may retain internal contacts, but cannot overlap stationary bodies. */
 export function spatialGroupClear(parts: readonly Part[], moved: ReadonlyMap<string, Part>): boolean {
-  const still = parts.filter((part) => !moved.has(part.id)).map(partBox);
+  const still = parts.filter((part) => !moved.has(part.id));
   for (const part of moved.values()) {
-    const candidate = partBox(part);
-    if (still.some((other) => boxesOverlap(candidate, other, TOUCH))) return false;
+    if (still.some((other) => partsOverlap(part, other))) return false;
   }
   return true;
 }
@@ -43,5 +51,5 @@ export function spatialWallHit(piece: TerrainPiece, part: Part): boolean {
     [piece.size.w / 2, piece.size.h / 2, (piece.size.d ?? WALL_DEPTH) / 2],
     piece.q ?? quatFromAngle(piece.a ?? 0),
   );
-  return boxesOverlap(partBox(part), wall, TOUCH);
+  return solidsOverlap(solidOf(part), wall, TOUCH);
 }

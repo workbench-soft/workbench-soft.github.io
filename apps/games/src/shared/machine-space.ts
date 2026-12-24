@@ -9,7 +9,7 @@ export const DEFAULT_SPACE: Space = 'planar';
 /** Depth bound for `z`, in the same units as `x` and `y`. */
 export const SPATIAL_DEPTH = 2048;
 /** Socket query `space=<n>`. Raise it when a room client must read a newer spatial design. */
-export const SPACE_PROTOCOL = 1;
+export const SPACE_PROTOCOL = 2;
 /** Close code for a client that is too old to open a spatial room. */
 export const SPACE_UPGRADE_CLOSE = 4426;
 
@@ -55,7 +55,10 @@ export function validSpatialPose(part: Part): boolean {
 }
 
 export function partsFitSpace(parts: readonly Part[], space: Space): boolean {
-  return space === 'spatial' || parts.every((part) => part.z === undefined && part.q === undefined);
+  return (
+    space === 'spatial' ||
+    parts.every((part) => part.z === undefined && part.q === undefined && part.path === undefined)
+  );
 }
 
 /** True when a room client sent a `space` protocol that reads this world. */

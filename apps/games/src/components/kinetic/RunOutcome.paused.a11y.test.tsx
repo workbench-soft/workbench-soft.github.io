@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { runOutcomeCopy } from '../../kinetic/run-outcome-model.ts';
+import { runOutcomeCopy } from '../../kinetic/run-outcome-copy.ts';
 import { RunOutcome } from './RunOutcome.tsx';
 
 const paused = { kind: 'paused' as const, status: '' };

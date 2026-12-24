@@ -449,8 +449,14 @@ workerd, Chromium, Firefox и WebKit.
   [benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145332) ·
   [браузеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145170) ·
   [следующий Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49655592153)
-- Открыты полный отчёт по 115+ планарным реплеям на принимаемой ревизии,
-  физический замер сцены на 240 деталей и ручные проверки touch и дикторов.
+- Планарные реплеи сверены 2026-12-24 с ревизией `79a1e84f`, последней до
+  W16. Все 316 авторских планарных миссий того времени выигрывают на том же
+  такте, у 305 совпали хеши конечных поз. Остальные 11 содержат конвейер:
+  его физику намеренно изменил G07
+  ([#1700](https://github.com/workbench-soft/workbench-soft.github.io/pull/1700)),
+  а не объёмный режим. Сравнение разовое: `verifyAuthoredReference` по всем
+  миссиям в двух деревьях. Чтение старой записи в нём не проверялось.
+- Открыты физический замер сцены на 240 деталей и ручные проверки touch и дикторов.
   Браузерное касание и замеры Node покрывают свои сценарии.
 
 ## Changes

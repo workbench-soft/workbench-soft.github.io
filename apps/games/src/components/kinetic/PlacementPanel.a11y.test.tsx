@@ -15,6 +15,8 @@ describe('Invalid part placement', () => {
       text: '-',
       error: 'Enter a finite decimal angle.',
       canPlace: false,
+      finish: false,
+      drawn: false,
       suggested: false,
       state: 'invalid',
       status: 'Fix the angle to place this part.',
