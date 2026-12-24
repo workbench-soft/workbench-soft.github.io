@@ -4,6 +4,7 @@ import { SharedInviteLink } from './SharedInviteLink';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedInvites } from './use-shared-invites';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedInviteManager({ port, busy }: { port: SharedRoomControlsPort; busy: boolean }) {
   const state = useSharedInvites(port);
@@ -27,18 +28,24 @@ export function SharedInviteManager({ port, busy }: { port: SharedRoomControlsPo
         </select>
       </label>
       <div className="shared-project-actions">
-        <button type="button" disabled={pending} onClick={() => void state.create('editor')}>
+        <Button variant="secondary" type="button" disabled={pending} onClick={() => void state.create('editor')}>
           Create editor invitation
-        </button>
-        <button type="button" disabled={pending} onClick={() => void state.create('viewer')}>
+        </Button>
+        <Button variant="secondary" type="button" disabled={pending} onClick={() => void state.create('viewer')}>
           Create viewer invitation
-        </button>
+        </Button>
       </div>
       {state.created && <SharedInviteLink key={state.created.id} invite={state.created} />}
       <h3>Unused invitations</h3>
-      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void state.refresh()}>
+      <Button
+        variant="secondary"
+        type="button"
+        data-shared-list-focus=""
+        disabled={pending}
+        onClick={() => void state.refresh()}
+      >
         Refresh invitations
-      </button>
+      </Button>
       {state.invites?.length === 0 && <p>No unused invitations.</p>}
       {!state.invites && !state.error && <p role="status">Loading invitations…</p>}
       <ul className="shared-room-list">

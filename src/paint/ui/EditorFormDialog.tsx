@@ -4,6 +4,7 @@ import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import { EditorFormFields } from './EditorFormFields';
 import type { EditorFormRequest, FormValues } from './editor-form-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function EditorFormDialog() {
   const [request, setRequest] = useState<EditorFormRequest | null>(null);
@@ -68,11 +69,13 @@ export function EditorFormDialog() {
                 </p>
                 <div className="dialog-actions">
                   <Dialog.Close asChild>
-                    <button type="button">Cancel</button>
+                    <Button variant="secondary" type="button">
+                      Cancel
+                    </Button>
                   </Dialog.Close>
-                  <button type="submit" disabled={Boolean(error)}>
+                  <Button variant="secondary" type="submit" disabled={Boolean(error)}>
                     {form.submitLabel}
-                  </button>
+                  </Button>
                 </div>
               </form>
             </PaintModalContent>

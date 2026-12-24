@@ -8,6 +8,7 @@ import { tiltShiftCopy } from './tilt-shift-copy';
 import { CorrectionField } from './CorrectionField';
 import { TiltShiftPreview } from './TiltShiftPreview';
 import { applyTiltShift } from './apply-tilt-shift';
+import { TiltShiftActions } from './TiltShiftActions';
 
 const keys = Object.keys(tiltShiftFields) as (keyof TiltShiftSettings)[];
 const defaults = Object.fromEntries(keys.map((key) => [key, tiltShiftFields[key].initial])) as TiltShiftSettings;
@@ -79,20 +80,12 @@ export function TiltShiftDialog({
           </fieldset>
           {busy && <p role="status">{copy.applying}</p>}
           {error && <p role="alert">{copy.error}</p>}
-          <div className="dialog-actions">
-            <Dialog.Close asChild>
-              <button type="button" disabled={busy}>
-                {copy.cancel}
-              </button>
-            </Dialog.Close>
-            <button
-              type="button"
-              disabled={busy || !settings.amount || ready !== settings}
-              onClick={() => void apply()}
-            >
-              {copy.apply}
-            </button>
-          </div>
+          <TiltShiftActions
+            labels={copy}
+            busy={busy}
+            blocked={!settings.amount || ready !== settings}
+            apply={() => void apply()}
+          />
         </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>

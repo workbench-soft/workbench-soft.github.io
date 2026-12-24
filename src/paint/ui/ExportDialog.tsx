@@ -3,6 +3,7 @@ import { PaintModalContent } from './PaintModalContent';
 import { ExportFields } from './ExportFields';
 import { useExportDialog } from './use-export-dialog';
 import type { RegisterExportView } from './export-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function ExportDialog({ register }: { register: RegisterExportView }) {
   const state = useExportDialog(register);
@@ -38,13 +39,13 @@ export function ExportDialog({ register }: { register: RegisterExportView }) {
             </p>
             <div className="dialog-actions">
               <Dialog.Close asChild>
-                <button id="exportCancel" type="button">
+                <Button variant="secondary" id="exportCancel" type="button">
                   Cancel
-                </button>
+                </Button>
               </Dialog.Close>
-              <button id="exportConfirm" className="primary" type="submit" disabled={state.busy}>
+              <Button variant="primary" id="exportConfirm" type="submit" disabled={state.busy}>
                 Download image
-              </button>
+              </Button>
             </div>
           </form>
         </PaintModalContent>

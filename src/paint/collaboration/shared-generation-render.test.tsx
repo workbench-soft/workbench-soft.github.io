@@ -37,7 +37,7 @@ describe('shared generation permission controls', () => {
     const output = renderToStaticMarkup(
       <SharedGenerationPanel port={capability} state={state} busy={false} close={vi.fn()} />,
     );
-    expect(output).toContain('disabled="">Save a checkpoint');
+    expect(output).toMatch(/<button[^>]* disabled=""[^>]*><span[^>]*>Save a checkpoint/);
     expect(output).toContain('Only the previous server version is retained');
     const props = { port: capability, busy: false, dialog: null, open: vi.fn(), reconnect: vi.fn() };
     expect(

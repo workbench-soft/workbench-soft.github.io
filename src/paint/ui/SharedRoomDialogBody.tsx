@@ -6,6 +6,7 @@ import { SharedInviteManager } from './SharedInviteManager';
 import { SharedMemberManager } from './SharedMemberManager';
 import { SharedRecoveryPanel } from './SharedRecoveryPanel';
 import { SharedGenerationPanel } from './SharedGenerationPanel';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedRoomDialogBody({
   kind,
@@ -30,9 +31,9 @@ export function SharedRoomDialogBody({
       <SharedInviteManager port={port} busy={busy} />
       <SharedMemberManager port={port} busy={busy} />
       <div className="dialog-actions">
-        <button type="button" disabled={busy} onClick={close}>
+        <Button variant="secondary" type="button" disabled={busy} onClick={close}>
           Close
-        </button>
+        </Button>
       </div>
     </>
   );

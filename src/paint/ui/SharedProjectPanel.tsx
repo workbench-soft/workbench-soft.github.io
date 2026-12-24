@@ -4,6 +4,7 @@ import type { EditorStatusPort, EditorStatusSnapshot } from '../collaboration/ed
 import { useSharedConfirmation } from './use-shared-confirmation';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { SharedHistoricalProjectPanel } from './SharedHistoricalProjectPanel';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedProjectPanel({
   state,
@@ -60,27 +61,28 @@ export function SharedProjectPanel({
         </p>
       )}
       <div className="shared-project-actions">
-        <button type="button" disabled={busy} onClick={() => void run(port.exportProject)}>
+        <Button variant="secondary" type="button" disabled={busy} onClick={() => void run(port.exportProject)}>
           {state.error === 'rejected-draft' ? 'Export current server version' : 'Export project copy'}
-        </button>
+        </Button>
         {confirming ? (
           <>
-            <button
+            <Button
+              variant="secondary"
               type="button"
               disabled={busy}
               aria-describedby="shared-leave-warning"
               onClick={() => void run(port.leave)}
             >
               Leave anyway
-            </button>
-            <button type="button" ref={cancel} disabled={busy} onClick={() => change(false)}>
+            </Button>
+            <Button variant="secondary" type="button" ref={cancel} disabled={busy} onClick={() => change(false)}>
               Keep editing
-            </button>
+            </Button>
           </>
         ) : (
-          <button type="button" ref={trigger} disabled={busy} onClick={leave}>
+          <Button variant="secondary" type="button" ref={trigger} disabled={busy} onClick={leave}>
             Leave shared project
-          </button>
+          </Button>
         )}
       </div>
       {state.error === 'rejected-copy' && port.discardRejected && (
