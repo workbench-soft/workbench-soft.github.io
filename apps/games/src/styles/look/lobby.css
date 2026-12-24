@@ -31,7 +31,7 @@
 
 .mode .mode-pic {
   display: inline-block;
-  font-size: 42px;
+  font-size: calc(42px / var(--text-scale, 1));
 }
 
 .howto li {

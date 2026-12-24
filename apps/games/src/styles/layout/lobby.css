@@ -16,7 +16,8 @@
 
 .modes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Three in a row, and fewer when the phone enlarges the text, so a word keeps its letters together. */
+  grid-template-columns: repeat(auto-fit, minmax(calc(28% + (var(--text-scale, 1) - 1) * 80px), 1fr));
   gap: var(--wbs-layout-control-gap);
   margin: 0 0 16px;
 }

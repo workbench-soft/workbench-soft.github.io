@@ -12,7 +12,7 @@
   border: 2px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
-  font-size: 40px;
+  font-size: calc(40px / var(--text-scale, 1));
   cursor: pointer;
 }
 
@@ -24,7 +24,7 @@
 }
 
 .mode .mode-pic {
-  font-size: 36px;
+  font-size: calc(36px / var(--text-scale, 1));
   line-height: 1;
 }
 
