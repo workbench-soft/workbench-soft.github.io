@@ -75,7 +75,7 @@ for (const opaque of [true, false]) await attempt('blend', async (page) => {
 await attempt('pointer', async (page) => {
   await openKnownLayers(page, [knownPixels(1, false)]);
   await page.evaluate(() => { window.pts = []; for (const t of ['pointerdown', 'pointerup']) addEventListener(t, (e) => window.pts.push([t, e.clientX, e.clientY]), true); });
-  console.log('POINTER stage', JSON.stringify(await page.locator('#stage').boundingBox()));
+  console.log('POINTER blur', await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); return typeof c.filter; }), 'stage', JSON.stringify(await page.locator('#stage').boundingBox()));
   await page.locator('[data-tool="brush"]').click();
   await page.evaluate(() => (window.pts = []));
   const box = await page.locator('#stage').boundingBox();
