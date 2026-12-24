@@ -9,7 +9,8 @@ import { gzipSync } from 'node:zlib';
 import { chromium, firefox, webkit } from 'playwright';
 import { loadRapier, SPATIAL_ENGINE } from '../src/shared/spatial/rapier-load.ts';
 import { chooseCompatRapier } from '../src/shared/spatial/rapier-compat.ts';
-import { determinismReport, DETERMINISM_TICKS } from '../src/shared/spatial/spatial-fixtures.ts';
+import { DETERMINISM_TICKS } from '../src/shared/spatial/spatial-fixtures.ts';
+import { determinismReport } from '../src/shared/spatial/spatial-determinism-report.ts';
 import { workerdReport } from './kinetic-spatial-determinism-workerd.ts';
 
 const root = join(import.meta.dirname, '..');

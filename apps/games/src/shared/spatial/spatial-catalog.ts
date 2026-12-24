@@ -27,7 +27,6 @@ const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['catapult', 'drive'],
   ['reciprocating', 'drive'],
   ['chainLink', 'drive'],
-  ['massOffsetX', 'drive'],
   ['signal', 'signal'],
   ['sensorMode', 'signal'],
   ['remoteSensor', 'signal'],
@@ -42,7 +41,6 @@ const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'g
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
-  const rocker = spec.rockAngle !== undefined;
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && !spec.remoteSensor;
   const circuit =
     isLogicGate(spec.signal) ||
@@ -65,7 +63,6 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer || remote;
   const planned = PLANNED.find(([key]) => {
     if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
-    if (rocker && key === 'massOffsetX') return false;
     if (timer && key === 'timerTicks') return false;
     if ((remote && key === 'remoteSensor') || (generator && key === 'runner')) return false;
     return spec[key] !== undefined && spec[key] !== false;

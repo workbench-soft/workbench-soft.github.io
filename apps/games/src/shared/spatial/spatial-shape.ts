@@ -37,10 +37,9 @@ function outline(R: RapierApi, spec: PartSpec): ColliderDesc[] {
   );
 }
 
-// Shift the centre of the rocker box towards its short arm, keeping mass and centroidal inertia.
+// Ballast shifts the centre of a box along its length, keeping mass and centroidal inertia.
 function setMass(desc: ColliderDesc, spec: PartSpec, density: number) {
-  if (spec.rockAngle === undefined || spec.massOffsetX === undefined)
-    return desc.setDensity(density * areaPerVolume(spec));
+  if (spec.massOffsetX === undefined) return desc.setDensity(density * areaPerVolume(spec));
   const w = spec.w / PPM;
   const h = spec.h / PPM;
   const d = spatialDepth(spec) / PPM;

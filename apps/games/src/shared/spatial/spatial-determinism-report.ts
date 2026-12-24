@@ -1,0 +1,40 @@
+import { ballastFixture } from './spatial-ballast-fixture.ts';
+import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
+import { transmissionFixture } from './spatial-transmission-fixture.ts';
+import { clutchFixture } from './spatial-clutch-fixture.ts';
+import { rockerFixture } from './spatial-rocker-fixture.ts';
+import { generatorFixture } from './spatial-generator-fixture.ts';
+import { FIXTURE_COUNT, fixtureHashes, spatialFixture } from './spatial-fixtures.ts';
+
+/** Hashes of every golden scene, compared across Node, workerd and three browser engines. */
+export function determinismReport(): Record<string, string[]> {
+  return {
+    ...Object.fromEntries(
+      Array.from({ length: FIXTURE_COUNT }, (_, n) => [`fixture-${n}`, fixtureHashes(spatialFixture(n))]),
+    ),
+    'fixture-clock': fixtureHashes({
+      space: 'spatial',
+      parts: [
+        { id: 'clock', kind: 'clock', x: 120, y: 120, z: 60, a: 0 },
+        { id: 'belt', kind: 'switchedBelt', x: 400, y: 400, z: 60, a: 0 },
+        { id: 'ball', kind: 'ball', x: 400, y: 365, z: 60, a: 0 },
+      ],
+      links: [{ id: 'power', from: 'clock', to: 'belt', type: 'wire', length: 0 }],
+    }),
+    'fixture-conveyor': fixtureHashes({
+      space: 'spatial',
+      parts: [
+        { id: 'belt', kind: 'conveyor', x: 400, y: 400, z: 60, a: 0, q: [0, Math.SQRT1_2, 0, Math.SQRT1_2] },
+        { id: 'ball', kind: 'ball', x: 400, y: 365, z: 60, a: 0 },
+      ],
+      links: [],
+    }),
+    'fixture-powered-rotors': fixtureHashes(poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS),
+    'fixture-transmissions': fixtureHashes(transmissionFixture, POWERED_ROTOR_CHECKPOINTS),
+    'fixture-clutches': fixtureHashes(clutchFixture('lightFrictionClutch', 'clock'), POWERED_ROTOR_CHECKPOINTS),
+    'fixture-impact-panel': fixtureHashes(rockerFixture('impactPanel'), [55, 100]),
+    'fixture-weighted-rocker': fixtureHashes(rockerFixture('rockerSwitch'), [55, 100]),
+    'fixture-belt-generator': fixtureHashes(generatorFixture(3, 'clock'), POWERED_ROTOR_CHECKPOINTS),
+    'fixture-ballast': fixtureHashes(ballastFixture, [15, 45]),
+  };
+}
