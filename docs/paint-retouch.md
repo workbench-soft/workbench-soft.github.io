@@ -219,6 +219,26 @@ service, and a room in production. V3 rooms stay off in production.
 - Each R01–R07 slice gets its own scoped implementation PR where safe. Check fresh main and existing ownership, merge ready work under canonical rules, then verify main Checks/AutoHeal, browser matrix and actual production revision.
 - Update the feature docs, architecture, guides, all site locale catalogs and applicable parity evidence as each tool actually ships. Do not advertise planned capabilities as released. Record remaining physical-device, shared-mode and production gaps explicitly.
 
+### R08 released editor check (2026-12-24)
+
+The daily production smoke did not touch a retouch tool. Retouch code loads on
+demand, so a missing file only shows once a person picks the tool, as happened
+before R06a.
+
+- [x] R08a: Every retouch tool on the published editor. Depends on: none.
+      Paths: `scripts/paint-browser-production-retouch.mjs`,
+      `scripts/paint-browser-production.mjs`. Acceptance: Smudge, Spot Healing,
+      Healing Brush, Clone Stamp, Smoothing, Dodge, Burn and Liquify each load
+      on the live editor and change the image. The 7 brush tools change nothing
+      outside the stroke. Each edit is one exact Undo. No file is missing.
+      State: implemented. Evidence: the [live run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51565722698)
+      passes in Chromium 134, Firefox 135 and WebKit 18.4 on site revision
+      `859de8541296c2900ac37080958dd6511983ea31`. Without
+      `color-correction-space.js` or the Liquify files, the check fails.
+
+This covers a local project with a mouse. Touch, pen, physical devices,
+independent portrait review and shared rooms in production stay open.
+
 ## Acceptance sequence
 
 R01 and R03 can proceed independently; R02, R04 and R05 build on bounded sampling and existing raster contracts. R06 and R07 apply to every shipped slice, not a cleanup deferred to the end. R08 closes final acceptance only after every requested tool works in the released editor.
