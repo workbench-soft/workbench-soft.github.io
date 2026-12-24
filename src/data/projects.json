@@ -3229,6 +3229,26 @@
             "text": "Each Suno song is a folder with its takes, lyrics and cover. One player plays any take. A song page shows its steps Takes, Lyrics, Art and video and Release, with the next one marked. Jobs show their steps and the time left. MP3 Upscaler is embedded in Takes: batch restoration and cleanup, mastering, reference matching, steady tempo, progress and Stop, with FLAC and MP3 exports and an A/B player. New song drafts can start from an idea and optional reference, then use a saved or AI-suggested style. The lyric review groups bilingual findings by category and severity and jumps to exact lines. Check all resumes interrupted runs and rechecks missing or outdated reports. Patterns also counts repeated words, openings, titles, phrases and songs over 60% alike without AI; saved bilingual reviews add overused rhymes, motifs, moods and the ten lowest-scored songs. New drafts and fixes receive a language-specific avoid list of up to 40 overused words, rhymes and phrases."
           },
           {
+            "name": "One app, three tabs",
+            "text": "One page holds the song catalog, the tile conveyor and the video themes in three tabs. A run shows its steps and progress in its tab, and one run goes at a time."
+          },
+          {
+            "name": "Refresh and sort",
+            "text": "Refresh reloads the open tab in place. Songs and albums filter by artist and sort by name or last update, and albums also by song count. The tracks of an album keep their order."
+          },
+          {
+            "name": "Reconcile lyrics",
+            "text": "The catalog compares the saved lyrics with what Suno sang and lists the songs that differ. The person picks the songs, and each one gets 2 new covers with the current lyrics. The comparison costs no credits."
+          },
+          {
+            "name": "Woodcutter",
+            "text": "Two cuts take a clip out of a song. The person drags the marks, listens to the middle and downloads it as a WAV file. The original stays as it was."
+          },
+          {
+            "name": "Start Catalog and Conveyor",
+            "text": "One shortcut starts the server behind the catalog and the conveyor. If the server stops, an open page starts it again and doesn't repeat a job."
+          },
+          {
             "name": "Albums and the refrain mix video",
             "text": "An album has its songs in order, a description and its own art. The video cuts the refrain of each song and joins them with crossfades and chapters."
           },

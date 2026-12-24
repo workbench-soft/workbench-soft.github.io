@@ -2314,6 +2314,26 @@
               "Cada canción de Suno tiene su carpeta con las tomas, la letra y la portada. Un solo reproductor toca cualquier toma. La página de la canción muestra sus pasos, Tomas, Letra, Arte y vídeo y Lanzamiento, y marca el siguiente. Las tareas muestran sus pasos y el tiempo que falta. MP3 Upscaler está integrado en las tomas: restauración y limpieza por lotes, masterización, referencia de sonido, tempo estable, progreso y parada, exportaciones FLAC y MP3 y reproductor A/B."
             ],
             [
+              "Una aplicación, tres pestañas",
+              "Una sola página reúne el catálogo de canciones, la cadena de bloques y los temas de vídeo en tres pestañas. Cada ejecución muestra sus pasos y su progreso en su pestaña, y solo hay una a la vez."
+            ],
+            [
+              "Actualizar y ordenar",
+              "Actualizar recarga la pestaña abierta sin salir de ella. Las canciones y los álbumes se filtran por artista y se ordenan por nombre o último cambio, y los álbumes también por número de canciones. Las pistas de un álbum conservan su orden."
+            ],
+            [
+              "Conciliar letras",
+              "El catálogo compara las letras guardadas con lo que cantó Suno y muestra las canciones que difieren. La persona elige las canciones, y cada una recibe 2 versiones nuevas con la letra actual. La comparación no gasta créditos."
+            ],
+            [
+              "Leñador",
+              "Dos cortes sacan un fragmento de una canción. La persona arrastra las marcas, escucha el centro y lo descarga como archivo WAV. El original queda como estaba."
+            ],
+            [
+              "Iniciar el catálogo y la cadena",
+              "Un acceso directo inicia el servidor del catálogo y la cadena de bloques. Si el servidor se detiene, una página abierta lo vuelve a iniciar sin repetir ninguna tarea."
+            ],
+            [
               "Álbumes y el vídeo de estribillos",
               "Un álbum tiene sus canciones en orden, una descripción y su propio arte. El vídeo corta el estribillo de cada canción y los une con fundidos y capítulos."
             ],

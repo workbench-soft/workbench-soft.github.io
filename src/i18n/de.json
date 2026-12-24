@@ -2326,6 +2326,26 @@
               "Jeder Suno-Song liegt in einem Ordner mit seinen Takes, dem Text und dem Cover. Ein Player spielt jeden Take. Die Songseite zeigt die Schritte Takes, Text, Cover und Video, Release und markiert den nächsten. Aufträge zeigen ihre Schritte und die Restzeit. MP3 Upscaler ist in Takes integriert: Stapelverarbeitung zur Wiederherstellung und Bereinigung, Mastering, Referenzabgleich, gleichmäßiges Tempo, Fortschritt und Stopp, FLAC- und MP3-Export und A/B-Player."
             ],
             [
+              "Eine App, drei Tabs",
+              "Eine Seite vereint den Songkatalog, das Fließband mit Kacheln und die Videothemen in drei Tabs. Ein Lauf zeigt Schritte und Fortschritt in seinem Tab, und es läuft immer nur einer."
+            ],
+            [
+              "Aktualisieren und sortieren",
+              "Aktualisieren lädt den offenen Tab an Ort und Stelle neu. Songs und Alben lassen sich nach Künstler filtern und nach Name oder letzter Änderung sortieren, Alben auch nach Songanzahl. Die Titel eines Albums behalten ihre Reihenfolge."
+            ],
+            [
+              "Songtexte abgleichen",
+              "Der Katalog vergleicht die gespeicherten Texte mit dem, was Suno gesungen hat, und listet die abweichenden Songs auf. Man wählt die Songs aus, und jeder bekommt 2 neue Cover mit dem aktuellen Text. Der Vergleich kostet keine Credits."
+            ],
+            [
+              "Holzfäller",
+              "Zwei Schnitte lösen einen Clip aus einem Song. Man zieht die Marken, hört sich die Mitte an und lädt sie als WAV-Datei herunter. Das Original bleibt unverändert."
+            ],
+            [
+              "Katalog und Fließband starten",
+              "Eine Verknüpfung startet den Server hinter Katalog und Fließband. Hält der Server an, startet eine offene Seite ihn wieder und wiederholt dabei keinen Auftrag."
+            ],
+            [
               "Alben und das Refrain-Video",
               "Ein Album hat seine Songs in Reihenfolge, eine Beschreibung und ein eigenes Cover. Das Video schneidet den Refrain jedes Songs aus und verbindet sie mit Überblendungen und Kapiteln."
             ],
