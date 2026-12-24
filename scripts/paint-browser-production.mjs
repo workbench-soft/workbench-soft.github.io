@@ -7,6 +7,7 @@ import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
 import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
+import { verifyProductionRetouch } from './paint-browser-production-retouch.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
 import { verifyLargePhoto } from './paint-browser-large-photo.mjs';
 import { verifyLargePortraitPhoto } from './paint-browser-large-photo-portrait.mjs';
@@ -55,6 +56,7 @@ try {
     verifySelectionMask,
     verifyFillAndEyedropper,
     verifyMoveTool,
+    verifyProductionRetouch,
     verifyRecoveryIdentity,
     ...(engine === 'chromium' ? [verifyLargePhoto, verifyLargePortraitPhoto] : []),
   ]) {
@@ -70,7 +72,7 @@ try {
   const serviceRelease = await verifyPaintServiceRelease(service);
   assert.deepEqual(errors, [], 'no uncaught errors across any smoke context');
   console.log(JSON.stringify({ engine, version: browser.version(), release, engineSha256: expected, serviceRelease }));
-  console.log('Production React, raster/history, masks, fill, project roundtrip and reload recovery passed');
+  console.log('Production React, raster/history, masks, fill, retouch, project roundtrip and reload recovery passed');
 } finally {
   await browser.close();
   candidate?.server.close();
