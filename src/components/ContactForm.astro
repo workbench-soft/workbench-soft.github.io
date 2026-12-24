@@ -1,0 +1,58 @@
+---
+import { email, mailto } from "../data/studio";
+import { langOf } from "../i18n/locales";
+import { ui } from "../i18n";
+
+const lang = langOf(Astro.currentLocale);
+const t = ui(lang).contact;
+const [failBefore, failAfter] = t.failed.split("{email}");
+---
+
+<form id="order" data-lang={lang} method="post" action={`https://formsubmit.co/${email}`}>
+  <label class="wide">
+    <span>{t.message}</span>
+    <textarea name="message" rows="5" maxlength="5000" placeholder={t.placeholder} required></textarea>
+  </label>
+  <label>
+    <span>{t.email}</span>
+    <input name="email" type="email" autocomplete="email" maxlength="200" required />
+  </label>
+  <label>
+    <span>{t.name}</span>
+    <input name="name" type="text" autocomplete="name" maxlength="200" />
+  </label>
+  <input class="honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="wide row">
+    <p class="status" role="status" aria-live="polite">
+      <span class="ok" hidden>{t.sent}</span>
+      <span class="err" hidden>{failBefore}<a href={mailto(t.subject)}>{email}</a>{failAfter}</span>
+    </p>
+    <button class="wbs-button" data-variant="primary" type="submit" data-idle={t.send} data-busy={t.sending}>
+      <span class="wbs-button-label">{t.send}</span>
+    </button>
+  </div>
+</form>
+
+<script>
+  import "../lib/contact-form";
+</script>
+
+<style>
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wbs-layout-section-gap); max-width: 760px; margin-top: 28px; }
+  .wide { grid-column: 1 / -1; }
+  label { display: grid; gap: 6px; }
+  label span { font: 500 12px var(--mono); letter-spacing: 0.04em; color: var(--soft); }
+  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); background: rgb(2 3 8 / 0.5); color: var(--text); font: 400 15px var(--sans); }
+  textarea { resize: vertical; min-height: 130px; }
+  textarea::placeholder { color: var(--dim); }
+  textarea:focus, input:focus { outline: 0; border-color: var(--cyan); box-shadow: 0 0 0 3px rgb(92 242 255 / 0.15); }
+  .honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+  .status { margin: 0; font-size: 14px; flex: 1 1 240px; }
+  .ok { color: var(--lime); }
+  .err { color: var(--err); }
+  .err a { color: inherit; }
+  @media (max-width: 640px) {
+    form { grid-template-columns: 1fr; }
+  }
+</style>
