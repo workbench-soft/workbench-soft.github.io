@@ -39,12 +39,13 @@
 }
 
 .btn-small {
-  min-height: 32px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 0 12px;
   font-size: 14px;
 }
 
 .link-btn {
+  min-height: var(--wbs-component-button-minimum);
   border: 0;
   background: none;
   color: var(--muted);

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rooms: the room code, the small text buttons and the setting rows are at least 44 px high, so a finger hits them.
 - Kinetic at 400% zoom: Run stays visible with a part selected, the inspector scrolls as a whole, and the speed menu fits. Screen readers hear the run phase on short screens too.
 - Kinetic: Align, Distribute and group Rotate no longer push solid parts into each other. The editor names the part in the way.
 - Kinetic: on phones and tablets every button, list and field is at least 44 px tall and 8 px from the next one.

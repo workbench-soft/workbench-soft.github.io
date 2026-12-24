@@ -6,6 +6,7 @@
 }
 
 .room-code {
+  min-height: var(--wbs-component-button-minimum);
   border: 1px solid var(--line);
   border-radius: var(--wbs-radius-pill);
   padding: 6px 12px;

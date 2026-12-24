@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { expoControls, stackFiles } from "./snapshot-stacks.mjs";
+import { expoNewer } from "./snapshot-expo.mjs";
+import { stackFiles } from "./snapshot-stacks.mjs";
 
 const commonFiles = [
   "DESIGN.md",
@@ -15,6 +16,7 @@ const commonFiles = [
   "guide-tokens.md",
   "guide.md",
   "raw-values.mjs",
+  "snapshot-expo.mjs",
   "snapshot-stacks.mjs",
   "token-catalog.json",
   "token-catalog.md",
@@ -66,7 +68,7 @@ export function verifySnapshot(directory, { allowOlder = false } = {}) {
   for (const name of required) {
     const path = join(directory, name);
     if (!Object.hasOwn(files, name)) {
-      if (allowOlder && expoControls.includes(name) && !existsSync(path)) continue;
+      if (allowOlder && expoNewer.includes(name) && !existsSync(path)) continue;
       problems.push(`manifest.json missing ${name}`);
       continue;
     }
