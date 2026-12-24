@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { sharedExpiry } from '../collaboration/shared-room-input';
 import type { SharedRoomInvitation } from '../collaboration/shared-room-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedInviteLink({ invite }: { invite: SharedRoomInvitation }) {
   const [message, setMessage] = useState('');
@@ -31,9 +32,9 @@ export function SharedInviteLink({ invite }: { invite: SharedRoomInvitation }) {
       </label>
       <p className="guide">Copy this single-use link now. It cannot be shown again after this dialog closes.</p>
       <p className="guide">Expires {sharedExpiry(invite.expiresAt)}.</p>
-      <button type="button" onClick={() => void copy()}>
+      <Button variant="secondary" type="button" onClick={() => void copy()}>
         Copy invitation
-      </button>
+      </Button>
       <p role="status" aria-live="polite">
         {message}
       </p>

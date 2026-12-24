@@ -1,5 +1,6 @@
 import type { SharedRecovery, SharedRoomControlsPort } from '../collaboration/shared-room-types';
 import { SharedRevokeButton } from './SharedRevokeButton';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedRecoveryDraft({
   item,
@@ -30,9 +31,9 @@ export function SharedRecoveryDraft({
       </p>
       <div className="shared-project-actions">
         {port.recoverGenerationDraft && (
-          <button type="button" disabled={busy} onClick={() => void open(item.id, 'candidate')}>
+          <Button variant="secondary" type="button" disabled={busy} onClick={() => void open(item.id, 'candidate')}>
             Open replacement draft for export
-          </button>
+          </Button>
         )}
         {port.retryGeneration && draft.retryable && (
           <SharedRevokeButton

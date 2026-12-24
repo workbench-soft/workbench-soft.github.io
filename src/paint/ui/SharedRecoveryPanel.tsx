@@ -3,6 +3,7 @@ import type { SharedRecovery, SharedRoomControlsPort } from '../collaboration/sh
 import { SharedRecoveryRows } from './SharedRecoveryRows';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedRecoveryPanel({
   port,
@@ -57,9 +58,15 @@ export function SharedRecoveryPanel({
         Opening a cached copy is read only and sends no artwork to the service. Reconnecting checks your access and can
         send pending changes.
       </p>
-      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void refresh()}>
+      <Button
+        variant="secondary"
+        type="button"
+        data-shared-list-focus=""
+        disabled={pending}
+        onClick={() => void refresh()}
+      >
         Refresh saved projects
-      </button>
+      </Button>
       {!items && !action.error && <p role="status">Loading saved shared projects…</p>}
       {items?.length === 0 && <p>No shared projects are saved on this device.</p>}
       {items && (
@@ -67,9 +74,9 @@ export function SharedRecoveryPanel({
       )}
       <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">
-        <button type="button" disabled={pending} onClick={close}>
+        <Button variant="secondary" type="button" disabled={pending} onClick={close}>
           Close
-        </button>
+        </Button>
       </div>
     </section>
   );

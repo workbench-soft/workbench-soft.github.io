@@ -1,6 +1,7 @@
 import type { SharedRecovery, SharedRoomControlsPort } from '../collaboration/shared-room-types';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { SharedRecoveryDraft } from './SharedRecoveryDraft';
+import { Button } from '@workbench-soft/web-ui/button';
 
 const reasons = {
   access: 'Access changed. Open a cached copy to preserve your artwork before joining another session.',
@@ -47,16 +48,16 @@ export function SharedRecoveryRows({ items, port, busy, open, forget, discard }:
           )}
           <div className="shared-project-actions">
             {port.recover && item.canRecover !== false && (
-              <button type="button" disabled={busy} onClick={() => void open(item.id, true)}>
+              <Button variant="secondary" type="button" disabled={busy} onClick={() => void open(item.id, true)}>
                 {item.generationDraft ? 'Open original copy for export' : 'Open cached copy for export'}
-              </button>
+              </Button>
             )}
             {port.resume &&
               !item.generationDraft &&
               !['access', 'commit', 'storage', 'generation'].includes(item.reason ?? '') && (
-                <button type="button" disabled={busy} onClick={() => void open(item.id, false)}>
+                <Button variant="secondary" type="button" disabled={busy} onClick={() => void open(item.id, false)}>
                   {item.pendingOperations > 0 ? 'Reconnect and retry changes' : 'Reconnect to project'}
-                </button>
+                </Button>
               )}
             {port.openCurrent && item.reason === 'generation' && (
               <SharedRevokeButton

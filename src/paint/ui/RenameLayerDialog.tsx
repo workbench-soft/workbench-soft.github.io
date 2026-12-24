@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import type { RenameLayerRequest } from './layer-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function RenameLayerDialog() {
   const [request, setRequest] = useState<RenameLayerRequest | null>(null);
@@ -51,11 +52,13 @@ export function RenameLayerDialog() {
             </label>
             <div className="dialog-actions">
               <Dialog.Close asChild>
-                <button type="button">Cancel</button>
+                <Button variant="secondary" type="button">
+                  Cancel
+                </Button>
               </Dialog.Close>
-              <button type="submit" disabled={!name.trim()}>
+              <Button variant="secondary" type="submit" disabled={!name.trim()}>
                 Rename
-              </button>
+              </Button>
             </div>
           </form>
         </PaintModalContent>

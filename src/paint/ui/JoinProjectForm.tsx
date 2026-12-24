@@ -4,6 +4,7 @@ import type { SharedRoomControlsPort } from '../collaboration/shared-room-types'
 import { SharedIdentityFields } from './SharedIdentityFields';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function JoinProjectForm({
   port,
@@ -54,12 +55,12 @@ export function JoinProjectForm({
       <SharedRoomActionError error={action.error} />
       {busy && <p role="status">Joining shared project…</p>}
       <div className="dialog-actions">
-        <button type="button" disabled={pending} onClick={close}>
+        <Button variant="secondary" type="button" disabled={pending} onClick={close}>
           Cancel
-        </button>
-        <button type="submit" className="primary" disabled={pending || !user || !invitation.trim()}>
+        </Button>
+        <Button variant="primary" type="submit" disabled={pending || !user || !invitation.trim()}>
           Join project
-        </button>
+        </Button>
       </div>
     </form>
   );

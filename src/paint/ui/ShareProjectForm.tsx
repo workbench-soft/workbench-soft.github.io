@@ -4,6 +4,7 @@ import { SharedIdentityFields } from './SharedIdentityFields';
 import { SharedUploadPreview } from './SharedUploadPreview';
 import { useShareProject } from './use-share-project';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function ShareProjectForm({
   port,
@@ -26,9 +27,9 @@ export function ShareProjectForm({
       aria-busy={pending}
     >
       <SharedUploadPreview preview={state.preview} loading={state.busy} />
-      <button type="button" disabled={pending} onClick={() => void state.refresh()}>
+      <Button variant="secondary" type="button" disabled={pending} onClick={() => void state.refresh()}>
         Refresh preview
-      </button>
+      </Button>
       <label>
         Shared project name
         <input
@@ -61,12 +62,12 @@ export function ShareProjectForm({
       <SharedRoomActionError error={state.error} />
       {busy && <p role="status">Creating shared project…</p>}
       <div className="dialog-actions">
-        <button type="button" disabled={pending} onClick={close}>
+        <Button variant="secondary" type="button" disabled={pending} onClick={close}>
           Cancel
-        </button>
-        <button type="submit" className="primary" disabled={pending || !state.canCreate}>
+        </Button>
+        <Button variant="primary" type="submit" disabled={pending || !state.canCreate}>
           Upload and create
-        </button>
+        </Button>
       </div>
     </form>
   );

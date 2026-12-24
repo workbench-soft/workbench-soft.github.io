@@ -2,6 +2,7 @@ import type { EditorStatusPort, EditorStatusSnapshot } from '../collaboration/ed
 import { editorSaveMessage } from '../collaboration/editor-status-model';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedHistoricalProjectPanel({ state, port }: { state: EditorStatusSnapshot; port: EditorStatusPort }) {
   const action = useSharedRoomAction();
@@ -41,12 +42,22 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
       </p>
       <SharedRoomActionError error={action.error} />
       <div className="shared-project-actions">
-        <button type="button" disabled={action.busy} onClick={() => void action.run(async () => port.exportProject())}>
+        <Button
+          variant="secondary"
+          type="button"
+          disabled={action.busy}
+          onClick={() => void action.run(async () => port.exportProject())}
+        >
           Export project copy
-        </button>
-        <button type="button" disabled={action.busy} onClick={(event) => void leave(event.currentTarget)}>
+        </Button>
+        <Button
+          variant="secondary"
+          type="button"
+          disabled={action.busy}
+          onClick={(event) => void leave(event.currentTarget)}
+        >
           Leave shared project
-        </button>
+        </Button>
       </div>
     </section>
   );
