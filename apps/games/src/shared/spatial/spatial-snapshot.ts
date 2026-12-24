@@ -14,7 +14,10 @@ import { restoreSensorFlags } from './spatial-sensor-state.ts';
 import { restoreSignalExtras } from './spatial-signal-snapshot.ts';
 import { restoreSpatialTimerClock } from './spatial-timer-state.ts';
 
-/** Full solver state, contacts, warm starts and sensor state included. */
+/**
+ * Full solver state, contacts, warm starts and sensor state included. Mechanisms with their own
+ * memory (spatial-mechanisms.ts) recover by replay, as rooms and local runs do.
+ */
 export function takeSpatialSnapshot(items: Body[]): Uint8Array {
   return packSpatialSnapshot(items, spatialSimulation(items).world.takeSnapshot());
 }
@@ -28,11 +31,12 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   world.timestep = STEP;
   const joint = (original?: UnitImpulseJoint) =>
     original ? (world.getImpulseJoint(original.handle) as UnitImpulseJoint) : undefined;
-  const entries = previous.entries.map(({ model, body, rotor, pivot }) => ({
+  const entries = previous.entries.map(({ model, body, rotor, pivot, slide }) => ({
     model,
     body: world.getRigidBody(body.handle),
     rotor: joint(rotor),
     pivot: joint(pivot),
+    slide: joint(slide),
   }));
   restoreSensorFlags(items, flags);
   restoreLightReceiverIndicators(items);

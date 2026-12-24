@@ -1,5 +1,5 @@
 {
-  "engine": "kinetic-rapier3d-deterministic-0.21.0-v19",
+  "engine": "kinetic-rapier3d-deterministic-0.21.0-v20",
   "ticks": [60, 600, 3600],
   "hashes": {
     "fixture-0": ["965de355", "80a82cec", "b9d5d874"],
@@ -30,6 +30,7 @@
     "fixture-impact-panel": ["4a919d80", "cc9dfed5", "102c9b40"],
     "fixture-weighted-rocker": ["1ad13d44", "71e12d71", "80b906d5"],
     "fixture-belt-generator": ["368bf44c", "f6edf349", "0ed2a442"],
-    "fixture-ballast": ["a4f05fc2", "67a2dfab", "236a5d68"]
+    "fixture-ballast": ["a4f05fc2", "67a2dfab", "236a5d68"],
+    "fixture-mechanisms": ["5240fb32", "8f2c384d", "a6c7c23e"]
   }
 }

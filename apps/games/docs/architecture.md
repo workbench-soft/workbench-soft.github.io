@@ -28,6 +28,10 @@ The anchored Rapier revolute joint of a signal-controlled gear or pulley uses th
 
 A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its centre along the local x axis. Levers, pendulums, loaded blocks and rocker sensors share this collider mass. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic spatial mechanisms
+
+`spatial-mechanisms.ts` runs latches, cycling slides, air forces and strike marks once a tick, after signals and before the solver step. Their direction and trigger memory live in the running world, not in a snapshot. Recovery replays the run from its start. Tests turn each planar machine a quarter turn into depth and compare both engines. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
 ## Kinetic spatial rocker sensors
 
 Spatial rocker sensors use a cuboid collider with the catalogue’s shifted centre of mass. The signal phase measures signed hinge rotation relative to the fixed Rapier mount. Snapshot recovery rebinds that hinge and restores the active signal flags before the next tick. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)

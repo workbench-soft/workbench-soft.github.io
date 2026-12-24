@@ -1,9 +1,6 @@
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
-import { isStatefulSignal } from '../machine-stateful-kinds.ts';
-import { fieldProfile } from '../machine-field-force.ts';
 import { transmissionType, validSpacing } from '../machine-transmission-rules.ts';
-import { isLogicGate } from '../machine-logic-gates.ts';
 import { PLANNED, type PlannedReason } from './spatial-planned.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
@@ -17,38 +14,17 @@ export type SpatialIssue = { part: string; reason: PlannedReason } | { link: str
 const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'gear', 'belt']);
 
 // Pipes and containers are plain shapes. The other props act on what they touch.
-const activeProp = ({ prop }: PartSpec) => !!prop && (prop.mode === 'pipe' ? !!prop.flow : prop.mode !== 'container');
+const activeProp = ({ prop }: PartSpec) =>
+  !!prop && (prop.mode === 'fragile' || prop.mode === 'scatter' || (prop.mode === 'ball' && !!prop.boost));
+const activeDevice = ({ runner, appliance }: PartSpec) =>
+  (!!runner && runner.mode !== 'generator') ||
+  (!!appliance && appliance.mode !== 'motor' && appliance.mode !== 'mixer');
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
-  const contact = spec.signal === 'sensor' && !!spec.sensorMode && !spec.remoteSensor;
-  const circuit =
-    isLogicGate(spec.signal) ||
-    isStatefulSignal(spec.signal) ||
-    spec.signal === 'manual' ||
-    spec.signal === 'setReset' ||
-    spec.signal === 'button' ||
-    spec.signal === 'register';
-  const actuator =
-    kind === 'switchedBelt' ||
-    kind === 'switchedGear' ||
-    kind === 'switchedPulley' ||
-    spec.clutch ||
-    spec.light?.mode === 'laser' ||
-    (spec.signal === 'actuator' &&
-      (fieldProfile(kind) !== undefined || (spec.motor !== undefined && !spec.transmission)));
-  const timer = spec.signal === 'timer';
-  const generator = spec.runner?.mode === 'generator';
-  const remote = spec.light?.mode === 'sensor' || generator;
-  const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer || remote;
-  const planned = PLANNED.find(([key]) => {
-    if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
-    if (timer && key === 'timerTicks') return false;
-    if ((remote && key === 'remoteSensor') || (generator && key === 'runner')) return false;
-    return spec[key] !== undefined && spec[key] !== false;
-  });
+  const planned = PLANNED.find(([key]) => spec[key] !== undefined && spec[key] !== false);
   if (planned) return { state: 'planned', reason: planned[1] };
-  return activeProp(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
+  return activeProp(spec) || activeDevice(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
 }
 
 export function spatialShape(spec: PartSpec): SpatialShape {
