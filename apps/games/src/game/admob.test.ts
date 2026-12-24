@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
+type Resize = (size: { height: number }) => void;
+const listeners = vi.hoisted(() => new Map<string, Resize>());
 const plugin = vi.hoisted(() => ({
   initialize: vi.fn<() => Promise<void>>(async () => {}),
   requestConsentInfo: vi.fn<
@@ -12,16 +14,25 @@ const plugin = vi.hoisted(() => ({
   showPrivacyOptionsForm: vi.fn<() => Promise<void>>(async () => {}),
   showBanner: vi.fn<(options: unknown) => Promise<void>>(async () => {}),
   removeBanner: vi.fn<() => Promise<void>>(async () => {}),
+  addListener: async (event: string, resize: Resize) => void listeners.set(event, resize),
 }));
 vi.mock('@capacitor-community/admob', () => ({
   AdMob: plugin,
   AdmobConsentStatus: { REQUIRED: 'REQUIRED' },
+  BannerAdPluginEvents: { SizeChanged: 'bannerAdSizeChanged' },
   BannerAdSize: { ADAPTIVE_BANNER: 'ADAPTIVE_BANNER' },
   BannerAdPosition: { BOTTOM_CENTER: 'BOTTOM_CENTER' },
 }));
 vi.mock('@capacitor/app', () => ({
   App: { getLaunchUrl: async () => undefined, addListener: async () => ({ remove: async () => {} }) },
 }));
+
+const root = new Map<string, string>();
+vi.stubGlobal('document', {
+  documentElement: { style: { setProperty: (name: string, value: string) => root.set(name, value) } },
+});
+const page = new EventTarget();
+vi.stubGlobal('addEventListener', page.addEventListener.bind(page));
 
 const { syncBanner } = await import('./admob.ts');
 
@@ -44,6 +55,23 @@ describe('AdMob banner', () => {
   });
 });
 
+describe('Room for the banner', () => {
+  it('keeps the height of the banner free at the end of the page, until the banner goes', async () => {
+    await syncBanner(true);
+    listeners.get('bannerAdSizeChanged')?.({ height: 61.5 });
+    expect(root.get('--ad-space')).toBe('62px');
+    await syncBanner(false);
+    expect(root.get('--ad-space')).toBe('0px');
+  });
+
+  it('takes the banner down before the next page', async () => {
+    await syncBanner(true);
+    plugin.removeBanner.mockClear();
+    page.dispatchEvent(new Event('pagehide'));
+    expect(plugin.removeBanner).toHaveBeenCalled();
+  });
+});
+
 describe('Ad privacy choices', () => {
   it('offers the button where the consent check asks for one, and opens the form', async () => {
     vi.resetModules();
@@ -52,7 +80,7 @@ describe('Ad privacy choices', () => {
       status: 'OBTAINED',
       privacyOptionsRequirementStatus: 'REQUIRED',
     });
-    const fresh = await import('./admob.ts');
+    const fresh = await import('./admob-sdk.ts');
     expect(await fresh.adChoicesNeeded()).toBe(true);
     await fresh.showAdChoices();
     expect(plugin.showPrivacyOptionsForm).toHaveBeenCalledTimes(1);
@@ -65,7 +93,7 @@ describe('Ad privacy choices', () => {
       status: 'NOT_REQUIRED',
       privacyOptionsRequirementStatus: 'NOT_REQUIRED',
     });
-    const fresh = await import('./admob.ts');
+    const fresh = await import('./admob-sdk.ts');
     expect(await fresh.adChoicesNeeded()).toBe(false);
   });
 });

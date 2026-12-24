@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
+- Android and iPhone apps: the ad banner no longer covers the chat field and Send at the end of the lobby.
 - Android and iPhone apps: after a start from a room link, the logo and Back leave the room. Before, each page opened that room again.
 - Easier to read: the words on Create a room, Join the room, Play, the picked game and the bar over the board stand out from their colors in both themes. The turn-end words have a dark plate, so a white drawing no longer hides them.
 - Android and iPhone apps: each game, room and menu link opens its page. Before, a tap on one left a blank screen.
