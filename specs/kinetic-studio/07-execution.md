@@ -129,7 +129,8 @@ N08 (соревнование). Все четыре режима входят в
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
       Повторное открытие пустой комнаты и пауза проверены в рабочей версии
-      2026-12-24. **Осталось:** длительная нагрузка.
+      2026-12-24. Десять минут локальной нагрузки прошли без ошибок
+      ([результат](12-operations.md)). **Осталось:** нагрузка в рабочей версии.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
@@ -137,7 +138,8 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
       stress tests, observability and rollback runbook, production
       deployment and smoke with exact release SHA.
-      **Осталось:** репетиция отката и запросы к журналам,
+      Локальная репетиция отката пройдена 2026-12-24.
+      **Осталось:** откат в рабочей версии и запросы к журналам,
       для них нужен доступ к аккаунту Cloudflare.
 - [ ] No open P0/P1 blocking issue. P2 features explicitly documented
       as post-release, not misrepresented as finished.
