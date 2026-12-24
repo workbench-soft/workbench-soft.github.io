@@ -1,6 +1,6 @@
 # W08 / V01: adaptive 3D rendering quality
 
-Status: adaptive quality shipped in PR #1001; the V01/V02 art bible, model registry, LOD, shared materials and motion slice is planned in the 2026-12-10 entry below. Parent issue #386 remains open for manual art and device acceptance.
+Status: adaptive quality shipped in #1001; registry-driven models, LOD, shared materials, spatial details and motion shipped through #1945–#1953. The ten-reference screenshot audit now drives a 2D/3D detail-parity correction. Physical GPU frame times and device acceptance remain open; parent #386 stays open.
 
 ## One-pager
 
@@ -570,3 +570,20 @@ Preserve existing landing, three-axis grid, collision and server
 admission semantics. Test socket pose parity on the published W17
 niche mission, readiness, stock, invalid angles, and overlap. Keep
 the ghost's input pose separate from its resolved display pose.
+
+### 2026-12-14 W08/V01 reference detail parity
+
+The Kinetic render-quality workflow (run [49349406119](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49349406119), renderer source `e053cc4ac7a79ce4617476d89861a98e5ec1cf86`) captured the ten art-bible references in Canvas and WebGL Low/Medium/High, plus High orbit. I inspected the actual PNG artifact. The rendering sources used by that artifact are unchanged on current main `0ba96f381b15305f9758b958d473e2f6ab95f3d1`.
+
+The comparison found four parity gaps:
+
+- The domino groove is part of the body geometry with the body material, so it reads as a plain face in WebGL; Canvas draws a dark groove and two end marks.
+- Track fasteners and circuit terminals are merged into the part's body geometry/material. Canvas shows separate dark fastener heads, but the WebGL heads blend into the body and the AND gate lacks readable raised terminals.
+- The 3D lever has a fixed upright fulcrum mount; the 2D Canvas renderer has only the axle, so the reference model loses its stand in the fallback view.
+- The large pulley already shows its V-grooved rim in High orbit; preserve that profile. Crate planks/X, motor wheel hub/spokes, gear teeth, conveyor slats and upright hamster read correctly in the captured reference views.
+
+**Implementation slice:** move domino grooves/end marks and the shared `modelFasteners` anchors into the separate mechanism-detail material, make circuit fasteners raised terminal posts, and draw the lever stand upright in Canvas without rotating it with the arm. Preserve physics rectangles, part transforms, material palette, LOD, all quality budgets, WebGL depth, audio and protocol. Do not add new catalogue kinds or change the simulation.
+
+**Acceptance:** focused geometry and Canvas tests assert the domino groove/end marks, both track fasteners, two raised circuit posts, the pulley V profile and world-upright lever stand. Re-run the Kinetic render-quality workflow; inspect all ten Canvas/WebGL images and compare front plus orbit. Re-run Games, Pages, full editor/browser, audio and accessibility main checks, deploy, and verify the exact live release. Headless SwiftShader timings remain diagnostic, not physical FPS. Every new/changed handwritten code, test and workflow file stays at or below 100 lines.
+
+**Result 2026-12-24:** rebased from draft #2190 and compared before and after on all ten parts. The four gaps are closed. Site feature texts stay as they are.

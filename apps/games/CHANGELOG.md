@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
 - Rooms: the room code, the small text buttons and the setting rows are at least 44 px high, so a finger hits them.
 - Kinetic at 400% zoom: Run stays visible with a part selected, the inspector scrolls as a whole, and the speed menu fits. Screen readers hear the run phase on short screens too.
 - Kinetic: Align, Distribute and group Rotate no longer push solid parts into each other. The editor names the part in the way.
