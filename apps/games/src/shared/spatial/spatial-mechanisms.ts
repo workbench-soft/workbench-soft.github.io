@@ -1,6 +1,6 @@
 import type { World } from '@dimforge/rapier3d-deterministic-compat';
 import { hasSignal } from '../machine-signal-graph.ts';
-import { PARTS, type Body } from '../machine.ts';
+import { PARTS, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { spatialAirForces } from './spatial-air-forces.ts';
 import type { SpatialEntry } from './spatial-body.ts';
@@ -8,6 +8,7 @@ import { spatialImpacts } from './spatial-impacts.ts';
 import { spatialRunners } from './spatial-runners.ts';
 import { spatialSlides } from './spatial-slides.ts';
 import { spatialStrikes } from './spatial-strikes.ts';
+import { spatialWinches } from './spatial-winches.ts';
 
 // A latched part is a fixed body on its hinge until the first HIGH input lets it swing.
 function latches(entries: SpatialEntry[], items: Body[]) {
@@ -25,11 +26,13 @@ export function spatialMechanisms(
   entries: SpatialEntry[],
   items: Body[],
   colliders: Map<number, Body>,
+  links: Link[],
 ): () => void {
   const updates = [
     latches(entries, items),
     spatialSlides(entries, items),
     spatialAirForces(entries, items),
+    spatialWinches(entries, items, links),
     spatialStrikes(world, entries, items, colliders),
     spatialImpacts(world, entries, items, colliders),
     spatialRunners(world, entries, items, colliders),

@@ -1,4 +1,5 @@
 import { PARTS, type Link, type Part } from './machine.ts';
+import { partDistance } from './machine-space.ts';
 import { hasRopeAnchor, hasRopeLoad } from './machine-cable-ports.ts';
 
 export const isRopeAnchor = (p: Part) => hasRopeAnchor(p.kind);
@@ -18,7 +19,7 @@ export function ropeEndpoints(a: Part, b: Part): [Part, Part] | undefined {
 }
 
 export function validRopePose(a: Part, b: Part, length: number) {
-  return !!ropeEndpoints(a, b) && validRopeLength(length) && Math.hypot(a.x - b.x, a.y - b.y) <= length + 1;
+  return !!ropeEndpoints(a, b) && validRopeLength(length) && partDistance(a, b) <= length + 1;
 }
 
 export function makeRope(
@@ -33,7 +34,7 @@ export function makeRope(
   const used = links.filter((link) => link.type === 'rope' || link.type === 'hoistLeft' || link.type === 'hoistRight');
   if (!endpoints || a.id === b.id || used.length >= budget) return;
   const [anchor, payload] = endpoints;
-  const distance = Math.hypot(a.x - b.x, a.y - b.y);
+  const distance = partDistance(a, b);
   const slack = PARTS[anchor.kind].ropeSlack;
   const length = savedLength ?? (slack === undefined ? distance : Math.min(480, distance + slack));
   if (links.some((l) => (l.type === 'hoistLeft' || l.type === 'hoistRight') && l.to === payload.id)) return;

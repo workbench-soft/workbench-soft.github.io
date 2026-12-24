@@ -23,7 +23,7 @@ export function spatialUpdater(
   const signals = spatialSignalUpdater(entries, items, links);
   const motors = spatialPoweredMotorUpdater(entries, items);
   const fields = spatialFieldUpdater(entries, items);
-  const mechanisms = spatialMechanisms(world, entries, items, colliders);
+  const mechanisms = spatialMechanisms(world, entries, items, colliders, links);
   const light = spatialLightUpdater(rapier(), world, entries, items, colliders);
   return () => {
     rockers();

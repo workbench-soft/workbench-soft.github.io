@@ -1,3 +1,4 @@
+import { hasHoistPorts } from '../machine-cable-ports.ts';
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
 import { transmissionType, validSpacing } from '../machine-transmission-rules.ts';
@@ -21,6 +22,8 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
   const planned = PLANNED.find(([key]) => spec[key] !== undefined && spec[key] !== false);
   if (planned) return { state: 'planned', reason: planned[1] };
+  // Its loads hang on hoist links, which only the planar world has.
+  if (hasHoistPorts(kind)) return { state: 'planned', reason: 'winch' };
   return activeDevice(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
 }
 

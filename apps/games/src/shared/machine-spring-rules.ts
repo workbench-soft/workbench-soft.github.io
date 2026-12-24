@@ -1,3 +1,4 @@
+import { partDistance } from './machine-space.ts';
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
 import { hasSpringAnchor } from './machine-spring-ports.ts';
 import { loosePayload } from './machine-rope-rules.ts';
@@ -34,7 +35,7 @@ export function makeSpringLink(a: Part, b: Part, links: Link[], id: string): Lin
   if (!validSpringEndpoints(a, b)) return;
   const anchor = springAnchor(a, b);
   if (anchor && links.some((l) => !l.type && [l.from, l.to].includes(anchor.id))) return;
-  return { id, from: a.id, to: b.id, length: Math.max(12, Math.hypot(a.x - b.x, a.y - b.y)) };
+  return { id, from: a.id, to: b.id, length: Math.max(12, partDistance(a, b)) };
 }
 
 export function springRunIssue(design: Blueprint, budget: number): string | undefined {

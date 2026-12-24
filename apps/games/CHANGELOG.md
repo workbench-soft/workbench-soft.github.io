@@ -15,6 +15,8 @@
 
 - Kinetic waits for the spatial engine on the first Play or Step in a local 3D workshop.
 - Kinetic: the 3D part library lists only parts that work in 3D.
+- Kinetic: cable winches and slack rope anchors work in 3D.
+- Kinetic: ropes and springs in 3D measure their length through depth, so a load at another depth stays attached.
 - Kinetic: super balls, scatter bumpers, vases, aquariums, bird cages, running wheels, hand cranks, windmills and belt fans work in 3D.
 - Kinetic: balls and springy parts in 3D bounce as high as in 2D.
 - Kinetic: use latches, trapdoors, catapults, spring gloves, cycling pushers and lifts, springy bumpers, balloons and rush pipes in 3D.
