@@ -27,6 +27,18 @@ Each platform adapter MUST resolve aliases and theme modes from the same version
 | webOS and TV                                            | Web adapter plus remote focus, viewing-distance typography and spatial navigation patterns                   |
 | Games, canvas and WebGL                                 | Appropriate platform adapter for all interactive UI, overlays, menus and HUD; separate simulation/art values |
 
+### Families served by another adapter
+
+Desktop, TV and games get no component source of their own. The catalog names the adapter that serves each one in `servedBy`. The status stays `planned` and `openEvidence` lists what is untested, because a passing web or Android check doesn't cover a remote, a native window or a canvas.
+
+| Catalog family | Adapter                                 | Why                                                                                                              |
+| -------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `desktop`      | `web`                                   | Tauri and Electron apps draw their UI in a webview. A native toolkit such as Qt needs its own adapter and record |
+| `tv`           | `web` on webOS, `android` on Android TV | Each app already runs that stack. Both MUST add remote focus and viewing distance checks                         |
+| `game`         | `web` for menus, overlays and the HUD   | The canvas keeps its own drawing and simulation values                                                           |
+
+A family moves to `implemented` once its own focus and input tests exist and the record links them.
+
 ## Components and patterns
 
 Shared asset admission, versioning, deprecation and retirement MUST follow the [design governance contract](../specs/design-governance-lifecycle.md).

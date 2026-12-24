@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { expoControls, stackFiles } from "./snapshot-stacks.mjs";
 
 const commonFiles = [
   "DESIGN.md",
@@ -14,20 +15,13 @@ const commonFiles = [
   "guide-tokens.md",
   "guide.md",
   "raw-values.mjs",
+  "snapshot-stacks.mjs",
   "token-catalog.json",
   "token-catalog.md",
   "tokens.dtcg.json",
   "tokens.dsds.json",
   "verify.mjs",
 ];
-const stackFiles = {
-  web: ["tokens.css", "tokens.ts", "web-button.css", "web-button.mjs"],
-  expo: ["tokens.ts"],
-  android: ["android-values.xml", "android-values-night.xml", "WbsTokens.kt"],
-  ios: ["WbsTokens.swift"],
-  json: ["tokens.json"],
-};
-
 export const hashText = (text) =>
   createHash("sha256").update(text.replace(/\r\n/g, "\n")).digest("hex");
 
@@ -46,7 +40,8 @@ export function requiredFiles(stacks) {
   return new Set([...commonFiles, ...stacks.flatMap((stack) => stackFiles[stack])]);
 }
 
-export function verifySnapshot(directory) {
+/** `allowOlder` accepts a snapshot from before a control was added. A codemod reads those too. */
+export function verifySnapshot(directory, { allowOlder = false } = {}) {
   const problems = [];
   const manifestPath = join(directory, "manifest.json");
   if (!isRegularFile(manifestPath)) return [`missing or non-regular ${manifestPath}`];
@@ -69,12 +64,13 @@ export function verifySnapshot(directory) {
     if (!required.has(name)) problems.push(`manifest.json has unexpected file ${name}`);
   }
   for (const name of required) {
+    const path = join(directory, name);
     if (!Object.hasOwn(files, name)) {
+      if (allowOlder && expoControls.includes(name) && !existsSync(path)) continue;
       problems.push(`manifest.json missing ${name}`);
       continue;
     }
     const expected = files[name];
-    const path = join(directory, name);
     if (typeof expected !== "string" || !/^[a-f0-9]{64}$/.test(expected)) {
       problems.push(`manifest.json has invalid hash for ${name}`);
     } else if (!isRegularFile(path)) {
