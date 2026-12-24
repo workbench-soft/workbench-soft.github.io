@@ -12,7 +12,7 @@ Memories is an Android app that shows what happened on this day in earlier years
 <p>
   <img src="assets/drone.jpg" width="200" height="390" alt="Today screen with drone photos from 4 years ago in Canberra" loading="lazy">
   <img src="assets/trip.jpg" width="200" height="390" alt="Photos of one day of a trip abroad" loading="lazy">
-  <img src="assets/route.jpg" width="200" height="390" alt="Route of a trip on a map" loading="lazy">
+  <img src="assets/route.jpg" width="200" height="390" alt="Route of a trip on a map, with numbered stops and arrows" loading="lazy">
   <img src="assets/viewer.jpg" width="200" height="390" alt="Full screen photo viewer with a small map" loading="lazy">
   <img src="assets/archive.jpg" width="200" height="390" alt="Archive of years and months with the countries visited" loading="lazy">
   <img src="assets/places.jpg" width="200" height="390" alt="Search of photos by place" loading="lazy">
