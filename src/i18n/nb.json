@@ -238,7 +238,7 @@
             ],
             [
               "Rydd",
-              "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen. På Android viser sorterings- og overføringskortene gjeldende trinn, antall filer og resultatet. Telefonen skannes på nytt før overføring."
+              "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen. På Android viser sorterings- og overføringskortene gjeldende trinn, antall filer og resultatet. Telefonen skannes på nytt før overføring. Stopp virker med en gang. Fortsett går videre med filene som er igjen, også etter at NAS-en har falt ut."
             ],
             [
               "Importer fra Google Foto",
@@ -957,8 +957,14 @@
             ["Opptaksdatoer", "En medfølgende ExifTool leser dato, kamera og GPS for hvert bilde og hver video."],
             ["Steder uten nett", "GPS blir til en stedsmappe uten nett."],
             ["Plan først", "Appen viser den nye mappen og navnet for hver fil før noen fil flyttes."],
-            ["Flytting", "Bekreftede filer flyttes, med pause, fortsett og opprydding."],
-            ["Historikk, angre og gjør om", "Hver kjøring går i en logg og kan spilles av begge veier."],
+            [
+              "Flytting",
+              "Bekreftede filer flyttes, med pause, avbryt og opprydding, også midt i en lang kopiering. Etter et brudd i forbindelsen går Fortsett videre med filene som er igjen."
+            ],
+            [
+              "Historikk, angre og gjør om",
+              "Hver kjøring går i en logg og kan spilles av begge veier. Angre og gjør om kan stoppes når som helst og fortsette senere."
+            ],
             ["Innstillinger", "Målmappe, bare gi nytt navn, grupper etter sted og hjemstedet."],
             ["Filtabell", "Rader med status, filtre, et stedskart og en statuslinje."],
             [

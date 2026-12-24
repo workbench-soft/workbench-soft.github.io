@@ -80,9 +80,9 @@ const arch: Arch = {
     'Plan first':
       'Den delte crate for mapperegler gir hver fil mappe og navn som en prøvekjøring. Tabellen viser hver plan før personen bekrefter.',
     Moves:
-      'Én Rust-modul gjør hver endring av filer, med omdøping uten erstatning eller en kontrollert kopi. Pause stopper etter filen som flyttes nå.',
+      'Én Rust-modul gjør hver endring av filer, med omdøping uten erstatning eller en kontrollert kopi. Pause og Avbryt stopper en lang kopiering midtveis og fjerner den uferdige delen. En tapt mappe setter kjøringen på pause, og Fortsett går videre med filene som er igjen.',
     'History, undo and redo':
-      'Hver kjøring skriver en JSONL-logg i appens datamappe, én linje per fil. Angre og gjør om spiller av loggen med de samme sjekkene.',
+      'Hver kjøring skriver en JSONL-logg i appens datamappe, én linje per fil. Angre og gjør om spiller av loggen med de samme sjekkene. En stoppet eller avbrutt angring går videre med filene som er igjen.',
     Settings:
       'Backenden lagrer målmappen, modusene og hjemstedet i en JSON-fil. Språkvalget blir liggende i lagringen til webviewen.',
     'File table':

@@ -22,7 +22,7 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'Ein Node-Server auf dem NAS liefert die Web-Version aus und reicht WebDAV unter derselben Adresse durch. Tailscale Serve hält ihn im Tailnet.',
   Organize:
-    'Jede Karte startet eine Aufgabe: das Sortieren der Kamera, den Upload oder das Freigeben. Die Rust-Ordnerregeln planen Ordner und Namen, bevor eine Datei wandert. Unter Android verhindert eine gemeinsame Schreibwarteschlange, dass Sortierung und Übertragung dieselben Dateien gleichzeitig ändern. Die Karten zeigen den messbaren Fortschritt des Schritts oder eine unbestimmte Anzeige und behalten das Ergebnis.',
+    'Jede Karte startet eine Aufgabe: das Sortieren der Kamera, den Upload oder das Freigeben. Die Rust-Ordnerregeln planen Ordner und Namen, bevor eine Datei wandert. Unter Android verhindert eine gemeinsame Schreibwarteschlange, dass Sortierung und Übertragung dieselben Dateien gleichzeitig ändern. Die Karten zeigen den messbaren Fortschritt des Schritts oder eine unbestimmte Anzeige und behalten das Ergebnis. Stopp bricht offene Lesevorgänge sofort ab, und eine schon ans NAS gesendete Änderung läuft im Hintergrund zu Ende. Antwortet das NAS nicht mehr, pausiert die Aufgabe bei ihrer Datei.',
   'Import from Google Photos':
     'Die Picker API von Google Fotos zeigt nur die Einträge, die die Person wählt. Die App lädt sie in den Kameraordner, und der Upload übernimmt sie.',
   'Sort picked photos on the NAS':

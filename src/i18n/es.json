@@ -241,7 +241,7 @@
             ],
             [
               "Organizar",
-              "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono. En Android, las tarjetas de ordenación y transferencia muestran el paso actual, el número de archivos y el resultado. El teléfono se vuelve a comprobar antes de transferir."
+              "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono. En Android, las tarjetas de ordenación y transferencia muestran el paso actual, el número de archivos y el resultado. El teléfono se vuelve a comprobar antes de transferir. Detener actúa al instante. Reanudar sigue con los archivos que quedan, también si el NAS se desconecta."
             ],
             [
               "Importar de Google Fotos",
@@ -1010,8 +1010,14 @@
             ["Fechas de captura", "Un ExifTool incluido lee la fecha, la cámara y el GPS de cada foto y vídeo."],
             ["Lugares sin conexión", "El GPS se convierte en una carpeta de lugar sin red."],
             ["Primero el plan", "La app muestra la nueva carpeta y el nombre de cada archivo antes de mover ninguno."],
-            ["Movimientos", "Los archivos confirmados se mueven, con pausa, reanudación y limpieza."],
-            ["Historial, deshacer y rehacer", "Cada pasada va a un registro y se repite en ambos sentidos."],
+            [
+              "Movimientos",
+              "Los archivos confirmados se mueven, con pausa, cancelación y limpieza, incluso en medio de una copia larga. Tras perder la conexión, Reanudar sigue con los archivos que quedan."
+            ],
+            [
+              "Historial, deshacer y rehacer",
+              "Cada pasada va a un registro y se repite en ambos sentidos. Deshacer y rehacer se pueden detener en cualquier momento y seguir más tarde."
+            ],
             ["Ajustes", "Carpeta de destino, solo renombrar, agrupar por lugar y la ubicación de casa."],
             ["Tabla de archivos", "Filas con estados, filtros, un mapa de lugares y una barra de estado."],
             ["Actualización automática", "Revisa al abrir y al volver, muestra la descarga y luego pide reiniciar."],

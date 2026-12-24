@@ -22,7 +22,7 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'Un servidor Node del NAS sirve la versión web y pasa WebDAV en la misma dirección. Tailscale Serve lo mantiene dentro del tailnet.',
   Organize:
-    'Cada tarjeta lanza una tarea: ordenar la cámara, subir o liberar espacio. Las reglas de carpetas en Rust planean carpeta y nombre antes de mover cada archivo. En Android, una cola de escritura compartida evita que la ordenación y la transferencia cambien los mismos archivos a la vez. Cada tarjeta muestra el avance del paso o un indicador indeterminado y conserva el resultado.',
+    'Cada tarjeta lanza una tarea: ordenar la cámara, subir o liberar espacio. Las reglas de carpetas en Rust planean carpeta y nombre antes de mover cada archivo. En Android, una cola de escritura compartida evita que la ordenación y la transferencia cambien los mismos archivos a la vez. Cada tarjeta muestra el avance del paso o un indicador indeterminado y conserva el resultado. Detener corta al instante las lecturas abiertas, y un cambio ya enviado al NAS termina en segundo plano. Si el NAS deja de responder, la tarea queda en pausa en su archivo.',
   'Import from Google Photos':
     'La API Picker de Google Fotos muestra solo lo que la persona elige. La app lo descarga en la carpeta de la cámara y la subida lo recoge.',
   'Sort picked photos on the NAS':
