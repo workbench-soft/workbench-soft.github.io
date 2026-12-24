@@ -5,8 +5,10 @@ const expoDateParts = [
   "date-grid.tsx",
   "date-layout.ts",
   "date-limits.ts",
+  "date-look.ts",
   "date-month-head.tsx",
   "date-months.tsx",
+  "date-space.ts",
 ];
 
 export const expoAssets = [
@@ -81,4 +83,4 @@ export const expoControls = [
 ];
 
 /** What a snapshot from an earlier revision can lack. */
-export const expoNewer = [...expoDateParts, ...expoControls, "snapshot-expo.mjs"];
+export const expoNewer = [...expoDateParts, ...expoControls, "snapshot-expo.mjs", "raw-count.mjs"];

@@ -50,7 +50,7 @@ All agents MUST apply this foundation to new or changed user interfaces in every
 
 ## Interaction and responsive layout
 
-- Touch controls MUST target at least 44 by 44 logical units (48 on Android where applicable); keyboard focus MUST be visible and unobscured. Applicable web interfaces MUST meet WCAG 2.2 AA.
+- Touch controls MUST target at least 44 by 44 logical units (48 on Android where applicable). One reviewed exception exists: a day in the 7 columns of a month calendar MAY be narrower on a phone, down to 36, and keeps the full height; keyboard focus MUST be visible and unobscured. Applicable web interfaces MUST meet WCAG 2.2 AA.
 - Default, hover, pressed, selected, focus, disabled, busy, empty, error and success states MUST be distinguishable when applicable. Icons without labels MUST have accessible names.
 - Interfaces MUST reflow according to available container/window size, orientation, safe areas, long translations and large text without clipping essential actions or unintended page-wide horizontal scroll.
 - Workspace overlays MUST be dismissible with a discoverable control; secondary panels MUST NOT permanently cover the primary content. Dialogs MUST manage focus and return it to a sensible target.

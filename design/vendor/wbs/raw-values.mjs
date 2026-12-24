@@ -4,22 +4,11 @@
 import { lstatSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { countRaw, reads } from "./raw-count.mjs";
+
+export { countRaw };
 
 const skip = /(^|\/)(node_modules|build|dist|vendor|\.git)(\/|$)|\.test\.|\.spec\./;
-const cssHex = /(?<![\w-])#(?:[0-9a-fA-F]{3}){1,2}\b|\brgba?\(|\bhsla?\(/g;
-const patterns = {
-  ".css": cssHex,
-  ".ts": /["'`]#(?:[0-9a-fA-F]{3}){1,2}["'`]|\brgba?\(/g,
-  ".tsx": /["'`]#(?:[0-9a-fA-F]{3}){1,2}["'`]|\brgba?\(/g,
-  ".kt": /\b0x[0-9A-Fa-f]{8}\b|Color\.parseColor\(|Color\.rgb\(/g,
-};
-
-export function countRaw(text, extension) {
-  const pattern = patterns[extension];
-  if (!pattern) return 0;
-  const lines = text.split("\n").filter((line) => extension !== ".css" || line.includes(":"));
-  return lines.reduce((sum, line) => sum + (line.match(pattern)?.length ?? 0), 0);
-}
 
 function sourceRoot(root, folder) {
   if (typeof folder !== "string" || !folder.trim() || isAbsolute(folder)) {
@@ -48,7 +37,7 @@ function walk(root, directory, found) {
     const entry = lstatSync(path);
     if (entry.isSymbolicLink()) throw new Error(`raw colors: symbolic link ${key}`);
     if (entry.isDirectory()) walk(root, path, found);
-    else if (patterns[extname(name)]) {
+    else if (reads(extname(name))) {
       if (!entry.isFile()) throw new Error(`raw colors: non-regular source file ${key}`);
       const count = countRaw(readFileSync(path, "utf8"), extname(name));
       if (count) found[key] = count;
