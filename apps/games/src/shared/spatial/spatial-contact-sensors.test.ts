@@ -64,7 +64,7 @@ describe('Spatial contact sensors (S3D03)', () => {
   });
 
   it('keeps a solid limit switch high under a light resting load', () => {
-    const live = fixture('limitSwitch', [at('foam', 'block', 250, 140, 100)]);
+    const live = fixture('limitSwitch', [at('foam', 'block', 250, 185, 100)]);
     expect(run(live, 180).at(-1)).toBe(true);
     expect(live[1].y).toBeLessThan(250);
   });

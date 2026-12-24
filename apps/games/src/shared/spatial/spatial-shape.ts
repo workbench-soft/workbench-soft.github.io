@@ -60,6 +60,8 @@ export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): Coll
       .setFriction(spec.belt === undefined ? friction : 0)
       .setFrictionCombineRule(spec.belt === undefined ? R.CoefficientCombineRule.Average : R.CoefficientCombineRule.Min)
       .setRestitution(restitution)
+      // Planck lets the bouncier side decide; Rapier would average the two.
+      .setRestitutionCombineRule(R.CoefficientCombineRule.Max)
       .setSensor(sensorFixture(spec))
       .setActiveHooks(
         spec.oneWay || spec.transmission === 'gear' ? R.ActiveHooks.FILTER_CONTACT_PAIRS : R.ActiveHooks.NONE,
