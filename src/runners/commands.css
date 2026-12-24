@@ -26,24 +26,7 @@
   margin: 0;
   font-size: 10px;
 }
-.runner-page button {
-  min-height: var(--wbs-component-button-minimum);
-  cursor: pointer;
-  padding: 10px 16px;
-  border: 1px solid var(--line-2);
-  border-radius: 10px;
-  background: rgb(var(--tint) / 0.07);
-  color: var(--text);
-  font: 600 13px var(--sans);
-}
-.runner-page button:hover {
-  border-color: var(--cyan);
-}
-.runner-page button:disabled {
-  cursor: progress;
-  opacity: 0.65;
-}
-.runner-page :is(button, a, pre, summary):focus-visible {
+.runner-page :is(a, pre, summary):focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 4px;
 }

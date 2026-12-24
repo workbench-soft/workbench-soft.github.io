@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981",
+  "sourceRevision": "e984ef92aae91b7b8a0045bba22c7e68978d632e",
   "records": [
     {
       "accessibility": {
@@ -467,7 +467,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -482,7 +482,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -624,7 +624,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -639,7 +639,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -781,7 +781,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -796,7 +796,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -938,7 +938,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -953,7 +953,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1157,7 +1157,7 @@
       ],
       "guidance": {
         "avoidWhen": "The control navigates to another location or represents a persistent choice.",
-        "compositionNotes": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced.",
+        "compositionNotes": "Keep the accessible name and focus while busy. Show the running step in words beside the spinner; a button without a named step keeps its label in view. The button does not get narrower. Suppress repeat activation; keep independent controls spaced.",
         "related": [
           "icon-button",
           "segmented-control"
@@ -1207,7 +1207,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1222,7 +1222,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1249,7 +1249,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1264,7 +1264,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1273,7 +1273,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1285,13 +1285,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1373,7 +1373,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1388,7 +1388,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1415,7 +1415,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1430,7 +1430,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1439,7 +1439,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1451,13 +1451,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1539,7 +1539,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1554,7 +1554,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1581,7 +1581,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1596,7 +1596,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1605,7 +1605,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1617,13 +1617,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1705,7 +1705,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1720,7 +1720,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1747,7 +1747,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1762,7 +1762,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1771,7 +1771,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1783,13 +1783,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -2955,6 +2955,16 @@
           "viewport": "320 CSS px"
         },
         {
+          "path": "design/native/examples/WbsChoiceGallery.swift",
+          "platform": "ios",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c",
+          "scenario": "Pick a whole month in a short range and in a long one.",
+          "state": "selected",
+          "theme": "system",
+          "viewport": "flow layout"
+        },
+        {
           "path": "design/native/examples/WbsGallery.kt",
           "platform": "android",
           "repository": "workbench-soft/agent-skills-private",
@@ -2973,6 +2983,36 @@
           "state": "selected",
           "theme": "system",
           "viewport": "flow layout"
+        },
+        {
+          "path": "design/react-native/examples/dates-gallery.tsx",
+          "platform": "react-native",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "34105ec90d50197e50ca7b82ff06354e44883a20",
+          "scenario": "Pick a day or a whole month between two allowed dates",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/date-picker-month.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6",
+          "scenario": "Pick a month in a short range, in a long range, and a day between two allowed dates.",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/date-picker.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6",
+          "scenario": "Pick a day by keyboard, jump to a distant year and cancel without a change.",
+          "state": "selected",
+          "theme": "paint-dark",
+          "viewport": "320 to 1280 CSS px"
         }
       ],
       "guidance": {
@@ -2992,6 +3032,7 @@
       "purpose": "Select one civil date without treating month and year navigation as a committed value.",
       "schemaVersion": "1.0.0",
       "stateDescriptions": {
+        "disabled": "Days and months outside the first and last allowed dates can't be picked.",
         "focus-visible": "Keyboard focus has its own outline on selected and unselected controls.",
         "selected": "The saved day, or current month or year while browsing, is visually distinct and announced."
       },
@@ -2999,9 +3040,10 @@
         "default",
         "pressed",
         "selected",
-        "focus-visible"
+        "focus-visible",
+        "disabled"
       ],
-      "summary": "Choose a calendar date with direct month and year navigation.",
+      "summary": "Choose a calendar date, or a whole month in one press.",
       "tokenRoles": [
         "semantic.border.focus",
         "semantic.layout.controlGap",
@@ -3027,7 +3069,7 @@
                 {
                   "path": "design/native/WbsDatePicker.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3042,7 +3084,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3069,7 +3111,7 @@
                 {
                   "path": "design/native/WbsDatePicker.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3084,7 +3126,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3093,12 +3135,12 @@
                 {
                   "path": "design/date-model.ts",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/date-picker.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "status": "implemented",
@@ -3107,7 +3149,7 @@
                   "kind": "unit",
                   "path": "design/expo-calendar.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3124,10 +3166,327 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/date-picker.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-calendar.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-choices.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-days.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-dialog.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-limits.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-model.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-navigation.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-text.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/use-calendar-cursor.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/date-picker-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/date-picker-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/date-picker.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/date-picker-limits.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/date-picker-model.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                }
+              ]
             }
           },
           "purpose": "Pick a day without typing a date."
+        },
+        {
+          "id": "month",
+          "platforms": {
+            "android": {
+              "implementation": [
+                {
+                  "path": "design/native/WbsDatePicker.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMonthGrid.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMonths.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ],
+              "openEvidence": [
+                "Interaction on a device",
+                "TalkBack",
+                "Hardware keyboard",
+                "Text at 200%"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
+            },
+            "desktop": {
+              "openEvidence": [
+                "Keyboard and window behavior in a desktop webview"
+              ],
+              "servedBy": [
+                "web"
+              ],
+              "status": "planned"
+            },
+            "game": {
+              "openEvidence": [
+                "Keyboard, touch and controller input over a canvas"
+              ],
+              "servedBy": [
+                "web"
+              ],
+              "status": "planned"
+            },
+            "ios": {
+              "implementation": [
+                {
+                  "path": "design/native/WbsDatePicker.swift",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMonthGrid.swift",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMonths.swift",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ],
+              "openEvidence": [
+                "Interaction on a device",
+                "VoiceOver",
+                "Hardware keyboard",
+                "Largest accessibility text size"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
+            },
+            "react-native": {
+              "implementation": [
+                {
+                  "path": "design/date-limits.ts",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/date-months.tsx",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/date-picker.tsx",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ],
+              "openEvidence": [
+                "Interaction on a device"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "design/react-native/checks/dates.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/expo-calendar.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "kind": "visual",
+                  "path": "design/react-native/checks/rendered.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
+            },
+            "tv": {
+              "openEvidence": [
+                "Remote focus on webOS",
+                "Remote focus on Android TV",
+                "Text size at viewing distance"
+              ],
+              "servedBy": [
+                "web",
+                "android"
+              ],
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/date-picker.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-choices.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-dialog.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-limits.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-model.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-months.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-navigation.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker-text.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/date-picker.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/use-calendar-cursor.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/date-picker-month-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/date-picker-month-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/date-picker-month.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/date-picker-limits.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                }
+              ]
+            }
+          },
+          "purpose": "Pick a whole month in one press."
         }
       ]
     },
@@ -3341,12 +3700,12 @@
                 {
                   "path": "design/react-native/wbs-dialog.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3358,13 +3717,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3492,12 +3851,12 @@
                 {
                   "path": "design/react-native/wbs-dialog.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3509,13 +3868,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3634,6 +3993,16 @@
           "scenario": "Empty state variants and states in React Native",
           "state": "default",
           "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/empty-state.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177",
+          "scenario": "First use, no results and an error with one recovery action each.",
+          "state": "default",
+          "theme": "light",
           "viewport": "320 to 1280 CSS px"
         }
       ],
@@ -3790,7 +4159,39 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/empty-state.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/empty-state.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "The content could not load, or access is missing."
@@ -3904,7 +4305,39 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/empty-state.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/empty-state.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "No content exists yet."
@@ -4018,7 +4451,39 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/empty-state.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/empty-state.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/empty-state.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "A search or filter matches no item."
@@ -4132,7 +4597,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4147,7 +4612,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4174,7 +4639,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4189,7 +4654,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4282,7 +4747,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4297,7 +4762,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4324,7 +4789,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4339,7 +4804,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4432,7 +4897,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4447,7 +4912,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4474,7 +4939,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4489,7 +4954,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4582,7 +5047,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4597,7 +5062,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4624,7 +5089,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4639,7 +5104,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4789,6 +5254,16 @@
           "scenario": "List row variants and states in React Native",
           "state": "default",
           "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/list-row.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177",
+          "scenario": "Static, selectable and navigable rows with separate trailing controls.",
+          "state": "selected",
+          "theme": "light",
           "viewport": "320 to 1280 CSS px"
         }
       ],
@@ -4953,7 +5428,44 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/list-row-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/list-row.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/list-row.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "The row opens its item."
@@ -5067,7 +5579,44 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/list-row-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/list-row.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/list-row.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "The row marks its item as chosen."
@@ -5181,7 +5730,44 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/list-row-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/list-row.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/list-row.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/list-row.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "Read only. The row takes no tap."
@@ -5251,6 +5837,16 @@
           "repository": "workbench-soft/workspace",
           "revision": "7a7d887e81c20c5a52e038207b364ad15473b919",
           "scenario": "Explore export options in a narrow viewport with enlarged labels.",
+          "state": "open",
+          "theme": "paint-dark",
+          "viewport": "320 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/context-menu.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177",
+          "scenario": "Open layer commands by keyboard, right click and long press.",
           "state": "open",
           "theme": "paint-dark",
           "viewport": "320 CSS px"
@@ -5589,7 +6185,49 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/action-menu.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/context-menu.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/context-menu.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/menu-items.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/context-menu.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/context-menu.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/context-menu.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "Open commands for the selected content."
@@ -5659,6 +6297,16 @@
           "scenario": "Panel variants and states in React Native",
           "state": "default",
           "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/panel.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177",
+          "scenario": "A docked inspector and a collapsible panel beside usable work.",
+          "state": "default",
+          "theme": "light",
           "viewport": "320 to 1280 CSS px"
         }
       ],
@@ -5816,7 +6464,50 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/panel-header.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/panel.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/panel.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/panel.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/panel-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/panel.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/panel-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "A region in the content flow that folds down to its header."
@@ -5930,7 +6621,50 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/panel-header.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/panel.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/panel.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/panel.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/panel-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/panel.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/panel-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "A region fixed to an edge of a wide layout."
@@ -7260,6 +7994,16 @@
       ],
       "examples": [
         {
+          "path": "design/native/examples/WbsChoiceGallery.swift",
+          "platform": "ios",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c",
+          "scenario": "Chips that wrap and chips that scroll sideways, with one choice and several.",
+          "state": "selected",
+          "theme": "system",
+          "viewport": "flow layout"
+        },
+        {
           "path": "design/native/examples/WbsGallery.kt",
           "platform": "android",
           "repository": "workbench-soft/agent-skills-private",
@@ -7290,6 +8034,26 @@
           "viewport": "320 to 1280 CSS px"
         },
         {
+          "path": "design/react-native/examples/chips-gallery.tsx",
+          "platform": "react-native",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "34105ec90d50197e50ca7b82ff06354e44883a20",
+          "scenario": "Chips that wrap and chips that scroll sideways",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/chips.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6",
+          "scenario": "Chips with one or several choices that wrap or scroll sideways.",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
           "path": "packages/web-ui/test/fixtures/segments.jsx",
           "platform": "web",
           "repository": "workbench-soft/workspace",
@@ -7302,7 +8066,7 @@
       ],
       "guidance": {
         "avoidWhen": "Choices are independent commands, numerous, or cannot remain readable at supported widths.",
-        "compositionNotes": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups.",
+        "compositionNotes": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice. A filter with one choice may clear when the person presses that choice again.",
         "related": [
           "button",
           "icon-button"
@@ -7323,7 +8087,7 @@
         "focus-visible",
         "disabled"
       ],
-      "summary": "A joined group of labeled mode or filter choices.",
+      "summary": "A joined group or a row of chips with labeled mode or filter choices.",
       "tokenRoles": [
         "component.button.androidMinimum",
         "component.button.labelSize",
@@ -7339,14 +8103,24 @@
       ],
       "variants": [
         {
-          "id": "multiple",
+          "id": "chips",
           "platforms": {
             "android": {
               "implementation": [
                 {
+                  "path": "design/native/WbsChips.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
                   "path": "design/native/WbsChoices.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMarks.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7361,7 +8135,190 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/native/checks/android/src/test/java/com/workbenchsoft/design/ChipsTest.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
+            },
+            "desktop": {
+              "openEvidence": [
+                "Keyboard and window behavior in a desktop webview"
+              ],
+              "servedBy": [
+                "web"
+              ],
+              "status": "planned"
+            },
+            "game": {
+              "openEvidence": [
+                "Keyboard, touch and controller input over a canvas"
+              ],
+              "servedBy": [
+                "web"
+              ],
+              "status": "planned"
+            },
+            "ios": {
+              "implementation": [
+                {
+                  "path": "design/native/WbsChips.swift",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsChoices.swift",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsFlow.swift",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ],
+              "openEvidence": [
+                "Interaction on a device",
+                "VoiceOver",
+                "Hardware keyboard",
+                "Largest accessibility text size"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
+            },
+            "react-native": {
+              "implementation": [
+                {
+                  "path": "design/react-native/wbs-segment.tsx",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/react-native/wbs-segmented-control.tsx",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ],
+              "openEvidence": [
+                "Interaction on a device"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "design/react-native/checks/chips.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "kind": "visual",
+                  "path": "design/react-native/checks/rendered.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
+            },
+            "tv": {
+              "openEvidence": [
+                "Remote focus on webOS",
+                "Remote focus on Android TV",
+                "Text size at viewing distance"
+              ],
+              "servedBy": [
+                "web",
+                "android"
+              ],
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/segmented-chips.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/segmented-control.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/segment.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "path": "packages/web-ui/src/segmented-control.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/chips-forced-colors.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/chips.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/chips.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/chips.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "2b137bb06320109eb06e021a68235cc12c26d2d6"
+                }
+              ]
+            }
+          },
+          "purpose": "Pick one or several separate choices that wrap or scroll sideways."
+        },
+        {
+          "id": "multiple",
+          "platforms": {
+            "android": {
+              "implementation": [
+                {
+                  "path": "design/native/WbsChoices.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ],
+              "openEvidence": [
+                "Interaction on a device",
+                "TalkBack",
+                "Hardware keyboard",
+                "Text at 200%"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -7388,7 +8345,7 @@
                 {
                   "path": "design/native/WbsChoices.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7403,7 +8360,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -7412,7 +8369,7 @@
                 {
                   "path": "design/react-native/wbs-segmented-control.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7424,13 +8381,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -7492,7 +8449,7 @@
                 {
                   "path": "design/native/WbsChoices.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7507,7 +8464,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -7534,7 +8491,7 @@
                 {
                   "path": "design/native/WbsChoices.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7549,7 +8506,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -7558,7 +8515,7 @@
                 {
                   "path": "design/react-native/wbs-segmented-control.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7570,13 +8527,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -7874,7 +8831,7 @@
                 {
                   "path": "design/native/WbsSelect.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -7889,7 +8846,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8047,7 +9004,7 @@
                 {
                   "path": "design/native/WbsSelect.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8062,7 +9019,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8382,12 +9339,12 @@
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-sheet.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8399,13 +9356,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8532,12 +9489,12 @@
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-sheet.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8549,13 +9506,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9402,6 +10359,16 @@
       ],
       "examples": [
         {
+          "path": "design/native/examples/WbsChoiceGallery.swift",
+          "platform": "ios",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c",
+          "scenario": "A search field with a hidden label and a search icon.",
+          "state": "default",
+          "theme": "system",
+          "viewport": "flow layout"
+        },
+        {
           "path": "design/native/examples/WbsGallery.kt",
           "platform": "android",
           "repository": "workbench-soft/agent-skills-private",
@@ -9444,7 +10411,7 @@
       ],
       "guidance": {
         "avoidWhen": "A short closed set of choices is better served by a select, radio group or segmented control.",
-        "compositionNotes": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated.",
+        "compositionNotes": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated. Only the search variant may hide its label from sight. The name is still read aloud and a search icon shows.",
         "related": [],
         "useWhen": "The task requires free-form text, search or credential input."
       },
@@ -9492,7 +10459,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9507,7 +10474,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9534,7 +10501,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9549,7 +10516,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9558,12 +10525,12 @@
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9575,13 +10542,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9649,7 +10616,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9664,7 +10631,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9691,7 +10658,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9706,7 +10673,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9715,12 +10682,12 @@
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9732,13 +10699,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9806,7 +10773,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9821,7 +10788,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9848,7 +10815,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9863,21 +10830,26 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
             "react-native": {
               "implementation": [
                 {
+                  "path": "design/react-native/wbs-search-mark.tsx",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9887,15 +10859,21 @@
               "tests": [
                 {
                   "kind": "interaction",
+                  "path": "design/react-native/checks/chips.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9963,7 +10941,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9978,7 +10956,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10005,7 +10983,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10020,7 +10998,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10029,12 +11007,12 @@
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10046,13 +11024,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10172,6 +11150,16 @@
           "scenario": "Toast variants and states in React Native",
           "state": "default",
           "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/toast.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177",
+          "scenario": "Confirm an action and take a removal back.",
+          "state": "default",
+          "theme": "light",
           "viewport": "320 to 1280 CSS px"
         }
       ],
@@ -10322,7 +11310,39 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/toast.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/toast.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/toast.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/toast.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/toast.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "Confirm a finished action."
@@ -10436,7 +11456,39 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/toast.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/toast.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/toast.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/toast.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/toast.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "Confirm a reversible action and offer to take it back."
@@ -10494,6 +11546,16 @@
           "scenario": "Toolbar variants and states in React Native",
           "state": "default",
           "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/toolbar-contextual.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177",
+          "scenario": "Run or dismiss the commands of a changing selection.",
+          "state": "default",
+          "theme": "light",
           "viewport": "320 to 1280 CSS px"
         },
         {
@@ -10652,7 +11714,44 @@
               "status": "planned"
             },
             "web": {
-              "status": "planned"
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/toolbar-context.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/src/toolbar.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "path": "packages/web-ui/toolbar.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/toolbar-contextual.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/toolbar-contextual.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/toolbar-contextual.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "d90f03e00380cff980c3436fa12137e5ca1eb177"
+                }
+              ]
             }
           },
           "purpose": "Show commands for the current selection or task."

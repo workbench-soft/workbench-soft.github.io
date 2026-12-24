@@ -9,7 +9,7 @@ Product theme and brand adaptation MUST follow the [theme contract](../specs/des
 - The system MUST separate primitive values, semantic roles, component roles and product patterns. Product code MUST consume semantic or component roles, not raw palette values or arbitrary dimensions.
 - The canonical token source MUST use the [DTCG 2025.10 format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) with typed values, aliases and explicit theme modes. Compatibility exports MUST be generated; the old untyped editable format MUST NOT return.
 - Platform packages MUST be generated deterministically from that source. Each release MUST contain an immutable version, source SHA, schema version, generated artifact checksums and migration notes. Builds MUST work offline after dependency resolution.
-- Product themes MAY supply centrally reviewed semantic color and font mappings. They MUST NOT change shared spacing, typography roles, control behavior, minimum targets or accessibility constraints. Existing brand identity MUST remain distinguishable.
+- Product themes MAY supply centrally reviewed semantic color and font mappings, and MAY map four component radii to named radius roles, and MAY show button labels in capitals. They MUST NOT change shared spacing, typography roles, control behavior, minimum targets or accessibility constraints. Existing brand identity MUST remain distinguishable.
 - Product-specific drawing, media, chart data and simulation geometry MAY use domain values outside UI tokens. UI chrome around those domains MUST follow the shared system.
 
 ## Distribution across every stack

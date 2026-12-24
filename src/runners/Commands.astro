@@ -14,6 +14,7 @@ const t = runnerLocales[lang];
       <div class="runner-command-heading">
         <div><p class="runner-eyebrow">{t.terminal[index]}</p><h2 id={`${item.id}-title`}>{item.title}</h2></div>
         <button
+          class="wbs-button"
           type="button"
           data-runner-copy={item.id}
           data-copy={t.copy[0]}
@@ -22,7 +23,7 @@ const t = runnerLocales[lang];
           data-success={t.copy[3]}
           data-fallback={t.copy[4]}
           aria-label={`${t.copy[0]}: ${item.title}`}
-        >{t.copy[0]}</button>
+        ><span class="wbs-button-label">{t.copy[0]}</span></button>
       </div>
       <p class="runner-detail">{t.hardware[index]}</p>
       <pre tabindex="0" aria-label={`${item.title}: ${t.copy[0]}`}><code id={`${item.id}-command`}>{item.command}</code></pre>

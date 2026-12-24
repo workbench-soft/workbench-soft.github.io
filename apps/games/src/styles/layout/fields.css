@@ -39,6 +39,7 @@ a:focus-visible {
 }
 
 .check {
+  min-height: var(--wbs-size-control-minimum);
   display: flex;
   align-items: center;
   gap: var(--wbs-layout-control-gap);

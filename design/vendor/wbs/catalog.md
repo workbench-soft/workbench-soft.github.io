@@ -69,7 +69,8 @@ Select one civil date without treating month and year navigation as a committed 
 
 Token roles: `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.layout.dialogPadding`, `semantic.layout.groupGap`, `semantic.layout.sectionGap`, `semantic.radius.control`, `semantic.radius.dialog`, `semantic.size.androidTouchMinimum`, `semantic.size.controlMinimum`, `semantic.typography.body.size`, `semantic.typography.headingSmall.lineHeight`, `semantic.typography.headingSmall.size`, `semantic.typography.label.lineHeight`, `semantic.typography.label.size`
 
-- **calendar** — Pick a day without typing a date. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **calendar** — Pick a day without typing a date. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **month** — Pick a whole month in one press. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## dialog
 
@@ -90,9 +91,9 @@ Say why content is missing and what people can do next.
 
 Token roles: `semantic.color.dark.danger`, `semantic.color.dark.muted`, `semantic.color.dark.text`, `semantic.color.light.danger`, `semantic.color.light.muted`, `semantic.color.light.text`, `semantic.color.lumiereDark.danger`, `semantic.color.lumiereDark.muted`, `semantic.color.lumiereDark.text`, `semantic.color.paintDark.danger`, `semantic.color.paintDark.muted`, `semantic.color.paintDark.text`, `semantic.layout.controlGap`, `semantic.layout.groupGap`, `semantic.layout.panelPadding`, `semantic.size.controlMinimum`, `semantic.typography.body.lineHeight`, `semantic.typography.body.size`
 
-- **error** — The content could not load, or access is missing. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
-- **first-use** — No content exists yet. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
-- **no-results** — A search or filter matches no item. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **error** — The content could not load, or access is missing. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **first-use** — No content exists yet. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **no-results** — A search or filter matches no item. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## icon-button
 
@@ -115,9 +116,9 @@ Present an item so people can read it, select it or open it.
 
 Token roles: `semantic.color.dark.muted`, `semantic.color.dark.raised`, `semantic.color.dark.surface`, `semantic.color.dark.text`, `semantic.color.light.muted`, `semantic.color.light.raised`, `semantic.color.light.surface`, `semantic.color.light.text`, `semantic.color.lumiereDark.muted`, `semantic.color.lumiereDark.raised`, `semantic.color.lumiereDark.surface`, `semantic.color.lumiereDark.text`, `semantic.color.paintDark.muted`, `semantic.color.paintDark.raised`, `semantic.color.paintDark.surface`, `semantic.color.paintDark.text`, `semantic.layout.controlGap`, `semantic.size.androidTouchMinimum`, `semantic.size.controlMinimum`, `semantic.spacing.sm`, `semantic.typography.body.lineHeight`, `semantic.typography.body.size`, `semantic.typography.caption.lineHeight`, `semantic.typography.caption.size`
 
-- **navigable** — The row opens its item. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
-- **selectable** — The row marks its item as chosen. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
-- **static** — Read only. The row takes no tap. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **navigable** — The row opens its item. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **selectable** — The row marks its item as chosen. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **static** — Read only. The row takes no tap. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## menu
 
@@ -128,7 +129,7 @@ Make secondary commands available without giving up workspace space.
 Token roles: `semantic.border.default`, `semantic.border.focus`, `semantic.color.dark.border`, `semantic.color.dark.focus`, `semantic.color.dark.muted`, `semantic.color.dark.raised`, `semantic.color.dark.text`, `semantic.color.light.border`, `semantic.color.light.focus`, `semantic.color.light.muted`, `semantic.color.light.raised`, `semantic.color.light.text`, `semantic.color.lumiereDark.border`, `semantic.color.lumiereDark.focus`, `semantic.color.lumiereDark.muted`, `semantic.color.lumiereDark.raised`, `semantic.color.lumiereDark.text`, `semantic.color.paintDark.border`, `semantic.color.paintDark.focus`, `semantic.color.paintDark.muted`, `semantic.color.paintDark.raised`, `semantic.color.paintDark.text`, `semantic.elevation.overlay`, `semantic.layout.controlGap`, `semantic.radius.control`, `semantic.size.controlMinimum`, `semantic.spacing.sm`, `semantic.typography.label.lineHeight`, `semantic.typography.label.size`
 
 - **action** — Open commands from a named trigger. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
-- **context** — Open commands for the selected content. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **context** — Open commands for the selected content. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## panel
 
@@ -138,8 +139,8 @@ Keep a secondary view at hand without covering the main content.
 
 Token roles: `component.panel.gap`, `component.panel.padding`, `component.panel.radius`, `semantic.color.dark.surface`, `semantic.color.dark.text`, `semantic.color.light.surface`, `semantic.color.light.text`, `semantic.color.lumiereDark.surface`, `semantic.color.lumiereDark.text`, `semantic.color.paintDark.surface`, `semantic.color.paintDark.text`, `semantic.layout.controlGap`, `semantic.radius.none`, `semantic.size.controlMinimum`, `semantic.typography.body.lineHeight`, `semantic.typography.body.size`
 
-- **collapsible** — A region in the content flow that folds down to its header. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
-- **docked** — A region fixed to an edge of a wide layout. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **collapsible** — A region in the content flow that folds down to its header. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **docked** — A region fixed to an edge of a wide layout. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## popover
 
@@ -182,6 +183,7 @@ Switch between closely related options without obscuring the current selection.
 
 Token roles: `component.button.androidMinimum`, `component.button.labelSize`, `component.button.minimum`, `component.button.radius`, `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.layout.groupGap`, `semantic.motion.fast`, `semantic.motion.instant`, `semantic.size.icon`, `semantic.typography.label.lineHeight`
 
+- **chips** — Pick one or several separate choices that wrap or scroll sideways. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 - **multiple** — Toggle independent choices within a related filter group. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 - **single** — Choose exactly one of a small set of mutually exclusive modes. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
@@ -249,8 +251,8 @@ Confirm a noncritical result without stopping the work.
 
 Token roles: `component.panel.padding`, `component.panel.radius`, `semantic.color.dark.surface`, `semantic.color.dark.text`, `semantic.color.light.surface`, `semantic.color.light.text`, `semantic.color.lumiereDark.surface`, `semantic.color.lumiereDark.text`, `semantic.color.paintDark.surface`, `semantic.color.paintDark.text`, `semantic.elevation.overlay`, `semantic.layout.controlGap`, `semantic.size.controlMinimum`, `semantic.typography.body.lineHeight`, `semantic.typography.body.size`
 
-- **status** — Confirm a finished action. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
-- **undo** — Confirm a reversible action and offer to take it back. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **status** — Confirm a finished action. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
+- **undo** — Confirm a reversible action and offer to take it back. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## toolbar
 
@@ -260,7 +262,7 @@ Keep essential commands reachable as workspace space changes.
 
 Token roles: `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.size.controlMinimum`
 
-- **contextual** — Show commands for the current selection or task. (android: implemented; desktop: planned, served by web when it ships; game: planned, served by web when it ships; ios: implemented; react-native: implemented; tv: planned, served by web when it ships and android; web: planned)
+- **contextual** — Show commands for the current selection or task. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 - **standard** — Adapt a persistent command group to available width. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## tooltip

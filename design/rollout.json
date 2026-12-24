@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981",
+  "sourceRevision": "e984ef92aae91b7b8a0045bba22c7e68978d632e",
   "plan": {
     "css": [
       {
@@ -4155,12 +4155,6 @@
       "prop": "border",
       "old": "0",
       "reason": "Zero is a reset, not a design size"
-    },
-    {
-      "selector": ".btn-small",
-      "prop": "min-height",
-      "old": "32px",
-      "reason": "The size belongs to this drawing or layout, not to a shared control"
     },
     {
       "prop": "outline-offset",

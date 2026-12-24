@@ -61,6 +61,14 @@
     },
     {
       "kind": "token",
+      "id": "component.field.radius",
+      "name": "component.field.radius",
+      "description": "Keep one corner for text fields and selects. A product theme can map it apart from other controls.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
       "id": "component.panel.gap",
       "name": "component.panel.gap",
       "description": "Separate related control groups within a panel.",
@@ -561,6 +569,14 @@
       "name": "primitive.palette.white",
       "description": "Raw color building block. Use a semantic or component role in UI.",
       "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.tracking.caps",
+      "name": "primitive.tracking.caps",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
       "source": "./tokens.dtcg.json"
     },
     {
@@ -1273,6 +1289,14 @@
       "name": "semantic.spacing.xs",
       "description": "Keep tightly related text, icons and units visually connected.",
       "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.tracking.caps",
+      "name": "semantic.tracking.caps",
+      "description": "Open up capital letters in a product that shows its action labels in capitals. The value is a share of the text size.",
+      "tokenType": "number",
       "source": "./tokens.dtcg.json"
     },
     {
@@ -1993,7 +2017,7 @@
             },
             {
               "title": "Composition",
-              "body": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced."
+              "body": "Keep the accessible name and focus while busy. Show the running step in words beside the spinner; a button without a named step keeps its label in view. The button does not get narrower. Suppress repeat activation; keep independent controls spaced."
             }
           ]
         },
@@ -2849,7 +2873,7 @@
       "kind": "component",
       "id": "date-picker",
       "name": "Date Picker",
-      "description": "Choose a calendar date with direct month and year navigation.",
+      "description": "Choose a calendar date, or a whole month in one press.",
       "purpose": "Select one civil date without treating month and year navigation as a committed value.",
       "sections": [
         {
@@ -2906,7 +2930,12 @@
             {
               "id": "calendar",
               "title": "calendar",
-              "body": "Pick a day without typing a date.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Pick a day without typing a date.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "month",
+              "title": "month",
+              "body": "Pick a whole month in one press.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3040,9 +3069,11 @@
             "default",
             "pressed",
             "selected",
-            "focus-visible"
+            "focus-visible",
+            "disabled"
           ],
           "stateDescriptions": {
+            "disabled": "Days and months outside the first and last allowed dates can't be picked.",
             "focus-visible": "Keyboard focus has its own outline on selected and unselected controls.",
             "selected": "The saved day, or current month or year while browsing, is visually distinct and announced."
           },
@@ -3058,7 +3089,21 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "month",
+              "purpose": "Pick a whole month in one press.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
               }
             }
           ]
@@ -3366,17 +3411,17 @@
             {
               "id": "error",
               "title": "error",
-              "body": "The content could not load, or access is missing.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "The content could not load, or access is missing.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "first-use",
               "title": "first-use",
-              "body": "No content exists yet.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "No content exists yet.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "no-results",
               "title": "no-results",
-              "body": "A search or filter matches no item.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "A search or filter matches no item.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3545,7 +3590,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -3559,7 +3604,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -3573,7 +3618,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             }
           ]
@@ -3859,17 +3904,17 @@
             {
               "id": "navigable",
               "title": "navigable",
-              "body": "The row opens its item.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "The row opens its item.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "selectable",
               "title": "selectable",
-              "body": "The row marks its item as chosen.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "The row marks its item as chosen.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "static",
               "title": "static",
-              "body": "Read only. The row takes no tap.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Read only. The row takes no tap.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4070,7 +4115,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -4084,7 +4129,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -4098,7 +4143,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             }
           ]
@@ -4161,7 +4206,7 @@
             {
               "id": "context",
               "title": "context",
-              "body": "Open commands for the selected content.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Open commands for the selected content.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4398,7 +4443,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             }
           ]
@@ -4466,12 +4511,12 @@
             {
               "id": "collapsible",
               "title": "collapsible",
-              "body": "A region in the content flow that folds down to its header.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "A region in the content flow that folds down to its header.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "docked",
               "title": "docked",
-              "body": "A region fixed to an edge of a wide layout.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "A region fixed to an edge of a wide layout.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4632,7 +4677,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -4646,7 +4691,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             }
           ]
@@ -5390,7 +5435,7 @@
       "kind": "component",
       "id": "segmented-control",
       "name": "Segmented control",
-      "description": "A joined group of labeled mode or filter choices.",
+      "description": "A joined group or a row of chips with labeled mode or filter choices.",
       "purpose": "Switch between closely related options without obscuring the current selection.",
       "sections": [
         {
@@ -5408,7 +5453,7 @@
             },
             {
               "title": "Composition",
-              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups."
+              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice. A filter with one choice may clear when the person presses that choice again."
             }
           ]
         },
@@ -5444,6 +5489,11 @@
           "for": "all",
           "title": "Variants and platform availability",
           "freeform": [
+            {
+              "id": "chips",
+              "title": "chips",
+              "body": "Pick one or several separate choices that wrap or scroll sideways.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
             {
               "id": "multiple",
               "title": "multiple",
@@ -5573,6 +5623,20 @@
           ],
           "stateDescriptions": {},
           "variants": [
+            {
+              "id": "chips",
+              "purpose": "Pick one or several separate choices that wrap or scroll sideways.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
             {
               "id": "multiple",
               "purpose": "Toggle independent choices within a related filter group.",
@@ -6950,7 +7014,7 @@
             },
             {
               "title": "Composition",
-              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated."
+              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated. Only the search variant may hide its label from sight. The name is still read aloud and a search icon shows."
             }
           ]
         },
@@ -7255,12 +7319,12 @@
             {
               "id": "status",
               "title": "status",
-              "body": "Confirm a finished action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Confirm a finished action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "undo",
               "title": "undo",
-              "body": "Confirm a reversible action and offer to take it back.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Confirm a reversible action and offer to take it back.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -7405,7 +7469,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -7419,7 +7483,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             }
           ]
@@ -7477,7 +7541,7 @@
             {
               "id": "contextual",
               "title": "contextual",
-              "body": "Show commands for the current selection or task.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Show commands for the current selection or task.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "standard",
@@ -7577,7 +7641,7 @@
                 "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -7834,7 +7898,7 @@
   "$extensions": {
     "com.workbench-soft.design": {
       "context": "Generated catalog source revision.",
-      "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981"
+      "sourceRevision": "e984ef92aae91b7b8a0045bba22c7e68978d632e"
     }
   }
 }

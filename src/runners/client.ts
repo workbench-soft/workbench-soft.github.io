@@ -6,10 +6,11 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-runner-
     const id = button.dataset.runnerCopy;
     const code = document.getElementById(`${id}-command`);
     const status = document.getElementById(`${id}-status`);
-    if (!code || !status) return;
+    const label = button.querySelector<HTMLElement>('.wbs-button-label');
+    if (!code || !status || !label) return;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    button.textContent = button.dataset.copying ?? '';
+    label.textContent = button.dataset.copying ?? '';
     status.textContent = button.dataset.copying ?? '';
     let timeout: number | undefined;
     let copied = false;
@@ -32,7 +33,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-runner-
       window.clearTimeout(timeout);
       button.disabled = false;
       button.removeAttribute('aria-busy');
-      button.textContent = copied ? (button.dataset.copied ?? '') : (button.dataset.copy ?? '');
+      label.textContent = copied ? (button.dataset.copied ?? '') : (button.dataset.copy ?? '');
     }
   });
 }

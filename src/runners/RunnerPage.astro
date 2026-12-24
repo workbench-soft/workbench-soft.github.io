@@ -42,7 +42,7 @@ const href = (locale: Lang) => locale === 'en' ? path : `/${locale}${path}`;
         <strong>{t.health[0]}</strong>
         <p id="enrollment-status" role="status" aria-live="polite">{t.health[2]}</p>
       </div>
-      <button type="button" data-runner-check>{t.health[1]}</button>
+      <button class="wbs-button" type="button" data-runner-check><span class="wbs-button-label">{t.health[1]}</span></button>
     </section>
     <RunnerNotes lang={lang} />
     <footer>
