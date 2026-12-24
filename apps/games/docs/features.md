@@ -221,7 +221,7 @@ Spec: [party-games](../../../specs/party-games.md).
 ## Rooms by link
 
 - **For the person** one link brings friends into the same room, with no account.
-- **Where** "Create a room" on `/games/` and on each game page. In the Android app a tapped room link opens the app on that room. The lobby has Copy and Share, and the room code in the header copies the link in every phase.
+- **Where** "Create a room" on `/games/` and on each game page. In the Android app a tapped room link opens the app on that room, once per app start, so the logo and Back leave it. The lobby has Copy and Share, and the room code in the header copies the link in every phase.
 - **Join** everyone who opens a room in a new tab, the host too, picks an animal, types a name if they like and picks the language. Change in the lobby opens it again.
 - **Limits** 2 to 12 players. A room forgets everything 30 minutes after the last player leaves.
 

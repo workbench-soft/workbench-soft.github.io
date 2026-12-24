@@ -1,6 +1,10 @@
 // Android App Links: a tap on https://games.workbench-soft.com/games/r/CODE opens the app on that room.
 import { BASE } from '../shared/paths.ts';
 import { CODE_RE } from '../shared/protocol.ts';
+import { codeFromLocation, isNative } from './platform.ts';
+
+/** Set on the first page of an app start. The web view drops its session storage when the app closes. */
+const FOLLOWED = 'launch-link-followed';
 
 /** The room code of a shared room link, or null for any other address. */
 export function roomFromLink(url: string): string | null {
@@ -10,15 +14,20 @@ export function roomFromLink(url: string): string | null {
 
 const go = (url: string) => {
   const code = roomFromLink(url);
-  if (code) location.href = `${BASE}/room/?code=${code}`;
+  if (code && code !== codeFromLocation()) location.href = `${BASE}/room/?code=${code}`;
 };
 
-/** Opens the room of the link that started the app, and of each link that reaches it while it runs. */
+/**
+ * Opens the room of the link that started the app once, and of each link that reaches it while it runs.
+ * Each page runs this, and the app reports the same launch link to all of them until it closes.
+ */
 export async function followRoomLinks(): Promise<void> {
-  if (!(globalThis as { Capacitor?: { isNativePlatform(): boolean } }).Capacitor?.isNativePlatform()) return;
+  if (!isNative()) return;
   const { App } = await import('@capacitor/app');
-  const launch = await App.getLaunchUrl();
-  // The room page itself reads ?code=, so only a start on another page needs the jump.
-  if (launch && !location.search.includes('code=')) go(launch.url);
+  if (!sessionStorage.getItem(FOLLOWED)) {
+    const launch = await App.getLaunchUrl();
+    sessionStorage.setItem(FOLLOWED, '1');
+    if (launch) go(launch.url);
+  }
   await App.addListener('appUrlOpen', ({ url }) => go(url));
 }
