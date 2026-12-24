@@ -6,6 +6,12 @@ import { auditAccessibility } from './kinetic-a11y-axe.ts';
 import { selectedPartPalette } from './kinetic-a11y-selected-palette.ts';
 
 export async function nativeLibraryChecks(page: Page, label: string, targets: Record<string, unknown>) {
+  // Compact layouts open as a short rail. Part details need the expanded library.
+  const expand = page.locator('#expand-library');
+  if ((await expand.isVisible()) && (await expand.getAttribute('aria-expanded')) === 'false') {
+    await nativeTabTo(page, '#expand-library');
+    await page.keyboard.press('Enter');
+  }
   await nativeTabTo(page, '#parts-search');
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('Ball');
