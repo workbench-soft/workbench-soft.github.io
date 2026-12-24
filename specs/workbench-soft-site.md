@@ -593,7 +593,7 @@ The studio needed one public site for its apps and their installers.
 - **Why** the app got a new name, NeuroHop, and a new domain.
 - **Panel** the project id and anchor go from `neuroigry` to `neurohop`, and the name shows as NeuroHop in all 9 languages. The site keeps one name per project, so `/ru/` shows NeuroHop too.
 - **Links** the site link is <https://neurohop.workbench-soft.com>, the privacy link <https://neurohop.workbench-soft.com/privacy>. Android stays coming soon.
-- **Kept** `repo: 'neuroigry'` and the `neuroigry-v<version>` release tag, since the GitHub repo keeps its name.
+- **Kept** `repo: 'neuroigry'` and the `neuroigry-v<version>` release tag, since the GitHub repo kept its name then. The repo is `neurohop` since 2026-12-25.
 - **Changes** `src/data/projects.ts`, the 8 catalogs in `src/i18n/`, `src/data/architecture/neurohop/`, `src/assets/icons/neurohop.png`, `CHANGELOG.md`.
 
 ## 2026-12-07 Declarative catalogs and historical feature reconciliation
