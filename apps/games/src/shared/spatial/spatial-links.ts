@@ -5,6 +5,7 @@ import { springProfile, springRestLength, validSpringEndpoints } from '../machin
 import { weldOccupied, weldPair, weldSpacing } from '../machine-weld-rules.ts';
 import { PARTS, type Body, type Link } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
+import { winchMaximum } from '../machine-winch-settings.ts';
 import { conjugate, IDENTITY, multiply, ORIGIN, rotate, subtract } from './spatial-pose.ts';
 
 type Ends = { a: Body; b: Body; bodyA: RigidBody; bodyB: RigidBody };
@@ -23,12 +24,12 @@ const weld: Joiner = (R, world, { a, b, bodyA, bodyB }) => {
   return true;
 };
 
-// Plain ropes only: a winch rope belongs to a planned kind, so no spatial design reaches here with one.
+// The rope of a winch may pay out, so its hard limit is the longest cable.
 const rope: Joiner = (R, world, { a, b, bodyA, bodyB }, link) => {
-  const ends = ropeEndpoints(a, b);
-  const reach = Math.hypot(a.x - b.x, a.y - b.y, (a.z ?? 0) - (b.z ?? 0));
-  if (!ends || PARTS[ends[0].kind].winch || !validRopePose(a, b, link.length) || reach > link.length + 1) return false;
-  world.createImpulseJoint(R.JointData.rope(link.length / PPM, ORIGIN, ORIGIN), bodyA, bodyB, true);
+  if (!validRopePose(a, b, link.length)) return false;
+  const { winch } = PARTS[ropeEndpoints(a, b)![0].kind];
+  const length = winch ? winchMaximum(link.length, winch) : link.length;
+  world.createImpulseJoint(R.JointData.rope(length / PPM, ORIGIN, ORIGIN), bodyA, bodyB, true);
   return true;
 };
 

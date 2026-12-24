@@ -62,3 +62,6 @@ export function partsFitSpace(parts: readonly Part[], space: Space): boolean {
 export function readsSpace(query: string | null, space: Space): boolean {
   return space === 'planar' || Number(query ?? 0) >= SPACE_PROTOCOL;
 }
+
+/** Distance between two part centres in px, through the depth of a spatial world. */
+export const partDistance = (a: Part, b: Part) => Math.hypot(a.x - b.x, a.y - b.y, (a.z ?? 0) - (b.z ?? 0));

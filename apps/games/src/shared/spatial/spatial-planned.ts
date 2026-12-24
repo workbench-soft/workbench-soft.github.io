@@ -6,9 +6,7 @@ export type PlannedReason = 'surface' | 'fluid' | 'winch' | 'drive' | 'device';
 // Each key names a planar mechanism the spatial world doesn't simulate yet.
 export const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['pneumatic', 'fluid'],
-  ['winch', 'winch'],
   ['hoistRatio', 'winch'],
-  ['ropeSlack', 'winch'],
   ['rack', 'drive'],
   ['ratchet', 'drive'],
   ['chainLink', 'drive'],
