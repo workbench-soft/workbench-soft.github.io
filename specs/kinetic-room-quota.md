@@ -113,6 +113,10 @@ usage telemetry is not a billing counter and cannot substitute for live recovery
   today's account-wide `rowsWritten` from `durableObjectsPeriodicGroups`.
   The sweep skips with a warning when today already holds 50,000 rows or
   more, or when the analytics answer is missing.
+- **Late start** GitHub often starts the 21:30 sweep after midnight UTC, when
+  the new day has no writes yet. From 2026-12-20 to 2026-12-24 every sweep
+  skipped for that reason. Before 06:00 UTC the guard now counts a missing
+  entry for today as 0, if the same answer holds yesterday's rows.
 - **Deploy check** the Games deploy runs `kinetic-production-smoke.ts` with
   `KINETIC_SMOKE_ROOMS=0`: release, pages and profile availability over
   HTTP, and no room.
