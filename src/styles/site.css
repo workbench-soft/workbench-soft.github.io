@@ -1,3 +1,11 @@
 @import '../../design/vendor/wbs/tokens.css';
 @import './global.css';
 @import './shared-button.css';
+
+/* At 200% text a long word is wider than a phone, so it breaks. */
+h1,
+h2,
+h3,
+main :is(p, li) {
+  overflow-wrap: anywhere;
+}
