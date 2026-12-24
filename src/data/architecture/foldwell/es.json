@@ -1,0 +1,79 @@
+{
+  "summary": "Una app de Expo dibuja las pantallas para Android, iOS y la web. Los archivos están tras una interfaz con código propio por plataforma.",
+  "parts": [
+    {
+      "name": "Kotlin module",
+      "role": "el código de Android para archivos, la papelera del sistema y las copias en segundo plano."
+    },
+    {
+      "name": "Swift module",
+      "role": "el código de iOS para las carpetas elegidas, que se abren de nuevo con marcadores."
+    },
+    {
+      "name": "File System Access",
+      "role": "el acceso a carpetas de Chrome y Edge, sin servidor detrás."
+    },
+    {
+      "name": "nas-kit",
+      "role": "búsqueda de NAS, acceso y lista de carpetas, compartidos con Lumiere Player."
+    }
+  ],
+  "flow": [
+    "Un toque guarda el archivo y su carpeta en el dispositivo.",
+    "La otra app abre el archivo, desde un NAS en directo.",
+    "Al volver, la carpeta lee la marca guardada.",
+    "La lista se desplaza hasta la fila marcada."
+  ],
+  "links": [
+    {
+      "to": "lumiere-player",
+      "text": "Las dos apps toman el código del NAS y la regla de iconos de los mismos paquetes."
+    }
+  ],
+  "design": {
+    "scale": [
+      "Una persona por dispositivo, con carpetas de miles de archivos.",
+      "La app cuenta 3 carpetas a la vez, así una unidad grande sigue siendo usable."
+    ],
+    "data": [
+      "Los ajustes, los lugares y el último archivo abierto quedan en el dispositivo.",
+      "Una ruta nombra primero su lugar, así una lista sirve para teléfono, NAS y navegador."
+    ],
+    "interfaces": [
+      "Las pantallas llaman a una interfaz para listas, copias, papelera y compartir.",
+      "Una plataforma sin una función lo indica, y la pantalla oculta el botón."
+    ],
+    "reliability": [
+      "Una copia recibe primero un nombre oculto, así al parar no queda medio archivo.",
+      "Mover borra los originales tras la última copia completa."
+    ],
+    "security": [
+      "Los accesos al NAS se cifran con una clave que no sale del teléfono.",
+      "Las otras apps reciben un enlace con un identificador, sin dirección ni contraseña."
+    ],
+    "performance": [
+      "Primero sale la lista, y después los tamaños y las imágenes.",
+      "La última fila visible va primero, y salir de la carpeta para el recuento."
+    ],
+    "operations": [
+      "Cada push a main ejecuta el linter, las pruebas unitarias y las pruebas en Chromium.",
+      "Una versión firmada para Android sale en las releases de GitHub."
+    ],
+    "tradeoffs": [
+      "La papelera del sistema en lugar de una propia, a costa de Android 10.",
+      "Una interfaz en lugar de una app por plataforma, por eso iPhone y web muestran las carpetas elegidas."
+    ]
+  },
+  "features": {
+    "Places": "Android avisa cuando llega o se va una unidad, y el inicio se actualiza.",
+    "Last opened file": "La marca se escribe antes de abrir la otra app, así un fallo posterior no la pierde.",
+    "Open with and share": "Android recibe un enlace, iOS su propio visor y el navegador una pestaña nueva.",
+    "Copy and move": "Kotlin y Swift pasan los bytes en flujo e informan del progreso. Un nombre ocupado recibe un número.",
+    "Folder sizes and icons": "Un recorrido suma bytes y cuenta tipos. Más de la mitad de un tipo elige el icono.",
+    "Thumbnails": "Android e iOS dibujan la imagen y la guardan en caché. El navegador dibuja fotos.",
+    "Create and remove folders": "El nombre nuevo se comprueba antes por los signos que rechazan las memorias USB y los NAS.",
+    "System bin": "En Android el índice de archivos lleva la marca. En un NAS el archivo pasa a su carpeta de papelera.",
+    "NAS": "La búsqueda pregunta a la red por servidores SMB, y SMB2 o SMB3 lleva los archivos.",
+    "Languages and updates": "i18next guarda los textos. Un número de versión en GitHub avisa de la actualización."
+  }
+}

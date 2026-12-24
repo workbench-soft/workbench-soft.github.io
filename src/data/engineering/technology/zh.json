@@ -69,6 +69,7 @@
     "scripting": "local-ci 在 Windows 用 PowerShell，在 macOS 用 shell 脚本安装构建工具。各脚本可调用系统自带的服务和包管理工具。",
     "docker": "早期的 Memories 同步程序在 NAS 照片库旁的 Docker 容器中运行。容器将运行环境和依赖打包在一起。",
     "service-worker": "Consdr 使用 Service Worker 缓存计算器。浏览器可以在离线时重新打开已加载的版本。",
-    "opendata": "МедПоиск 从 Wikidata 获取地区和车站坐标。基于 OpenStreetMap 数据的地图展示这些地标附近的药店。"
+    "opendata": "МедПоиск 从 Wikidata 获取地区和车站坐标。基于 OpenStreetMap 数据的地图展示这些地标附近的药店。",
+    "smbj": "Foldwell 使用 smbj 列出、复制和流式读取家用 NAS 的文件。它以纯 Java 实现 SMB2 和 SMB3，因此 Android 应用无需原生库。"
   }
 }

@@ -69,6 +69,7 @@
     "scripting": "local-ci uses PowerShell on Windows and shell scripts on macOS to set up runner tools. Each script can call the package managers and service tools native to that system.",
     "docker": "An earlier Memories synchronizer ran in Docker beside the NAS photo archive. A container kept its runtime and dependencies together on the host.",
     "service-worker": "Consdr caches the calculator with a service worker. The browser can reopen a previously loaded version without a network connection.",
-    "opendata": "МедПоиск uses Wikidata coordinates for districts and stations. Its MapLibre map uses OpenStreetMap-derived tiles to show pharmacy locations alongside those landmarks."
+    "opendata": "МедПоиск uses Wikidata coordinates for districts and stations. Its MapLibre map uses OpenStreetMap-derived tiles to show pharmacy locations alongside those landmarks.",
+    "smbj": "Foldwell uses smbj to list, copy and stream files on a home NAS. It speaks SMB2 and SMB3 in plain Java, so the Android app needs no native library for it."
   }
 }

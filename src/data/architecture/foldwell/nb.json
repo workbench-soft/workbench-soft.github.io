@@ -1,0 +1,79 @@
+{
+  "summary": "Én Expo-app tegner skjermene for Android, iOS og nettet. Filene ligger bak ett grensesnitt med egen kode per plattform.",
+  "parts": [
+    {
+      "name": "Kotlin module",
+      "role": "Android-koden for filer, systemets papirkurv og kopier i bakgrunnen."
+    },
+    {
+      "name": "Swift module",
+      "role": "iOS-koden for valgte mapper, som åpnes igjen med bokmerker."
+    },
+    {
+      "name": "File System Access",
+      "role": "mappetilgangen i Chrome og Edge, uten server bak."
+    },
+    {
+      "name": "nas-kit",
+      "role": "NAS-søk, innlogging og liste over delinger, delt med Lumiere Player."
+    }
+  ],
+  "flow": [
+    "Et trykk lagrer filen og mappen på enheten.",
+    "Den andre appen åpner filen, fra en NAS som strøm.",
+    "Når du kommer tilbake, leser mappen det lagrede merket.",
+    "Listen ruller til den merkede raden."
+  ],
+  "links": [
+    {
+      "to": "lumiere-player",
+      "text": "Begge appene henter NAS-koden og ikonregelen fra de samme pakkene."
+    }
+  ],
+  "design": {
+    "scale": [
+      "Én person per enhet, med mapper på tusenvis av filer.",
+      "Appen teller 3 mapper om gangen, så en stor disk er lett å bruke."
+    ],
+    "data": [
+      "Innstillinger, steder og sist åpnet fil blir på enheten.",
+      "En sti starter med stedet, så én liste passer for telefon, NAS og nettlesermappe."
+    ],
+    "interfaces": [
+      "Skjermene kaller ett grensesnitt for lister, kopier, papirkurv og deling.",
+      "En plattform uten en funksjon sier fra, og skjermen skjuler knappen."
+    ],
+    "reliability": [
+      "En kopi får først et skjult navn, så en stoppet kopi etterlater ingen halv fil.",
+      "Flytting sletter originalene etter at den siste kopien er hel."
+    ],
+    "security": [
+      "NAS-innlogginger er kryptert med en nøkkel som ikke forlater telefonen.",
+      "Andre apper får en lenke med en id, uten adresse eller passord."
+    ],
+    "performance": [
+      "Listen kommer først, og størrelser og bilder fylles inn etterpå.",
+      "Den nyeste synlige raden går først, og tellingen stopper når du forlater mappen."
+    ],
+    "operations": [
+      "Hver push til main kjører lint, enhetstester og nettlesertester i Chromium.",
+      "En signert Android-versjon kommer ut i GitHub-utgivelser."
+    ],
+    "tradeoffs": [
+      "Systemets papirkurv fremfor en egen, på bekostning av Android 10.",
+      "Ett grensesnitt fremfor en app per plattform, så iPhone og nettet viser bare valgte mapper."
+    ]
+  },
+  "features": {
+    "Places": "Android sier fra når en disk kommer eller går, og startskjermen oppdateres.",
+    "Last opened file": "Merket skrives før den andre appen starter, så et krasj etterpå fjerner det ikke.",
+    "Open with and share": "Android får en lenke, iOS sin egen visning og nettleseren en ny fane.",
+    "Copy and move": "Kotlin og Swift strømmer bytene og melder fremdrift. Et opptatt navn får et nummer.",
+    "Folder sizes and icons": "En gjennomgang summerer byte og teller filtyper. Mer enn halvparten av én type velger ikonet.",
+    "Thumbnails": "Android og iOS tegner bildet og beholder det i hurtigbufferen. Nettleseren tegner bilder.",
+    "Create and remove folders": "Det nye navnet sjekkes først for tegn som minnepinner og NAS avviser.",
+    "System bin": "På Android har filindeksen et papirkurvmerke. På en NAS flyttes filen til papirkurvmappen der.",
+    "NAS": "Søket spør nettet etter SMB-servere, og SMB2 eller SMB3 frakter filene.",
+    "Languages and updates": "i18next har tekstene. Et versjonsnummer på GitHub forteller om en ny versjon."
+  }
+}

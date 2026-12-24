@@ -1,0 +1,79 @@
+{
+  "summary": "Eine Expo-App zeichnet die Ansichten für Android, iOS und Web. Dateien liegen hinter einer Schnittstelle mit eigenem Code je Plattform.",
+  "parts": [
+    {
+      "name": "Kotlin module",
+      "role": "der Android-Code für Dateien, den Papierkorb des Systems und Kopien im Hintergrund."
+    },
+    {
+      "name": "Swift module",
+      "role": "der iOS-Code für gewählte Ordner, die über Lesezeichen wieder aufgehen."
+    },
+    {
+      "name": "File System Access",
+      "role": "der Ordnerzugriff von Chrome und Edge, ohne Server dahinter."
+    },
+    {
+      "name": "nas-kit",
+      "role": "NAS-Suche, Anmeldung und Freigabeliste, geteilt mit Lumiere Player."
+    }
+  ],
+  "flow": [
+    "Ein Tipp speichert die Datei und ihren Ordner auf dem Gerät.",
+    "Die andere App öffnet die Datei, vom NAS als Stream.",
+    "Bei der Rückkehr liest der Ordner die gespeicherte Markierung.",
+    "Die Liste rollt zur markierten Zeile."
+  ],
+  "links": [
+    {
+      "to": "lumiere-player",
+      "text": "Beide Apps nehmen den NAS-Code und die Symbolregel aus denselben Paketen."
+    }
+  ],
+  "design": {
+    "scale": [
+      "Eine Person je Gerät, mit Ordnern voller tausender Dateien.",
+      "Die App zählt 3 Ordner gleichzeitig, damit ein großes Laufwerk bedienbar bleibt."
+    ],
+    "data": [
+      "Einstellungen, Orte und die zuletzt geöffnete Datei bleiben auf dem Gerät.",
+      "Ein Pfad nennt zuerst seinen Ort, so passt eine Liste für Handy, NAS und Browserordner."
+    ],
+    "interfaces": [
+      "Die Ansichten rufen eine Schnittstelle für Listen, Kopien, Papierkorb und Teilen auf.",
+      "Eine Plattform ohne Funktion meldet das, und die Ansicht blendet die Taste aus."
+    ],
+    "reliability": [
+      "Eine Kopie bekommt zuerst einen versteckten Namen, so bleibt nach Stopp keine halbe Datei.",
+      "Verschieben löscht die Originale erst nach der letzten vollständigen Kopie."
+    ],
+    "security": [
+      "NAS-Anmeldungen sind mit einem Schlüssel verschlüsselt, der das Handy nicht verlässt.",
+      "Andere Apps erhalten einen Link mit einer Kennung, ohne Adresse und Passwort."
+    ],
+    "performance": [
+      "Zuerst erscheint die Liste, danach Größen und Bilder.",
+      "Die neueste sichtbare Zeile kommt zuerst, und beim Verlassen stoppt das Zählen."
+    ],
+    "operations": [
+      "Jeder Push auf main startet Linter, Unit-Tests und Browsertests in Chromium.",
+      "Eine signierte Android-Version erscheint über GitHub Releases."
+    ],
+    "tradeoffs": [
+      "Der Papierkorb des Systems statt eines eigenen, zulasten von Android 10.",
+      "Eine Schnittstelle statt einer App je Plattform, daher zeigen iPhone und Web nur gewählte Ordner."
+    ]
+  },
+  "features": {
+    "Places": "Android meldet, wenn ein Laufwerk kommt oder geht, und der Startbildschirm folgt.",
+    "Last opened file": "Die Markierung wird vor dem Start der anderen App gespeichert und übersteht so einen Absturz.",
+    "Open with and share": "Android bekommt einen Link, iOS die eigene Ansicht und der Browser einen neuen Tab.",
+    "Copy and move": "Kotlin und Swift streamen die Bytes und melden den Fortschritt. Ein belegter Name bekommt eine Nummer.",
+    "Folder sizes and icons": "Ein Durchlauf summiert Bytes und zählt Dateitypen. Mehr als die Hälfte eines Typs bestimmt das Symbol.",
+    "Thumbnails": "Android und iOS zeichnen das Bild und halten es im Cache. Der Browser zeichnet Fotos.",
+    "Create and remove folders": "Der neue Name wird zuerst auf Zeichen geprüft, die USB-Sticks und NAS ablehnen.",
+    "System bin": "Unter Android trägt der Dateiindex die Markierung. Auf dem NAS wandert die Datei in dessen Papierkorbordner.",
+    "NAS": "Die Suche fragt das Netz nach SMB-Servern, und SMB2 oder SMB3 überträgt die Dateien.",
+    "Languages and updates": "i18next hält die Texte. Eine Versionsnummer auf GitHub meldet ein Update."
+  }
+}
