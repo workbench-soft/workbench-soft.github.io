@@ -26,7 +26,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: '托管网站，并负责重定向和 Web Analytics。' },
     { to: 'Google AdSense', text: '网站上的自动广告。应用里不加载 AdSense。' },
     { to: 'Google Play', text: 'Android 应用里的 AdMob 横幅和去广告购买。' },
-    { to: 'App Store', text: 'iPhone 应用上架 App Store 后，由 StoreKit 出售去广告。' },
+    { to: 'App Store', text: 'iPhone 应用由 StoreKit 出售去广告。' },
   ],
   design,
   features,
