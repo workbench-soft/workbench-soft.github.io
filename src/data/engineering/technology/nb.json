@@ -69,6 +69,7 @@
     "scripting": "local-ci setter opp byggverktøy med PowerShell i Windows og skallskript på macOS. Hvert skript bruker systemets pakke- og tjenesteverktøy.",
     "docker": "En tidligere Memories-synkronisering kjørte i Docker ved fotoarkivet på NAS-en. Containeren samlet kjøretid og avhengigheter.",
     "service-worker": "Consdr mellomlagrer kalkulatoren med en service worker. Nettleseren kan åpne en versjon den har lastet tidligere uten nett.",
-    "opendata": "МедПоиск henter koordinater for bydeler og stasjoner fra Wikidata. Kartet basert på OpenStreetMap viser apotek ved disse stedene."
+    "opendata": "МедПоиск henter koordinater for bydeler og stasjoner fra Wikidata. Kartet basert på OpenStreetMap viser apotek ved disse stedene.",
+    "smbj": "Foldwell bruker smbj til å liste, kopiere og strømme filer på en NAS. Biblioteket snakker SMB2 og SMB3 i ren Java, så Android-appen trenger ingen egen maskinkode for det."
   }
 }

@@ -35,6 +35,7 @@ const entries = {
   vscode: ['@types/vscode', 'esbuild'],
   skia: ['@shopify/react-native-skia', 'astronomy-engine'],
   compose: ['androidx.compose.ui:ui', 'androidx.compose.material3:material3'],
+  smbj: ['com.hierynomus:smbj', 'com.rapid7.client:dcerpc'],
 } satisfies Record<string, string[]>;
 
 export const technologyLinks = new Map(

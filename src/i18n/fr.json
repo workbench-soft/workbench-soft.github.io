@@ -2434,6 +2434,45 @@
           ]
         }
       ]
+    },
+    "foldwell": {
+      "tagline": "Un explorateur de fichiers simple qui retient le dernier fichier ouvert.",
+      "lede": "Foldwell montre les fichiers d’un téléphone, d’une clé USB ou d’un NAS dans une seule liste. Le dernier fichier ouvert reste marqué, même si le système a fermé l’application.",
+      "links": [],
+      "groups": [
+        {
+          "features": [
+            [
+              "Emplacements",
+              "Téléchargements, appareil, clés USB, NAS enregistrés et corbeille sont réunis sur l’accueil."
+            ],
+            [
+              "Dernier fichier ouvert",
+              "Le fichier reste marqué dans son dossier. Après un redémarrage, le même dossier s’ouvre sur ce fichier."
+            ],
+            [
+              "Ouvrir avec et partager",
+              "Un fichier s’ouvre dans l’application choisie ou passe par le menu de partage."
+            ],
+            [
+              "Copier et déplacer",
+              "Choisissez des fichiers, allez dans un autre dossier ou emplacement et collez, avec progression et arrêt."
+            ],
+            [
+              "Tailles et icônes des dossiers",
+              "Chaque dossier montre sa taille et une icône pour musique, films, dessins animés, livres audio, livres ou photos."
+            ],
+            ["Miniatures", "Les photos, vidéos et albums montrent une petite image."],
+            ["Créer et supprimer des dossiers", "Un bouton crée un dossier, et son menu le renomme ou le supprime."],
+            [
+              "Corbeille du système",
+              "Les fichiers supprimés vont dans la corbeille du système et reviennent depuis le même écran."
+            ],
+            ["NAS", "L’application trouve un NAS sur le réseau et ouvre ses partages comme tout autre dossier."],
+            ["Langues et mises à jour", "9 langues, et la version Android propose une mise à jour au démarrage."]
+          ]
+        }
+      ]
     }
   }
 }

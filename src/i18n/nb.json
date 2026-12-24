@@ -2240,6 +2240,33 @@
           ]
         }
       ]
+    },
+    "foldwell": {
+      "tagline": "En enkel filutforsker som husker filen du åpnet sist.",
+      "lede": "Foldwell viser filene på en telefon, en minnepinne eller en NAS i én liste. Filen du åpnet sist forblir merket, også etter at systemet har lukket appen.",
+      "links": [],
+      "groups": [
+        {
+          "features": [
+            ["Steder", "Nedlastinger, enheten, minnepinner, hver lagrede NAS og papirkurven ligger på én startskjerm."],
+            ["Sist åpnet fil", "Filen forblir merket i mappen. Etter en omstart åpnes samme mappe ved den filen."],
+            ["Åpne med og del", "En fil åpnes i appen du velger, eller sendes med delingsmenyen."],
+            [
+              "Kopier og flytt",
+              "Velg filer, gå til en annen mappe eller et annet sted og lim inn, med fremdrift og stopp."
+            ],
+            [
+              "Mappestørrelser og ikoner",
+              "Hver mappe viser størrelsen og et ikon for musikk, filmer, tegnefilmer, lydbøker, bøker eller bilder."
+            ],
+            ["Miniatyrbilder", "Bilder, videoer og album viser et lite bilde."],
+            ["Lag og fjern mapper", "Én knapp lager en mappe, og menyen gir den nytt navn eller sletter den."],
+            ["Systemets papirkurv", "Slettede filer havner i systemets papirkurv og kommer tilbake fra samme skjerm."],
+            ["NAS", "Appen finner en NAS på hjemmenettet og åpner delingene som vanlige mapper."],
+            ["Språk og oppdateringer", "9 språk, og Android-versjonen tilbyr en ny versjon ved oppstart."]
+          ]
+        }
+      ]
     }
   }
 }

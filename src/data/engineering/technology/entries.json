@@ -236,6 +236,13 @@
       "product": "Lumiere Player"
     },
     {
+      "id": "smbj",
+      "name": "smbj",
+      "alternatives": ["jcifs-ng", "libsmb2"],
+      "project": "foldwell",
+      "product": "Foldwell"
+    },
+    {
       "id": "media3",
       "name": "AndroidX Media3",
       "alternatives": ["MediaSessionCompat", "direct MediaSession API"],

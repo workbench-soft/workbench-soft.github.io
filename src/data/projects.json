@@ -2958,6 +2958,65 @@
     ]
   },
   {
+    "id": "foldwell",
+    "kind": "internal",
+    "repo": "foldwell",
+    "hue": 145,
+    "code": "FLD",
+    "name": "Foldwell",
+    "tagline": "A simple file explorer that remembers the file you opened last.",
+    "lede": "Foldwell shows the files on a phone, a flash drive or a home NAS in one list. The last opened file stays marked, even after the system closed the app.",
+    "platforms": ["Android", "iOS", "Web"],
+    "stack": ["Expo", "React Native", "Kotlin", "Swift"],
+    "links": [],
+    "groups": [
+      {
+        "features": [
+          {
+            "name": "Places",
+            "text": "Downloads, the device, flash drives, each saved NAS and the bin start on one home screen."
+          },
+          {
+            "name": "Last opened file",
+            "text": "The file stays marked in its folder. After a restart the same folder opens at that file."
+          },
+          {
+            "name": "Open with and share",
+            "text": "A file opens in the app the person picks, or goes to the share sheet."
+          },
+          {
+            "name": "Copy and move",
+            "text": "Pick files, walk to another folder or place and paste there, with progress and Stop."
+          },
+          {
+            "name": "Folder sizes and icons",
+            "text": "Each folder shows its size and an icon for music, movies, cartoons, audiobooks, books or photos."
+          },
+          {
+            "name": "Thumbnails",
+            "text": "Photos, videos and albums show a small picture."
+          },
+          {
+            "name": "Create and remove folders",
+            "text": "One button makes a folder, and its menu renames or deletes it."
+          },
+          {
+            "name": "System bin",
+            "text": "Deleted files go to the bin the system already has, and come back from the same screen."
+          },
+          {
+            "name": "NAS",
+            "text": "The app finds a NAS on the home network and opens its shares like any other folder."
+          },
+          {
+            "name": "Languages and updates",
+            "text": "9 languages, and the Android build offers a new version at start."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ci",
     "kind": "internal",
     "repo": "ci",

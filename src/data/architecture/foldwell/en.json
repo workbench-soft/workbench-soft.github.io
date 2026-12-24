@@ -1,0 +1,79 @@
+{
+  "summary": "One Expo app draws the screens for Android, iOS and the web. Files sit behind one interface with its own code per platform.",
+  "parts": [
+    {
+      "name": "Kotlin module",
+      "role": "the Android code for files, the system bin and copies that go on in the background."
+    },
+    {
+      "name": "Swift module",
+      "role": "the iOS code for folders the person picked, opened again through bookmarks."
+    },
+    {
+      "name": "File System Access",
+      "role": "the folder access of Chrome and Edge, with no server behind it."
+    },
+    {
+      "name": "nas-kit",
+      "role": "NAS search, sign in and share list, shared with Lumiere Player."
+    }
+  ],
+  "flow": [
+    "A tap saves the file and its folder on the device.",
+    "The other app opens the file, from a NAS as a stream.",
+    "On return the folder reads the saved mark.",
+    "The list scrolls to the marked row."
+  ],
+  "links": [
+    {
+      "to": "lumiere-player",
+      "text": "Both apps take the NAS code and the folder icon rule from the same shared packages."
+    }
+  ],
+  "design": {
+    "scale": [
+      "One person per device, with folders of thousands of files.",
+      "The app counts 3 folders at a time, so a large drive stays usable."
+    ],
+    "data": [
+      "Settings, saved places and the last opened file stay on the device.",
+      "A path names its place first, so one list serves a phone, a NAS and a browser folder."
+    ],
+    "interfaces": [
+      "Screens call one storage interface with lists, copies, the bin and sharing.",
+      "A platform without a feature says so, and the screen hides the button."
+    ],
+    "reliability": [
+      "A copy goes to a hidden name first, so a stopped one leaves no half file.",
+      "A move deletes the originals after the last copy is whole."
+    ],
+    "security": [
+      "NAS logins are encrypted with a key that can't leave the phone.",
+      "Other apps get a link with an id, with no address or password."
+    ],
+    "performance": [
+      "The list shows first, and sizes and pictures fill in after.",
+      "The newest visible row goes first, and leaving a folder stops its counts."
+    ],
+    "operations": [
+      "Each push to main runs lint, unit tests and browser tests in Chromium.",
+      "A signed Android build goes out through GitHub releases."
+    ],
+    "tradeoffs": [
+      "The bin of the system over a bin of its own, at the cost of Android 10.",
+      "One interface over an app per platform, so iPhone and the web show only picked folders."
+    ]
+  },
+  "features": {
+    "Places": "Android tells the app when a drive comes or goes, and the home screen updates.",
+    "Last opened file": "The mark is written before the other app starts, so a crash after that loses no state.",
+    "Open with and share": "Android gets a content link, iOS its own viewer and the browser a new tab.",
+    "Copy and move": "Kotlin and Swift stream the bytes and report progress. A taken name gets a number.",
+    "Folder sizes and icons": "A walk adds up bytes and counts file types. More than half of one type picks the icon.",
+    "Thumbnails": "Android and iOS draw the picture and keep it in the cache. The browser draws photos.",
+    "Create and remove folders": "The new name is checked first against the signs that flash drives and a NAS refuse.",
+    "System bin": "On Android the file index holds a trash mark. On a NAS the file moves to its recycle folder.",
+    "NAS": "The search asks the network for SMB servers, and SMB2 or SMB3 carries the files.",
+    "Languages and updates": "i18next holds the texts. A build number on GitHub tells about a newer version."
+  }
+}

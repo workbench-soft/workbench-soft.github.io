@@ -2398,6 +2398,45 @@
           ]
         }
       ]
+    },
+    "foldwell": {
+      "tagline": "Ein einfacher Dateimanager, der sich die zuletzt geöffnete Datei merkt.",
+      "lede": "Foldwell zeigt Dateien vom Handy, USB-Stick oder NAS in einer Liste. Die zuletzt geöffnete Datei bleibt markiert, auch wenn das System die App beendet hat.",
+      "links": [],
+      "groups": [
+        {
+          "features": [
+            [
+              "Orte",
+              "Downloads, Gerät, USB-Sticks, jedes gespeicherte NAS und der Papierkorb stehen auf einem Startbildschirm."
+            ],
+            [
+              "Zuletzt geöffnete Datei",
+              "Die Datei bleibt im Ordner markiert. Nach einem Neustart öffnet sich derselbe Ordner bei dieser Datei."
+            ],
+            ["Öffnen mit und Teilen", "Eine Datei öffnet sich in der gewählten App oder geht ins Teilen-Menü."],
+            [
+              "Kopieren und Verschieben",
+              "Dateien wählen, zu einem anderen Ordner oder Ort gehen und dort einfügen, mit Fortschritt und Stopp."
+            ],
+            [
+              "Ordnergrößen und Symbole",
+              "Jeder Ordner zeigt seine Größe und ein Symbol für Musik, Filme, Trickfilme, Hörbücher, Bücher oder Fotos."
+            ],
+            ["Vorschaubilder", "Fotos, Videos und Alben zeigen ein kleines Bild."],
+            [
+              "Ordner anlegen und entfernen",
+              "Eine Taste legt einen Ordner an, sein Menü benennt ihn um oder löscht ihn."
+            ],
+            [
+              "Papierkorb des Systems",
+              "Gelöschte Dateien kommen in den Papierkorb des Systems und von dort wieder zurück."
+            ],
+            ["NAS", "Die App findet ein NAS im Heimnetz und öffnet seine Freigaben wie jeden Ordner."],
+            ["Sprachen und Updates", "9 Sprachen, und die Android-Version bietet beim Start ein Update an."]
+          ]
+        }
+      ]
     }
   }
 }

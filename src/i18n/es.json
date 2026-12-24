@@ -2374,6 +2374,39 @@
           ]
         }
       ]
+    },
+    "foldwell": {
+      "tagline": "Un explorador de archivos sencillo que recuerda el último archivo abierto.",
+      "lede": "Foldwell muestra los archivos del teléfono, una memoria USB o un NAS en una sola lista. El último archivo abierto sigue marcado, aunque el sistema cierre la app.",
+      "links": [],
+      "groups": [
+        {
+          "features": [
+            [
+              "Lugares",
+              "Descargas, dispositivo, memorias USB, cada NAS guardado y la papelera están en una pantalla de inicio."
+            ],
+            [
+              "Último archivo abierto",
+              "El archivo sigue marcado en su carpeta. Tras reiniciar, la misma carpeta se abre en ese archivo."
+            ],
+            ["Abrir con y compartir", "Un archivo se abre en la app elegida o pasa al menú de compartir."],
+            ["Copiar y mover", "Elige archivos, ve a otra carpeta o lugar y pega allí, con progreso y botón de parar."],
+            [
+              "Tamaños e iconos de carpetas",
+              "Cada carpeta muestra su tamaño y un icono de música, películas, dibujos, audiolibros, libros o fotos."
+            ],
+            ["Miniaturas", "Las fotos, los vídeos y los álbumes muestran una imagen pequeña."],
+            ["Crear y quitar carpetas", "Un botón crea una carpeta, y su menú la renombra o la borra."],
+            [
+              "Papelera del sistema",
+              "Los archivos borrados van a la papelera del sistema y vuelven desde la misma pantalla."
+            ],
+            ["NAS", "La app encuentra un NAS en la red de casa y abre sus carpetas como cualquier otra."],
+            ["Idiomas y actualizaciones", "9 idiomas, y la versión de Android ofrece la nueva versión al empezar."]
+          ]
+        }
+      ]
     }
   }
 }

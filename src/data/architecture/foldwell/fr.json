@@ -1,0 +1,79 @@
+{
+  "summary": "Une application Expo dessine les écrans pour Android, iOS et le web. Les fichiers passent par une interface avec un code par plateforme.",
+  "parts": [
+    {
+      "name": "Kotlin module",
+      "role": "le code Android pour les fichiers, la corbeille du système et les copies en arrière-plan."
+    },
+    {
+      "name": "Swift module",
+      "role": "le code iOS pour les dossiers choisis, rouverts grâce à des signets."
+    },
+    {
+      "name": "File System Access",
+      "role": "l’accès aux dossiers de Chrome et Edge, sans serveur."
+    },
+    {
+      "name": "nas-kit",
+      "role": "recherche du NAS, connexion et liste des partages, communes avec Lumiere Player."
+    }
+  ],
+  "flow": [
+    "Un appui enregistre le fichier et son dossier sur l’appareil.",
+    "L’autre application ouvre le fichier, en flux depuis un NAS.",
+    "Au retour, le dossier lit la marque enregistrée.",
+    "La liste défile jusqu’à la ligne marquée."
+  ],
+  "links": [
+    {
+      "to": "lumiere-player",
+      "text": "Les deux applications prennent le code NAS et la règle des icônes dans les mêmes paquets."
+    }
+  ],
+  "design": {
+    "scale": [
+      "Une personne par appareil, avec des dossiers de milliers de fichiers.",
+      "L’application compte 3 dossiers à la fois, donc un grand disque reste utilisable."
+    ],
+    "data": [
+      "Réglages, emplacements et dernier fichier ouvert restent sur l’appareil.",
+      "Un chemin nomme d’abord son emplacement, donc une liste sert au téléphone, au NAS et au navigateur."
+    ],
+    "interfaces": [
+      "Les écrans appellent une interface pour les listes, les copies, la corbeille et le partage.",
+      "Une plateforme sans une fonction le signale, et l’écran masque le bouton."
+    ],
+    "reliability": [
+      "Une copie prend d’abord un nom caché, donc un arrêt ne laisse pas de fichier incomplet.",
+      "Un déplacement supprime les originaux après la dernière copie complète."
+    ],
+    "security": [
+      "Les connexions NAS sont chiffrées avec une clé qui ne quitte pas le téléphone.",
+      "Les autres applications reçoivent un lien avec un identifiant, sans adresse ni mot de passe."
+    ],
+    "performance": [
+      "La liste s’affiche d’abord, puis les tailles et les images.",
+      "La dernière ligne visible passe en premier, et quitter un dossier arrête son calcul."
+    ],
+    "operations": [
+      "Chaque push sur main lance le linter, les tests unitaires et les tests dans Chromium.",
+      "Une version Android signée sort dans les releases GitHub."
+    ],
+    "tradeoffs": [
+      "La corbeille du système plutôt qu’une corbeille propre, au prix d’Android 10.",
+      "Une interface plutôt qu’une application par plateforme, donc iPhone et web montrent les dossiers choisis."
+    ]
+  },
+  "features": {
+    "Places": "Android signale l’arrivée ou le départ d’un disque, et l’accueil se met à jour.",
+    "Last opened file": "La marque est écrite avant le lancement de l’autre application, donc un plantage ne l’efface pas.",
+    "Open with and share": "Android reçoit un lien, iOS sa propre visionneuse et le navigateur un nouvel onglet.",
+    "Copy and move": "Kotlin et Swift transmettent les octets en flux avec la progression. Un nom pris reçoit un numéro.",
+    "Folder sizes and icons": "Un parcours additionne les octets et compte les types. Plus de la moitié d’un type choisit l’icône.",
+    "Thumbnails": "Android et iOS dessinent l’image et la gardent en cache. Le navigateur dessine les photos.",
+    "Create and remove folders": "Le nouveau nom est d’abord vérifié pour les signes que refusent les clés USB et les NAS.",
+    "System bin": "Sur Android, l’index des fichiers porte la marque. Sur un NAS, le fichier va dans son dossier de corbeille.",
+    "NAS": "La recherche interroge le réseau sur les serveurs SMB, et SMB2 ou SMB3 transporte les fichiers.",
+    "Languages and updates": "i18next garde les textes. Un numéro de version sur GitHub annonce une mise à jour."
+  }
+}

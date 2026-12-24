@@ -1,0 +1,64 @@
+{
+  "summary": "一个 Expo 应用为 Android、iOS 和网页绘制界面。文件由统一接口提供，各平台有自己的代码。",
+  "parts": [
+    {
+      "name": "Kotlin module",
+      "role": "Android 代码，负责文件、系统回收站和后台复制。"
+    },
+    {
+      "name": "Swift module",
+      "role": "iOS 代码，负责所选文件夹，并通过书签再次打开。"
+    },
+    {
+      "name": "File System Access",
+      "role": "Chrome 和 Edge 的文件夹访问，无需服务器。"
+    },
+    {
+      "name": "nas-kit",
+      "role": "NAS 搜索、登录和共享列表，与 Lumiere Player 共用。"
+    }
+  ],
+  "flow": [
+    "点按时，文件及其文件夹保存在设备上。",
+    "另一个应用打开文件，NAS 文件以流方式读取。",
+    "返回时，文件夹读取已保存的标记。",
+    "列表滚动到标记的行。"
+  ],
+  "links": [
+    {
+      "to": "lumiere-player",
+      "text": "两个应用从相同的共享包获取 NAS 代码和图标规则。"
+    }
+  ],
+  "design": {
+    "scale": ["每台设备一位用户，文件夹可含数千个文件。", "应用同时统计 3 个文件夹，大容量磁盘也能顺畅使用。"],
+    "data": [
+      "设置、位置和上次打开的文件都保存在设备上。",
+      "路径以位置开头，因此同一列表适用于手机、NAS 和浏览器文件夹。"
+    ],
+    "interfaces": ["界面调用统一接口来列出、复制、回收和分享。", "平台缺少某功能时会说明，界面随即隐藏按钮。"],
+    "reliability": ["复制先使用隐藏名称，停止后不会留下残缺文件。", "移动会在最后一份副本完整后才删除原文件。"],
+    "security": ["NAS 登录信息以不会离开手机的密钥加密。", "其他应用收到只含编号的链接，不含地址和密码。"],
+    "performance": ["先显示列表，再填入大小和图片。", "最新可见的行优先，离开文件夹即停止统计。"],
+    "operations": [
+      "每次推送到 main 都会运行代码检查、单元测试和 Chromium 测试。",
+      "签名的 Android 版本通过 GitHub 发布。"
+    ],
+    "tradeoffs": [
+      "使用系统回收站而非自建，代价是不支持 Android 10。",
+      "使用统一接口而非每个平台一个应用，因此 iPhone 和网页只显示所选文件夹。"
+    ]
+  },
+  "features": {
+    "Places": "磁盘接入或移除时，Android 通知应用，主屏幕随之更新。",
+    "Last opened file": "标记在另一个应用启动前写入，之后崩溃也不会丢失。",
+    "Open with and share": "Android 使用内容链接，iOS 使用自带查看器，浏览器打开新标签页。",
+    "Copy and move": "Kotlin 和 Swift 以流方式传输并报告进度。重名文件会加上编号。",
+    "Folder sizes and icons": "遍历累计字节并统计类型。某类文件超过一半时决定图标。",
+    "Thumbnails": "Android 和 iOS 绘制图片并缓存。浏览器绘制照片。",
+    "Create and remove folders": "新名称会先检查 U 盘和 NAS 不接受的字符。",
+    "System bin": "Android 的文件索引保存回收标记。NAS 上的文件移入其回收文件夹。",
+    "NAS": "搜索会在网络中查找 SMB 服务器，并用 SMB2 或 SMB3 传输文件。",
+    "Languages and updates": "i18next 保存文本。GitHub 上的版本号提示有新版本。"
+  }
+}
