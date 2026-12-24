@@ -34,6 +34,10 @@ A switched gear or pulley uses the same wires. A high signal powers its axle. Wh
 
 In a local 3D workshop, **Play** and **Step** wait for the spatial engine on the first run. The controls are temporarily unavailable while it loads.
 
+## Balance and swing
+
+Place a counterweighted lever from **Structure** and drop a load on its light arm to lift the marked end. A pendulum hangs from one end and pushes what it meets. Turn either part to swing it into depth. The blocks with a heavy end in **Payload** tip towards their mark.
+
 ## Transfer rotation between axles
 
 Place two gears or two pulleys with parallel axles and align their faces in the same plane. Mesh gears at their outer edges or leave a gap between pulleys. In **Connections**, select the two axle ports and connect them. The preview follows the parts in depth. Gear pairs reverse the direction of rotation. An open belt turns both pulleys in the same direction, with the larger pulley turning more slowly.

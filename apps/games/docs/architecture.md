@@ -24,6 +24,10 @@ After circuit evaluation, Rapier ray casts update the receivers for the next tic
 
 The anchored Rapier revolute joint of a signal-controlled gear or pulley uses the configured speed and torque. A low signal sets the motor’s torque limit to zero and leaves the joint free to turn. Recovery rebinds the same joint handle in the restored solver. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic spatial ballast
+
+A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its centre along the local x axis. Levers, pendulums, loaded blocks and rocker sensors share this collider mass. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
 ## Kinetic spatial rocker sensors
 
 Spatial rocker sensors use a cuboid collider with the catalogue’s shifted centre of mass. The signal phase measures signed hinge rotation relative to the fixed Rapier mount. Snapshot recovery rebinds that hinge and restores the active signal flags before the next tick. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
