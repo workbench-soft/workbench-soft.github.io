@@ -9,8 +9,11 @@ import type { PreviewLabels } from '../../../data/design-system/preview/fields';
 import type { Lang } from '../../../i18n/locales';
 import { AlertExample, ButtonExample, CardExample, IconButtonExample, TooltipExample } from './Actions';
 import { CheckboxExample, RadioExample, SegmentedExample, SelectExample, SwitchExample } from './Choices';
+import { DatePickerExample } from './Dates';
+import { EmptyStateExample, ListRowExample, ToastExample } from './Feedback';
 import { DialogExample, TabsExample, TextFieldExample } from './Layouts';
 import { MenuExample, ProgressExample, ToolbarExample } from './Commands';
+import { PanelExample, PopoverExample, SheetExample } from './Surfaces';
 import type { ExampleProps } from './types';
 
 const examples: Record<PreviewId, ComponentType<ExampleProps>> = {
@@ -18,16 +21,23 @@ const examples: Record<PreviewId, ComponentType<ExampleProps>> = {
   button: ButtonExample,
   card: CardExample,
   checkbox: CheckboxExample,
+  'date-picker': DatePickerExample,
   dialog: DialogExample,
+  'empty-state': EmptyStateExample,
   'icon-button': IconButtonExample,
+  'list-row': ListRowExample,
   menu: MenuExample,
+  panel: PanelExample,
+  popover: PopoverExample,
   progress: ProgressExample,
   'radio-group': RadioExample,
   'segmented-control': SegmentedExample,
   select: SelectExample,
+  sheet: SheetExample,
   switch: SwitchExample,
   tabs: TabsExample,
   'text-field': TextFieldExample,
+  toast: ToastExample,
   toolbar: ToolbarExample,
   tooltip: TooltipExample,
 };

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981",
+  "sourceRevision": "bb8272bb56f42bc97d3b7d6d624c9a92f524a8ea",
   "reactPackage": {
     "name": "@workbench-soft/web-ui",
-    "version": "0.19.0"
+    "version": "0.33.0"
   },
   "components": [
     {
@@ -1542,14 +1542,15 @@
       "id": "date-picker",
       "kind": "component",
       "name": "Date Picker",
-      "description": "Choose a calendar date with direct month and year navigation.",
+      "description": "Choose a calendar date, or a whole month in one press.",
       "purpose": "Select one civil date without treating month and year navigation as a committed value.",
       "lifecycle": "active",
       "states": [
         "default",
         "pressed",
         "selected",
-        "focus-visible"
+        "focus-visible",
+        "disabled"
       ],
       "sections": [
         {
@@ -1648,7 +1649,42 @@
             },
             {
               "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        },
+        {
+          "id": "month",
+          "purpose": "Pick a whole month in one press.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
               "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
             }
           ]
         }
@@ -1723,7 +1759,55 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/date-picker"
+          ],
+          "exports": [
+            {
+              "name": "CalendarDate",
+              "kind": "type",
+              "signatures": [
+                "export type CalendarDate = {\n    year: number;\n    month: number;\n    day: number;\n};"
+              ]
+            },
+            {
+              "name": "CalendarMonth",
+              "kind": "type",
+              "signatures": [
+                "export type CalendarMonth = {\n    year: number;\n    month: number;\n};"
+              ]
+            },
+            {
+              "name": "DatePicker",
+              "kind": "value",
+              "signatures": [
+                "export declare function DatePicker(props: DatePickerProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "DatePickerLabels",
+              "kind": "type",
+              "signatures": [
+                "export type DatePickerLabels = {\n    cancel: string;\n    months: string;\n    years: string;\n    decades: string;\n    centuries: string;\n};"
+              ]
+            },
+            {
+              "name": "DatePickerProps",
+              "kind": "type",
+              "signatures": [
+                "export type DatePickerProps = {\n    /** Names the date, such as \"Date of birth\". It is also the calendar heading. */\n    label: string;\n    /** Shown on the button while there is no value. */\n    placeholder: string;\n    minYear: number;\n    maxYear: number;\n    /** The first allowed date, included. */\n    first?: CalendarDate | undefined;\n    /** The last allowed date, included. */\n    last?: CalendarDate | undefined;\n    locale: string;\n    labels: DatePickerLabels;\n    disabled?: boolean;\n    portalContainer?: HTMLElement | null;\n    /** A control of the app above the calendar, such as a switch between a day and a month. */\n    children?: ReactNode;\n} & (({\n    variant?: \"calendar\";\n} & ValueProps<CalendarDate>) | ({\n    variant: \"month\";\n} & ValueProps<CalendarMonth>));"
+              ]
+            }
+          ],
+          "examples": [
+            "import { DatePicker } from \"@workbench-soft/web-ui\";\n<DatePicker\n  label=\"Date of birth\"\n  value={birthday}\n  placeholder=\"Choose a date\"\n  initialDate={{ year: 1990, month: 1, day: 1 }}\n  minYear={1900}\n  maxYear={2026}\n  locale=\"en-AU\"\n  labels={{\n    cancel: \"Cancel\",\n    months: \"Month\",\n    years: \"Year\",\n    decades: \"Decades\",\n    centuries: \"Centuries\",\n  }}\n  onSelect={setBirthday}\n/>;",
+            "<DatePicker\n  variant=\"month\"\n  label=\"Travel month\"\n  value={month}\n  placeholder=\"Choose a month\"\n  initialDate={{ year: 2027, month: 1 }}\n  minYear={2026}\n  maxYear={2028}\n  first={{ year: 2026, month: 12, day: 24 }}\n  locale=\"en-AU\"\n  labels={labels}\n  onSelect={setMonth}\n/>"
+          ]
+        }
+      ]
     },
     {
       "id": "dialog",
@@ -1970,14 +2054,14 @@
               "name": "DialogContent",
               "kind": "value",
               "signatures": [
-                "export declare function DialogContent({ variant, className, children, ...props }: DialogContentProps): ReactElement;"
+                "export declare function DialogContent({ variant, portalContainer, className, children, ...props }: DialogContentProps): ReactElement;"
               ]
             },
             {
               "name": "DialogContentProps",
               "kind": "type",
               "signatures": [
-                "export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & {\n    variant?: DialogVariant;\n};"
+                "export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> & {\n    variant?: DialogVariant;\n    portalContainer?: HTMLElement | null | undefined;\n};"
               ]
             },
             {
@@ -2146,7 +2230,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -2181,7 +2265,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -2216,7 +2300,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         }
@@ -2307,7 +2391,40 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/empty-state"
+          ],
+          "exports": [
+            {
+              "name": "EmptyState",
+              "kind": "value",
+              "signatures": [
+                "export declare function EmptyState({ variant, title, description, headingLevel, illustration, action, className, }: EmptyStateProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "EmptyStateAction",
+              "kind": "type",
+              "signatures": [
+                "export type EmptyStateAction = {\n    label: string;\n} & ({\n    href: string;\n    onClick?: never;\n    busy?: never;\n} | {\n    href?: never;\n    onClick: MouseEventHandler<HTMLButtonElement>;\n    busy?: boolean;\n});"
+              ]
+            },
+            {
+              "name": "EmptyStateProps",
+              "kind": "type",
+              "signatures": [
+                "export type EmptyStateProps = {\n    /** Why there is no content: none yet, no match, or it could not be shown. */\n    variant: EmptyStateVariant;\n    title: string;\n    description: ReactNode;\n    /** Level of the heading in the page outline. */\n    headingLevel?: 2 | 3 | 4;\n    /** Decorative art, hidden from assistive technology. */\n    illustration?: ReactElement;\n    action?: EmptyStateAction;\n    className?: string;\n};"
+              ]
+            }
+          ],
+          "examples": [
+            "import { EmptyState } from \"@workbench-soft/web-ui\";\n<EmptyState\n  variant=\"no-results\"\n  title=\"No songs match\"\n  description=\"No title contains “aurora”.\"\n  action={{ label: \"Clear search\", onClick: clearSearch }}\n/>;"
+          ]
+        }
+      ]
     },
     {
       "id": "icon-button",
@@ -2711,7 +2828,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -2746,7 +2863,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -2781,7 +2898,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         }
@@ -2896,7 +3013,54 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/list-row"
+          ],
+          "exports": [
+            {
+              "name": "List",
+              "kind": "value",
+              "signatures": [
+                "export declare function List({ className, ...props }: ListProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ListProps",
+              "kind": "type",
+              "signatures": [
+                "export type ListProps = ComponentPropsWithRef<\"ul\">;"
+              ]
+            },
+            {
+              "name": "ListRow",
+              "kind": "value",
+              "signatures": [
+                "export declare function ListRow(props: ListRowProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ListRowProps",
+              "kind": "type",
+              "signatures": [
+                "export type ListRowProps = {\n    title: string;\n    description?: ReactNode;\n    /** Decorative visual before the text, hidden from assistive technology. */\n    leading?: ReactElement;\n    /** Independent control after the text, such as an IconButton. */\n    trailing?: ReactNode;\n    className?: string;\n} & (StaticRow | SelectableRow | NavigableRow);"
+              ]
+            },
+            {
+              "name": "ListRowVariant",
+              "kind": "type",
+              "signatures": [
+                "export type ListRowVariant = \"static\" | \"selectable\" | \"navigable\";"
+              ]
+            }
+          ],
+          "examples": [
+            "import { IconButton, List, ListRow } from \"@workbench-soft/web-ui\";\n<List aria-label=\"Trips\">\n  <ListRow\n    variant=\"navigable\"\n    href=\"/trips/oslo\"\n    title=\"Oslo\"\n    description=\"4 days in June\"\n    trailing={<IconButton label=\"Share Oslo\" icon={<ShareIcon />} onClick={share} />}\n  />\n</List>;"
+          ]
+        }
+      ]
     },
     {
       "id": "menu",
@@ -3034,7 +3198,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         }
@@ -3176,26 +3340,51 @@
               "name": "ActionMenu",
               "kind": "value",
               "signatures": [
-                "export declare function ActionMenu({ label, items, dir, triggerRef, portalContainer, }: ActionMenuProps): ReactElement;"
+                "export declare function ActionMenu({ label, items, dir, triggerRef, focusReturnRef, portalContainer, }: ActionMenuProps): ReactElement;"
               ]
             },
             {
               "name": "ActionMenuItem",
               "kind": "type",
               "signatures": [
-                "export type ActionMenuItem = {\n    id: string;\n    label: string;\n    onSelect: () => void;\n    disabled?: boolean;\n};"
+                "export type ActionMenuItem = {\n    id: string;\n    label: string;\n    onSelect: () => void;\n    disabled?: boolean;\n    /** Draws a line above the item to start a new group. */\n    separatorBefore?: boolean;\n};"
               ]
             },
             {
               "name": "ActionMenuProps",
               "kind": "type",
               "signatures": [
-                "export type ActionMenuProps = {\n    label: string;\n    items: readonly ActionMenuItem[];\n    dir?: \"ltr\" | \"rtl\";\n    triggerRef?: Ref<HTMLButtonElement>;\n    portalContainer?: HTMLElement | null;\n};"
+                "export type ActionMenuProps = {\n    label: string;\n    items: readonly ActionMenuItem[];\n    dir?: \"ltr\" | \"rtl\";\n    triggerRef?: Ref<HTMLButtonElement>;\n    /** True from the moment the menu closes until focus is back on the trigger. */\n    focusReturnRef?: RefObject<boolean>;\n    portalContainer?: HTMLElement | null;\n};"
               ]
             }
           ],
           "examples": [
             "import { ActionMenu } from \"@workbench-soft/web-ui\";\n<ActionMenu\n  label=\"Export options\"\n  items={[{ id: \"png\", label: \"Export PNG\", onSelect: exportPng }]}\n/>;"
+          ]
+        },
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/context-menu"
+          ],
+          "exports": [
+            {
+              "name": "ContextMenu",
+              "kind": "value",
+              "signatures": [
+                "export declare function ContextMenu({ label, items, children, dir, className, portalContainer, }: ContextMenuProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ContextMenuProps",
+              "kind": "type",
+              "signatures": [
+                "export type ContextMenuProps = {\n    /** Names the menu, such as \"Layer actions\". */\n    label: string;\n    items: readonly ActionMenuItem[];\n    /** The content the commands apply to. Include a focusable element for keyboard use. */\n    children: ReactNode;\n    dir?: \"ltr\" | \"rtl\";\n    className?: string;\n    portalContainer?: HTMLElement | null;\n};"
+              ]
+            }
+          ],
+          "examples": [
+            "import { ContextMenu } from \"@workbench-soft/web-ui\";\n<ContextMenu\n  label=\"Layer actions\"\n  items={[\n    { id: \"copy\", label: \"Duplicate\", onSelect: duplicate },\n    { id: \"delete\", label: \"Delete\", onSelect: remove, separatorBefore: true },\n  ]}\n>\n  <button type=\"button\">Layer 1</button>\n</ContextMenu>;"
           ]
         }
       ]
@@ -3309,7 +3498,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -3344,7 +3533,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         }
@@ -3427,7 +3616,47 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/panel"
+          ],
+          "exports": [
+            {
+              "name": "Panel",
+              "kind": "value",
+              "signatures": [
+                "export declare function Panel({ title, expandLabel, collapseLabel, description, actions, variant, side, open, defaultOpen, onOpenChange, id, className, children, ...props }: PanelProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "PanelProps",
+              "kind": "type",
+              "signatures": [
+                "export type PanelProps = Omit<ComponentProps<\"aside\">, \"title\"> & {\n    title: ReactNode;\n    expandLabel: string;\n    collapseLabel: string;\n    description?: ReactNode;\n    actions?: ReactNode;\n    variant?: PanelVariant;\n    side?: PanelSide;\n    open?: boolean;\n    defaultOpen?: boolean;\n    onOpenChange?: (open: boolean) => void;\n    children: ReactNode;\n};"
+              ]
+            },
+            {
+              "name": "PanelSide",
+              "kind": "type",
+              "signatures": [
+                "export type PanelSide = \"start\" | \"end\";"
+              ]
+            },
+            {
+              "name": "PanelVariant",
+              "kind": "type",
+              "signatures": [
+                "export type PanelVariant = \"docked\" | \"collapsible\";"
+              ]
+            }
+          ],
+          "examples": [
+            "import { Button, Panel } from \"@workbench-soft/web-ui\";\n\n<Panel\n  title=\"Inspector\"\n  expandLabel=\"Show inspector\"\n  collapseLabel=\"Hide inspector\"\n  description=\"Adjust the preview.\"\n  variant=\"docked\"\n  side=\"end\"\n  actions={<Button variant=\"quiet\">Reset</Button>}\n>\n  <p>Inspector body.</p>\n</Panel>;"
+          ]
+        }
+      ]
     },
     {
       "id": "popover",
@@ -3660,7 +3889,75 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/popover"
+          ],
+          "exports": [
+            {
+              "name": "Popover",
+              "kind": "value",
+              "signatures": [
+                "export declare function Popover(props: PopoverProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "PopoverClose",
+              "kind": "value",
+              "signatures": [
+                "export declare const PopoverClose: typeof PopoverPrimitive.Close;"
+              ]
+            },
+            {
+              "name": "PopoverContent",
+              "kind": "value",
+              "signatures": [
+                "export declare function PopoverContent({ variant, portalContainer, className, sideOffset, collisionPadding, children, ...props }: PopoverContentProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "PopoverContentProps",
+              "kind": "type",
+              "signatures": [
+                "export type PopoverContentProps = Omit<ComponentProps<typeof PopoverPrimitive.Content>, \"onOpenAutoFocus\" | \"onCloseAutoFocus\" | \"aria-label\"> & {\n    variant?: PopoverVariant;\n    portalContainer?: HTMLElement | null;\n    \"aria-label\": string;\n};"
+              ]
+            },
+            {
+              "name": "PopoverHeading",
+              "kind": "value",
+              "signatures": [
+                "export declare function PopoverHeading({ className, ...props }: ComponentProps<\"h2\">): ReactElement;"
+              ]
+            },
+            {
+              "name": "PopoverProps",
+              "kind": "type",
+              "signatures": [
+                "export type PopoverProps = Omit<ComponentProps<typeof PopoverPrimitive.Root>, \"modal\">;"
+              ]
+            },
+            {
+              "name": "PopoverTrigger",
+              "kind": "value",
+              "signatures": [
+                "export declare function PopoverTrigger({ ref, ...props }: ComponentProps<typeof PopoverPrimitive.Trigger> & {\n    ref?: Ref<HTMLButtonElement>;\n}): ReactElement;"
+              ]
+            },
+            {
+              "name": "PopoverVariant",
+              "kind": "type",
+              "signatures": [
+                "export type PopoverVariant = \"information\" | \"interactive\";"
+              ]
+            }
+          ],
+          "examples": [
+            "import {\n  Button,\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverHeading,\n  PopoverTrigger,\n} from \"@workbench-soft/web-ui\";\n\n<Popover>\n  <PopoverTrigger asChild>\n    <Button>Preview settings</Button>\n  </PopoverTrigger>\n  <PopoverContent aria-label=\"Preview settings\" variant=\"interactive\">\n    <PopoverHeading>Preview settings</PopoverHeading>\n    <p>Changes apply to the preview only.</p>\n    <PopoverClose asChild>\n      <Button variant=\"quiet\">Close</Button>\n    </PopoverClose>\n  </PopoverContent>\n</Popover>;"
+          ]
+        }
+      ]
     },
     {
       "id": "progress",
@@ -4170,7 +4467,7 @@
       "id": "segmented-control",
       "kind": "component",
       "name": "Segmented control",
-      "description": "A joined group of labeled mode or filter choices.",
+      "description": "A joined group or a row of chips with labeled mode or filter choices.",
       "purpose": "Switch between closely related options without obscuring the current selection.",
       "lifecycle": "active",
       "states": [
@@ -4195,7 +4492,7 @@
             },
             {
               "title": "Composition",
-              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups."
+              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice."
             }
           ]
         },
@@ -4247,6 +4544,41 @@
         }
       ],
       "variants": [
+        {
+          "id": "chips",
+          "purpose": "Pick one or several separate choices that wrap or scroll sideways.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        },
         {
           "id": "multiple",
           "purpose": "Toggle independent choices within a related filter group.",
@@ -4383,7 +4715,7 @@
               "name": "SegmentOption",
               "kind": "type",
               "signatures": [
-                "export type SegmentOption = {\n    value: string;\n    label: string;\n    disabled?: boolean;\n};"
+                "export type SegmentOption = {\n    value: string;\n    label: string;\n    /** What assistive technology reads. It starts with the visible label. */\n    spokenLabel?: string;\n    disabled?: boolean;\n};"
               ]
             },
             {
@@ -4397,12 +4729,13 @@
               "name": "SegmentedControlProps",
               "kind": "type",
               "signatures": [
-                "export type SegmentedControlProps = SharedProps & ({\n    variant: \"single\";\n    value: string;\n    onChange: (value: string) => void;\n} | {\n    variant: \"multiple\";\n    value: readonly string[];\n    onChange: (value: string[]) => void;\n});"
+                "export type SegmentedControlProps = SharedProps & ({\n    variant: \"single\";\n    value: string;\n    onChange: (value: string) => void;\n} | ({\n    variant: \"multiple\";\n} & Several) | Chips);"
               ]
             }
           ],
           "examples": [
-            "import { SegmentedControl } from \"@workbench-soft/web-ui\";\n\n<SegmentedControl\n  label=\"Layout\"\n  variant=\"single\"\n  value={layout}\n  onChange={setLayout}\n  options={[\n    { value: \"portrait\", label: \"Portrait\" },\n    { value: \"landscape\", label: \"Landscape\" },\n  ]}\n/>;"
+            "import { SegmentedControl } from \"@workbench-soft/web-ui\";\n\n<SegmentedControl\n  label=\"Layout\"\n  variant=\"single\"\n  value={layout}\n  onChange={setLayout}\n  options={[\n    { value: \"portrait\", label: \"Portrait\" },\n    { value: \"landscape\", label: \"Landscape\" },\n  ]}\n/>;",
+            "<SegmentedControl\n  label=\"Topics\"\n  variant=\"chips\"\n  multiple\n  value={topics}\n  onChange={setTopics}\n  options={[\n    { value: \"food\", label: \"Food and drink\" },\n    { value: \"packing\", label: \"Packing\", spokenLabel: \"Packing, needs Pro\" },\n  ]}\n/>"
           ]
         }
       ]
@@ -5051,7 +5384,103 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/sheet"
+          ],
+          "exports": [
+            {
+              "name": "Sheet",
+              "kind": "value",
+              "signatures": [
+                "export declare function Sheet(props: SheetProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "SheetClose",
+              "kind": "value",
+              "signatures": [
+                "export declare const SheetClose: typeof DialogPrimitive.Close;"
+              ]
+            },
+            {
+              "name": "SheetContent",
+              "kind": "value",
+              "signatures": [
+                "export declare function SheetContent({ variant, side, portalContainer, className, children, ...props }: SheetContentProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "SheetContentProps",
+              "kind": "type",
+              "signatures": [
+                "export type SheetContentProps = ComponentProps<typeof DialogPrimitive.Content> & {\n    variant?: SheetVariant;\n    side?: SheetSide;\n    portalContainer?: HTMLElement | null;\n};"
+              ]
+            },
+            {
+              "name": "SheetDescription",
+              "kind": "value",
+              "signatures": [
+                "export declare function SheetDescription({ className, ...props }: ComponentProps<typeof DialogPrimitive.Description>): ReactElement;"
+              ]
+            },
+            {
+              "name": "SheetFooter",
+              "kind": "value",
+              "signatures": [
+                "export declare function SheetFooter({ className, ...props }: ComponentProps<\"div\">): ReactElement;"
+              ]
+            },
+            {
+              "name": "SheetHeader",
+              "kind": "value",
+              "signatures": [
+                "export declare function SheetHeader({ className, ...props }: ComponentProps<\"div\">): ReactElement;"
+              ]
+            },
+            {
+              "name": "SheetProps",
+              "kind": "type",
+              "signatures": [
+                "export type SheetProps = Omit<ComponentProps<typeof DialogPrimitive.Root>, \"modal\">;"
+              ]
+            },
+            {
+              "name": "SheetSide",
+              "kind": "type",
+              "signatures": [
+                "export type SheetSide = \"bottom\" | \"end\" | \"start\" | \"top\";"
+              ]
+            },
+            {
+              "name": "SheetTitle",
+              "kind": "value",
+              "signatures": [
+                "export declare function SheetTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>): ReactElement;"
+              ]
+            },
+            {
+              "name": "SheetTrigger",
+              "kind": "value",
+              "signatures": [
+                "export declare const SheetTrigger: typeof DialogPrimitive.Trigger;"
+              ]
+            },
+            {
+              "name": "SheetVariant",
+              "kind": "type",
+              "signatures": [
+                "export type SheetVariant = \"routine\" | \"expanded\";"
+              ]
+            }
+          ],
+          "examples": [
+            "import {\n  Button,\n  Sheet,\n  SheetClose,\n  SheetContent,\n  SheetDescription,\n  SheetFooter,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n} from \"@workbench-soft/web-ui\";\n\n<Sheet>\n  <SheetTrigger asChild>\n    <Button>Inspector</Button>\n  </SheetTrigger>\n  <SheetContent variant=\"routine\" side=\"end\">\n    <SheetHeader>\n      <SheetTitle>Inspector</SheetTitle>\n      <SheetDescription>Adjust the preview.</SheetDescription>\n    </SheetHeader>\n    <p>Sheet body.</p>\n    <SheetFooter>\n      <SheetClose asChild>\n        <Button variant=\"quiet\">Close</Button>\n      </SheetClose>\n    </SheetFooter>\n  </SheetContent>\n</Sheet>;"
+          ]
+        }
+      ]
     },
     {
       "id": "switch",
@@ -5750,7 +6179,7 @@
             },
             {
               "title": "Composition",
-              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated."
+              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated. Only the search variant may hide its label from sight. The name is still read aloud and a search icon shows."
             }
           ]
         },
@@ -6138,7 +6567,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -6173,7 +6602,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         }
@@ -6244,7 +6673,54 @@
           "relation": "relates-to"
         }
       ],
-      "react": []
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/toast"
+          ],
+          "exports": [
+            {
+              "name": "Toast",
+              "kind": "value",
+              "signatures": [
+                "export declare function Toast({ variant, message, dismissLabel, open, onOpenChange, undo, duration, }: ToastProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ToastProps",
+              "kind": "type",
+              "signatures": [
+                "export type ToastProps = {\n    message: string;\n    dismissLabel: string;\n    open: boolean;\n    onOpenChange: (open: boolean) => void;\n    /** Milliseconds on screen. Hover, focus and a hidden window pause the timer. */\n    duration?: number;\n} & (StatusToast | UndoToast);"
+              ]
+            },
+            {
+              "name": "ToastProvider",
+              "kind": "value",
+              "signatures": [
+                "export declare function ToastProvider({ label, viewportLabel, dir, children, }: ToastProviderProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ToastProviderProps",
+              "kind": "type",
+              "signatures": [
+                "export type ToastProviderProps = {\n    /** Read before each message, such as \"Notification\". */\n    label: string;\n    /** Names the toast area. `{hotkey}` becomes the key that moves focus there. */\n    viewportLabel: string;\n    dir?: \"ltr\" | \"rtl\";\n    children: ReactNode;\n};"
+              ]
+            },
+            {
+              "name": "ToastVariant",
+              "kind": "type",
+              "signatures": [
+                "export type ToastVariant = \"status\" | \"undo\";"
+              ]
+            }
+          ],
+          "examples": [
+            "import { Toast, ToastProvider } from \"@workbench-soft/web-ui\";\n<ToastProvider label=\"Notification\" viewportLabel=\"Notifications ({hotkey})\">\n  <App />\n  <Toast\n    variant=\"undo\"\n    message=\"Photo deleted\"\n    dismissLabel=\"Dismiss\"\n    undo={{ label: \"Undo\", alternative: \"Restore it from Trash\", onUndo: restore }}\n    open={deleted}\n    onOpenChange={setDeleted}\n  />\n</ToastProvider>;"
+          ]
+        }
+      ]
     },
     {
       "id": "toolbar",
@@ -6346,7 +6822,7 @@
             },
             {
               "platform": "web",
-              "status": "planned"
+              "status": "implemented"
             }
           ]
         },
@@ -6423,7 +6899,7 @@
               "name": "Toolbar",
               "kind": "value",
               "signatures": [
-                "export declare function Toolbar({ label, overflowLabel, actions, dir }: ToolbarProps): ReactElement;"
+                "export declare function Toolbar({ label, overflowLabel, actions, dir, variant, status, dismissLabel, onDismiss, }: ToolbarProps): ReactElement;"
               ]
             },
             {
@@ -6437,12 +6913,13 @@
               "name": "ToolbarProps",
               "kind": "type",
               "signatures": [
-                "export type ToolbarProps = {\n    label: string;\n    overflowLabel: string;\n    actions: readonly ToolbarAction[];\n    dir?: \"ltr\" | \"rtl\";\n};"
+                "export type ToolbarProps = {\n    label: string;\n    overflowLabel: string;\n    actions: readonly ToolbarAction[];\n    dir?: \"ltr\" | \"rtl\";\n} & (StandardToolbar | ContextualToolbar);"
               ]
             }
           ],
           "examples": [
-            "import { Toolbar } from \"@workbench-soft/web-ui\";\n<Toolbar\n  label=\"Image tools\"\n  overflowLabel=\"More tools\"\n  actions={[{ id: \"save\", label: \"Save\", required: true, onSelect: save }]}\n/>;"
+            "import { Toolbar } from \"@workbench-soft/web-ui\";\n<Toolbar\n  label=\"Image tools\"\n  overflowLabel=\"More tools\"\n  actions={[{ id: \"save\", label: \"Save\", required: true, onSelect: save }]}\n/>;",
+            "<Toolbar\n  variant=\"contextual\"\n  label=\"Selection\"\n  status=\"3 photos selected\"\n  dismissLabel=\"Clear selection\"\n  onDismiss={clearSelection}\n  overflowLabel=\"More actions\"\n  actions={[{ id: \"share\", label: \"Share\", required: true, onSelect: share }]}\n/>"
           ]
         }
       ]
@@ -6726,6 +7203,14 @@
       "value": 16,
       "alias": "semantic.radius.dialog",
       "rationale": "Use the shared dialog surface shape."
+    },
+    {
+      "id": "component.field.radius",
+      "layer": "component",
+      "type": "dimension",
+      "value": 8,
+      "alias": "semantic.radius.control",
+      "rationale": "Keep one corner for text fields and selects. A product theme can map it apart from other controls."
     },
     {
       "id": "component.panel.gap",
@@ -7230,6 +7715,14 @@
       "value": "#FFFFFF",
       "alias": null,
       "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.tracking.caps",
+      "layer": "primitive",
+      "type": "number",
+      "value": 0.14,
+      "alias": null,
+      "rationale": "Raw number building block. Use a semantic or component role in UI."
     },
     {
       "id": "primitive.weight.bold",
@@ -7942,6 +8435,14 @@
       "value": 4,
       "alias": "primitive.dimension.px4",
       "rationale": "Keep tightly related text, icons and units visually connected."
+    },
+    {
+      "id": "semantic.tracking.caps",
+      "layer": "semantic",
+      "type": "number",
+      "value": 0.14,
+      "alias": "primitive.tracking.caps",
+      "rationale": "Open up capital letters in a product that shows its action labels in capitals. The value is a share of the text size."
     },
     {
       "id": "semantic.typography.body.lineHeight",

@@ -26,3 +26,19 @@ shared button the studio colors and the 12 px panel corner.
 
 Kinetic, the party games and Paint have their own surfaces and are not part of
 this list.
+
+## Public design catalog
+
+The pages under `/docs/design-system/catalog/` show the public snapshot in
+`src/data/design-system/vendor/`. The private design source writes it. Don't edit
+it by hand, since the source refuses to replace an edited copy.
+
+- **Package** the previews run `@workbench-soft/catalog-web-ui`, the release the
+  snapshot names. Paint uses `@workbench-soft/web-ui`, a separate alias.
+- **Preview** each component with a React export needs an entry in
+  `src/components/design-system/preview/Preview.tsx` and in `previewIds` of
+  `src/data/design-system/preview/discovery.ts`. A test fails without it.
+- **Labels** the examples take their text from
+  `src/data/design-system/preview/<language>.ts`, in all 9 languages.
+- **Live check** the job `design-catalog-smoke` in `pages.yml` reads the live
+  catalog after each deployment and compares its source revision and package.
