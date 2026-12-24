@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic: Align, Distribute and group Rotate no longer push solid parts into each other. The editor names the part in the way.
 - Kinetic: on phones and tablets every button, list and field is at least 44 px tall and 8 px from the next one.
 - Kinetic: two new 3D missions. Cross two chutes in Over and under, and drive a door from another depth in Belt behind the wall.
 - Kinetic: 3D missions draw their balls and fixed parts at the right depth before a run. Two balls could look like one.

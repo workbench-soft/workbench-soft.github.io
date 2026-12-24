@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { applyEdit } from './machine-commands.ts';
 import { WORLD, type Blueprint } from './machine.ts';
-import { arrange, ARRANGE_OPERATIONS, arrangementParts } from './machine-arrange-fixture.ts';
+import { arrange, ARRANGE_OPERATIONS, arrangementParts, spreadFragment } from './machine-arrange-fixture.ts';
 import { fragmentDesign } from './machine-fragment-fixture.ts';
 import { GROUP_CONNECTION_CASES } from './machine-group-link-fixture.ts';
 
 describe('Atomic arrangement admission', () => {
   it.each(ARRANGE_OPERATIONS)('applies $t without changing links, settings or unrelated parts', (operation) => {
-    const design = fragmentDesign(),
-      before = structuredClone(design);
+    const design = spreadFragment();
+    const before = structuredClone(design);
     const outside = design.parts.at(-1),
       links = design.links;
     expect(applyEdit(design, -1, arrange(design.parts.slice(0, -1), operation))).toBe(true);
