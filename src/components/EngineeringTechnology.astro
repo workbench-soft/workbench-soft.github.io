@@ -1,5 +1,4 @@
 ---
-import "../../design/vendor/wbs/tokens.css";
 import EngineeringDependencies from "./EngineeringDependencies.astro";
 import { technologyCopy, technologyEntries, technologyGroups } from "../data/engineering/technology";
 import { langOf, pathOf } from "../i18n/locales";
@@ -52,7 +51,7 @@ const projectHref = (id: string) => {
     min-block-size: var(--wbs-size-control-minimum);
     padding-block: var(--wbs-spacing-md);
     cursor: pointer;
-    font-weight: 600;
+    font-weight: var(--wbs-weight-semibold);
   }
   summary:focus-visible { outline: var(--wbs-border-focus) solid var(--cyan); }
   dl {
@@ -61,7 +60,7 @@ const projectHref = (id: string) => {
     margin-block: var(--wbs-spacing-sm) var(--wbs-spacing-xl);
     padding-inline-start: var(--wbs-spacing-lg);
   }
-  dt { color: var(--text); font-weight: 600; }
+  dt { color: var(--text); font-weight: var(--wbs-weight-semibold); }
   dd { margin: 0; color: var(--soft); }
   p { margin-block: var(--wbs-spacing-xs); }
   a { color: var(--cyan); text-decoration: underline; }

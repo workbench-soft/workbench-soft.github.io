@@ -58,31 +58,31 @@ const images = project ? project.shots.map((i) => shotsOf(project.id)[i]).filter
 </Base>
 
 <style>
-  .guide { max-width: 860px; padding-top: 32px; padding-bottom: 64px; }
-  .guide-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .guide { max-width: 860px; padding-top: var(--wbs-spacing-2xl); padding-bottom: var(--wbs-spacing-4xl); }
+  .guide-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--wbs-layout-section-gap); }
   .languages { position: relative; }
   .languages summary { cursor: pointer; }
-  .languages ul { position: absolute; right: 0; z-index: 2; min-width: 180px; list-style: none; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px; }
+  .languages ul { position: absolute; right: 0; z-index: 2; min-width: 180px; list-style: none; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); padding: var(--wbs-spacing-md); }
   .languages a { display: block; padding: 4px 8px; }
-  .languages a[aria-current] { font-weight: 700; }
+  .languages a[aria-current] { font-weight: var(--wbs-weight-bold); }
   .guide nav { color: var(--muted); font-size: 14px; }
   .guide a, .guide :global(a) { color: var(--cyan); }
   .guide h1 { overflow-wrap: anywhere; font-size: clamp(2rem, 5vw, 3.2rem); margin: 24px 0 12px; }
   .intro { color: var(--soft); }
-  .guide :global(h2) { font-size: 1.5rem; margin: 32px 0 12px; }
+  .guide :global(h2) { font-size: var(--wbs-typography-heading-size); margin: 32px 0 12px; }
   .guide :global(p), .guide :global(li) { line-height: 1.7; }
   .guide :global(li) { margin: 6px 0; }
   .guide :global(code) { overflow-wrap: anywhere; }
-  .contents { margin: 24px 0 32px; padding: 16px 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); }
-  .contents p { color: var(--text); font-weight: 700; margin: 0 0 8px; }
+  .contents { margin: 24px 0 32px; padding: 16px 20px; border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); background: var(--bg-2); }
+  .contents p { color: var(--text); font-weight: var(--wbs-weight-bold); margin: 0 0 8px; }
   .contents ul { margin: 0; padding-inline-start: 20px; }
-  .contents li.nested { margin-inline-start: 16px; }
+  .contents li.nested { margin-inline-start: var(--wbs-spacing-lg); }
   .guide-body :global(h2), .guide-body :global(h3) { scroll-margin-top: 20px; }
   .screenshots { margin-top: 40px; }
   .note, figcaption { color: var(--muted); font-size: 14px; }
-  .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-  figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--wbs-layout-section-gap); }
+  figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--wbs-radius-panel); overflow: hidden; }
   figure img { display: block; width: 100%; height: auto; max-height: 500px; object-fit: contain; background: var(--bg-2); }
   figcaption { padding: 8px 12px; }
-  .back-top { margin-top: 32px; }
+  .back-top { margin-top: var(--wbs-spacing-2xl); }
 </style>

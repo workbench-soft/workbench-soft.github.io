@@ -11,11 +11,11 @@
   .nav .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
   .nav .kbtn[data-palette] { white-space: nowrap; }
   .nav .kbtn[data-palette] kbd { white-space: nowrap; flex-shrink: 0; }
-  .nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: var(--wbs-weight-bold); letter-spacing: -0.01em; white-space: nowrap; }
   .nav .mark {
     width: 30px;
     height: 30px;
-    border-radius: 8px;
+    border-radius: var(--wbs-radius-control);
     display: grid;
     place-items: center;
     background: conic-gradient(from 210deg, var(--cyan), var(--violet), var(--lime), var(--cyan));
@@ -30,7 +30,7 @@
   .nav .menu summary { list-style: none; cursor: pointer; }
   .nav .menu summary::-webkit-details-marker { display: none; }
   .nav .lang { margin-left: -16px; }
-  .nav .lang summary { gap: 8px; }
+  .nav .lang summary { gap: var(--wbs-layout-control-gap); }
   .nav .lang[open] summary { color: var(--text); border-color: var(--cyan); }
   .nav .games { margin-left: -6px; }
   .nav .games summary { display: flex; align-items: center; gap: 6px; padding: 12px 2px; color: var(--muted); font: 500 13px var(--mono); letter-spacing: 0.04em; white-space: nowrap; transition: color 0.2s; }
@@ -48,10 +48,10 @@
     list-style: none;
     background: rgb(var(--menu));
     border: 1px solid var(--line-2);
-    border-radius: 12px;
+    border-radius: var(--wbs-radius-panel);
     box-shadow: 0 20px 60px -10px rgb(0 0 0 / 0.8);
   }
-  .nav .menu a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--soft); font-size: 14px; }
+  .nav .menu a { display: block; padding: 8px 12px; border-radius: var(--wbs-radius-control); text-decoration: none; color: var(--soft); font-size: 14px; }
   .nav .menu a:hover { background: rgb(var(--tint) / 0.05); color: var(--text); }
   .nav .lang a[aria-current] { color: var(--cyan); }
   .nav .sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
@@ -76,7 +76,7 @@
     .nav .brand .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (max-width: 360px) {
-    .nav .wrap { padding-inline: 8px; }
+    .nav .wrap { padding-inline: var(--wbs-spacing-sm); }
   }
   /* The menu button took 40 px, so the narrowest phones keep search in the Find chip of Projects, and the language button stays on screen. */
   @media (max-width: 400px) {

@@ -93,13 +93,13 @@ const data = { tips: t.tips, focus: signs.map((s) => t.focus[s]), names: signs.m
 </script>
 
 <style>
-  .now { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 20px; font-weight: 600; }
+  .now { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 20px; font-weight: var(--wbs-weight-semibold); }
   .now .sun { color: var(--sun); }
   .now .moon { color: var(--moon); }
-  .pick { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--soft); }
+  .pick { display: flex; align-items: center; gap: var(--wbs-layout-group-gap); margin: 18px 0; color: var(--soft); }
   .pick select { font: inherit; padding: 8px 12px; border-radius: 10px; background: var(--bg-3); color: var(--text); border: 1px solid var(--line-2); }
   .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px !important; }
-  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-left: 8px; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: var(--wbs-radius-small); margin-left: var(--wbs-spacing-sm); }
   .sw.sun { background: var(--sun); }
   .sw.moon { background: var(--moon); }
   .sw.yours { background: var(--yours); }

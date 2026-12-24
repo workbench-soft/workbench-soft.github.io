@@ -159,7 +159,7 @@ const t = ui(langOf(Astro.currentLocale));
     width: min(640px, calc(100vw - 32px));
     padding: 0;
     border: 1px solid var(--line-2);
-    border-radius: 16px;
+    border-radius: var(--wbs-component-dialog-radius);
     background: rgb(var(--menu) / 0.96);
     color: var(--text);
     box-shadow: 0 30px 120px -20px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(92 242 255 / 0.1);
@@ -168,7 +168,7 @@ const t = ui(langOf(Astro.currentLocale));
   dialog[open] { animation: pop 0.22s var(--ease); }
   @keyframes pop { from { opacity: 0; scale: 0.96; } }
   dialog::backdrop { background: rgb(2 3 8 / 0.6); backdrop-filter: blur(6px); }
-  .field { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .field { display: flex; align-items: center; gap: var(--wbs-layout-group-gap); padding: 16px 18px; border-bottom: 1px solid var(--line); }
   input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: 500 17px var(--sans); }
   .field > svg { width: 18px; height: 18px; color: var(--cyan); flex: none; }
   /* The Esc key on a keyboard, a cross on a touch screen, where no Esc key exists. */
@@ -179,8 +179,8 @@ const t = ui(langOf(Astro.currentLocale));
     .close kbd { display: none; }
     .close svg { display: block; }
   }
-  ul { list-style: none; margin: 0; padding: 8px; max-height: 52vh; overflow: auto; }
-  ul :global(li) { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+  ul { list-style: none; margin: 0; padding: var(--wbs-spacing-sm); max-height: 52vh; overflow: auto; }
+  ul :global(li) { display: flex; gap: var(--wbs-layout-group-gap); align-items: baseline; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
   ul :global(li[aria-selected="true"]) { background: rgb(92 242 255 / 0.1); }
   ul :global(small) { font: 500 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); flex: 0 0 64px; }
   ul :global(em) { margin-left: auto; font: normal 500 12px var(--mono); color: var(--muted); white-space: nowrap; }

@@ -30,7 +30,7 @@ const arch = archOf(p.id, lang);
 </article>
 
 <style>
-  .runner-setup-link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--acc); font-weight: 600; text-underline-offset: 4px; }
+  .runner-setup-link { display: inline-flex; align-items: center; min-height: var(--wbs-size-control-minimum); gap: var(--wbs-layout-control-gap); color: var(--acc); font-weight: var(--wbs-weight-semibold); text-underline-offset: 4px; }
   .runner-setup-link:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
   .proj {
     --acc: oklch(var(--acc-l) 0.14 var(--hue));

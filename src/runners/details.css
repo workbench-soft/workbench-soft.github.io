@@ -5,7 +5,7 @@
   justify-content: space-between;
   margin-block: 24px 40px;
   border: 1px solid var(--line-2);
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   padding: 18px 22px;
 }
 .runner-status p {
@@ -23,7 +23,7 @@
   max-width: 800px;
 }
 .runner-notes h2 {
-  font-size: 1.5rem;
+  font-size: var(--wbs-typography-heading-size);
   margin: 36px 0 14px;
 }
 .runner-notes p {
@@ -36,7 +36,7 @@
 }
 .runner-notes summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
   min-height: 24px;
 }
 .runner-notes details p {
@@ -44,8 +44,8 @@
 }
 .runner-page footer {
   border-top: 1px solid var(--line);
-  margin-top: 48px;
-  padding-top: 24px;
+  margin-top: var(--wbs-spacing-3xl);
+  padding-top: var(--wbs-spacing-xl);
   color: var(--soft);
   font-size: 14px;
 }

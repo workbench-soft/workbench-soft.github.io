@@ -35,19 +35,19 @@ const apps = publicApps(lang);
   </main>
 </Base>
 <style>
-  .directory { max-width: 1100px; padding-top: 24px; padding-bottom: 64px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .directory { max-width: 1100px; padding-top: var(--wbs-spacing-xl); padding-bottom: var(--wbs-spacing-4xl); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: var(--wbs-layout-section-gap); flex-wrap: wrap; }
   h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 48px 0 16px; }
   .intro { max-width: 60ch; color: var(--soft); font-size: 1.15rem; }
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; padding: 0; margin-block: 32px; list-style: none; }
-  .app { display: flex; flex-direction: column; align-items: start; height: 100%; gap: 12px; padding: 24px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg-2); color: var(--text); text-decoration: none; }
-  .code { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 8px; background: hsl(var(--app-hue) 70% 50% / .15); border-radius: 12px; font: 600 .8rem var(--mono); }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; padding: 0; margin-block: var(--wbs-spacing-2xl); list-style: none; }
+  .app { display: flex; flex-direction: column; align-items: start; height: 100%; gap: var(--wbs-layout-group-gap); padding: var(--wbs-spacing-xl); border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg-2); color: var(--text); text-decoration: none; }
+  .code { display: grid; place-items: center; min-width: 48px; height: 48px; padding: var(--wbs-spacing-sm); background: hsl(var(--app-hue) 70% 50% / .15); border-radius: var(--wbs-radius-panel); font: 600 .8rem var(--mono); }
   h2 { font-size: 1.35rem; max-width: none; margin: 0; }
   .app p { color: var(--soft); margin: 0; }
   small { color: var(--muted); }
-  .action { margin-top: auto; padding-top: 12px; font-weight: 600; color: var(--cyan); }
+  .action { margin-top: auto; padding-top: var(--wbs-spacing-md); font-weight: var(--wbs-weight-semibold); color: var(--cyan); }
   .app:hover { border-color: var(--cyan); }
   a { color: var(--cyan); }
   a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-  footer { border-top: 1px solid var(--line); padding-top: 24px; line-height: 2.5; }
+  footer { border-top: 1px solid var(--line); padding-top: var(--wbs-spacing-xl); line-height: 2.5; }
 </style>
