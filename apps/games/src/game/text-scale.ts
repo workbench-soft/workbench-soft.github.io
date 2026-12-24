@@ -10,7 +10,8 @@ export function followTextScale(): void {
   const probe = document.createElement('span');
   probe.textContent = 'x';
   probe.setAttribute('aria-hidden', 'true');
-  probe.style.cssText = `position:absolute;visibility:hidden;font-size:${PROBE_PX}px`;
+  // Fixed at the top, so it adds no height to the page.
+  probe.style.cssText = `position:fixed;top:0;left:0;visibility:hidden;font-size:${PROBE_PX}px`;
   document.body.append(probe);
   // The observer reports once at the start, then after each change of the text size.
   new ResizeObserver(() => {

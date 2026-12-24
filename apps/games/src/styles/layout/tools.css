@@ -35,7 +35,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  font-size: 22px;
+  font-size: calc(22px / var(--text-scale, 1));
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);

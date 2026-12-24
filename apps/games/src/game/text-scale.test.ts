@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { followTextScale } from './text-scale.ts';
 
 const root = new Map<string, string>();
-const append = vi.fn<(probe: unknown) => void>();
+const append = vi.fn<(probe: { style: { cssText: string } }) => void>();
 let fontSize = '100px';
 let measure = () => {};
 
@@ -35,6 +35,11 @@ describe('text size of the phone', () => {
     fontSize = '130px';
     measure();
     expect(root.get('--text-scale')).toBe('1.3');
+  });
+
+  it('keeps the probe out of the height of the page', () => {
+    followTextScale();
+    expect(append.mock.lastCall?.[0].style.cssText).toContain('position:fixed;top:0');
   });
 
   it('adds no probe on the website', () => {
