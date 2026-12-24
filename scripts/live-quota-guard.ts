@@ -5,12 +5,17 @@ import { projectDailyRows } from './live-quota-burn.ts';
 // Live tests share the account's 100,000 Durable Object rows a day with players.
 // The daily sweep runs only while today's writes leave room for them.
 export const maxRowsBeforeLiveTests = 50_000;
+const newDayHours = 6;
 
 type Day = { date: string; rowsWritten: number | null };
 
 export function liveTestsAllowed(days: Day[] | null, now: number, max = maxRowsBeforeLiveTests) {
   const today = new Date(now).toISOString().slice(0, 10);
-  const rows = days?.find((day) => day.date === today)?.rowsWritten ?? null;
+  const yesterday = new Date(now - 86_400_000).toISOString().slice(0, 10);
+  const written = (date: string) => days?.find((day) => day.date === date)?.rowsWritten ?? null;
+  // Early in the day no write is recorded yet. Yesterday's figure shows that the query itself works.
+  const newDay = new Date(now).getUTCHours() < newDayHours && written(yesterday) !== null;
+  const rows = written(today) ?? (newDay ? 0 : null);
   return { today, rows, run: rows !== null && rows < max };
 }
 
