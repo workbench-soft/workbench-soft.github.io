@@ -30,7 +30,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: 'Hosts the site and runs its redirects and Web Analytics.' },
     { to: 'Google AdSense', text: 'Auto ads on the website. The apps load no AdSense.' },
     { to: 'Google Play', text: 'The AdMob banner and the Remove ads purchase in the Android app.' },
-    { to: 'App Store', text: 'StoreKit sells Remove ads in the iPhone app once it is on the App Store.' },
+    { to: 'App Store', text: 'StoreKit sells Remove ads in the iPhone app.' },
   ],
   design: {
     scale: [

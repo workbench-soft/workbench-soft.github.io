@@ -33,7 +33,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: 'Hostet die Seite und führt ihre Weiterleitungen und Web Analytics.' },
     { to: 'Google AdSense', text: 'Automatische Anzeigen auf der Website. Die Apps laden kein AdSense.' },
     { to: 'Google Play', text: 'Das AdMob-Banner und der Kauf Werbung entfernen in der Android-App.' },
-    { to: 'App Store', text: 'StoreKit verkauft Werbung entfernen in der iPhone-App, sobald sie im App Store ist.' },
+    { to: 'App Store', text: 'StoreKit verkauft Werbung entfernen in der iPhone-App.' },
   ],
   design: {
     scale: [

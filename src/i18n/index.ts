@@ -37,23 +37,21 @@ const playPackages: Record<string, string[]> = {
 };
 
 // App Store Connect records documented in each app's docs/features.md.
-// Public availability may vary while Apple reviews or rolls out the listing.
-const appleAppIds: Record<string, string> = {
-  'guitar-upscale': '6839152745',
-  consdr: '6839153175',
-  'property-trends': '6839149962',
+// An app sold only in Australia needs the au storefront. Its link returns 404 without one.
+const appleListings: Record<string, string> = {
+  'guitar-upscale': 'app/id6839152745',
+  consdr: 'au/app/id6839153175',
+  'property-trends': 'au/app/id6839149962',
 };
 
 function withStoreLinks(project: Project): Project {
   const packages = playPackages[project.id] ?? [];
-  const appleId = appleAppIds[project.id];
+  const appleListing = appleListings[project.id];
   const links = packages.map((id) => ({
     href: `https://play.google.com/store/apps/details?id=com.workbenchsoft.${id}`,
     label: id === 'guitartuner' ? 'GuitarUp Tuner · Google Play' : 'Google Play',
   }));
-  if (appleId && !project.links.some((link) => link.href.includes(`id${appleId}`))) {
-    links.push({ href: `https://apps.apple.com/app/id${appleId}`, label: 'App Store' });
-  }
+  if (appleListing) links.push({ href: `https://apps.apple.com/${appleListing}`, label: 'App Store' });
   const newLinks = links.filter((link) => !project.links.some((existing) => existing.href === link.href));
   return {
     ...project,
