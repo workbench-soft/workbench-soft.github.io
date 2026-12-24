@@ -5,11 +5,13 @@ import { assertCalculated, inputRounding, knownPixels, openKnownLayers } from '.
 import { verifyRepeatedTransforms } from './paint-browser-exact-transforms.mjs';
 import { blendModes, blendPixel } from './paint-browser-exact-formulas.mjs';
 
-// Levels out of 255. Two stored inputs, the product and the result each round once.
+// Levels out of 255, the same in each engine. Two stored inputs, the product and the result each round once.
 const blendLimit = 3.5;
 // A hard edge follows its geometry. A browser approximates the Gaussian of a soft edge by up to 3 levels on
 // each axis, and both axes meet in a corner.
 const toolLimit = { hard: 3, soft: 7 };
+// Canvas stores premultiplied color. Chromium and WebKit round it, and Firefox can be a full level off.
+const storedInput = { chromium: 0.5, firefox: 1, webkit: 0.5 };
 
 async function editorPage(browser, url, errors) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -19,7 +21,7 @@ async function editorPage(browser, url, errors) {
   return page;
 }
 
-async function verifyBlends(page, opaque) {
+async function verifyBlends(page, opaque, level) {
   const [backdrop, source] = [knownPixels(0, opaque), knownPixels(3, opaque)];
   await openKnownLayers(page, [backdrop, source]);
   for (const percent of [100, 60]) {
@@ -29,7 +31,7 @@ async function verifyBlends(page, opaque) {
       await page.locator('#layerBlend').selectOption(mode);
       const label = `${mode} at ${percent}% on ${opaque ? 'opaque' : 'translucent'} layers`;
       const expected = (i) => blendPixel(backdrop[i], source[i], mode, percent / 100);
-      const slack = (i) => inputRounding(backdrop[i], source[i], mode, percent / 100);
+      const slack = (i) => inputRounding(backdrop[i], source[i], mode, percent / 100, level);
       assertCalculated(await readArtwork(page), expected, label, blendLimit, slack);
     }
   }
@@ -49,7 +51,8 @@ async function verifyTools(page) {
 /** Painted pixels against the compositing formulas and the tool geometry, not against another browser draw. */
 export async function verifyCalculatedPixels(browser, url) {
   const errors = [];
-  const blends = [true, false].map((opaque) => (page) => verifyBlends(page, opaque));
+  const level = storedInput[browser.browserType().name()];
+  const blends = [true, false].map((opaque) => (page) => verifyBlends(page, opaque, level));
   for (const verify of [...blends, verifyTools, verifyRepeatedTransforms]) {
     const page = await editorPage(browser, url, errors);
     try {
