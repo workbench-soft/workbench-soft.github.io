@@ -1,4 +1,5 @@
-import { isPart, type Blueprint } from './machine.ts';
+import { isPart, type Blueprint, type Part } from './machine.ts';
+import { newOverlap } from './machine-new-overlap.ts';
 import { locked } from './machine-levels.ts';
 import { samePose } from './machine-edit-base.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
@@ -9,7 +10,7 @@ export function planArrangement(
   design: Blueprint,
   level: number,
   value: unknown,
-): { design?: Blueprint; reason?: string } {
+): { design?: Blueprint; reason?: string; blocker?: Part } {
   if (!isArrangeParts(value)) return { reason: 'Select valid, distinct parts for this arrangement.' };
   const current = new Map(design.parts.map((part) => [part.id, part]));
   for (const base of value.bases) {
@@ -22,7 +23,9 @@ export function planArrangement(
   if (next.every((part, i) => samePose(part, value.bases[i])))
     return { reason: 'The selection already matches this arrangement.' };
   const moved = new Map(next.map((part) => [part.id, copyPart(part)]));
-  return { design: { ...design, parts: design.parts.map((part) => moved.get(part.id) ?? part) } };
+  const arranged = { ...design, parts: design.parts.map((part) => moved.get(part.id) ?? part) };
+  const blocker = newOverlap(design, arranged);
+  return blocker ? { blocker } : { design: arranged };
 }
 
 export function applyArrangement(design: Blueprint, level: number, value: unknown): boolean {

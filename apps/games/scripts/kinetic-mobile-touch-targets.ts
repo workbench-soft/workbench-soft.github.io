@@ -19,9 +19,11 @@ function crowdedControls(page: Page) {
       for (const other of boxes.slice(index + 1)) {
         const x = Math.max(box.left, other.box.left) - Math.min(box.right, other.box.right);
         const y = Math.max(box.top, other.box.top) - Math.min(box.bottom, other.box.bottom);
-        // A negative distance is panel content scrolled under its fixed header.
         const gap = Math.max(x, y);
-        if (gap > -0.5 && gap < 7.5 && !node.contains(other.node)) problems.push(`${name} to ${other.name}: ${gap}`);
+        // Panel content may scroll right up to its fixed header, or under it.
+        const scrolled = !!node.closest('.panel-body') !== !!other.node.closest('.panel-body');
+        if (!scrolled && gap > -0.5 && gap < 7.5 && !node.contains(other.node))
+          problems.push(`${name} to ${other.name}: ${gap}`);
       }
     }
     return problems;

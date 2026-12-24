@@ -40,15 +40,18 @@ const operations: ArrangeOperation[] = [
   { t: 'distribute', axis: 'y' },
   { t: 'rotate', angle: Math.PI / 12 },
 ];
+/** Parts on a grid collapse when aligned: that plan is refused, after the same amount of work. */
 const results = [100, 240].flatMap((count) => {
   const design = fixture(count);
   return operations.map((operation) => {
     const command = { t: ARRANGE_PARTS, bases: design.parts, operation };
-    if (!planArrangement(design, -1, command).design) throw Error('Benchmark fixture was not admitted');
+    const plan = planArrangement(design, -1, command);
+    if (!plan.design && !plan.blocker) throw Error('Benchmark fixture was not admitted');
     return {
       count,
       kinds: new Set(design.parts.map((part) => part.kind)).size,
       operation: operation.t,
+      admitted: !!plan.design,
       geometry: measure(() => arrangedParts(design.parts, operation)),
       admission: measure(() => planArrangement(design, -1, command)),
     };

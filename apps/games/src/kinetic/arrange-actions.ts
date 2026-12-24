@@ -7,12 +7,14 @@ import { readSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { arrangeCopy } from './arrange-copy.ts';
+import { overlapNotice } from './planar-placement-guard.ts';
 
 export function commitArrangement(s: EditorState, command: ArrangeParts, expected: string) {
   const model = arrangementModel(s, readSaveStatus(s));
   const reason = expected !== arrangementContext(s) ? arrangeCopy().changed : model.reason;
   if (reason) return { sent: false, message: reason };
   const plan = planArrangement(s.design, s.level, command);
+  if (plan.blocker) return { sent: false, message: overlapNotice(plan.blocker) };
   if (!plan.design) return { sent: false, message: plan.reason! };
   const sent = s.send(command);
   return {

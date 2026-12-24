@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrange, ARRANGE_OPERATIONS } from '../src/shared/machine-arrange-fixture.ts';
-import { fragmentDesign } from '../src/shared/machine-fragment-fixture.ts';
+import { arrange, ARRANGE_OPERATIONS, spreadFragment } from '../src/shared/machine-arrange-fixture.ts';
 import {
   historyRoom,
   historyDo,
@@ -17,7 +16,7 @@ describe('Durable atomic selection arrangements', () => {
   it.each(ARRANGE_OPERATIONS)(
     'records $t once and restores exact parts, settings, link lengths and order',
     async (operation) => {
-      const { session, storage } = await historyRoom(fragmentDesign());
+      const { session, storage } = await historyRoom(spreadFragment());
       const before = structuredClone(session.record.design),
         writes = storage.writes;
       expect(await historyDo(session, arrange(before.parts.slice(0, -1), operation))).toMatchObject({
