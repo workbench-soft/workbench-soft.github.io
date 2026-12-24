@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "bb8272bb56f42bc97d3b7d6d624c9a92f524a8ea",
+  "sourceRevision": "29cc1bedf72ca5c06d5fdfc52f6524ea7d2f9b15",
   "reactPackage": {
     "name": "@workbench-soft/web-ui",
-    "version": "0.33.0"
+    "version": "0.34.0"
   },
   "components": [
     {
@@ -606,7 +606,7 @@
             },
             {
               "title": "Composition",
-              "body": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced."
+              "body": "Keep the accessible name and focus while busy. Show the running step in words beside the spinner; a button without a named step keeps its label in view. The button does not get narrower. Suppress repeat activation; keep independent controls spaced."
             }
           ]
         },
@@ -1660,7 +1660,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4492,7 +4492,7 @@
             },
             {
               "title": "Composition",
-              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice."
+              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice. A filter with one choice may clear when the person presses that choice again."
             }
           ]
         },
@@ -4551,7 +4551,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -5773,7 +5773,7 @@
               "name": "SwitchProps",
               "kind": "type",
               "signatures": [
-                "export type SwitchProps = {\n    id?: string;\n    label: string;\n    checked: boolean;\n    onCheckedChange: (checked: boolean) => void;\n    description?: string;\n    disabled?: boolean;\n    busy?: boolean;\n    busyMessage?: string;\n    error?: string;\n};"
+                "export type SwitchProps = {\n    id?: string;\n    label: string;\n    checked: boolean;\n    onCheckedChange: (checked: boolean) => void;\n    description?: string;\n    /** The id of the description. Without it, the id comes from `id`. */\n    descriptionId?: string;\n    disabled?: boolean;\n    busy?: boolean;\n    /** Pass it before `busy` turns on, so a screen reader announces the change. */\n    busyMessage?: string;\n    error?: string;\n};"
               ]
             }
           ],
