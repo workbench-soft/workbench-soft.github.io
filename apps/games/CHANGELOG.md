@@ -15,6 +15,7 @@
 
 - Kinetic waits for the spatial engine on the first Play or Step in a local 3D workshop.
 - Kinetic: the 3D part library lists only parts that work in 3D.
+- Kinetic: balls and springy parts in 3D bounce as high as in 2D.
 - Kinetic: use latches, trapdoors, catapults, spring gloves, cycling pushers and lifts, springy bumpers, balloons and rush pipes in 3D.
 - Kinetic: use counterweighted levers, pendulums and blocks with a heavy end in 3D.
 - Kinetic: use the belt generator in 3D to turn shaft speed into a signal and add load to the belt.
