@@ -9,8 +9,8 @@
   and says so. Requirement P10 of the
   [delivery specification](../docs/paint-delivery-spec.md), package W04,
   [#1475](https://github.com/workbench-soft/workbench-soft.github.io/issues/1475).
-- **Current state** the audit below is done. The tasks are planned.
-- **Next task** W04.5, then W04.6.
+- **Current state** W04.1 to W04.7 are implemented.
+- **Next task** W04.8, on physical devices.
 
 ## Scope and non-goals
 
@@ -96,27 +96,38 @@ Gaps reproduced or read in the code on the baseline:
       strokes survive autosave, reload and project-file reopen with exact pixels
       and history. Tests: `scripts/paint-browser-recovery-retouch.mjs`. State: verified,
       no loss found. Chromium passed locally on 2026-12-23.
-- [ ] W04.5: a browser killed, or a tab closed, during a write reopens the last
-      complete copy. Tests: `scripts/paint-browser-recovery-crash.mjs`. State: planned.
-- [ ] W04.6: project versions one, two and three reopen from a file and from a
+- [x] W04.5: a browser killed, or a tab closed, during a write reopens the last
+      complete copy. Tests: `scripts/paint-browser-recovery-crash.mjs`. State: verified,
+      no loss found. Chromium, Firefox and WebKit passed locally on 2026-12-24.
+      Only Chromium runs the killed browser. The other two close the tab.
+- [x] W04.6: project versions one, two and three reopen from a file and from a
       recovery record with exact pixels, masks and history. Tests:
-      `scripts/paint-browser-project-versions.mjs`. State: planned.
-- [ ] W04.7: an offline cold restart keeps layers, a masked correction, a
+      `scripts/paint-browser-project-versions.mjs`. State: verified,
+      no loss found. Chromium, Firefox and WebKit passed locally on 2026-12-24.
+- [x] W04.7: an offline cold restart keeps layers, a masked correction, a
       composition correction and history. Tests:
-      `scripts/paint-browser-offline-cold-restart.mjs`. State: planned.
+      `scripts/paint-browser-offline-cold-restart.mjs`. State: verified,
+      no loss found. Chromium, Firefox and WebKit passed locally on 2026-12-24.
 - [ ] W04.8: physical devices: quota, crash and offline recovery. State: open,
       needs a person and hardware.
 
 ## Continuation
 
-- Updated: 2026-12-23. Baseline: `08947914`.
-- Active ownership: branch claim `paint-w04-recovery` on the feature queue.
-- Next: W04.5.
+- Updated: 2026-12-24. Baseline: `1d5260aa`.
+- Active ownership: none.
+- Next: W04.8.
 - Blockers: W04.8 needs physical devices.
 - Decisions for the owner: whether Paint asks the browser for persistent
   storage for projects, as it does for models. Firefox shows a prompt for it.
 
 ## Changes
+
+### 2026-12-24 W04.5 to W04.7
+
+- Three checks prove an interrupted write, each project version and an offline
+  restart with corrections. They found no lost work, so the editor is unchanged.
+- `durableRecord` failed with "No key or key range specified" before the first
+  autosave gave the project an ID. It now waits for the record.
 
 ### 2026-12-23 W04 audit
 
