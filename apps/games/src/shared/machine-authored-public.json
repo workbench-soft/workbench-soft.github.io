@@ -24394,5 +24394,356 @@
         }
       }
     ]
+  },
+  {
+    "title": "Over and under",
+    "description": "Each ball starts on the wrong side. Draw two chutes that cross and take each ball to its own cup.",
+    "hint": "Chutes that meet at one height block each other. One has to pass over the other.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 200,
+        "y": 120,
+        "z": -190,
+        "a": 0
+      },
+      {
+        "id": "challenge-bearing",
+        "kind": "steel",
+        "x": 200,
+        "y": 120,
+        "z": 190,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 680,
+        "y": 620,
+        "z": 190
+      },
+      {
+        "id": "challenge-bearing",
+        "kind": "hole",
+        "x": 680,
+        "y": 620,
+        "z": -190
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "drawnChute": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 321,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 642,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 839,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 242,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 680,
+        "y": 630,
+        "z": -314,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 172
+        }
+      },
+      {
+        "id": "floor-middle",
+        "shape": "box",
+        "material": "stone",
+        "x": 680,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 304
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 680,
+        "y": 630,
+        "z": 314,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 172
+        }
+      },
+      {
+        "id": "stop-x-brass",
+        "shape": "box",
+        "material": "stone",
+        "x": 738,
+        "y": 500,
+        "z": 190,
+        "size": {
+          "w": 22,
+          "h": 240,
+          "d": 138
+        }
+      },
+      {
+        "id": "stop-z-brass",
+        "shape": "box",
+        "material": "stone",
+        "x": 680,
+        "y": 500,
+        "z": 248,
+        "size": {
+          "w": 116,
+          "h": 240,
+          "d": 22
+        }
+      },
+      {
+        "id": "stop-x-steel",
+        "shape": "box",
+        "material": "stone",
+        "x": 738,
+        "y": 500,
+        "z": -190,
+        "size": {
+          "w": 22,
+          "h": 240,
+          "d": 138
+        }
+      },
+      {
+        "id": "stop-z-steel",
+        "shape": "box",
+        "material": "stone",
+        "x": 680,
+        "y": 500,
+        "z": -248,
+        "size": {
+          "w": 116,
+          "h": 240,
+          "d": 22
+        }
+      }
+    ],
+    "completion": "accumulate"
+  },
+  {
+    "title": "Belt behind the wall",
+    "description": "A door holds the ball. Drive the generator behind the wall to open it.",
+    "hint": "A belt joins two axles only when both turn in the same depth plane.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 330,
+        "y": 500,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-generator",
+        "kind": "beltGenerator",
+        "x": 620,
+        "y": 300,
+        "z": -200,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 700,
+        "y": 620,
+        "z": 0
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "runnerWheel": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 331,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 662,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 849,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 222,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 700,
+        "y": 630,
+        "z": -219,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 362
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 700,
+        "y": 630,
+        "z": 219,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 362
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 749,
+        "y": 600,
+        "z": 0,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "bed",
+        "shape": "box",
+        "material": "stone",
+        "x": 360,
+        "y": 560,
+        "z": 0,
+        "size": {
+          "w": 240,
+          "h": 16,
+          "d": 90
+        },
+        "a": 0.12
+      },
+      {
+        "id": "door",
+        "shape": "box",
+        "material": "metal",
+        "x": 500,
+        "y": 540,
+        "z": 0,
+        "size": {
+          "w": 16,
+          "h": 120,
+          "d": 90
+        },
+        "door": {
+          "signalFrom": "challenge-generator"
+        }
+      },
+      {
+        "id": "niche-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 380,
+        "y": 382,
+        "z": -200,
+        "size": {
+          "w": 120,
+          "h": 16,
+          "d": 120
+        }
+      },
+      {
+        "id": "niche-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 380,
+        "y": 310,
+        "z": -132,
+        "size": {
+          "w": 120,
+          "h": 160,
+          "d": 16
+        }
+      },
+      {
+        "id": "screen",
+        "shape": "box",
+        "material": "stone",
+        "x": 620,
+        "y": 240,
+        "z": -132,
+        "size": {
+          "w": 120,
+          "h": 300,
+          "d": 16
+        }
+      }
+    ],
+    "sockets": [
+      {
+        "id": "niche",
+        "x": 380,
+        "y": 320,
+        "z": -200,
+        "accepts": ["runnerWheel"]
+      }
+    ],
+    "transmissions": 1
   }
 ]

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Kinetic: two new 3D missions. Cross two chutes in Over and under, and drive a door from another depth in Belt behind the wall.
+- Kinetic: 3D missions draw their balls and fixed parts at the right depth before a run. Two balls could look like one.
+- Kinetic: the turn rings round a long 3D part no longer cover the scene.
+
 - Kinetic: draw a chute through points in 3D. It bends into the depth and carries a ball around obstacles. The new mission Behind the block needs one.
 - Kinetic: Enter, Escape, undo and the other shortcuts work after a click on a 3D board.
 

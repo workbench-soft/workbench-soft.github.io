@@ -21,6 +21,8 @@ import { turnRings } from './turn-rings.ts';
 import type { Solid } from './solid.ts';
 import { quatToRender, toRender, type Axis } from './types.ts';
 
+/** Rings round a long chute or board stay this small, so they don't cover the scene. */
+const MAX_RING = 170;
 export const translucent = (color: string, opacity: number) =>
   new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
 
@@ -74,7 +76,7 @@ export class SpatialStage {
       this.shadow.scale.setScalar(cue.shadow.radius);
       this.line.geometry.setFromPoints([new Vector3(...toRender(cue.from)), new Vector3(...toRender(cue.to))]);
     }
-    const radius = focus ? Math.max(...focus.half) * 1.4 + 8 : 0;
+    const radius = focus ? Math.min(MAX_RING, Math.max(...focus.half) * 1.4 + 8) : 0;
     for (const ring of this.rings) {
       ring.visible = gizmo && !!focus;
       if (!focus) continue;
