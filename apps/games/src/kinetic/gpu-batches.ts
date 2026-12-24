@@ -55,7 +55,8 @@ export class PartBatches {
       writeInstanceColor(batch.mesh, index, this.tint);
       const shaped = shapedSpec(part);
       batch.span = Math.max(batch.span, shaped.w, shaped.h);
-      if (part.q) {
+      // A level may give a spatial part no turn, such as a ball, so depth alone marks it too.
+      if (part.q || part.z !== undefined) {
         placeSpatial(batch, index, part, frame.playedMs ?? 0, shaped);
         continue;
       }

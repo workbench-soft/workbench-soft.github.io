@@ -155,5 +155,7 @@
   "campaign.-404.hints.2": "Set a ramp to X 240, Y 561, Z 84, yaw 90°, roll 15°. Run the machine.",
   "campaign.-405.hints.2": "Set a ramp to X 231, Y 501, Z -118, yaw 30°, roll 15°. Set a ramp to X 235, Y 502, Z 120, yaw -30°, roll 15°. Run the machine.",
   "campaign.-406.hints.2": "Set a ramp to X 207, Y 461, Z 137, yaw 40°, roll 15°. Run the machine.",
-  "campaign.-466.hints.2": "Draw a chute through X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Run the machine."
+  "campaign.-466.hints.2": "Draw a chute through X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Run the machine.",
+  "campaign.-467.hints.2": "Draw one chute through X 160, Y 170, Z -220 → X 590, Y 450, Z 120 and one through X 160, Y 260, Z 220 → X 590, Y 570, Z -120. Run the machine.",
+  "campaign.-468.hints.2": "Set the squirrel runner wheel to X 380, Y 320, Z -200 and connect it to the generator. Run the machine."
 }

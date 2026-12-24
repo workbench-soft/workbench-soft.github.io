@@ -155,5 +155,7 @@
   "campaign.-404.hints.2": "Ajusta una rampa a X 240, Y 561, Z 84, guiñada 90°, alabeo 15°. Ejecuta la máquina.",
   "campaign.-405.hints.2": "Ajusta una rampa a X 231, Y 501, Z -118, guiñada 30°, alabeo 15°. Ajusta una rampa a X 235, Y 502, Z 120, guiñada -30°, alabeo 15°. Ejecuta la máquina.",
   "campaign.-406.hints.2": "Ajusta una rampa a X 207, Y 461, Z 137, guiñada 40°, alabeo 15°. Ejecuta la máquina.",
-  "campaign.-466.hints.2": "Traza un canal por X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Pon en marcha la máquina."
+  "campaign.-466.hints.2": "Traza un canal por X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Pon en marcha la máquina.",
+  "campaign.-467.hints.2": "Traza un canal por X 160, Y 170, Z -220 → X 590, Y 450, Z 120 y otro por X 160, Y 260, Z 220 → X 590, Y 570, Z -120. Pon en marcha la máquina.",
+  "campaign.-468.hints.2": "Coloca la rueda de ardilla en X 380, Y 320, Z -200 y conéctala al generador. Pon en marcha la máquina."
 }

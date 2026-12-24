@@ -12,7 +12,7 @@ Build machines in a true 3D workspace. Choose **Free workshop 3D**; existing 2D 
 
 One chute has up to 16 points and one design holds up to 24 chutes. Two chutes may touch, so you can join them. To change a placed chute, undo or delete it and draw it again. You can move and turn it like any other part. A ball placed on a chute sits in the middle of its track.
 
-The mission **Behind the block** in chapter 11 needs one chute that turns into the depth.
+The mission **Behind the block** in chapter 11 needs one chute that turns into the depth. **Over and under** needs two that cross at different heights.
 
 Place a one-way shelf with its marked side facing the cargo that should land on it. A load approaching the reverse side can pass through.
 

@@ -2967,6 +2967,28 @@
     "par": 2
   },
   {
+    "difficulty": "Engineer",
+    "concepts": ["crossing", "clearance", "two goals"],
+    "estimateMinutes": 6,
+    "twist": "Two chutes at one height block each other, so one has to pass over the other with room for a ball.",
+    "alternatives": ["either chute on top"],
+    "forbidden": ["both chutes at one height"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "Chutes that meet at one height block each other. One has to pass over the other.",
+      "Start the lower chute further down, so a ball fits under the upper one where they cross."
+    ],
+    "id": -467,
+    "version": 1,
+    "title": "Over and under",
+    "fingerprint": "94359e6a0a7daf63b6327fbd12bacce173d5fdb8e3facfb90b521c168c4bc985",
+    "par": 2
+  },
+  {
     "difficulty": "Inventor",
     "concepts": ["door", "switch", "weight"],
     "estimateMinutes": 6,
@@ -2986,6 +3008,28 @@
     "version": 1,
     "title": "Weighted door",
     "fingerprint": "4bb28063ec72426c10882ee781ce99b1380c968947edcfb9e75e6813261ed67e",
+    "par": 1
+  },
+  {
+    "difficulty": "Inventor",
+    "concepts": ["belt", "depth plane", "door"],
+    "estimateMinutes": 6,
+    "twist": "A belt joins two axles only in one depth plane, and the generator turns behind the wall.",
+    "alternatives": ["the wheel anywhere in the plane of the generator"],
+    "forbidden": ["a wheel in front of the wall"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A belt joins two axles only when both turn in the same depth plane.",
+      "Look from the top. Seat the wheel in the niche behind the wall, then connect it to the generator."
+    ],
+    "id": -468,
+    "version": 1,
+    "title": "Belt behind the wall",
+    "fingerprint": "f026751f90ca921302d8e9f335c48467417309b5b6481fc33f0f74b3dcd9cb7d",
     "par": 1
   },
   {
