@@ -278,7 +278,7 @@ Spec: [party-games](../../../specs/party-games.md).
 
 ## Ads
 
-- **For the person** the games stay free. A banner sits on the content pages, in the lobby and on the results.
+- **For the person** the games stay free. A banner sits on the content pages, in the lobby and on the results. In the apps the page keeps the height of the banner free at its end, and the banner goes before the next page opens.
 - **Where** AdSense on the site, AdMob in the apps.
 - **Units** a release build of the Android app shows the banner "Games lobby banner" of the AdMob app "Workbench Games". Debug builds and the iOS app show Google's test banner.
 - **Limits** no ad shows while someone draws or guesses, nor in a room in kids mode.

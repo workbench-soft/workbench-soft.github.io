@@ -42,6 +42,8 @@
 }
 
 html {
+  /* A field that takes focus scrolls clear of the ad banner of the apps. */
+  scroll-padding-bottom: var(--ad-space, 0px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -55,7 +57,7 @@ body {
     'Segoe UI',
     Roboto,
     sans-serif;
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: calc(env(safe-area-inset-bottom) + var(--ad-space, 0px));
 }
 
 a {
