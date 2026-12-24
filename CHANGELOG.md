@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint in a narrow window:** Export stays on the screen. Between 851 and 1120 px, or with large text, it was past the right edge and could not be reached.
 - **Phones at 320 px:** the language button stays on the screen in Russian and German, and long words break at 200% text. Before, the page scrolled sideways by up to 138 px.
 - **Design catalog:** it shows Web UI 0.34.0, with live examples of the date picker, empty state, list row, panel, popover, sheet, toast, context menu, chips and contextual toolbar in 9 languages. A check compares the live catalog with its source after each deployment.
 - **Paint corrections and Liquify:** Reset, Cancel and Apply use the shared 44 px button, like the other Paint dialogs. Apply is gold once there is a change.

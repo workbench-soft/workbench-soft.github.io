@@ -29,7 +29,7 @@ h2 {
     26px Georgia,
     serif;
   margin: 0;
-  font-weight: normal;
+  font-weight: var(--wbs-weight-regular);
 }
 .guide {
   color: var(--muted);

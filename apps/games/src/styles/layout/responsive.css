@@ -33,6 +33,28 @@
     font-size: 14px;
   }
 
+  /* A long word gets a row of its own, under the round and the timer. */
+  .play-bar:has(> .word) {
+    grid-template-columns: 1fr auto;
+  }
+
+  .play-bar > .word {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .word :is(.word-now, .hint) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .modes .mode {
+    padding-inline: var(--wbs-spacing-xs);
+    overflow-wrap: anywhere;
+  }
+
   .site-nav {
     font-size: 14px;
   }

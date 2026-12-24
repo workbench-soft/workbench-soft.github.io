@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { startRunnerSite } from './runner-browser-server.mjs';
+import { checkReflow } from './apps-browser-reflow.mjs';
 import { browseApps, discoverApps } from './apps-browser-states.mjs';
 
 const require = createRequire(resolve(process.env.UX_BROWSER_TOOLS, 'package.json'));
@@ -35,7 +36,8 @@ try {
     report.push({ ...sample, passed: true, elapsedMs: Math.round(performance.now() - start) });
     await page.close();
   }
-  console.log(JSON.stringify({ passed: samples.length, report }));
+  const reflow = await checkReflow(browser, origin);
+  console.log(JSON.stringify({ passed: samples.length, reflow, report }));
 } finally {
   await writeFile('artifacts/apps-browser.json', JSON.stringify(report, null, 2));
   await browser?.close();

@@ -7,6 +7,8 @@ const sizes = [
   { name: 'phone portrait', width: 390, height: 844, touch: true },
   { name: 'small phone portrait', width: 360, height: 780, touch: true },
   { name: 'phone landscape', width: 844, height: 390, touch: true },
+  { name: 'half of a wide window', width: 1000, height: 800 },
+  { name: '200% text', width: 1280, height: 900, text: '200%' },
 ];
 
 // Tabs through the editor and returns each control that no part of the window shows.
@@ -43,11 +45,12 @@ async function hiddenFocus(page) {
 
 // P21.1 and P21.2: each size keeps the canvas usable and shows the control that has focus.
 export async function verifyReflow(browser, url) {
-  for (const { name, width, height, touch = false } of sizes) {
+  for (const { name, width, height, touch = false, text = '100%' } of sizes) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
     try {
       await page.goto(url);
       await page.locator('#layerList .layer-row').first().waitFor();
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), text);
       const layout = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth - innerWidth,
         header: document.querySelector('header').getBoundingClientRect().height,

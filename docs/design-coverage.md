@@ -22,6 +22,9 @@ reason.
 At 320 px and 200% text the studio pages in the table keep their words on the
 screen. `src/styles/site.css` breaks a word that is wider than the phone.
 
+`scripts/apps-browser-reflow.mjs` checks 16 pages for this on each change to
+`src/`, and `scripts/paint-browser-a11y-reflow.mjs` checks Paint.
+
 ## Static pages
 
 | Page                                                                               | What stays local, and why                                                                 |
@@ -51,3 +54,18 @@ tokens and the shared sizes.
 | Tool palette, layers and command bar      | Local. They are compact editor buttons with a pressed state, and a 44 px row would cover the photo |
 | Correction panels and Liquify             | Local. The catalog has no slider, and the panel rows are compact                                   |
 | Generated `public/paint/styles/paint.css` | Written by `scripts/sync-paint-css.mjs` from `src/paint/styles/`. Change the source, not this file |
+
+## Evidence
+
+At revision `e984ef92`, against the pin before it, in Chromium 134.0.6998.35:
+320, 390, 768 and 1280 px, 100% and 200%, light and dark. For the games, 200%
+is browser zoom, since their text is in px.
+
+| Surface                                                      | Cases | Result                                                |
+| ------------------------------------------------------------ | ----- | ----------------------------------------------------- |
+| Nine game pages, Kinetic workshop and its goals              | 176   | No difference                                         |
+| Paint, its main screen and eight panels, text and zoom       | 288   | No difference. The narrow window fix came after       |
+| Every room screen: join, lobby, teams, draw, telephone, duel | 304   | The 44 px controls, and the fixes for a 320 px screen |
+
+A 200% zoom of a 320 or 390 px window leaves 160 or 195 px, under the 320 px
+that WCAG 1.4.10 asks for. Some room and game pages scroll sideways there.

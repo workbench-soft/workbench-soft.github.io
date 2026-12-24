@@ -5311,6 +5311,1042 @@
       "element": "button",
       "className": "recent-open",
       "reason": "A list row that opens an item, not an action button"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/CorrectionPanelFooter.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/DropImageDialog.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/EditorFormDialog.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/ExportDialog.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/InpaintForm.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/JoinProjectForm.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/LiquifyPanel.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/RecentRecoverySettings.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/RenameLayerDialog.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/ShareProjectForm.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedGenerationPanel.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedGenerationRows.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedHistoricalProjectPanel.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedInviteLink.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedInviteManager.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedMemberManager.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedProjectPanel.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedRecoveryDraft.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedRecoveryPanel.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedRecoveryRows.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedRevokeButton.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/SharedRoomDialogBody.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/TiltShiftActions.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/UpscaleModelManager.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/button",
+      "name": "Button",
+      "file": "src/paint/ui/UpscaleResult.tsx",
+      "reason": "Already the shared control"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact'][data-dock='short']:not([data-open-panel='none']):has(.run-options[open])",
+      "prop": "--compact-dock-height",
+      "old": "0px",
+      "file": "apps/games/src/styles/kinetic/panel-short.css",
+      "reason": "A layout calculation input, not a design size"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport-mode",
+      "prop": "width",
+      "old": "1px",
+      "file": "apps/games/src/styles/kinetic/panel-workbench.css",
+      "reason": "The box hides text from sight and keeps it for a screen reader"
+    },
+    {
+      "selector": ".studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport-mode",
+      "prop": "height",
+      "old": "1px",
+      "file": "apps/games/src/styles/kinetic/panel-workbench.css",
+      "reason": "The box hides text from sight and keeps it for a screen reader"
+    },
+    {
+      "selector": ".options input[type=range]",
+      "prop": "min-height",
+      "old": "24px",
+      "file": "public/paint/styles/paint.css",
+      "reason": "The size of a compact editor control, not of a shared one"
+    },
+    {
+      "selector": "input[type=color]",
+      "prop": "height",
+      "old": "32px",
+      "file": "public/paint/styles/paint.css",
+      "reason": "The size of a compact editor control, not of a shared one"
+    },
+    {
+      "selector": "#transformFrame [data-transform-rotate]:after",
+      "prop": "width",
+      "old": "1px",
+      "file": "public/paint/styles/paint.css",
+      "reason": "The length of a drawn handle line"
+    },
+    {
+      "selector": "#transformFrame [data-transform-rotate]:after",
+      "prop": "height",
+      "old": "16px",
+      "file": "public/paint/styles/paint.css",
+      "reason": "The size belongs to a mark drawn on the canvas"
+    },
+    {
+      "selector": "#axisCursor:before,#axisCursor:after,#cloneCursor[data-sampling=true]:before,#cloneCursor[data-sampling=true]:after,#cloneAnchor:before,#cloneAnchor:after",
+      "prop": "height",
+      "old": "2px",
+      "file": "public/paint/styles/paint.css",
+      "reason": "The size belongs to a mark drawn on the canvas"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ArrangePanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ArrangeRotation.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/AutosaveRecovery.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/BasicPartsNotice.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/BlueprintBackups.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/BlueprintImport.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignBrowser.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignBrowserContent.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignCards.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignJump.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignMap.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignPath.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignRunSummary.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignSelector.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CampaignTabs.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CanvasConnectionAction.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ClipboardText.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ConnectionControls.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ConnectionPicker.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ContextPartTools.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CuratedCampaign.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomCampaign.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomMissionDraftEntry.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomMissionDraftPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomMissionObjectives.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomMissionStockFields.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerActions.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerConnections.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerPartList.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerPlacement.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerRecoveryStatus.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerReveal.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerSave.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerSavedList.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/CustomPlayerSearch.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/DiagnosticsPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/EditPart.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/EmptyBoardHint.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/FitButton.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/GeneratedCampaign.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/GroupContextMenu.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/GroupSelection.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/HistoryButtons.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/KineticLanding.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/KineticMainMenu.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LandingPreview.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LessonPartsNotice.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LibraryExpansion.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LibraryTiles.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LinkTool.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LocalDraftCreation.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LocalDraftHistory.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LocalDraftList.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LocalDraftRecovery.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/LocalDrafts.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MenuCampaigns.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MenuChallenges.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MenuHome.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MenuMissionContent.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MenuProjects.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionGoalDisclosure.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionHints.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionPartRail.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionPartsSummary.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionResetButton.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionSkip.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/MissionVictory.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ModePanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ModePlay.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ModeResults.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ModeSetup.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/OrbitControl.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PanelChrome.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PanelToggle.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartAboutPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartActions.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartExample.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartLibraryInfo.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartSettingsPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartSuggestions.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PartTile.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PlacementPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PortControls.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PrecisePanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ProgressBackupPreview.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ProgressBackups.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ProgressClear.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ProgressMetrics.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/PulseButtonPanel.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/QuickConnection.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RecentProjects.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RejectedEdits.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplayControls.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplayLauncher.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplayLibrary.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplayPlayer.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplaySave.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplaySourceControls.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/ReplayStudio.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomAccess.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomInvitations.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomPendingInvitations.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomRoster.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomRosterMember.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomShare.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomSnapshotSave.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RoomSnapshots.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/RunOutcome.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/SavedGroups.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/SelectedPartCard.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/SelectionActions.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/SimulationTransport.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/SoundSettings.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/StarterHint.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/StarterModes.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/TutorialGuide.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/TutorialPreferences.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/TutorialPreview.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/TutorialReset.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/TutorialWelcome.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/WorkbenchTools.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/WorkshopMissionAuthoring.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/lazy-content.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/components/kinetic/part-about-portal-fixture.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/drawing/Board.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/App.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/Chat.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/DuelScreen.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/GuessScreen.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/Lobby.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/LobbyInvite.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/LobbyTeams.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/RemoveAds.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/Results.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/TeleScreen.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/common.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "apps/games/src/game/kids.tsx",
+      "reason": "The games are Preact, and the shared button needs React"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/ColorCorrectionEntry.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionBakeAction.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionCurvePoints.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionCurves.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionDivider.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionField.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionGroup.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionPanelControls.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionPickerImage.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionScopes.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionStackActions.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/CorrectionWhiteBalance.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/ExportSizeFields.tsx",
+      "reason": "A compact row action in a small editor panel"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/FileActionButton.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/LayerActionButtons.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/LiquifyControls.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/LiquifyEntry.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/PaintHeader.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/PaintShortcutHelp.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/PropertyAction.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/RecentDialog.tsx",
+      "reason": "A compact row action in a small editor panel"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/RecentPanelControls.tsx",
+      "reason": "A compact row action in a small editor panel"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/RecentProjects.tsx",
+      "reason": "A compact row action in a small editor panel"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/SharedRoomButtons.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/TiltShiftEntry.tsx",
+      "reason": "A compact row in an editor panel, where the shared 44 px button does not fit"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/ToolPaletteContent.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/ViewportControls.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
+    },
+    {
+      "element": "button",
+      "file": "src/paint/ui/LayerRow.tsx",
+      "reason": "A dense editor button with a shortcut mark, a menu or a pressed state"
     }
   ]
 }
