@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Design catalog:** it shows Web UI 0.33.0, with live examples of the date picker, empty state, list row, panel, popover, sheet, toast, context menu, chips and contextual toolbar in 9 languages. A check compares the live catalog with its source after each deployment.
+- **Design catalog:** it shows Web UI 0.34.0, with live examples of the date picker, empty state, list row, panel, popover, sheet, toast, context menu, chips and contextual toolbar in 9 languages. A check compares the live catalog with its source after each deployment.
 - **Paint corrections and Liquify:** Reset, Cancel and Apply use the shared 44 px button, like the other Paint dialogs. Apply is gold once there is a change.
 - **Paint soft selections in Safari:** the soft edge has the width that Feather shows, as in the other browsers. Before, it was too wide, most of all at small values.
 - **Order form in the light theme:** the fields are light and their hints are readable. They were grey, with a hint contrast of 1.4 to 1.
