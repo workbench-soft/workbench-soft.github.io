@@ -6,7 +6,7 @@ import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
 // The browser frees a closed tab's room lock shortly after close() returns.
 // Until then the editor rightly refuses the project as open in another tab.
-function waitTabRelease(page) {
+export function waitTabRelease(page) {
   return waitForBrowser(
     page,
     async () => {
