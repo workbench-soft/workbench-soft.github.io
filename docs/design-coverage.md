@@ -23,7 +23,7 @@ reason.
 
 | Page                                                                               | What stays local, and why                                                                 |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `public/privacy.html`                                                              | One plain text page with its own few styles, no script and no control                     |
+| `public/privacy.html`                                                              | One plain text page with its own few styles and no control                                |
 | `langflip/`                                                                        | One file with its own brand look, copied to the site as it is. It has no form control     |
 | Lumiere, Memoire, Memories, Shuttrix, Sky Altar, SongCatcher and TripForge folders | Jekyll builds them apart from Astro, with the GitHub theme. They hold text and links only |
 
