@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { addPaintStyles } from './paint-browser-styles.mjs';
 import { verifyRoomConsent } from './paint-browser-room-consent.mjs';
 import { verifyRoomManagement } from './paint-browser-room-management.mjs';
 import { verifyRoomRecovery } from './paint-browser-room-recovery.mjs';
@@ -28,11 +28,9 @@ export async function verifyRoomControls(browser) {
   page.setDefaultTimeout(10000);
   try {
     await page.setContent(
-      '<!doctype html><html lang="en"><head><title>Paint sharing UI test</title></head><body><header></header><main><button id="stage">Artwork canvas</button></main></body></html>',
+      '<!doctype html><html lang="en"><head><title>Paint sharing UI test</title></head><body data-wbs-theme="paint-dark"><header></header><main><button id="stage">Artwork canvas</button></main></body></html>',
     );
-    await page.addStyleTag({
-      content: await readFile(new URL('../public/paint/styles/paint.css', import.meta.url), 'utf8'),
-    });
+    await addPaintStyles(page, build);
     await page.addScriptTag({ content: result.outputFiles[0].text });
     await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
     await page.getByRole('link', { name: 'Workbench Soft home' }).waitFor();

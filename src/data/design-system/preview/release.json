@@ -1,6 +1,6 @@
 {
-  "version": "0.19.0",
-  "packageSha256": "c1ce94295b126b18ead9f768c7078675001b91ca310ada0cf5a4f1678ab8cc71",
-  "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981",
-  "tokensSha256": "e33bbedbb169aadd40e387dc1a28b7360b30ba0a75f710ce9a71aeb40b540d3e"
+  "version": "0.33.0",
+  "packageSha256": "d07d7f1c5aaa080ba197dd3b3f02930c72f99f2e85ac043d2241035d59a9a33d",
+  "sourceRevision": "bb8272bb56f42bc97d3b7d6d624c9a92f524a8ea",
+  "tokensSha256": "5898fb2797f80c1cc526bae07c227b9f1a805383a5561fc25144196ed7c08a2d"
 }

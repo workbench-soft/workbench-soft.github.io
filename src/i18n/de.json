@@ -244,7 +244,7 @@
             ],
             [
               "Ordnen",
-              "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei. Unter Android zeigen die Karten für Sortierung und Übertragung den aktuellen Schritt, die Dateianzahl und das Ergebnis. Vor der Übertragung wird das Handy erneut geprüft."
+              "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei. Unter Android zeigen die Karten für Sortierung und Übertragung den aktuellen Schritt, die Dateianzahl und das Ergebnis. Vor der Übertragung wird das Handy erneut geprüft. Stopp wirkt sofort. Fortsetzen macht mit den übrigen Dateien weiter, auch nach einem Ausfall des NAS."
             ],
             [
               "Import aus Google Fotos",
@@ -1034,10 +1034,13 @@
             ["Aufnahmedaten", "Ein mitgeliefertes ExifTool liest Datum, Kamera und GPS jedes Fotos und Videos."],
             ["Orte offline", "GPS wird ohne Netz zu einem Ortsordner."],
             ["Erst planen", "Die App zeigt den neuen Ordner und Namen jeder Datei, bevor eine Datei sich bewegt."],
-            ["Verschieben", "Bestätigte Dateien werden verschoben, mit Pause, Fortsetzen und Aufräumen."],
+            [
+              "Verschieben",
+              "Bestätigte Dateien werden verschoben, mit Pause, Abbrechen und Aufräumen, auch mitten in einer langen Kopie. Nach einem Verbindungsabbruch macht Fortsetzen mit den übrigen Dateien weiter."
+            ],
             [
               "Verlauf, Rückgängig und Wiederholen",
-              "Jeder Lauf kommt ins Protokoll und lässt sich in beide Richtungen abspielen."
+              "Jeder Lauf kommt ins Protokoll und lässt sich in beide Richtungen abspielen. Rückgängig und Wiederholen lassen sich jederzeit stoppen und später weiterführen."
             ],
             ["Einstellungen", "Zielordner, nur umbenennen, nach Ort gruppieren und der Heimatort."],
             ["Dateitabelle", "Zeilen mit Status, Filter, eine Ortskarte und eine Statusleiste."],
@@ -2325,6 +2328,10 @@
             [
               "Alben und das Refrain-Video",
               "Ein Album hat seine Songs in Reihenfolge, eine Beschreibung und ein eigenes Cover. Das Video schneidet den Refrain jedes Songs aus und verbindet sie mit Überblendungen und Kapiteln."
+            ],
+            [
+              "Reel",
+              "Aus einem Song wird ein Hochkantvideo des Refrains für TikTok und Facebook. Die Seite öffnet einen Schritt nach dem anderen: Take wählen, den bereinigten Klang mit dem Original vergleichen, den Refrain mit Blenden zuschneiden, Bilder wählen, Video erstellen. Veröffentlicht wird von Hand."
             ],
             [
               "Streaming-Release",

@@ -16,7 +16,7 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'NAS 上的 Node 服务器提供网页版，并在同一地址转发 WebDAV。Tailscale Serve 让它只在 tailnet 内可见。',
   Organize:
-    '每张卡片运行一项任务：整理相机照片、上传或释放空间。文件移动前，Rust 文件夹规则先规划文件夹和名称。 在 Android 上，共用的写入队列防止整理和传输同时修改同一文件。卡片显示各步骤的实际文件进度或不确定进度指示，并保留结果。',
+    '每张卡片运行一项任务：整理相机照片、上传或释放空间。文件移动前，Rust 文件夹规则先规划文件夹和名称。 在 Android 上，共用的写入队列防止整理和传输同时修改同一文件。卡片显示各步骤的实际文件进度或不确定进度指示，并保留结果。停止会立即切断正在进行的读取，已发给 NAS 的改动在后台完成。NAS 不再响应时，任务会在当前文件处暂停。',
   'Import from Google Photos':
     'Google 相册的 Picker API 只显示用户选中的项目。应用把它们下载到相机文件夹，再由上传接手。',
   'Sort picked photos on the NAS':

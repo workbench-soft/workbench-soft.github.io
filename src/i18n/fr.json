@@ -247,7 +247,7 @@
             ],
             [
               "Ranger",
-              "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone. Sur Android, les cartes de tri et de transfert affichent l’étape en cours, le nombre de fichiers et le résultat. Le téléphone est vérifié à nouveau avant le transfert."
+              "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone. Sur Android, les cartes de tri et de transfert affichent l’étape en cours, le nombre de fichiers et le résultat. Le téléphone est vérifié à nouveau avant le transfert. L’arrêt est immédiat. Reprendre continue avec les fichiers restants, même après une coupure du NAS."
             ],
             [
               "Import depuis Google Photos",
@@ -1043,8 +1043,14 @@
             ["Dates de prise", "Un ExifTool intégré lit la date, l’appareil et le GPS de chaque photo et vidéo."],
             ["Lieux hors ligne", "Le GPS devient un dossier de lieu sans réseau."],
             ["Plan d’abord", "L’app montre le nouveau dossier et le nom de chaque fichier avant tout déplacement."],
-            ["Déplacements", "Les fichiers confirmés se déplacent, avec pause, reprise et nettoyage."],
-            ["Historique, annuler et rétablir", "Chaque passage va dans un journal et se rejoue dans les deux sens."],
+            [
+              "Déplacements",
+              "Les fichiers confirmés se déplacent, avec pause, annulation et nettoyage, même au milieu d’une longue copie. Après une coupure, Reprendre continue avec les fichiers restants."
+            ],
+            [
+              "Historique, annuler et rétablir",
+              "Chaque passage va dans un journal et se rejoue dans les deux sens. Une annulation ou un rétablissement s’arrête à tout moment et reprend plus tard."
+            ],
             ["Réglages", "Dossier de destination, renommer seulement, grouper par lieu et lieu du domicile."],
             ["Tableau des fichiers", "Lignes avec statuts, filtres, une carte des lieux et une barre d’état."],
             [
@@ -2364,6 +2370,10 @@
             [
               "Albums et la vidéo des refrains",
               "Un album a ses chansons dans l'ordre, une description et ses propres visuels. La vidéo coupe le refrain de chaque chanson et les enchaîne en fondu, avec des chapitres."
+            ],
+            [
+              "Reel",
+              "Une chanson devient une vidéo verticale de son refrain pour TikTok et Facebook. La page ouvre une étape à la fois : choisir la prise, comparer le son nettoyé à l'original, couper le refrain avec des fondus, choisir les images, créer la vidéo. La publication se fait à la main."
             ],
             [
               "Sortie en streaming",

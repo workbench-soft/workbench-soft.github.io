@@ -1,0 +1,37 @@
+/* Touch layouts: every control is 44px tall and 8px from the next one (KUX01, KUX04). */
+/* The 320px by 234px zoom layout keeps its tighter header, or the mission name would not fit. */
+@media (max-width: 850px) and (min-height: 401px), (min-width: 561px) and (max-height: 400px) {
+  body > header,
+  body > header > .session {
+    gap: var(--wbs-layout-control-gap);
+  }
+}
+@media (max-width: 560px) and (min-height: 401px) {
+  body:not(.kinetic-focused) > header {
+    padding-block: 0 4px;
+  }
+}
+@media (min-width: 561px) and (max-height: 400px) {
+  body > header {
+    grid-template-rows: 44px;
+    padding-block: 0;
+  }
+}
+
+.studio-layout[data-layout='compact'] .panel-body {
+  /* Part buttons share one measured height (equal-part-heights.ts), always above 44px. */
+  & :is(button:not(.part), summary, select, input:not([type='checkbox'], [type='radio'], [type='range'])) {
+    min-height: var(--wbs-size-control-minimum);
+  }
+  & summary {
+    align-content: center;
+  }
+  & :is(.nudge, .two, .selection-action-grid, .library-options-body, .part-tile, .snap-settings) {
+    gap: var(--wbs-layout-control-gap);
+  }
+  & :is(.group-selection, .selection-actions, .inspector-group-body) details,
+  & .mechanical-snap-setting,
+  & form > button[type='submit'] {
+    margin-block: var(--wbs-layout-control-gap);
+  }
+}

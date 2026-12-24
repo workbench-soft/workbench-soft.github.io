@@ -75,7 +75,9 @@ write; an already accepted command still returns its original receipt.
 The shared `translate-parts` rule also refuses penetrating planar group
 translations before mutating the design, just as spatial translation already
 does. This covers room and local-project commands before terrain socket seating.
-Other authoritative edit paths and run validation remain independent.
+Align, Distribute and group Rotate refuse a new overlap in rooms and local
+projects. Undo and Redo restore the earlier state without this check, and run
+validation does not check overlaps.
 
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,

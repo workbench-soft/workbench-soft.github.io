@@ -74,9 +74,9 @@ const arch: Arch = {
     'Plan first':
       'The shared folder rules crate gives each file its folder and name as a dry run. The table shows each plan before the person confirms.',
     Moves:
-      'One Rust module makes each file change, with a no replace rename or a verified copy. Pause stops after the file moving now.',
+      'One Rust module makes each file change, with a no replace rename or a verified copy. Pause and Cancel stop a long copy midway and remove its unfinished part. A lost folder pauses the run, and Resume goes on with the files that are left.',
     'History, undo and redo':
-      'Each run writes a JSONL log in the app data folder, a line per file. Undo and redo replay the log with the same safety checks.',
+      'Each run writes a JSONL log in the app data folder, a line per file. Undo and redo replay the log with the same safety checks. A stopped or interrupted undo goes on with the files that are left.',
     Settings:
       'The backend saves the destination, the modes and the home place to a JSON file. The language pick stays in the webview storage.',
     'File table':
