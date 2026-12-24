@@ -240,6 +240,23 @@ jobs:
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
           done
 
+  # Reads the live design catalog and compares its revision with the deployed snapshot. It needs no secret.
+  design-catalog-smoke:
+    needs: deploy
+    if: needs.deploy.outputs.published == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          install_args: node
+      - run: mise x -- node scripts/design-catalog-live-check.mjs
+
   paint-photo-smoke:
     needs: [affected, deploy]
     if: needs.deploy.outputs.published == 'success' && needs.affected.outputs.paint_photo != 'false'

@@ -1,20 +1,27 @@
 import { catalog, entryHref } from '../catalog';
 
-const previewIds = [
+export const previewIds = [
   'alert',
   'button',
   'card',
   'checkbox',
+  'date-picker',
   'dialog',
+  'empty-state',
   'icon-button',
+  'list-row',
   'menu',
+  'panel',
+  'popover',
   'progress',
   'radio-group',
   'segmented-control',
   'select',
+  'sheet',
   'switch',
   'tabs',
   'text-field',
+  'toast',
   'toolbar',
   'tooltip',
 ] as const;

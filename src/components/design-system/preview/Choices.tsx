@@ -44,6 +44,8 @@ export function SegmentedExample({ labels, variant }: ExampleProps) {
   const [value, setValue] = useState('first');
   const [selected, setSelected] = useState(['first']);
   const shared = { label: labels.choose, options: options(labels) };
+  if (variant === 'chips')
+    return <SegmentedControl {...shared} variant="chips" multiple value={selected} onChange={setSelected} />;
   return variant === 'multiple' ? (
     <SegmentedControl {...shared} variant="multiple" value={selected} onChange={setSelected} />
   ) : (
