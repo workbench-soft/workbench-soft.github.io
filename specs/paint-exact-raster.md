@@ -10,7 +10,7 @@ Issue: [#1474](https://github.com/workbench-soft/workbench-soft.github.io/issues
 - **Fix** draw each layer the same way in a small update and in a full redraw. Save project pixels with the exact PNG writer that autosave already uses.
 - **How** a test edits translucent layers through the compiled editor in 3 engines and compares every channel with no tolerance.
 - **Risks** a saved project is written after a short wait, so an edit during the wait must stay marked as unsaved.
-- **Next** X02, once the W04 session frees the project files.
+- **Next** X04, then X05.
 
 ## Scope and non-goals
 
@@ -57,6 +57,7 @@ Autosave and the WebKit redraw were repaired later. The table shows what is left
 - **Whole-layer draw** the dirty region stays a clip and each layer is drawn whole inside it, in every browser. WebKit already works this way. On 3200 x 2400 and 8256 x 5504 canvases the median cost of a 90 px update was not higher than the crop. Turned down: a wider tolerance in tests, since it hides the drift.
 - **Exact PNG writer** the portable file keeps its format and version. Only the PNG bytes come from `export-rgba-png`, which any PNG reader opens. The reader takes the straight rows when it finds that layout and falls back to the browser otherwise.
 - **Imported pictures** a PNG made by another app is still decoded by the browser. Canvas stores premultiplied color, so a translucent pixel is rounded once on import. This is an engine limit of 2D Canvas.
+- **Rotated layers in WebKit** WebKit 18.4 can store color above alpha when it smooths a rotated translucent layer. Neither `getImageData` nor a PNG can hold such a pixel. The audit project with one layer turned by 15 degrees reopens with 270 of 12,000 pixels changed. The check detects this and compares only moves there. Chromium and Firefox are exact.
 - **Merge down** 8-bit Canvas rounds each blend once, so merging translucent layers above other layers can round differently from the live stack. This is the same engine limit. Undo restores both layers exactly.
 
 ## Acceptance and verification
@@ -69,19 +70,23 @@ Autosave and the WebKit redraw were repaired later. The table shows what is left
 ## Implementation checklist
 
 - [x] X01: a gesture and a full redraw give the same pixels. Depends on: none. Paths: `src/paint/engine/layer-compositor.ts`, compositor tests. Acceptance: the Redo rows above are exact in 3 engines. State: implemented, main checks pending. Evidence: 21 steps match with zero tolerance in Chromium 134, Firefox 135 and WebKit 18.4 on Windows.
-- [ ] X02: a saved project reopens with the same pixels. Depends on: the W04 claim on `project-*.ts`. Paths: `project-format.ts`, `project-commands.ts`, `project-retained-png.ts`, `raster-transform-storage.ts`, `project-save.ts`. Acceptance: the save row is exact in 3 engines, and an edit during a save stays unsaved. State: planned. Evidence: audit table.
+- [x] X02: a saved project reopens with the same pixels. Depends on: the W04 claim on `project-*.ts`. Paths: `project-format.ts`, `project-commands.ts`, `project-retained-png.ts`, `raster-transform-storage.ts`, `project-save.ts`. Acceptance: the save row is exact in 3 engines, and an edit during a save stays unsaved. State: implemented, main checks pending. Evidence: `paint-browser-exact-raster.mjs` and `paint-browser-cold-restart.mjs` pass in Chromium 134, Firefox 135 and WebKit 18.4 on Windows on 2026-12-24. A rotated layer in WebKit stays open, see "Design and decisions".
 - [x] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser.yml`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: implemented, main checks pending. Evidence: the baseline audit above and the X01 runs.
 - [ ] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: planned. Evidence: none.
 - [ ] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: planned. Evidence: none.
 
 ## Continuation
 
-- Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
-- Active ownership: branch `paint-w03-exact-raster`.
-- Next: X02, then X04 and X05.
-- Blockers: X02 waits for the W04 claim on the project files.
+- Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `20cfe625`.
+- Active ownership: none.
+- Next: X04, then X05.
+- Blockers: none.
 
 ## Changes
+
+### 2026-12-24 X02
+
+- A saved project uses the exact PNG writer of autosave. Saving is now asynchronous and marks only the captured state as saved.
 
 ### 2026-12-23 W03 audit
 

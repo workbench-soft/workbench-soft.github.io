@@ -2,12 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { createRasterTransformCache } from './engine/raster-transform-source';
-import {
-  encodeRasterSource,
-  encodeRecoverySource,
-  restoreRasterSource,
-  validateRasterSource,
-} from './engine/raster-transform-storage';
+import { encodeRecoverySource, restoreRasterSource, validateRasterSource } from './engine/raster-transform-storage';
 import type { AffineMatrix } from './engine/raster-transform-source';
 
 const bounds = { x: 0, y: 0, w: 8, h: 9 };
@@ -27,18 +22,17 @@ describe('Paint canonical retained raster storage', () => {
   });
 
   it('preserves resized source dimensions and reuses the recovery pixel identity', async () => {
-    const original = { width: 8, height: 9, toDataURL: () => png };
+    const original = { width: 8, height: 9 };
     const current = { ...original, width: 10, height: 10 };
     const cache = createRasterTransformCache<typeof original>();
     cache.restore(current, { canvas: original, bounds, matrix });
-    expect(encodeRasterSource(current, cache)).toEqual({ bounds, matrix, png, width: 8, height: 9 });
     const pixels = new Map<typeof original, number>();
     const blob = new Blob(['png'], { type: 'image/png' });
     const encode = async () => ({ png: blob });
     const first = await encodeRecoverySource(current, cache, pixels, encode);
     expect(await encodeRecoverySource(current, cache, pixels, encode)).toEqual(first);
     expect(pixels.size).toBe(1);
-    expect(first?.pixelId).toBe(0);
+    expect(first).toEqual({ bounds, matrix, png: blob, pixelId: 0, width: 8, height: 9 });
   });
 
   it('rejects inconsistent source geometry, transforms and mismatched PNG representations', () => {

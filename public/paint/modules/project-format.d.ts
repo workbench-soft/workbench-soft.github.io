@@ -1,6 +1,6 @@
 export {
-  encodeProject,
   layerMetadata,
+  portableProject,
   projectHeader,
   validateLayer,
   validateProject,

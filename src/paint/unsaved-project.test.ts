@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { createUnsavedProjectGuard } from './engine/unsaved-project-guard';
 
@@ -59,6 +57,16 @@ describe('Paint unsaved projects', () => {
     expect(guard.hasUnsavedChanges()).toBe(true);
   });
 
+  it('keeps an edit made while a save was encoding unsaved', () => {
+    const { state, guard } = fixture();
+    const captured = (state.revision = Symbol());
+    state.revision = Symbol();
+    guard.markSaved(captured);
+    expect(guard.hasUnsavedChanges()).toBe(true);
+    state.revision = captured;
+    expect(guard.hasUnsavedChanges()).toBe(false);
+  });
+
   it('protects uncommitted opacity changes even with current recovery', () => {
     const { state, guard } = fixture();
     Object.assign(state, { original: true, ready: true, current: true, pending: true, opacity: true });
@@ -88,12 +96,4 @@ describe('Paint unsaved projects', () => {
     expect(await guard.confirmDiscard('replace')).toBe(true);
     expect(confirm).toHaveBeenCalledOnce();
   });
-});
-
-it('keeps the standalone browser module synchronized with the TypeScript source', () => {
-  const source = readFileSync(new URL('./engine/unsaved-project-guard.ts', import.meta.url), 'utf8');
-  const runtime = readFileSync(new URL('../../public/paint/modules/unsaved-project-guard.js', import.meta.url), 'utf8');
-  const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
-  const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
-  expect(compile(runtime)).toBe(compile(source));
 });

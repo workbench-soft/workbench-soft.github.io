@@ -1,28 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
+import { pngDigest } from './paint-browser-png-pixels.mjs';
 
 export async function readDownload(page, trigger) {
   const downloading = page.waitForEvent('download');
   await trigger.click();
   const download = await downloading;
   return readFile(await download.path());
-}
-
-async function pngDigest(page, png) {
-  return page.evaluate(async (source) => {
-    const bitmap = await createImageBitmap(await (await fetch(source)).blob());
-    const canvas = document.createElement('canvas');
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    const context = canvas.getContext('2d');
-    context.drawImage(bitmap, 0, 0);
-    bitmap.close();
-    const bytes = new Uint8Array(
-      await crypto.subtle.digest('SHA-256', context.getImageData(0, 0, canvas.width, canvas.height).data),
-    );
-    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-  }, png);
 }
 
 export async function prepareRejectedResize(page) {

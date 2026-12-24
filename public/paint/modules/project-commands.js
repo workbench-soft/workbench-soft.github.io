@@ -18,14 +18,16 @@ export function revertToOriginal(ports) {
   ports.say('Reverted to original. Undo restores your edits.');
   void ports.flushRecovery();
 }
-export function saveLayeredProject(ports) {
+export async function saveLayeredProject(ports) {
   if (ports.busy()) return false;
   ports.settleOpacity();
   try {
-    const contents = JSON.stringify(ports.encode());
+    const state = ports.capture();
+    ports.say('Saving project…');
+    const contents = JSON.stringify(await ports.encode(state));
     if (contents.includes('"png":"data:,"')) throw Error();
     ports.download(contents);
-    ports.markSaved();
+    ports.markSaved(state);
     ports.say('Layered project saved.');
     return true;
   } catch {
