@@ -260,6 +260,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
   [not measured](../docs/paint-upscale-real.md#not-measured).
 - **W09** an unlocked Android phone on USB for 5 minutes, for the
   [two-device check](../docs/paint-v3-physical-staging.md#run-the-check-with-a-pc-and-an-android-phone).
+  `scripts/person-steps/paint-two-devices.ps1` runs it.
   It passes with a second browser of the PC. On the phone only its first step has
   passed so far. Then the owner chooses whether to turn version 3 rooms on.
 - **W13** the owner's yes to a full production smoke, which writes test rooms to
@@ -276,8 +277,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 - Updated: 2026-12-26. Baseline: `c89c32bf`.
 - Active ownership: none.
-- Next: the two-device check on the phone, and the owner runs the 2 scripts in
-  `TODO.md`. After a pass, W01 removes the
+- Next: the owner runs the 3 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
