@@ -24,6 +24,76 @@ browser-wide network isolation and physical device acceptance. See the
 [resource lifecycle evidence](paint-upscale-resources.md) for deterministic cleanup/fallback tests
 and the [delivery register](paint-delivery-spec.md) for remaining mandatory requirements.
 
+## Which models Paint offers (2026-12-25)
+
+**Choice** Paint keeps 3 Real-ESRGAN models in the browser, with General v3 as
+the default. SeedVR2 stays an option for people who run ComfyUI on their own PC.
+
+|                                             | General v3 (default)                              | AnimeVideo v3                       | Photo x4plus               | SeedVR2 3B                                                         |
+| ------------------------------------------- | ------------------------------------------------- | ----------------------------------- | -------------------------- | ------------------------------------------------------------------ |
+| Use it for                                  | Any picture                                       | Drawings and frames of an animation | Rough texture, with a GPU  | Large results, with an NVIDIA GPU                                  |
+| Structure on 6 photos, interpolation 0.79   | 0.80                                              | 0.80                                | 0.78                       | Not measured                                                       |
+| Structure on 5 drawings, interpolation 0.86 | 0.97                                              | 0.96                                | 0.97                       | Not measured                                                       |
+| 320×240 px to 1280×960 px on the CPU        | 10 s                                              | 6 s                                 | 15 of 35 tiles after 4 min | No CPU path in Paint                                               |
+| Download                                    | 4.64 MB                                           | 2.38 MB                             | 63.95 MB                   | 2.00 GB and 0.50 GB for the VAE                                    |
+| Peak memory of the browser                  | 569 MB at 1.2 MP, 884 MB at 8 MP, 2.1 GB at 24 MP | Not measured                        | Not measured               | Not measured, 8 GB of video memory or less with the settings below |
+| License                                     | BSD-3-Clause                                      | BSD-3-Clause                        | BSD-3-Clause               | Apache-2.0                                                         |
+| Runs on                                     | Each browser, WebGPU or CPU                       | Same                                | Same                       | ComfyUI on the same PC                                             |
+
+- **Why General first** it is at least as good as Photo x4plus on each of the 6
+  photos. On the CPU it is far faster. Photo x4plus was the default until now,
+  so a person without a GPU waited minutes for no gain in structure.
+- **How exact the times are** they come from the author's PC with other work
+  running, so they show the gap and not a benchmark.
+- **Why keep Photo x4plus** it adds the most detail on rough surfaces, such as
+  0.79 of the cliff's detail against 0.50. Real-ESRGAN names it as its model for
+  general images.
+- **Why keep AnimeVideo v3** it is the smallest and fastest one, and nearly
+  equals General v3 on drawings.
+- **Why SeedVR2 stays outside the browser** the published 3B weights are 13.6 GB
+  and the 7B ones 33.0 GB. We found no browser version of either.
+
+### SeedVR2: what its authors state
+
+Paint did not measure these numbers.
+
+- **Quality** the [paper](https://arxiv.org/abs/2506.05301) gives the 3B model a
+  PSNR of 21.9 to 25.6 dB and an SSIM of 0.60 to 0.78 on 4 video sets. Its 3
+  experts preferred the 3B model to the 7B one by 16%.
+- **Speed** 100 frames of 768×1344 px take 269 s with 3B and 299 s with 7B
+  (Table 6). The text we read does not name the GPU.
+- **Limits** the [model card](https://huggingface.co/ByteDance-Seed/SeedVR2-3B)
+  warns of too much detail on a picture that is only slightly damaged, and of
+  weak results on heavy damage.
+- **Settings in Paint** the local launcher asks for the 3B model as Q4_K_M, moves
+  16 blocks to main memory and works in tiles of 1024 px. Its result is up to
+  4096 px on the long edge.
+- **Node** the [ComfyUI node](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler)
+  is no longer maintained. ComfyUI has its own SeedVR2 nodes since 0.28.0, so a
+  move to them is due when the old node stops working.
+
+### Looked at and left out
+
+- **Swin2SR** the [real-world 4x model](https://huggingface.co/caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr)
+  is Apache-2.0 and has a 52.8 MB ONNX version. Paint did not measure it. It
+  would be a second large model beside Photo x4plus.
+- **Half precision** the 16-bit files of the 3 models halve the download, to
+  2.3, 1.2 and 32.2 MB. They are 68 to 73 dB from the full ones by their model
+  cards. General v3 is small already, so the gain is little.
+
+### Not measured
+
+- Any model on a real GPU, and the video memory it takes.
+- SeedVR2 itself, since no check calls a private host.
+- The opinion of an independent reviewer.
+
+**Sources** licenses and sizes come from the model cards of
+[General v3](https://huggingface.co/skillsafe-ai/realesr-general-x4v3),
+[AnimeVideo v3](https://huggingface.co/skillsafe-ai/realesr-animevideov3),
+[Photo x4plus](https://huggingface.co/skillsafe-ai/realesrgan-x4plus) and
+[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN). Structure comes from the
+table below, and memory from the main runs further down.
+
 ## Photos and drawings with a true original (2026-12-25)
 
 A picture that is enlarged and compared with a resized copy of itself favors

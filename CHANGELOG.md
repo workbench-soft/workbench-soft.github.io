@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint Upscale starts with the fast model:** General v3 is now the first choice. It kept the shapes of our 6 test photos at least as well as Photo x4plus, and takes seconds without a GPU, not minutes.
 - **Paint Upscale of transparent pictures:** the outline of a logo, a cutout or a line drawing without a background comes out sharp. Before, only the colors got sharper and the outline stayed blurry.
 - **Paint AI upscale in Firefox and Safari:** Save PNG keeps the exact colors of see-through pixels. Before, they could change by 2 levels.
 - **Paint drags in Safari:** a stroke or a selection that leaves the canvas no longer selects the text of the panels.

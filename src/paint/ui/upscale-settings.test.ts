@@ -6,6 +6,8 @@ describe('Upscale settings', () => {
     const native = vi.fn();
     const settings = createUpscaleSettings(native);
     const initial = settings.getSnapshot();
+    // The fast model comes first, see "Which models Paint offers" in docs/paint-upscale-real.md.
+    expect(initial.model).toBe('general');
     expect(settings.setField('model', 'seedvr2')).toBe(false);
     expect(settings.setField('factor', '9')).toBe(false);
     expect(settings.getSnapshot()).toBe(initial);
