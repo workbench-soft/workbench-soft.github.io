@@ -31,3 +31,28 @@ or more (shared area divided by joint area).
 
 A drawing in several flat colors stays a limit of Fast mode. It selects the
 color under the click and its neighbors of the same color.
+
+## AI mode: which mask a click takes
+
+For one click the model returns 3 masks with a score each, often a part and the
+whole object. Paint takes the best score. It takes a larger mask that contains
+the best one when its score is at most 0.2 lower. The limit was 0.025.
+
+The limit was tuned on 150 photos of
+[COCO 2017](https://cocodataset.org/#termsofuse) val, up to 3 per category,
+with the outline that COCO people drew. The click is the point farthest from
+the edge of that outline. Overlap is shared area divided by joint area.
+
+| Largest score gap | Mean overlap | Photos at 0.5 or more |
+| ----------------- | ------------ | --------------------- |
+| 0.025, before     | 0.501        | 81 of 150             |
+| 0.1               | 0.531        | 88 of 150             |
+| 0.2, now          | 0.582        | 98 of 150             |
+| 0.3               | 0.593        | 100 of 150            |
+| Best of the 3     | 0.702        | 121 of 150            |
+
+- **Stable** the gain is the same in both halves of the photos: 0.474 to 0.566
+  and 0.529 to 0.597.
+- **Why not 0.3** it adds 0.011 and takes masks the model is less sure of.
+- **Limit of one click** no choice of mask passes 121 of 150. Add and Subtract
+  correct a miss.
