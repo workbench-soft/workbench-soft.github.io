@@ -78,7 +78,8 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
       [preview benchmark](../docs/paint-color-correction-panel.md#8-mp-interactive-preview-benchmark).
 - [ ] M02: shared traffic, awareness rate and replay time against the local
       Worker, with budgets (P20.3).
-- [ ] M03: memory budgets from measured main runs (P20.3).
+- [x] M03: memory budgets from measured main runs (P20.3). Evidence: 60 green runs
+      set the limits in [Memory budgets](../docs/paint-editor-endurance.md#memory-budgets).
 - [ ] M04: startup of the published React editor (P20.1).
 - [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
       engine can't run is named with its reason.

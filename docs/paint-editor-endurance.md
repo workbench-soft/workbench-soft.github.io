@@ -18,8 +18,8 @@ and host identity, process IDs and post-GC CDP heap/DOM counters. On Linux,
 per-process proportional set size is read from smaps_rollup; unavailable
 samples are null, not zero. These memory readings are observational. They
 exclude a complete GPU allocation inventory and are not comparable across
-different hosts. The explicit history gate is deterministic; memory drift
-thresholds need measured baselines before becoming portable regression limits.
+different hosts. The explicit history gate is deterministic. The
+[memory budgets](#memory-budgets) apply to the GitHub `ubuntu-24.04` runner only.
 
 This complements the existing input-to-composite and large-history tests.
 Forty-eight strokes are a bounded repeated-edit regression, not an hours-long
@@ -27,6 +27,38 @@ physical-device test. Larger layered or transformed projects, physical-device ma
 GPU memory, long sessions, and manual acceptance
 remain required under P20/P22. No performance or release acceptance is claimed
 until the workflow actually runs and its measurements are reviewed.
+
+## Memory budgets
+
+The endurance job fails when a workload uses more memory than past green runs
+did, or keeps growing. The baseline is the logs of 60 green main runs up to
+2026-12-25 at `79be5a87`, all on the GitHub `ubuntu-24.04` runner with
+Chromium 134.0.6998.35. Newer workloads have fewer runs.
+
+| Workload        | Runs | Highest process memory |  Budget | Highest growth | Budget |
+| --------------- | ---: | ---------------------: | ------: | -------------: | -----: |
+| 48 strokes      |   60 |                 732 MB |  850 MB |          66 MB | 100 MB |
+| 12 PNG exports  |   60 |                 833 MB |  960 MB |          36 MB | 100 MB |
+| 24 moves        |   60 |                 831 MB |  960 MB |           2 MB | 100 MB |
+| 24 rotate steps |   60 |                 831 MB |  960 MB |          65 MB | 100 MB |
+| 6 repair stops  |   60 |                 759 MB |  880 MB |          68 MB | 100 MB |
+| 3 repairs       |   60 |                 232 MB |  270 MB |           0 MB |  20 MB |
+| Liquify         |   41 |                 336 MB |  390 MB |           8 MB |  20 MB |
+| Smudge          |   36 |                 259 MB |  300 MB |           1 MB |  20 MB |
+| Spot healing    |   33 |                 908 MB | 1050 MB |         136 MB | 200 MB |
+| Retouch tools   |   17 |                 915 MB | 1060 MB |          99 MB | 200 MB |
+
+- **Budget** the highest value plus 15%, rounded up to 10 MB. Growth is the last
+  sample minus the first.
+- **Noise** the process total jumps by about 65 MB between equal samples, so a
+  smaller leak shows only in the calmer workloads: repairs, Liquify and Smudge.
+- **Page memory** the JavaScript heap stays under 8 MB and grows by less than
+  1 MB. The highest values were 6.1 MB and 0.5 MB. The page gains at most 40
+  elements and 30 listeners. The highest gains were 19 and 5.
+- **Check** all 60 past runs pass these limits. A lost 8 MP raster per batch adds
+  32 MB each time, and the growth limit reports it.
+- **Outside the limits** the first sample before each workload and memory on the
+  graphics card. No limit applies on other machines.
 
 ## Maximum ordinary PNG export
 
