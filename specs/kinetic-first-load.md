@@ -11,7 +11,7 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Now** the menu takes 140.9 KB and the workshop 291.5 KB. Both are inside the 300 KB budget. The menu draws before the 85 KB mission download. LOAD5 is live on `744198fd`. Physical devices and screen readers remain unchecked.
+- **Now** the menu takes 141.8 KB and the workshop 288.3 KB. Both are inside the 300 KB budget. The menu draws before the 85 KB mission download. LOAD5 is live on `744198fd`. Physical devices and screen readers remain unchecked.
 - **Game mode panel** loads after a person joins a room, through
   `LateModePanel.tsx`. Projects on the device never need it.
 
@@ -167,6 +167,11 @@ limit. Two parts that a room does not use at once leave the first load.
 - **Local editor** `local-editor-loader.ts` loads it when a local project
   opens. A mission that starts from a local project loads draft storage then.
 - **Error reports** still start with the editor, before any panel.
+- **Live inspection** joins the panels after the first frame. It is off until a
+  person turns it on in its section, which also starts closed.
+- **About window** `part-about-lazy.ts` holds the example, the pairs and the
+  window. It is fetched together with the panels, so the button opens it at
+  once. An earlier press waits for it; a failed load shows a message.
 - **Offline** the offline worker caches every built file, these included.
 
 ## Acceptance and verification
