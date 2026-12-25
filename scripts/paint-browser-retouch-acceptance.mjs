@@ -37,8 +37,8 @@ export async function verifyRetouchAcceptance(browser, url, axe) {
       const strength = page.locator('#strength');
       await strength.focus();
       await page.keyboard.press('ArrowRight');
-      assert.equal(await strength.inputValue(), '51', 'Arrow keys move Strength at ' + label);
-      assert.match(await page.locator('#strengthValue').innerText(), /51/);
+      assert.equal(await strength.inputValue(), '16', 'Arrow keys move Strength at ' + label);
+      assert.match(await page.locator('#strengthValue').innerText(), /16/);
 
       await tool('healing').focus();
       await page.keyboard.press('Space');

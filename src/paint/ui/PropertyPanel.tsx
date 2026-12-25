@@ -1,10 +1,11 @@
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { StoreApi } from 'zustand/vanilla';
 import { AdvancedSetting } from './AdvancedSetting';
 import { PropertyAction } from './PropertyAction';
 import { ToolSetting } from './ToolSettings';
 import { PaintPropertyContents } from './PaintProperties';
+import { firstStrength } from './first-strength';
 import type { AdvancedSettingsPort, AdvancedSettingsState } from './advanced-settings-types';
 import type { PropertyActionsPort, PropertyActionsState } from './property-actions-types';
 import type { ToolSettingsPort, ToolSettingsState } from './tool-settings-types';
@@ -30,6 +31,16 @@ type Props = { ports: PropertyPanelPorts; stores: PropertyPanelStores; modifierH
 
 export function PropertyPanel({ ports, stores, modifierHost }: Props) {
   const presentation = useSyncExternalStore(ports.presentation.subscribe, ports.presentation.getSnapshot);
+  const strength = useRef<ReturnType<typeof firstStrength>>(null);
+  useLayoutEffect(() => {
+    const offers = (strength.current = firstStrength(ports.tool));
+    return () => void offers.stop();
+  }, [ports.tool]);
+  // Strength shows for the retouch brushes, and the tonal range only for Dodge and Burn.
+  const { strengthOption, retouchToneOption } = presentation.hidden;
+  useLayoutEffect(() => {
+    if (strengthOption === false) strength.current?.offer(retouchToneOption === false);
+  }, [strengthOption, retouchToneOption]);
   return (
     <>
       <PaintPropertyContents
