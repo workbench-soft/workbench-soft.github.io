@@ -4,6 +4,8 @@
 
 - Kinetic 3D missions: a part dropped near a niche now snaps into it in depth and turn as well. Before, a wheel a little too far back was refused in Belt behind the wall.
 - Kinetic Tunnels & Niches in 3D: the last hint of eight missions gives a position that still wins when a part is 8 units or 5° off.
+- Kinetic campaign: 34 missions now check the exact part you placed, not only its kind. Your completions, stars, open workshops and old links still count.
+- Kinetic: the 3D missions Spiral descent, Fork in the depth and Two-plane gates open again as a new online workshop. Before, the server refused them.
 - Kinetic Competition: an attempt submitted after the build time has run out no longer counts.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
