@@ -58,7 +58,7 @@ export const WALLED3D_TEXT_09: Record<Lang, WalledLine> = {
   ],
 };
 
-const points = 'X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260';
+const points = 'X 85, Y 210, Z 0 → X 490, Y 285, Z -10 → X 485, Y 380, Z -250';
 /** The construction hint: the points of the reference chute. */
 export const WALLED3D_NOTE_09: Record<Lang, string> = {
   en: `Draw a chute through ${points}.`,

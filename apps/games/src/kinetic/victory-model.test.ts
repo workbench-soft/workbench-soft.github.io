@@ -10,7 +10,7 @@ describe('Mission victory model', () => {
   it('requires authoritative victory and displays the next stable mission ID', () => {
     expect(victoryModel({ ...state, won: false })).toBeNull();
     const missions = campaignSeriesFor(-2)!.missions;
-    const index = missions.findIndex((mission) => mission.id === -2);
+    const index = missions.findIndex((mission) => mission.replaces === -2);
     expect(victoryModel(state)).toMatchObject({
       title: 'Hamster express',
       next: missions[index + 1].id,
