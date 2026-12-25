@@ -17,6 +17,8 @@ export async function stageDocumentV2Edit(
     author: string;
     revision: number | null;
     stage: DocumentV2Capability['stageAsset'];
+    /** A V3 commit names its only result with the request ID. */
+    resultId?: string;
   },
 ) {
   const { width, height } = base.header;
@@ -57,7 +59,7 @@ export async function stageDocumentV2Edit(
     )
       throw new TypeError('Shared result mask is not binary.');
     const operation: DocumentV2Result = {
-      id: crypto.randomUUID(),
+      id: options.resultId ?? crypto.randomUUID(),
       author: options.author,
       epoch: base.epoch,
       layerId: validateLayerId(input.layerId),

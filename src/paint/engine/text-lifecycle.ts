@@ -63,7 +63,9 @@ export async function editTextLayer(create: boolean, ports: Ports) {
   const targetId = ports.activeId();
   const fields = await ports.request(previous);
   if (!fields || ports.busy() || generation !== ports.generation() || ports.activeId() !== targetId) return;
-  if (create ? !ports.layerRoom() : !ports.canEdit() || ports.currentText() !== previous) return;
+  // A shared project can replace the surface while the form is open. The same text is still safe to edit.
+  const unchanged = () => JSON.stringify(ports.currentText()) === JSON.stringify(previous);
+  if (create ? !ports.layerRoom() : !ports.canEdit() || !unchanged()) return;
   const { value, font } = fields;
   if (!value.trim()) return;
   const metadata = { ...previous, value, font: font.trim() || 'sans-serif', size: Number(fields.size) };

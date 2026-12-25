@@ -34,7 +34,7 @@ export async function prepareRoomV3Document(options: {
     const { raster } = readDocumentV3(doc);
     const { add = [], ...edit } = input.edit;
     const layers = add.map(({ correction: _correction, ...layer }) => layer);
-    const staging = { kind: input.kind, author: writer.memberId, revision: input.revision, stage };
+    const staging = { kind: input.kind, author: writer.memberId, revision: input.revision, stage, resultId: id };
     const prepared = await stageDocumentV2Edit({ ...edit, add: layers }, raster, staging);
     if (!prepared.changed) return null;
     const corrections = new Map<string, unknown>();

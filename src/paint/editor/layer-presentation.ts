@@ -52,6 +52,7 @@ export function renderLayers(refreshActive = false) {
   const item = activeLayer();
   refreshLayerControls();
   setPropertyButton('editText', { disabled: !item.text || !canEdit() });
+  setPropertyButton('layerImport', { disabled: !shared.sharedDocumentEdits.access('add').allowed });
   if (input.tool === 'transform') {
     input.transformBounds = input.selectionBounds || surfaces.layerBounds.get(item.canvas) || null;
     renderOverlay();

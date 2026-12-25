@@ -20,6 +20,9 @@ export function changesLayers(before: Y.Doc, candidate: Y.Doc) {
   return [...previous.keys(), ...next.keys()].some(changed);
 }
 
+export const appendsResult = (before: V3Schema, next: V3Schema) =>
+  next.raster.operations.length > before.raster.operations.length && next.raster.operations.at(-1)!.kind === 'result';
+
 export function requireV3LayerEdit(
   before: Y.Doc,
   candidate: Y.Doc,
@@ -32,8 +35,7 @@ export function requireV3LayerEdit(
   requireSameMetadata(before, candidate, 'mixed-layer-edit');
   const prior = orderedItems(before.getArray(roots.raster));
   const incoming = orderedItems(candidate.getArray(roots.raster));
-  if (prior.size !== incoming.size || [...prior].some(([id, op]) => incoming.get(id)?.identity !== op.identity))
-    fail(409, 'mixed-layer-edit');
+  if ([...prior].some(([id, op]) => incoming.get(id)?.identity !== op.identity)) fail(409, 'mixed-layer-edit');
   try {
     return admitV3LayerEdit(
       { ...previous, items: documentItems(before) },
