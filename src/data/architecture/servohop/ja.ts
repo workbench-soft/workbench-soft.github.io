@@ -58,7 +58,7 @@ const arch: Arch = {
       '地図の応答には、画面の範囲にあるスタンドを最大400件まで入れます。',
     ],
     data: [
-      'D1 には station、price_now、price_daily、price_report、ev_site、ev_price があります。スタンド ID は nsw-1234 のように取得元を含みます。',
+      'D1 には station、price_now、price_daily、area_daily、price_report、ev_site、ev_price があります。スタンド ID は nsw-1234 のように取得元を含みます。',
       'price_now は給油所と燃料ごとに1行です。トリガーが変更ごとに price_daily へ、その日の最安、最高、件数を加えます。',
       '端末が持つのは燃料の選択と設定だけで、価格は D1 にあります。',
     ],

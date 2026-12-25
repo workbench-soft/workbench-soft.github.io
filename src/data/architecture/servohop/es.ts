@@ -64,7 +64,7 @@ const arch: Arch = {
       'Una respuesta de mapa lleva hasta 400 gasolineras para el recuadro en pantalla.',
     ],
     data: [
-      'D1 guarda station, price_now, price_daily, price_report, ev_site y ev_price. El id de una estación lleva la fuente, como nsw-1234.',
+      'D1 guarda station, price_now, price_daily, area_daily, price_report, ev_site y ev_price. El id de una estación lleva la fuente, como nsw-1234.',
       'price_now tiene una fila por estación y combustible. Un trigger suma cada cambio a price_daily con el mínimo, el máximo y el recuento del día.',
       'El teléfono solo guarda el combustible elegido y los ajustes. Los precios viven en D1.',
     ],

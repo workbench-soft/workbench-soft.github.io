@@ -58,7 +58,7 @@ const arch: Arch = {
       'Et kartsvar rommer opptil 400 stasjoner for utsnittet på skjermen.',
     ],
     data: [
-      'D1 holder station, price_now, price_daily, price_report, ev_site og ev_price. Stasjons-id-en bærer kilden, som nsw-1234.',
+      'D1 holder station, price_now, price_daily, area_daily, price_report, ev_site og ev_price. Stasjons-id-en bærer kilden, som nsw-1234.',
       'price_now har én rad per stasjon og drivstoff. En trigger legger hver endring inn i price_daily med døgnets laveste, høyeste og antall.',
       'Telefonen beholder bare drivstoffvalget og innstillingene. Prisene bor i D1.',
     ],

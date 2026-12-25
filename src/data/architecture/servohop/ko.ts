@@ -58,7 +58,7 @@ const arch: Arch = {
       '지도 응답에는 화면 범위의 주유소를 최대 400곳까지 담습니다.',
     ],
     data: [
-      'D1에는 station, price_now, price_daily, price_report, ev_site, ev_price가 있습니다. 주유소 id는 nsw-1234처럼 출처를 담습니다.',
+      'D1에는 station, price_now, price_daily, area_daily, price_report, ev_site, ev_price가 있습니다. 주유소 id는 nsw-1234처럼 출처를 담습니다.',
       'price_now는 주유소와 연료마다 한 행입니다. 트리거가 변경마다 price_daily에 그날의 최저, 최고, 횟수를 더합니다.',
       '휴대폰에는 연료 선택과 설정만 남고, 가격은 D1에 있습니다.',
     ],

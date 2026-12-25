@@ -55,7 +55,7 @@ const arch: Arch = {
       'A map answer holds up to 400 servos for the box on screen.',
     ],
     data: [
-      'D1 holds station, price_now, price_daily, price_report, ev_site and ev_price. Station ids carry the feed, such as nsw-1234.',
+      'D1 holds station, price_now, price_daily, area_daily, price_report, ev_site and ev_price. Station ids carry the feed, such as nsw-1234.',
       'price_now has one row per station and fuel. A trigger rolls each change into price_daily with the low, high and count of the day.',
       'The phone keeps only the fuel pick and settings. Prices live in D1.',
     ],
