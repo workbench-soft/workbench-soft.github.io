@@ -1643,7 +1643,7 @@ superseded by #800.
 | W10   | PARTIAL  | Приложение Games на телефоне. В Chrome на Android уход и возврат проверены                                                                                                |
 | W11   | PARTIAL  | Ссылка на комнату открывает браузер, а не приложение. Android в Chrome проверен                                                                                           |
 | W12   | VERIFIED | Ничего: личная миссия создана и решена в рабочей версии ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)); публикация снята |
-| W13   | PARTIAL  | NVDA, VoiceOver, TalkBack; вычитка носителями снята                                                                                                                       |
+| W13   | PARTIAL  | VoiceOver, TalkBack; NVDA пройден 2026-12-25; вычитка носителями снята                                                                                                    |
 | W14   | PARTIAL  | Нагрузка в рабочей версии                                                                                                                                                 |
 | W15   | OPEN     | Независимая приёмка после пунктов выше                                                                                                                                    |
 | W16   | PARTIAL  | S3D08: два пальца и шаг физики на телефоне, дикторы. 60 FPS в 3D на Pixel проверены                                                                                       |

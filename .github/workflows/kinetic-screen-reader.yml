@@ -1,0 +1,59 @@
+name: Kinetic screen readers
+
+# The first mission with real NVDA and VoiceOver on GitHub's own machines, against the live site.
+# It plays a local project, so it opens no room and writes nothing to production.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  mission:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, reader: nvda }
+          - { os: macos-15, reader: voiceOver }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/games
+    env:
+      GUIDEPUP_DIR: ${{ github.workspace }}/screen-reader
+      KINETIC_SCREENSHOT_DIR: ${{ github.workspace }}/screen-reader
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install chromium
+      - name: Install the screen reader and allow it to be driven
+        run: |
+          mkdir -p "$GUIDEPUP_DIR" && echo '{"private":true}' > "$GUIDEPUP_DIR/package.json"
+          mise x -- npm install --prefix "$GUIDEPUP_DIR" --no-audit --no-fund @guidepup/guidepup@0.41.0 @guidepup/setup@0.30.0
+          node=$(mise which node)
+          cd "$GUIDEPUP_DIR"
+          "$node" node_modules/@guidepup/setup/bin/guidepup setup --ci
+          "$node" node_modules/@guidepup/setup/bin/guidepup install
+      - name: Play the first mission by keyboard and check what the reader says
+        env:
+          SCREEN_READER: ${{ matrix.reader }}
+        run: mise x -- node scripts/kinetic-screen-reader.ts
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: screen-reader-${{ matrix.reader }}
+          path: screen-reader/screen-reader.png
+          if-no-files-found: ignore
+          retention-days: 3
