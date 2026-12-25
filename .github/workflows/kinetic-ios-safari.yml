@@ -47,6 +47,11 @@ jobs:
         run: |
           mise x -- npm install --global appium@4.1.0
           mise x -- appium driver install xcuitest@13.13.1
+          # The released driver app saves a build of several minutes on the runner.
+          mise x -- appium driver run xcuitest download-wda -- --kind=sim --platform=iOS --outdir="$RUNNER_TEMP/wda"
+          app=$(find "$RUNNER_TEMP/wda" -maxdepth 2 -name '*.app' | head -n 1)
+          if [ -z "$app" ]; then echo "::error::No driver app in the download"; exit 1; fi
+          echo "WDA_APP=$app" >> "$GITHUB_ENV"
       - name: Play the first mission in Mobile Safari
         run: |
           mkdir -p "$KINETIC_SCREENSHOT_DIR"
@@ -57,6 +62,9 @@ jobs:
             curl --fail --silent --retry 60 --retry-connrefused --retry-delay 1 "$url" > /dev/null
           done
           mise x -- node scripts/kinetic-ios-acceptance.ts
+      - name: Show the end of the Appium log
+        if: failure()
+        run: tail -n 120 "$KINETIC_SCREENSHOT_DIR/appium.log" | cut -c1-400
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
