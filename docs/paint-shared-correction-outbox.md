@@ -60,6 +60,9 @@ Each finished stroke goes through this queue, with or without a connection:
   pixels under the stroke are the same, the stroke returns to the front of the
   queue and goes out with its ID on the newest document. After 5 refusals in a
   row the room waits like after a lost network.
+- **Stroke under way** an incoming change waits until the person lifts the
+  pointer. It shows at once if it locks, hides or deletes the layer under the
+  stroke, which ends the stroke.
 - **Refused** commands that need a confirmed revision wait for the connection.
   A revoked or expired member can't draw, and the cached copy still exports the
   waiting strokes.

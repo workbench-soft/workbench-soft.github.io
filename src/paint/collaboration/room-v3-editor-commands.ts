@@ -22,10 +22,12 @@ export function createV3EditorCommands(options: {
   failed: (error: unknown) => void;
   resize?: true;
   rasterTarget?: (layerId: string, revision: number) => boolean;
+  released?: () => void;
   layers?: () => readonly DocumentV2Layer[];
   restore?: () => Promise<void>;
 }): SharedEditorCommands {
   function capture() {
+    if (!options.busy()) options.released?.();
     const status = options.session().status();
     if (
       options.role() === 'viewer' ||

@@ -77,7 +77,9 @@ after an interrupted request, in the authenticated local Worker test.
         overlap becomes the rejected draft. Depends on: C10b.
         Evidence: `room-v3-session-requeue.test.ts` and
         `scripts/paint-browser-v3-offline-lost.mjs`.
-  - [ ] C10d: an incoming change waits for the stroke under way. Depends on: C10b.
+  - [x] C10d: an incoming change waits for the stroke under way. Depends on: C10b.
+        Evidence: `room-v3-editor-gesture.test.ts` and
+        `scripts/paint-browser-v3-offline-gesture.mjs`.
   - [ ] C10e: Undo and Redo of own strokes without connection. Depends on: C10b.
 
 ### Design of C10
@@ -265,7 +267,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 - Updated: 2026-12-26. Baseline: `eb98be43`.
 - Active ownership: C10, branches `wbs-34-v3-offline-*`.
-- Next: C10d. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+- Next: C10e. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
