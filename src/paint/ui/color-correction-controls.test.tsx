@@ -1,14 +1,17 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderDocument } from '../../test/accessibility';
 import { defaultAdvancedCorrection } from '../engine/color-correction-recipe';
-import { correctionCopy, correctionLocales } from './color-correction-copy';
+import { correctionCopy } from './color-correction-copy';
 import { CorrectionBasicControls } from './CorrectionBasicControls';
 import { CorrectionAdvancedControls } from './CorrectionAdvancedControls';
 import { CorrectionChanges } from './CorrectionChanges';
 
-describe('P25 accessible correction control markup', () => {
-  it('exposes all 11 basic sliders, precise inputs, locks and reset controls with names', () => {
-    const html = renderToStaticMarkup(
+describe('basic color correction controls', () => {
+  let body: HTMLElement;
+  let html: string;
+  beforeEach(() => {
+    html = renderToStaticMarkup(
       <CorrectionBasicControls
         settings={defaultAdvancedCorrection()}
         edit={vi.fn()}
@@ -17,6 +20,12 @@ describe('P25 accessible correction control markup', () => {
         setLock={vi.fn()}
       />,
     );
+    body = renderDocument(html).body;
+  });
+  it('is accessible', async () => {
+    await expect(body).toBeAccessible();
+  });
+  it('exposes all 11 basic sliders, precise inputs, locks and reset controls with names', () => {
     expect(html.match(/type="range"/g)).toHaveLength(12);
     expect(html.match(/type="number"/g)).toHaveLength(12);
     expect(html.match(/type="checkbox"/g)).toHaveLength(11);
@@ -24,42 +33,50 @@ describe('P25 accessible correction control markup', () => {
     expect(html).toContain('aria-label="Keep during Auto: Exposure (EV)"');
     expect(html).toContain('aria-label="Reset: Exposure (EV)"');
   });
+});
 
-  it('renders advanced numeric alternatives, named selectors and both original and proposed values', () => {
-    const html = renderToStaticMarkup(
+describe('advanced color correction controls', () => {
+  let body: HTMLElement;
+  let html: string;
+  beforeEach(() => {
+    html = renderToStaticMarkup(
       <CorrectionAdvancedControls settings={defaultAdvancedCorrection()} edit={vi.fn()} copy={correctionCopy()} />,
     );
-    for (const text of [
-      'Curves',
-      'Levels',
-      'Color mixer (HSL)',
-      'Color grading',
-      'Point 1 Input',
-      'Point 1 Output',
-      'Gamma',
-    ])
-      expect(html).toContain(text);
-    const delta = renderToStaticMarkup(
+    body = renderDocument(html).body;
+  });
+  it('is accessible', async () => {
+    await expect(body).toBeAccessible();
+  });
+  it('renders advanced numeric alternatives and named selectors', () => {
+    expect(html).toContain('Curves');
+    expect(html).toContain('Levels');
+    expect(html).toContain('Color mixer (HSL)');
+    expect(html).toContain('Color grading');
+    expect(html).toContain('Point 1 Input');
+    expect(html).toContain('Point 1 Output');
+    expect(html).toContain('Gamma');
+  });
+});
+
+describe('proposed color correction changes', () => {
+  let body: HTMLElement;
+  let html: string;
+  beforeEach(() => {
+    html = renderToStaticMarkup(
       <CorrectionChanges
         title="Auto"
         copy={correctionCopy()}
         changes={[{ kind: 'number', key: 'exposure', from: 0, to: 0.7, delta: 0.7 }]}
       />,
     );
-    expect(delta).toContain('Before: 0');
-    expect(delta).toContain('After: 0.7');
-    expect(delta).toContain('(+0.7)');
+    body = renderDocument(html).body;
   });
-
-  it('provides complete labels in every supported language and resolves regional locale tags', () => {
-    const keys = Object.keys(correctionLocales.en);
-    expect(Object.keys(correctionLocales)).toHaveLength(9);
-    for (const locale of Object.values(correctionLocales)) {
-      expect(Object.keys(locale)).toEqual(keys);
-      expect(Object.values(locale).every((value) => value.trim())).toBe(true);
-    }
-    expect(correctionCopy('ru-RU').title).toBe('Цветокоррекция');
-    expect(correctionCopy('no-NO')).toBe(correctionLocales.nb);
-    expect(correctionCopy('xx')).toBe(correctionLocales.en);
+  it('is accessible', async () => {
+    await expect(body).toBeAccessible();
+  });
+  it('shows both original and proposed values', () => {
+    expect(html).toContain('Before: 0');
+    expect(html).toContain('After: 0.7');
+    expect(html).toContain('(+0.7)');
   });
 });

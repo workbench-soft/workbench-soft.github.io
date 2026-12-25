@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Accessibility tests of the site** each test that draws a Paint panel also checks the panel for accessibility. CI checks that no such test is missing in `src`.
 - **Консенсус акций gives one weighted answer:** its page describes the week, the month and half a year, the three sources and up to 5 addresses.
 - **Консенсус акций counts about 30 investment houses:** its page names AZRI as the source of the forecasts.
 - **Консенсус акций among the client programs:** a Telegram bot that sends one daily answer per Moscow share. The Engineering catalog lists the Telegram Bot API.
