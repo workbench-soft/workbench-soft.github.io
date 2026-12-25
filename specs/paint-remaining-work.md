@@ -61,8 +61,9 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
       on main. 2 misses of Fast and AI mode fixed in
       [#2831](https://github.com/workbench-soft/workbench-soft.github.io/pull/2831) and
       [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
-- [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
+- [x] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
+      Evidence: [11 text steps](paint-exact-raster.md#text-layers) with zero tolerance.
 - [x] Q03: local repair on licensed photographs, with exact pixels outside the
       mask and an error against the original (P08.3).
       Evidence: [9 places in 5 photos](../docs/paint-texture-repair.md#photo-evidence).

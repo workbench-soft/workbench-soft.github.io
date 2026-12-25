@@ -76,6 +76,17 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - **Wrong results** each run compares the same painted pixels with a wrong opacity, offset, width, feather or shape size, and each must break a limit. An opacity 3 points off gives 6.8 levels or more. A shape 1 px off is wrong by 50% or more on an edge pixel. The 2 px arrow leaves out the opacity, since its pen covers no pixel block whole.
 - **WebKit on Windows** Hue at 60% is 17 levels off there, on main too. CI runs WebKit on Linux, where the blend modes pass. Safari on a Mac has not been measured.
 
+### Text layers
+
+The check adds a two-line text in bold italic, and then changes its words, moves
+it past the edge, turns it, widens it, changes its opacity and blend, duplicates
+it and paints on it. That is 11 steps on translucent layers.
+
+- **History** each step matches on Undo and Redo, and the whole history again in both directions.
+- **Reopening** after each step the project is saved and opened. The picture, the file saved again and the next move are the same. The words stay editable until the brush turns them into pixels.
+- **First text** its shape equals the same words drawn by a plain canvas.
+- **WebKit on Windows** it smooths each color channel of a letter on its own, so color can pass alpha. Neither `getImageData` nor a PNG can hold that, and 615 of 12,000 pixels changed after reopening. A probe finds this and skips the reopening there. Only Playwright ships WebKit for Windows. Safari on a Mac has not been measured.
+
 ## Acceptance and verification
 
 - `node scripts/paint-browser-exact-raster.mjs <engine>` passes in `chromium`, `firefox` and `webkit` against the compiled build with a zero tolerance.
@@ -100,6 +111,7 @@ The check paints known pixels and compares them with the W3C blend formulas and 
   - X09d: each run also compares the painted pixels with a wrong opacity, offset, width or shape size, and fails unless each one breaks the limit.
   - X09e: the limits are measured in Chromium, Firefox and WebKit, with the reason for each one wider than the limit of the other tools.
 - [x] X10: the outline of an ellipse has no pale spots. Depends on: none. Paths: `src/paint/engine/drawing-paths.ts`. Acceptance: each pixel that lies whole inside the line has the full color in 3 engines. State: verified. Merged in [#2827](https://github.com/workbench-soft/workbench-soft.github.io/pull/2827). The 3 cold restart jobs pass on [main](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51745447801) on 2026-12-25. Evidence: a new case of `drawing-paths.test.ts` fails before the change and passes after it. On the compiled build, the largest error inside a 6 px outline at 50% opacity fell from 19.4 to 1.7 levels in Chromium 134. Firefox 135 is 2.3 levels off and WebKit 18.4 on Windows 1.4. Found while measuring X09.
+- [x] X11: text layers keep exact pixels through Undo, Redo, save and reopen. Depends on: X02, X03. Paths: `scripts/paint-browser-exact-text*.mjs`. Acceptance: 11 text steps match with zero tolerance in 3 engines. State: implemented, main checks pending. Evidence: Chromium 134 and Firefox 135 pass on Windows on 2026-12-25. WebKit 18.4 on Windows passes for Undo and Redo, see "Text layers".
 
 ## Continuation
 
