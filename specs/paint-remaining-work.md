@@ -68,8 +68,9 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [ ] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
 - [ ] Q07: emulated pen input on the retouch tools (R06).
-- [ ] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
+- [x] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
       refusal in rooms (paint-tilt-shift).
+      Evidence: [browser evidence](paint-tilt-shift.md#browser-evidence), 4 settings.
 
 ## Performance and browsers
 
