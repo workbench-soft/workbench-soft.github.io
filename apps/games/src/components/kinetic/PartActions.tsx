@@ -40,19 +40,25 @@ export function MovePart({ model, onAction }: Props) {
         <div>
           <dt>{t.posX}</dt>
           <dd>
-            <output id="pos-x">{model.x}</output>
+            <output id="pos-x" aria-live="off">
+              {model.x}
+            </output>
           </dd>
         </div>
         <div>
           <dt>{t.posY}</dt>
           <dd>
-            <output id="pos-y">{model.y}</output>
+            <output id="pos-y" aria-live="off">
+              {model.y}
+            </output>
           </dd>
         </div>
         <div>
           <dt>{t.rotation}</dt>
           <dd>
-            <output id="angle">{model.angle}</output>
+            <output id="angle" aria-live="off">
+              {model.angle}
+            </output>
           </dd>
         </div>
       </dl>

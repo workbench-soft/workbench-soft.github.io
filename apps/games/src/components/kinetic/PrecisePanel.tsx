@@ -93,7 +93,7 @@ export function PrecisePanel({ pose, enabled, onApply, locale, saveBlocked = '' 
           {copy.apply}
         </button>
         <output id="precise-status">{status}</output>
-        <output id="precise-save-status">{saveBlocked}</output>
+        <span id="precise-save-status">{saveBlocked}</span>
       </form>
     </details>
   );

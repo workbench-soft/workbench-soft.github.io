@@ -21,7 +21,7 @@ export function StarterHint({ example, language, model, onAction, onDismiss }: P
     <section class="starter-hint" lang={language} aria-labelledby="starter-hint-title">
       <h2 id="starter-hint-title">{title}</h2>
       <p>{body}</p>
-      <output id="starter-hint-reason" lang="en" hidden={!model.reason}>
+      <output id="starter-hint-reason" aria-live="off" lang="en" hidden={!model.reason}>
         {model.reason}
       </output>
       <div class="starter-hint-actions">
