@@ -25,13 +25,19 @@ async function hear(what: string, ...expected: (string | RegExp)[]) {
   const said = await reader.said();
   console.log(`${SCREEN_READER ?? 'keys'} ${what}: ${said}`);
   if (!SCREEN_READER) return;
-  if (noise.test(said)) missing.push(`${what}: saving notes in "${said.slice(0, 200)}"`);
+  if ((said.match(notes)?.length ?? 0) > 1) missing.push(`${what}: saving notes in "${said.slice(0, 200)}"`);
   for (const text of expected)
     if (!new RegExp(text, 'i').test(said)) missing.push(`${what}: no ${text} in "${said.slice(0, 200)}"`);
 }
 
-/** Saving notes belong to disabled buttons. Said aloud, they bury the result. */
-const noise = /pending simulation action|finish saving/i;
+/** A key that does nothing, so the reader can finish its own hint and get to the news. */
+const listen = async (wait = 3000) => {
+  if (SCREEN_READER) await delay(3000);
+  await reader.press('Shift', wait);
+};
+
+/** The focused button may say once why it is not available. Said again, saving notes bury the result. */
+const notes = /pending simulation action|finish saving/gi;
 
 /** Readers say some signs as words, so only the words have to match. */
 const escape = (text: string) => (text.match(/[\p{L}\d]+/gu) ?? []).join('.+');
@@ -74,11 +80,12 @@ try {
     await fill('precise-y', part.y);
     await fill('precise-angle', Number(((part.a * 180) / Math.PI).toFixed(3)));
     await press('#apply-pose');
+    await listen();
     await hear('moved', /sav|sent|appl/);
     await page.waitForFunction((x) => document.getElementById('pos-x')?.textContent === x, String(part.x));
   }
   await press('#play');
-  await reader.press('Shift', 8000);
+  await listen(8000);
   await page.locator('#victory').waitFor({ state: 'visible' });
   await hear('win', /complete|solved/);
   console.log('KINETIC_SCREEN_READER', JSON.stringify({ reader: SCREEN_READER ?? 'none', mission: first.id, missing }));
