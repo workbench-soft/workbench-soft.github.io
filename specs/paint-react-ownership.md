@@ -208,4 +208,4 @@ Work record for W01 and requirements P01, P02 and P04 of the
 - The full browser suite on main stops earlier, at "stroke previews remain bounded"
   in `paint-browser-input-latency.mjs`. It fails since [#2654](https://github.com/workbench-soft/workbench-soft.github.io/pull/2654) (W03), which draws
   whole layers inside a clip. The probe still counts the unclipped area.
-- Open: a full green browser run on main for the merged slices.
+- Closed on 2026-12-25: the full browser suite passes on main at `9a3e99e3`.
