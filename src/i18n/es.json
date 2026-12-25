@@ -209,14 +209,17 @@
               "Recordatorio diario",
               "Una notificación a la hora elegida dice el año y el lugar, como «Hace 3 años en Japón». Los viajes al extranjero van primero."
             ],
-            ["Hoy", "Este mes y día en cada año de la biblioteca. Un toque en la fecha elige cualquier otro día."],
+            [
+              "Recuerdos",
+              "Este mes y día en cada año de la biblioteca. Un toque en la fecha elige cualquier otro día."
+            ],
             [
               "Viajes",
               "Varios días seguidos con fotos en el extranjero forman un viaje. Un enlace abre sus fotos del primer al último día. Busca una residencia anterior por ciudad o localidad y elige las fechas en el calendario. Los teléfonos de una misma galería del NAS comparten la configuración del hogar."
             ],
             [
               "Fotos",
-              "Cada foto y vídeo, lo más nuevo primero, bajo un encabezado por día. El archivo lista cada año y mes con un recuento."
+              "Cada foto y vídeo, lo más nuevo primero, bajo un encabezado por día. La app se abre aquí. Un marco señala la última foto abierta en cada vista."
             ],
             ["Filtrar por lugar", "Cada día dice dónde fue. Una barra de filtros busca lugares y elige dispositivos."],
             [
@@ -244,6 +247,10 @@
               "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono. En Android, las tarjetas de ordenación y transferencia muestran el paso actual, el número de archivos y el resultado. El teléfono se vuelve a comprobar antes de transferir. Detener actúa al instante. Reanudar sigue con los archivos que quedan, también si el NAS se desconecta."
             ],
             [
+              "Las fotos subidas se quedan el tiempo elegido",
+              "Un control deslizante en los ajustes guarda las fotos subidas en el móvil de 1 día a 1 año, o siempre. Después, la app vuelve a comprobar la copia del NAS y borra el archivo del móvil."
+            ],
+            [
               "Importar de Google Fotos",
               "Elige fotos en Google Fotos y la app las descarga en DCIM, desde donde suben al NAS."
             ],
@@ -253,7 +260,7 @@
             ],
             [
               "Visor",
-              "Fotos y vídeos a pantalla completa, con un deslizamiento al siguiente. Los vídeos se reproducen directo desde el NAS."
+              "Fotos y vídeos a pantalla completa, con un deslizamiento al siguiente. Compartir queda siempre a la vista y envía la foto o el vídeo en pantalla a cualquier app. Los vídeos se reproducen directo desde el NAS."
             ],
             [
               "Conectar con el NAS",
@@ -290,10 +297,10 @@
               "Ordenador de escritorio",
               "La app de escritorio ordena una carpeta en las mismas carpetas de año, lugar y días que el teléfono."
             ],
-            ["Archivo", "Cada año y mes con el número de fotos. Un toque abre el mes entero."],
+            ["Meses", "Cada año y mes con el número de fotos. Un toque abre el mes entero."],
             [
               "Lista de viajes y mapa de lugares",
-              "El archivo lista los viajes al extranjero y por carretera, y pone cada foto con GPS en un mapa, por año. Los viajes al extranjero aparecen en tarjetas separadas por país, incluso cuando coinciden las fechas."
+              "La pestaña Viajes lista los viajes al extranjero y por carretera. Meses abre un mapa con cada foto con GPS, por año. Los viajes al extranjero aparecen en tarjetas separadas por país, incluso cuando coinciden las fechas."
             ],
             [
               "Personas",

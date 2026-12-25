@@ -3,7 +3,7 @@ import type { Arch } from '../../types';
 const core: Arch['features'] = {
   'Daily reminder':
     'expo-notifications guarda recordatorios sueltos para los próximos 7 días, planificados desde el índice por la tarea de fondo. Un viaje al extranjero ese día elige el año.',
-  Today:
+  Memories:
     'Una consulta a una tabla de fotos por día encuentra cada año con fotos en esta fecha. Unos disparadores mantienen esa tabla, así no se leen las filas de archivos.',
   Trips:
     'La app recorta las rachas de días en el extranjero a partir de los recuentos por día. El enlace del viaje abre las fotos del primer al último día. Añade una residencia anterior y sus fechas en Ajustes, Hogar. Memories usa esa residencia para detectar los viajes de ese periodo. La aplicación busca en la base de lugares sin conexión y usa la residencia de la fecha de cada foto. Los teléfonos de una misma galería comparten la configuración mediante WebDAV.',
@@ -23,6 +23,8 @@ const core: Arch['features'] = {
     'Un servidor Node del NAS sirve la versión web y pasa WebDAV en la misma dirección. Tailscale Serve lo mantiene dentro del tailnet.',
   Organize:
     'Cada tarjeta lanza una tarea: ordenar la cámara, subir o liberar espacio. Las reglas de carpetas en Rust planean carpeta y nombre antes de mover cada archivo. En Android, una cola de escritura compartida evita que la ordenación y la transferencia cambien los mismos archivos a la vez. Cada tarjeta muestra el avance del paso o un indicador indeterminado y conserva el resultado. Detener corta al instante las lecturas abiertas, y un cambio ya enviado al NAS termina en segundo plano. Si el NAS deja de responder, la tarea queda en pausa en su archivo.',
+  'Synced photos stay for a chosen time':
+    'El índice anota cuándo terminó cada subida. Pasado el tiempo elegido, una tarea de fondo vuelve a comprobar la copia del NAS y solo entonces borra el archivo del móvil.',
   'Import from Google Photos':
     'La API Picker de Google Fotos muestra solo lo que la persona elige. La app lo descarga en la carpeta de la cámara y la subida lo recoge.',
   'Sort picked photos on the NAS':

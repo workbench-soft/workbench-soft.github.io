@@ -3,7 +3,7 @@ import type { Arch } from '../../types';
 const core: Arch['features'] = {
   'Daily reminder':
     'expo-notifications hält einmalige Erinnerungen für die nächsten 7 Tage, die die Hintergrundaufgabe aus dem Index plant. Eine Reise ins Ausland an dem Tag bestimmt das Jahr.',
-  Today:
+  Memories:
     'Eine Abfrage über eine Tabelle mit Fotozahlen pro Tag findet jedes Jahr mit Fotos an diesem Datum. Trigger halten die Tabelle aktuell, also bleiben die Dateizeilen ungelesen.',
   Trips:
     'Die App schneidet Folgen von Tagen im Ausland aus den Zahlen pro Tag. Der Reiselink öffnet die Fotos vom ersten bis zum letzten Tag. Füge unter Einstellungen und Zuhause den früheren Wohnort und den Zeitraum hinzu. Memories berücksichtigt diesen Wohnort bei Reisen in diesem Zeitraum. Die App sucht in der lokalen Ortsdatenbank und berechnet Reisen anhand der Wohnorte am Fotodatum. Dieselbe NAS-Galerie speichert diese Einstellungen für mehrere Handys.',
@@ -23,6 +23,8 @@ const core: Arch['features'] = {
     'Ein Node-Server auf dem NAS liefert die Web-Version aus und reicht WebDAV unter derselben Adresse durch. Tailscale Serve hält ihn im Tailnet.',
   Organize:
     'Jede Karte startet eine Aufgabe: das Sortieren der Kamera, den Upload oder das Freigeben. Die Rust-Ordnerregeln planen Ordner und Namen, bevor eine Datei wandert. Unter Android verhindert eine gemeinsame Schreibwarteschlange, dass Sortierung und Übertragung dieselben Dateien gleichzeitig ändern. Die Karten zeigen den messbaren Fortschritt des Schritts oder eine unbestimmte Anzeige und behalten das Ergebnis. Stopp bricht offene Lesevorgänge sofort ab, und eine schon ans NAS gesendete Änderung läuft im Hintergrund zu Ende. Antwortet das NAS nicht mehr, pausiert die Aufgabe bei ihrer Datei.',
+  'Synced photos stay for a chosen time':
+    'Der Index merkt sich, wann jeder Upload fertig war. Ist die gewählte Zeit vorbei, prüft eine Hintergrundaufgabe die Kopie auf dem NAS noch einmal und löscht erst dann die Datei auf dem Handy.',
   'Import from Google Photos':
     'Die Picker API von Google Fotos zeigt nur die Einträge, die die Person wählt. Die App lädt sie in den Kameraordner, und der Upload übernimmt sie.',
   'Sort picked photos on the NAS':
