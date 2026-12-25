@@ -5,8 +5,8 @@ import { isHost, playerRows } from '../../kinetic/mode-view-model.ts';
 import { ModeSetup } from './ModeSetup.tsx';
 import { ModePlay } from './ModePlay.tsx';
 
-type Props = {
-  view?: ModeView;
+export type ModePanelProps = {
+  view: ModeView;
   text: ModeText;
   canPlay: boolean;
   connected: ReadonlySet<string>;
@@ -15,8 +15,7 @@ type Props = {
 
 // Room game mode: setup, lobby, per-mode HUD and results. Status is in words,
 // and the active turn is marked with aria-current, so nothing relies on colour.
-export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) {
-  if (!view) return null;
+export function ModePanel({ view, text, canPlay, connected, onCommand }: ModePanelProps) {
   const { state } = view;
   const me = state.players.find((p) => p.participantId === view.you);
   // Free cooperation is always 'playing', so the host, or anyone while no host is recorded, may leave it.

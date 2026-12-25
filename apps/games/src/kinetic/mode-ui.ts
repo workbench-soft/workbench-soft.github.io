@@ -1,7 +1,7 @@
 import { h, render } from 'preact';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
-import { ModePanel } from '../components/kinetic/ModePanel.tsx';
+import { LateModePanel } from '../components/kinetic/LateModePanel.tsx';
 import { modeView, onModeView, sendMode } from './mode-client.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { runTextCopy } from './run-text-copy.ts';
@@ -15,7 +15,7 @@ export function updateModePanel(s: EditorState) {
   const view = s.connected ? modeView(s) : undefined;
   const connected = new Set(view?.state.players.filter((p) => p.awayAt === undefined).map((p) => p.participantId));
   render(
-    h(ModePanel, {
+    h(LateModePanel, {
       view,
       text: modeCopy(),
       canPlay: !!s.member && s.member.role !== 'viewer',
