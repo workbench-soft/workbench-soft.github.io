@@ -43,7 +43,7 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-transform.mjs`, #2858.
 - [x] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
-      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #PRNUM. Upscale:
+      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. Upscale:
       `scripts/paint-browser-v3-resize.mjs`.
 - [ ] C06: peers see a live preview of a retouch stroke (P14.2).
 - [x] C07: Undo of an own stroke survives a peer stroke on another part of the
