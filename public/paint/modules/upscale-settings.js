@@ -7,7 +7,7 @@ function derive(state) {
 }
 export function createUpscaleSettings(renderNative) {
   let state = derive({
-    model: 'photo',
+    model: 'general',
     factor: '4',
     resolution: '2560',
     maximum: '4096',
