@@ -64,7 +64,7 @@ export function CustomPlayerEntry() {
   }
 
   return (
-    <section aria-label={t.section}>
+    <section class="custom-mission" aria-label={t.section}>
       {!session && (
         <label>
           {t.open}
