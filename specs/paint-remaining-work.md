@@ -53,7 +53,7 @@ after an interrupted request, in the authenticated local Worker test.
 - [x] C08: room backup and restore tool, with a drill against the local Worker
       (P12.3).
       Evidence: `apps/paint/test/room-backup.test.mjs`,
-      `scripts/paint-browser-v3-service-backup.mjs`, #PRNUM.
+      `scripts/paint-browser-v3-service-backup.mjs`, #2877.
 
 ## Quality evidence
 
