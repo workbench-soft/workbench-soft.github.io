@@ -89,6 +89,7 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: implemented, main checks pending. Evidence: the check passes with zero tolerance in Firefox 135 and WebKit 18.4 in a [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) on 2026-12-24. No step needed a probe.
 - [x] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: the limits are measured in each engine, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: implemented, main checks pending. Evidence: the same [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) passes in Chromium 134, Firefox 135 and WebKit 18.4 with the Chromium limits. Only the input allowance of Firefox is wider, see "Calculated pixels".
 - [x] X08: the soft edge of a selection has the same width in each browser. Depends on: none. Paths: `src/paint/engine/mask-feather.ts`. Acceptance: the blur that Paint uses without canvas filters follows a Gaussian of the chosen Feather, as canvas `blur()` does. State: implemented, main checks pending. Evidence: `mask-feather-spread.test.ts` fails before the change and passes after it for a Feather of 2 to 32 px. In the pinned WebKit 18.4, the largest error of Clear in a soft selection fell from 9.7 to 2.9 levels in a [measuring run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51567495249). Found while measuring X07.
+- [ ] X10: the outline of an ellipse has no pale spots. Depends on: none. Paths: `src/paint/engine/drawing-paths.ts`. Acceptance: each pixel that lies whole inside the line has the full color in 3 engines. State: planned. Evidence: none. Found while measuring X09.
 
 ## Continuation
 
@@ -98,6 +99,10 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-25 X10
+
+- Paint drew the outline of an ellipse as 256 short lines. Chromium, Firefox and WebKit on Linux leave pale spots where some of those lines meet. On 340 random ellipses in Chromium, 148 had spots, and the palest pixel kept 65% of the color. The browser's own ellipse had none, so the outline uses it. A filled ellipse has no such spots and stays as it was.
 
 ### 2026-12-24 X06 and X07
 
