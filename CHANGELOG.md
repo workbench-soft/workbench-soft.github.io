@@ -4,6 +4,7 @@
 
 - **Paint Upscale of transparent pictures:** the outline of a logo, a cutout or a line drawing without a background comes out sharp. Before, only the colors got sharper and the outline stayed blurry.
 - **Paint AI upscale in Firefox and Safari:** Save PNG keeps the exact colors of see-through pixels. Before, they could change by 2 levels.
+- **Paint drags in Safari:** a stroke or a selection that leaves the canvas no longer selects the text of the panels.
 - **Paint keyboard focus in Safari and Firefox:** after a click on a button, a closed dialog gives the focus back to that button in Safari. In Firefox, Tab scrolls to a control that shows only its edge.
 - **Paint speaks your language in the side panel:** the settings, tool guides, layer controls and status messages follow the browser in 9 languages. A visitor loads only their own language.
 - **The Paint guides name the buttons as you see them:** the 8 translated guides used English names for controls that the editor now translates.
