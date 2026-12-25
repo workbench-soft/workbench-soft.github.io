@@ -11,7 +11,7 @@ import { admitDurableEdit } from './outbox-edit-guard.ts';
 import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
 import { sendReplacement } from './run-outbox-ui.ts';
-import { placementText } from './terrain-reason.ts';
+import { readRefusal, refusalNotice } from './edit-refusal.ts';
 import { outboxLink } from './outbox-socket.ts';
 import { parseResumeReceipts } from '../shared/machine-resume.ts';
 import { outboxNoticeCopy, outboxQueueCopy } from './outbox-notice-copy.ts';
@@ -27,11 +27,10 @@ export async function prepareOutbox(s: EditorState) {
   showSaveStatus(s, 'loading');
   try {
     const storage = await openOutbox();
-    const flight = new EditFlight(s.room, s.member.participantId);
     const controller = new DurableEditController(
-      flight,
+      new EditFlight(s.room, s.member.participantId),
       storage,
-      notice,
+      (message) => notice(refusalNotice(s, message)),
       (status, queued) => showSaveStatus(s, status, queued),
       (entry, receipt) => {
         if (settleGroupCopies(s, entry, receipt)) inspector(s);
@@ -64,8 +63,9 @@ export function disconnectOutbox(s: EditorState) {
 
 export function receiveEditResult(s: EditorState, value: unknown) {
   const result = parseEditResult(value);
+  const reason = result && readRefusal(s, result);
   if (result) controllers.get(s)?.accept(result);
-  if (result?.t === 'edit-reject' && result.code) notice(placementText(result.code, s.level));
+  if (reason) notice(reason);
 }
 
 export function receiveResumeReceipts(s: EditorState, value: unknown) {

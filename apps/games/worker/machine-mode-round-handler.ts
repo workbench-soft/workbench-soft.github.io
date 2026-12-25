@@ -1,6 +1,6 @@
 import type { ModeCommand } from '../src/shared/machine-mode-command.ts';
 import { designHash } from '../src/shared/machine-mode-registry.ts';
-import { canControlRound, isPlayer } from '../src/shared/machine-mode-policy.ts';
+import { canControlRound } from '../src/shared/machine-mode-policy.ts';
 import { finishRound, joinPlayer, nextRound, selectMode, startRound } from '../src/shared/machine-mode-round.ts';
 import type { ModeState } from '../src/shared/machine-mode-types.ts';
 import { connectedIds, nowOf, playerId, resolveHost, type ModeContext } from './machine-mode-context.ts';
@@ -43,8 +43,13 @@ function roundChange(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd:
       if (!hosted) return 'host-only';
       if (state.phase !== 'lobby') return 'phase';
       return (
-        startRound(state, now, connectedIds(ctx), designHash(ctx.session.record.design), ctx.session.record.rev) ??
-        'not-ready'
+        startRound(
+          { ...state, level, seed: 'level:' + level },
+          now,
+          connectedIds(ctx),
+          designHash(ctx.session.record.design),
+          ctx.session.record.rev,
+        ) ?? 'not-ready'
       );
     case 'mode-end':
       if (!hosted) return 'host-only';
@@ -93,4 +98,3 @@ export const ROUND_COMMANDS = new Set<ModeCommand['t']>([
   'mode-end',
   'mode-round',
 ]);
-export { isPlayer };
