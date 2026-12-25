@@ -9,6 +9,7 @@ import {
   recordCommits,
   reopenRoom,
   stepHistory,
+  undoOffline,
 } from './paint-browser-v3-offline-steps.mjs';
 import { closeRoom, openV3EditRoom } from './paint-browser-v3-edit-steps.mjs';
 import { openV3RetouchProject, retouchLayers } from './paint-browser-v3-retouch-project.mjs';
@@ -58,7 +59,7 @@ export async function verifyV3OfflineQueue(harness, url) {
     for (const [index, stroke] of more.entries()) await drawOffline(editor, stroke, index + 2);
     const offline = await captureStrokeRaster(editor);
     assert.equal(commits.requests.length, 0, 'No request leaves the device while it is offline');
-    assert.equal(await editor.locator('#undo').isDisabled(), true);
+    await undoOffline(editor, rasterDigest(offline), 3);
     assert.equal(await editor.locator('#layerAdd').isDisabled(), true, 'A new layer needs the confirmed project');
     assert.equal(await digest(owner), rasterDigest(baseline));
 
@@ -77,10 +78,10 @@ export async function verifyV3OfflineQueue(harness, url) {
     await joinRoom(fresh, await roomInvite(owner, 'viewer'), 'Fresh viewer');
     const pages = [editor, owner, viewer, fresh];
     for (const page of pages) await waitRoomPixels(page, expected);
-    assert.equal(new Set(commits.requests.map(({ id }) => id)).size, 3);
-    assert.equal(commits.requests.length, 3, 'One durable operation per stroke');
-    assert.equal(after.operations, before.operations + 4);
-    assert.equal(after.revision, before.revision + 4);
+    assert.equal(new Set(commits.requests.map(({ id }) => id)).size, 5);
+    assert.equal(commits.requests.length, 5, 'One durable operation per stroke, Undo and Redo');
+    assert.equal(after.operations, before.operations + 6);
+    assert.equal(after.revision, before.revision + 6);
     await stepHistory(editor, pages, 3, online, expected);
     console.log(
       'V3 offline: a stroke through the outage and 2 more survive a killed tab, and join a peer stroke with equal pixels in 4 browsers',

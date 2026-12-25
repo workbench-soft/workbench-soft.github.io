@@ -1,5 +1,6 @@
 import { SharedRoomFailure } from './room-api';
 import { prepareRoomV3Raster } from './room-v3-prepare-raster';
+import type { RoomV3RasterDraft } from './room-v3-raster-draft';
 import type { QueuedStroke } from './room-v3-queue-types';
 import { captureRasterHistoryPatch, sameRasterPatch } from './room-v3-raster-history-patch';
 import type { V3SessionResources } from './room-v3-session-resources';
@@ -50,6 +51,18 @@ export function createV3SessionSend(ports: V3SessionResources, state: V3SessionS
     queue.sent(stroke);
     await state.show();
   }
+  /** False when a peer ended the step that an Undo or a Redo stands for. */
+  async function promote(stroke: QueuedStroke, draft: RoomV3RasterDraft) {
+    if (stroke.mode === 'edit') await journal.enqueue(draft, 'edit', stroke.before, stroke);
+    else
+      try {
+        await journal.enqueue(draft, stroke.mode, undefined, stroke);
+      } catch (error) {
+        if (error instanceof SharedRoomFailure && error.code === 'conflict') return false;
+        throw error;
+      }
+    return true;
+  }
   return async function send() {
     let last = '',
       sends = 0;
@@ -63,11 +76,10 @@ export function createV3SessionSend(ports: V3SessionResources, state: V3SessionS
       sends = stroke.id === last ? sends + 1 : 1;
       if (sends > maxRefusals) throw new SharedRoomFailure('network');
       last = stroke.id;
-      if (!draft) {
+      if (!draft || !(await promote(stroke, draft))) {
         await drop(stroke);
         continue;
       }
-      await journal.enqueue(draft, stroke.mode, stroke.mode === 'edit' ? stroke.before : undefined, stroke);
       queue.sent(stroke);
       sent = await retry();
     }

@@ -14,7 +14,8 @@ export function createV3SessionStatus(
     rejected = false,
     blocked = false;
   let error: SharedRoomError | null = null;
-  let availability = { canUndo: false, canRedo: false };
+  const none = { canUndo: false, canRedo: false };
+  let availability = { ...none, local: none };
   function snapshot(): V3SessionStatus {
     const { queued, saving, full } = local();
     const ready = phase === 'ready';
@@ -23,6 +24,7 @@ export function createV3SessionStatus(
     // Another cause than the network needs an answer first, such as a new version of the project.
     const offline =
       (phase === 'offline' || phase === 'connecting') && !rejected && !blocked && (!error || error === 'network');
+    const history = enabled ? availability : offline && !saving ? availability.local : none;
     return {
       phase,
       busy,
@@ -37,8 +39,8 @@ export function createV3SessionStatus(
       canDraw: (enabled || offline) && !saving && !(full && queued),
       rejected,
       error: error ?? (rejected ? 'conflict' : null),
-      canUndo: enabled && availability.canUndo,
-      canRedo: enabled && availability.canRedo,
+      canUndo: history.canUndo,
+      canRedo: history.canRedo,
     };
   }
   const emit = () => options.changed?.(snapshot());

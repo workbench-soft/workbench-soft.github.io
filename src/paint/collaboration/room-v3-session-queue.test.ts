@@ -11,7 +11,7 @@ it('keeps 3 strokes visible offline and through a killed tab, then joins them wi
   await f.cut();
   await drawThree(f);
   expect(f.pixels()).toEqual([10, 11, 12, 128, 128, 128, 128, 128]);
-  expect(f.session.status()).toMatchObject({ phase: 'offline', queued: 3, waiting: 3, canDraw: true, canUndo: false });
+  expect(f.session.status()).toMatchObject({ phase: 'offline', queued: 3, waiting: 3, canDraw: true, canUndo: true });
   expect(f.requests).toHaveLength(0);
   const journal = await f.journal();
   const ids = (await journal.readQueue()).map(({ id }) => id);

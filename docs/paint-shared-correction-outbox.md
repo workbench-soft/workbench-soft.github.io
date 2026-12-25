@@ -63,6 +63,9 @@ Each finished stroke goes through this queue, with or without a connection:
 - **Stroke under way** an incoming change waits until the person lifts the
   pointer. It shows at once if it locks, hides or deletes the layer under the
   stroke, which ends the stroke.
+- **Undo and Redo** work on own strokes without a connection and wait in the same
+  queue. An Undo goes out only if no peer has painted on its pixels. Otherwise it
+  is dropped, and the peer's pixels stay.
 - **Refused** commands that need a confirmed revision wait for the connection.
   A revoked or expired member can't draw, and the cached copy still exports the
   waiting strokes.

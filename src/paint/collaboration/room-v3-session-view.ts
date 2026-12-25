@@ -64,3 +64,4 @@ export function createV3SessionView(
     },
   };
 }
+export type V3SessionView = ReturnType<typeof createV3SessionView>;
