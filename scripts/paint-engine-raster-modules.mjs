@@ -47,6 +47,8 @@ export const rasterModules = [
   'healing-tone',
   'healing-brush',
   'healing-raster-dab',
+  'retouch-local-mean',
+  'retouch-smoothing-blotch',
   'retouch-smoothing',
   'retouch-exposure',
   'liquify-field-journal',

@@ -11,7 +11,7 @@ const strokes = 12;
 // The probe pixel sits on the dark spot for Healing and on the skin beside it for the others.
 const tools = [
   { tool: 'healing', strength: 100, halo: 8, dx: 0, changed: (after, before) => after > before + 60 },
-  { tool: 'smoothing', strength: 100, halo: 1, dx: 12, changed: (after, before) => after !== before },
+  { tool: 'smoothing', strength: 100, halo: 20, dx: 12, changed: (after, before) => after !== before },
   { tool: 'dodge', strength: 50, halo: 0, dx: 12, changed: (after, before) => after > before },
   { tool: 'burn', strength: 50, halo: 0, dx: 12, changed: (after, before) => after < before },
 ];

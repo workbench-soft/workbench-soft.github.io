@@ -2,7 +2,7 @@
 import { applyHealingRasterDab } from './healing-raster-dab.js';
 import { applyRetouchRasterDab } from './retouch-raster-dab.js';
 import { applySpotHealingDab, spotHealingContext } from './spot-healing.js';
-import { applySmoothingDab } from './retouch-smoothing.js';
+import { applySmoothingDab, smoothingHalo } from './retouch-smoothing.js';
 import { applyExposureDab } from './retouch-exposure.js';
 import { createSmudgeStroke } from './smudge-stroke.js';
 import { createRetouchStroke } from './retouch-stroke.js';
@@ -28,7 +28,7 @@ export function createRetouchSession(g, start, ctx, mask, tone = 'all') {
     );
   if (g.kind === 'smoothing')
     return createRetouchStroke(start, g.width, (point) =>
-      applyRetouchRasterDab(ctx, brush(point), 1, applySmoothingDab, mask),
+      applyRetouchRasterDab(ctx, brush(point), smoothingHalo(g.width), applySmoothingDab, mask),
     );
   if (g.kind === 'dodge' || g.kind === 'burn')
     return createRetouchStroke(

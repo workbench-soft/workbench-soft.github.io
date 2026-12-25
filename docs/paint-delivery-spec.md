@@ -11,7 +11,7 @@ room-service release pair. The [Paint package register](https://github.com/workb
 owns queue state and links each package issue. The [final acceptance gate](paint-final-acceptance.md)
 owns the integrated evidence and release decision.
 
-Reviewed baseline on 2026-12-16: main `a29c3333b631e544b9004b44028dc851feae06e0`.
+Reviewed on 2026-12-25: live editor `89459276`, room service `9a3e99e3`.
 W07 is closed with retained photographic evidence. W01–W06 and W08–W13 remain
 open, as do R01–R08. The open work is listed in
 [remaining work](../specs/paint-remaining-work.md). The historical checkpoints below retain the scope of the

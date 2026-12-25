@@ -547,11 +547,12 @@ An independent review used the retouch tools on real skin at native size, a
       the person moves it, Dodge and Burn offer 15% and the others 50%. The
       offer sits in the panel, since the startup bundle has no room for it.
       Evidence: `first-strength.test.ts`, `paint-browser-retouch-settings.mjs`.
-- [ ] R05g: Smoothing evens blotches and keeps pores. Depends on: none. Paths:
+- [x] R05g: Smoothing evens blotches and keeps pores. Depends on: none. Paths:
       `src/paint/engine/retouch-smoothing*.ts`, `retouch-session.ts`.
       Acceptance: on the 2482 x 3102 portrait broad blotches drop more than the
       fine texture does, edges stay, and a dab stays inside the time measured
-      under "Large canvas evidence". State: planned. Evidence: none.
+      under "Large canvas evidence". State: implemented. Evidence: "Smoothing on
+      large photos" below.
 
 #### Skin texture after Spot Healing
 
@@ -595,6 +596,36 @@ Shared rooms take the pixels of the same kernel.
 - **Known limit** a spot on an edge, such as the outline of a cheek, still
   gets a soft fill across the edge.
 
+#### Smoothing on large photos
+
+The brush averaged 3 x 3 px at each size. On a large photo that took the pores
+and left the blotches, the reverse of R05. The size now sets what it smooths.
+
+- **Up to 16 px** the brush works as before, on single pixels.
+- **From 48 px** it moves the local mean of the skin toward the mean a quarter
+  of the brush away, and takes a quarter of the old 3 x 3 effect. Between the
+  two sizes the effect blends.
+- **Edges** samples come in opposite pairs, so a soft shadow keeps its shape. A
+  difference of 32 levels counts as an edge and stays.
+
+Share left after a zigzag at the first strength of 50%. Pores are single
+pixels, and blotches are 5 to 41 px wide.
+
+| Place and brush              | Pores before | Pores now | Blotches before | Blotches now |
+| ---------------------------- | ------------ | --------- | --------------- | ------------ |
+| 2482 x 3102, cheek, 40 px    | 43%          | 89%       | 96%             | 75%          |
+| 2482 x 3102, forehead, 60 px | 39%          | 104%      | 96%             | 57%          |
+| Native size, cheek, 80 px    | 69%          | 107%      | 99%             | 65%          |
+| Native size, cheek, 40 px    | 67%          | 99%       | 95%             | 45%          |
+
+- **Time** a 64 px stroke on the 8 MP canvas takes 3.4 ms a frame at p95, against
+  3 ms before. One dab in Node takes 2.3 ms at 64 px and 18 ms at 200 px, up
+  from 0.6 and 4.6 ms. The largest read at 64 px is 106 x 106 px.
+- **Check** [the skin check](../scripts/paint-browser-smoothing-skin.mjs) runs on
+  main and fails on the old brush.
+- **Known limit** at 100% over many passes a brush of 40 px still softens pores,
+  and skin next to a hard edge can shift by up to 4 levels.
+
 ### Portrait evidence (2026-12-23)
 
 The [runner](../scripts/paint-browser-healing-portrait.mjs) reads the same
@@ -628,7 +659,7 @@ The times are the p95 of 2 runs on a busy desktop PC, so they are not a budget.
 | Tool      | Pointer down  | Frame     | Pointer up | Largest read and write |
 | --------- | ------------- | --------- | ---------- | ---------------------- |
 | Healing   | 95 to 118 ms  | 4 to 6 ms | 6 to 7 ms  | 82 x 82 px             |
-| Smoothing | 136 to 144 ms | 3 ms      | 4 ms       | 68 x 68 px             |
+| Smoothing | 136 to 144 ms | 3 ms      | 4 ms       | 68 x 68 px, then 106   |
 | Dodge     | 56 to 118 ms  | 2 to 3 ms | 3 to 9 ms  | 66 x 66 px             |
 | Burn      | 53 to 69 ms   | 2 ms      | 3 to 4 ms  | 66 x 66 px             |
 

@@ -6,12 +6,12 @@ Work list for the open requirements of the
 
 ## One-pager
 
-- **Problem** 12 of 13 delivery packages and 7 of 8 retouch packages are open.
+- **Problem** 12 of 13 delivery packages and 7 of 8 retouch packages were open.
   Their documents mixed work that code can close with work that needs a person.
 - **Outcome** each item below is merged with evidence. What is left then needs a
   device, an account, a payment or an independent reviewer.
-- **Current state** each item but C10 is merged as of 2026-12-25. The audit
-  started at main `eb45f833`.
+- **Current state** each ticked item below is merged as of 2026-12-25. C10 is
+  open. The audit started at main `eb45f833`.
 - **Next** C10, then the list under [Needs a person](#needs-a-person).
 
 ## Scope and non-goals
@@ -37,13 +37,15 @@ after an interrupted request, in the authenticated local Worker test.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
 - [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
-      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852. Both make a
+      layer of their own, so a locked layer has no case here.
 - [x] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
       Evidence: `scripts/paint-browser-v3-service-transform.mjs`, #2858.
 - [x] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
-      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. Upscale:
+      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. The refusal on
+      a locked layer: `scripts/paint-browser-v3-locked-tools.mjs`. Upscale:
       `scripts/paint-browser-v3-resize.mjs`.
 - [x] C06: peers see a live preview of a retouch stroke (P14.2).
       Evidence: `scripts/paint-browser-v3-service-preview.mjs`, #2873.
@@ -244,10 +246,17 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
   `scripts/person-steps/paint-gemini-real.ps1`.
 - **W06** SeedVR2 and a separate graphics card, see
   [not measured](../docs/paint-upscale-real.md#not-measured).
-- **W09** 2 physical devices on staging, then the owner's choice to turn V3 on.
-- **W03, W04, W08, W10, W11, W12** real phones, Safari, stylus, screen reader and
-  Windows high contrast.
-- **R02 to R05, R08, W13** an independent review of portraits and of the release.
+- **W09** the owner's choice to turn version 3 rooms on, after C10 and the
+  check with 2 devices.
+- **W13** the owner's yes to a full production smoke, which writes test rooms to
+  the live service.
+- **W04** the owner's choice whether Paint asks the browser to keep projects.
+- **W03, W04, W08, W10, W11, W12** an iPhone, Safari, a real stylus, a screen
+  reader, Windows high contrast and native speakers for the 9 languages.
+- **R01, R07** Smudge at 8 MP on real hardware (R01b) and version 3 rooms in
+  production.
+- **R02 to R05, R08, W13** AI reviewers judged the portraits and the release. A
+  person has not.
 
 ## Continuation
 

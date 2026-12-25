@@ -3,6 +3,7 @@ import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { select } from './paint-browser-versioned-utils.mjs';
 import { closeRoom, liveLayers, openV3EditRoom, verifyV3EditSteps } from './paint-browser-v3-edit-steps.mjs';
+import { verifyV3LockedTools } from './paint-browser-v3-locked-tools.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { inpaintArea, interruptedSmartSelect, smartMove, tiltShift } from './paint-browser-v3-smart-actions.mjs';
 import { openV3RetouchProject, retouchLayers } from './paint-browser-v3-retouch-project.mjs';
@@ -44,9 +45,7 @@ export async function verifyV3ServiceSmart(harness, url) {
       const pressed = await viewer.locator(`[data-tool="${id}"]`).getAttribute('aria-pressed');
       assert.equal(pressed, 'false', `A viewer cannot use ${id}`);
     }
-    await select(editor, retouchLayers.locked);
-    await editor.locator('#tiltShift').click();
-    await editor.getByRole('status').filter({ hasText: 'unlocked' }).waitFor();
+    await verifyV3LockedTools(editor);
     await select(editor, retouchLayers.target);
     await verifyV3EditSteps(room, steps);
 

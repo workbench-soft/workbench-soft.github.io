@@ -1,11 +1,16 @@
 import { clamp, linearToSrgb8, srgbToLinear } from './color-correction-space.js';
 import type { DirtyRegion } from './dirty-region.js';
+import { blotchCorrection, edgeCutoff, smoothingScale } from './retouch-smoothing-blotch.js';
 import { retouchFootprint, type RetouchBrush, type RetouchPatch, type RetouchSelection } from './retouch-footprint.js';
 
 type Dab = RetouchBrush & { strength: number };
-const edgeCutoff = 32;
+type Pass = { fine: number; blotch: number; shift: Float32Array };
 
-function smoothPixel(patch: RetouchPatch, source: Uint8ClampedArray, x: number, y: number, amount: number) {
+export function smoothingHalo(size: number) {
+  return smoothingScale(size).halo;
+}
+
+function smoothPixel(patch: RetouchPatch, source: Uint8ClampedArray, x: number, y: number, pass: Pass) {
   const { width, height, data } = patch;
   const i = (y * width + x) * 4;
   const sr = srgbToLinear[source[i]];
@@ -34,23 +39,27 @@ function smoothPixel(patch: RetouchPatch, source: Uint8ClampedArray, x: number, 
       blue += srgbToLinear[source[j + 2]] * weight;
     }
   }
-  const r = linearToSrgb8(sr + (red / total - sr) * amount);
-  const g = linearToSrgb8(sg + (green / total - sg) * amount);
-  const b = linearToSrgb8(sb + (blue / total - sb) * amount);
-  if (r === source[i] && g === source[i + 1] && b === source[i + 2]) return false;
+  const r = linearToSrgb8(sr + (red / total - sr) * pass.fine) + pass.shift[0] * pass.blotch;
+  const g = linearToSrgb8(sg + (green / total - sg) * pass.fine) + pass.shift[1] * pass.blotch;
+  const b = linearToSrgb8(sb + (blue / total - sb) * pass.fine) + pass.shift[2] * pass.blotch;
   data[i] = r;
   data[i + 1] = g;
   data[i + 2] = b;
-  return true;
+  return data[i] !== source[i] || data[i + 1] !== source[i + 1] || data[i + 2] !== source[i + 2];
 }
 
-// Include a one-pixel source halo where the brush does not touch the image edge.
+// Include the source halo of the brush size where the brush does not touch the image edge.
 export function applySmoothingDab(patch: RetouchPatch, dab: Dab, selection?: RetouchSelection): DirtyRegion | null {
-  const footprint = retouchFootprint(patch, dab, selection, 1);
+  const scale = smoothingScale(dab.size);
+  const footprint = retouchFootprint(patch, dab, selection, scale.halo);
   if (!footprint || !Number.isFinite(dab.strength) || dab.strength <= 0) return null;
   const strength = clamp(dab.strength, 0, 1);
   const { left, top, right, bottom } = footprint;
   const source = patch.data.slice();
+  // A canvas patch keeps its size on the prototype, so a spread copy would lose it.
+  const original = { width: patch.width, height: patch.height, data: source };
+  const correct = scale.blotch ? blotchCorrection(original, dab.size) : null;
+  const shift = new Float32Array(3);
   let minX = right,
     minY = bottom,
     maxX = -1,
@@ -61,7 +70,11 @@ export function applySmoothingDab(patch: RetouchPatch, dab: Dab, selection?: Ret
       if (!source[pixel * 4 + 3]) continue;
       const selected = selection ? selection[pixel] / 255 : 1;
       const amount = selected * strength * footprint.weight(col, row);
-      if (!amount || !smoothPixel(patch, source, col, row, amount)) continue;
+      if (!amount) continue;
+      correct?.(col, row, shift);
+      // A large brush is for blotches, so it leaves most of the pores to a small one.
+      const pass = { fine: amount * (1 - 0.75 * scale.blotch), blotch: amount * scale.blotch, shift };
+      if (!smoothPixel(patch, source, col, row, pass)) continue;
       minX = Math.min(minX, col);
       minY = Math.min(minY, row);
       maxX = Math.max(maxX, col);
