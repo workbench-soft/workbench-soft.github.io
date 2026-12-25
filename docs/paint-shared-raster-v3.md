@@ -28,7 +28,8 @@ keeps its name, opacity and blend until it is unlocked.
 
 A layer edit can also append one result: complete pixels for one
 visible, unlocked layer, with its text or object record. Text, an
-import and a stroke on text use it. The browser crops a result to the
+import, a stroke on text, a move, a rotation, a resize and each edit of
+selected pixels use it. The browser crops a result to the
 pixels that change. The operation carries the ID of its request, and
 the Worker refuses another author, an old revision or a second result.
 

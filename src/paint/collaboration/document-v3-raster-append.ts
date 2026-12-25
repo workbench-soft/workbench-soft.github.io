@@ -11,11 +11,13 @@ type RasterBasis = {
 };
 type Writer = { memberId: string; role: 'owner' | 'editor' | 'viewer'; revision: number };
 
-/** An opened or merged layer keeps an empty object record such as { text: null }. It is still plain pixels. */
+/**
+ * A patch would leave editable text or a retained original out of date, so those take a result.
+ * A lifted object and its source only carry the name of their pair, and stay plain pixels.
+ */
 export function isV3PlainRaster(object: LayerObject | null | undefined) {
   if (!object) return object === null;
-  const { text, objectLayer, objectSourceKey, objectOrigin, originalRaster } = object;
-  return !text && !objectLayer && objectSourceKey === undefined && objectOrigin === undefined && !originalRaster;
+  return !object.text && !object.originalRaster;
 }
 
 export function requireV3RasterTarget(raster: RasterBasis, layerId: string, writer: Writer) {
