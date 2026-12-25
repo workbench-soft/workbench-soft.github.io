@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { afterPaint } from './after-paint';
 import { mountLiquifySession, type LiquifyPreviewSession } from './liquify-session-mount';
 
@@ -14,7 +14,8 @@ export function useLiquifySession(session: LiquifyPreviewSession, close: () => v
   const [applying, setApplying] = useState(false);
   const [, redraw] = useState(0);
 
-  useEffect(() => {
+  // The settings take a part of the photo's room, so they mount before the first paint.
+  useLayoutEffect(() => {
     if (!host) return;
     const next = mountLiquifySession(host, session, () => {
       const { phase, busy, error } = next.commands.state;

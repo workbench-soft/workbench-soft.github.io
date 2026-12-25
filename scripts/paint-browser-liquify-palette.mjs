@@ -3,6 +3,25 @@ import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 
 const modal = '.liquify-dialog[data-state="open"]';
 
+/** A push aimed at a photo that still moves would miss it, so each painted frame has it in one place. */
+async function verifyStillPhoto(page, entry) {
+  await page.evaluate(() => {
+    window.paintLiquifyPlaces = [];
+    const read = () => {
+      const photo = document.querySelector('.liquify-viewport canvas');
+      if (photo) window.paintLiquifyPlaces.push(Math.round(photo.getBoundingClientRect().x));
+      if (window.paintLiquifyPlaces.length < 30) requestAnimationFrame(() => setTimeout(read));
+    };
+    requestAnimationFrame(() => setTimeout(read));
+  });
+  await entry.click();
+  await page.waitForFunction(() => window.paintLiquifyPlaces.length >= 30);
+  const places = await page.evaluate(() => [...new Set(window.paintLiquifyPlaces)]);
+  assert.equal(places.length, 1, 'The Liquify photo stays in one place: ' + places);
+  await page.keyboard.press('Escape');
+  await page.locator(modal).waitFor({ state: 'detached' });
+}
+
 // U04: the Retouch group opens the same Liquify preview as the sidebar and gets the focus back.
 export async function verifyLiquifyPalette(browser, url) {
   const { page, errors } = await bootstrapPaintPage(browser, url);
@@ -23,6 +42,7 @@ export async function verifyLiquifyPalette(browser, url) {
       await page.waitForFunction(() => document.activeElement?.id === 'liquifyTool');
       assert.equal(await active.getAttribute('data-tool'), tool, 'Liquify keeps the current tool');
     }
+    await verifyStillPhoto(page, entry);
     // On a phone the reason sits below the palette, so it has to come into view.
     await page
       .getByRole('button', { name: /^Lock / })

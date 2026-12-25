@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint Liquify opens without a jump:** the photo stays in place while the settings appear, so the first push lands where you aim.
 - **Paint keeps see-through photo colors in new Chrome and Edge:** a picture with a color profile looks the same after you reopen the project. Before, half-transparent pixels could change by 2 levels.
 - **KeepPad and Memories:** the projects describe the Russian speech model and the recording in a journal. The Engineering catalog lists GigaAM v3.
 - **Paint Upscale starts with the fast model:** General v3 is now the first choice. It kept the shapes of our 6 test photos at least as well as Photo x4plus, and takes seconds without a GPU, not minutes.
