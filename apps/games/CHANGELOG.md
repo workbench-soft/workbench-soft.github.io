@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic 3D missions: a part dropped near a niche now snaps into it in depth and turn as well. Before, a wheel a little too far back was refused in Belt behind the wall.
+- Kinetic Tunnels & Niches in 3D: the last hint of eight missions gives a position that still wins when a part is 8 units or 5° off.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
 - Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.

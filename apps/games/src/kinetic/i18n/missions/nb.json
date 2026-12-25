@@ -2157,7 +2157,7 @@
   "campaign.-401.twist": "Begge sjaktene ligger under samme boks. Bare rampens vending avgjør hvilken kulen tar.",
   "campaign.-401.hints.0": "En rampe sender kulen dit den lave enden peker, så vendingen velger sjakten.",
   "campaign.-401.hints.1": "Vri rampen slik at den lave enden peker bort fra deg.",
-  "campaign.-401.alternatives.0": "en rampe vridd 80° til 100°",
+  "campaign.-401.alternatives.0": "en rampe vridd 85° til 95°",
   "campaign.-401.forbidden.0": "en rampe utenfor den markerte boksen",
   "campaign.-405.title": "Kulesorterer",
   "campaign.-405.twist": "Hver kopp tar bare sin egen kule, så å bytte vendingene taper begge.",

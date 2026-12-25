@@ -2157,7 +2157,7 @@
   "campaign.-401.twist": "Ambos pozos están bajo la misma caja; solo el giro de la rampa decide cuál toma la bola.",
   "campaign.-401.hints.0": "Una rampa envía la bola hacia donde apunta su extremo bajo, así que su giro elige el pozo.",
   "campaign.-401.hints.1": "Gira la rampa para que su extremo bajo apunte lejos de ti.",
-  "campaign.-401.alternatives.0": "una rampa girada de 80° a 100°",
+  "campaign.-401.alternatives.0": "una rampa girada de 85° a 95°",
   "campaign.-401.forbidden.0": "una rampa fuera de la caja marcada",
   "campaign.-405.title": "Clasificador de bolas",
   "campaign.-405.twist": "Cada copa acepta solo su propia bola, así que intercambiar los giros pierde las dos.",
