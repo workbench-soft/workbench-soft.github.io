@@ -6,10 +6,12 @@ import type { Polygon } from '../shared/machine-terrain-geometry.ts';
 import type { TerrainPiece } from '../shared/machine-terrain-types.ts';
 import { doorShift } from '../shared/machine-terrain-door-shift.ts';
 import { hatchPolygons, terrainPalette } from './terrain-paint-style.ts';
+import { standingWall } from '../shared/machine-terrain-blocks.ts';
+import { brokenWalls } from './run-marks.ts';
 import { partName } from './part-name.ts';
 import { terrainCopy } from './terrain-copy.ts';
 
-type Painter = Pick<EditorState, 'g' | 'level' | 'scale' | 'signals'>;
+type Painter = Pick<EditorState, 'g' | 'level' | 'scale' | 'signals'> & { phase?: EditorState['phase'] };
 const SOCKET_RADIUS = 26;
 
 function piecePolygons(s: Painter, piece: TerrainPiece): Polygon[] {
@@ -51,8 +53,10 @@ export function paintTerrain(s: Painter, accelerated: boolean) {
     g.fillStyle = look.socket.line;
     g.fillText(socket.accepts.map((kind) => partName(kind)).join(' / '), socket.x, socket.y - SOCKET_RADIUS - 6);
   }
+  const broken = brokenWalls(s);
+  const standing = terrain.terrain.flatMap((piece) => standingWall(piece, (id) => broken.has(id)));
   if (!accelerated)
-    for (const piece of terrain.terrain) hatchPolygons(g, piecePolygons(s, piece), look[piece.material], width);
+    for (const piece of standing) hatchPolygons(g, piecePolygons(s, piece), look[piece.material], width);
   g.fillStyle = look.label.line;
   for (const piece of terrain.terrain.filter((item) => item.door)) g.fillText(terrainCopy().door, piece.x, piece.y);
   g.restore();
