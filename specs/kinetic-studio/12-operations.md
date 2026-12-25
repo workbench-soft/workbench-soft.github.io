@@ -124,6 +124,20 @@ target release stay closed until the next forward deployment. Each local
 server restart took about 2 s. This is not a production time objective: the
 Cloudflare rollback itself still needs a person with account access.
 
+### Worker crash and restart, 2026-12-25
+
+`apps/games/scripts/kinetic-crash-restart.ts` kills a real local Worker with
+no shutdown, once after saved edits and once six seconds into a run. Rooms
+with 2, 4 and 12 people run at the same time. Two runs gave the same result.
+
+- **Saved edits:** every person came back to the same revision and design.
+- **Run:** it came back paused with the same run ID, lost about 2 s of the
+  allowed 5 s, and continued for everyone.
+- **Restart:** the local Worker answered again after 2.3 to 2.6 s.
+
+The collaboration shard of the Kinetic browser workflow repeats this on main.
+It does not measure a Durable Object that Cloudflare evicts or moves.
+
 ### Ten-minute local load, 2026-12-24
 
 One room with 240 parts, six people and twelve sockets ran 37 times. In every
