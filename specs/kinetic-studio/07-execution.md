@@ -108,7 +108,7 @@ N08 (соревнование). Все четыре режима входят в
       или meaningful combination; V2 generator, bounded validation,
       stable seeds, regression corpus, legacy compatibility.
       159 миссий в кампании. Плейтесты C02 сняты владельцем 2026-12-25.
-      **Осталось:** CH07, фрагменты генератора со стенами.
+      **Осталось:** CH07, генератор V3 со стенами и нишами.
 - [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
       complete visual/audio feedback, reduced motion, low-quality fallback.
       **Осталось:** телефон, ручное сравнение графики и
@@ -128,7 +128,8 @@ N08 (соревнование). Все четыре режима входят в
       сохраняется ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51611537271), `06878dff`).
       Полные партии 2, 4 и 12 браузеров прошли в каждом режиме на локальном
       Worker с его перезапуском ([запись](09-multiplayer-modes.md)).
-      **Осталось:** партии с людьми и проверка режимов в рабочей версии.
+      Партии с людьми сняты владельцем 2026-12-25.
+      **Осталось:** проверка режимов в рабочей версии.
 - [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
