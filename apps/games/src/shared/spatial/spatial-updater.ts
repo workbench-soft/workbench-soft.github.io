@@ -1,5 +1,6 @@
 import type { World } from '@dimforge/rapier3d-deterministic-compat';
-import type { Body, Link } from '../machine.ts';
+import { PARTS, type Body, type Link } from '../machine.ts';
+import { spatialSensorState } from './spatial-sensor-state.ts';
 import { rapier } from './rapier-load.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialFieldUpdater } from './spatial-fields.ts';
@@ -18,6 +19,8 @@ export function spatialUpdater(
   colliders: Map<number, Body>,
   links: Link[],
 ) {
+  // Remote sensors, such as a whistling kettle, write their signal straight into this state.
+  if (items.some(({ kind }) => PARTS[kind].remoteSensor)) spatialSensorState(items);
   const rockers = spatialRockers(entries, items);
   const generators = spatialGenerators(entries, items);
   const signals = spatialSignalUpdater(entries, items, links);

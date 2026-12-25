@@ -14,6 +14,7 @@
 - **Spatial library:** A 3D world lists only the parts that work in 3D. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 - **Drawn chute:** Draw a chute through points in the 3D workshop, with its height set for each point. It bends round obstacles and keeps a ball on its track. Chapter 11 has two missions for it, Behind the block and Over and under. A third, Belt behind the wall, drives a door from another depth. [Spatial workshop](../../../specs/kinetic-studio/15-spatial-workshop.md)
 - **Spatial winches:** Fast, heavy and reversible winches lift loads in 3D. Ropes and springs join parts at different depths. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial surprises:** Scissors, needles, spring boxes, wind-up toys and kettles work in 3D and act the way they point. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
 - **Spatial air:** Bellows puff along their spout, flames lift hot-air balloons and draughts blow out candles at any depth. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
 - **Spatial launchers:** The cannon and the toy gun shoot along their barrel at any angle in 3D and knock over what they hit. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
 - **Spatial fire:** Candles, matches, fuses, flint, rockets and explosives work in 3D. Blasts push parts in every direction, break brick and wooden panels and open holes in the brick walls of a mission. [W18](../../../specs/kinetic-studio/16-genre-parity.md)

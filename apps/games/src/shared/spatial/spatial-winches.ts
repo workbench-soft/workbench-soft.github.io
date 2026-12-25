@@ -1,5 +1,6 @@
 import { hasSignalOutput } from '../machine-ports.ts';
 import { winchSpool } from '../machine-reversible-winch.ts';
+import { hasState } from '../machine-part-state.ts';
 import { ropeEndpoints, validRopePose } from '../machine-rope-rules.ts';
 import { hasSignal } from '../machine-signal-graph.ts';
 import { effectiveWinch } from '../machine-winch-settings.ts';
@@ -28,10 +29,19 @@ export function spatialWinches(entries: SpatialEntry[], items: Body[], links: Li
       });
       const direction = () => (!spec.payout ? -1 : !wired ? 0 : hasSignal(items, anchor.id) ? -1 : 1);
       const spool = winchSpool(effectiveWinch(anchor, spec), link.length);
-      return [{ drum: byId.get(anchor.id)!.body, load: byId.get(load.id)!.body, spool, direction }];
+      return [
+        {
+          ends: [anchor.id, load.id],
+          drum: byId.get(anchor.id)!.body,
+          load: byId.get(load.id)!.body,
+          spool,
+          direction,
+        },
+      ];
     });
   return () => {
-    for (const { drum, load, spool, direction } of winches) {
+    for (const { ends, drum, load, spool, direction } of winches) {
+      if (ends.every((id) => hasState(items, id, 'cut'))) continue;
       const a = drum.worldCom();
       const b = load.worldCom();
       const d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z };

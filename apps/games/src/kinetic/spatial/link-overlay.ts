@@ -1,12 +1,15 @@
 import type { Camera } from 'three';
 import { ropeAnchorPoint } from '../../shared/machine-rope-ends.ts';
 import { partDistance } from '../../shared/machine-space.ts';
-import type { Link, Part } from '../../shared/machine.ts';
+import { PARTS, type Link, type Part } from '../../shared/machine.ts';
 import type { EditorState } from '../state.ts';
 import { wireAppearance } from '../wire-highlight.ts';
 import { toScreen } from './overlay-2d.ts';
 import type { Vec3 } from './types.ts';
 
+/** A taut rope gives this much, in px, before it counts as too long. */
+const STRETCH = 4;
+const winds = (part: Part) => !!PARTS[part.kind].winch;
 const at = (part: Part): Vec3 => [part.x, part.y, part.z ?? 0];
 
 // Illustrative sag only, as in the 2D view: the solver holds the ends, not the cord between them.
@@ -32,9 +35,12 @@ export function paintSpatialLinks(s: EditorState, camera: Camera, parts: Part[],
     const [p, m, q] = [from, middle(link, a, b, from, to), to].map((v) => toScreen(camera, v, width, height));
     if (!p!.visible || !q!.visible) continue;
     const wire = link.type === 'wire' ? wireAppearance(link, s.selected, s.signals) : undefined;
-    g.strokeStyle = wire?.color ?? (rope ? '#e5c38e' : '#b5d7e6');
+    // Too long to be real: a warning while editing, a cut rope during a run.
+    const torn = rope && !winds(a) && !winds(b) && partDistance(a, b) > link.length + STRETCH;
+    if (torn && s.phase !== 'edit') continue;
+    g.strokeStyle = wire?.color ?? (torn ? '#f08787' : rope ? '#e5c38e' : '#b5d7e6');
     g.lineWidth = wire?.width ?? 2;
-    g.setLineDash(wire ? [6, 3] : []);
+    g.setLineDash(wire ? [6, 3] : torn ? [5, 4] : []);
     g.beginPath();
     g.moveTo(p!.x, p!.y);
     g.quadraticCurveTo(m!.x, m!.y, q!.x, q!.y);

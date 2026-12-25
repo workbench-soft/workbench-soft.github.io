@@ -40,6 +40,10 @@ A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its c
 
 Each launcher gets its projectile when the Rapier world is created, switched off and far above the workshop, so every updater already knows the body. The shot switches it on at the muzzle and adds it to the live parts. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
 
+## Kinetic spatial ropes
+
+Rapier reports a rope and a spring as the same generic joint, so `spatial-ropes.ts` keeps the handles of the rope joints of each run. Scissors and popped balloons remove those joints. A winch stops pulling once its rope is cut. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
 ## Kinetic spatial nails
 
 `spatial-nails.ts` casts a ray along each nail’s own z axis when the world is created and joins the first loose part it meets with a Rapier revolute joint. The joint lives in the solver, so a snapshot carries it. Placement lets a nail stand inside a part, in the editor and on the server. [W18](../../../specs/kinetic-studio/16-genre-parity.md)

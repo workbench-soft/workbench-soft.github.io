@@ -49,7 +49,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   configureBelts(world, entries, items);
   const fields = fieldUpdater(world, entries, items);
   const balloons = balloonUpdater(entries, conditions.airDensity);
-  const fire = fireUpdater(planarRealm(world), entries, items);
+  const fire = fireUpdater(planarRealm(world, entries, items), entries, items);
   const pneumatics = pneumaticUpdater(entries, items, links);
   const devices = deviceUpdater(world, entries, items, links);
   const observeZones = createTerrain(world, items, entries);

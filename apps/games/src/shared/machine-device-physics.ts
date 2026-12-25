@@ -18,7 +18,7 @@ import { animalUpdater } from './machine-animal-physics.ts';
 // before the world step. Append a family's updater at the end: the order
 // is part of deterministic replay.
 export function deviceUpdater(world: World, entries: Entry[], items: Body[], links: Link[]) {
-  const realm = planarRealm(world);
+  const realm = planarRealm(world, entries, items);
   const updates = [
     runnerUpdater(world, entries, items),
     applianceUpdater(world, entries, items),
@@ -27,7 +27,7 @@ export function deviceUpdater(world: World, entries: Entry[], items: Body[], lin
     strikeUpdater(entries, items),
     nailUpdater(world, entries),
     lightUpdater(world, entries, items),
-    surpriseUpdater(world, entries, items),
+    surpriseUpdater(realm, entries, items),
     airUpdater(realm, entries, items),
     animalUpdater(world, entries, items),
   ];
