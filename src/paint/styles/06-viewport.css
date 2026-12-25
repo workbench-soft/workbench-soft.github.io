@@ -28,8 +28,11 @@
   transform-origin: top left;
   pointer-events: none;
 }
-#keyTargetStatus {
+/* The corner keeps a text of a scrolled panel from stretching the page. */
+.spoken {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;

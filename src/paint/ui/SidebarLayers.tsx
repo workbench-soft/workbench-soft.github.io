@@ -4,6 +4,7 @@ import type { EditorStatusPort } from './editor-status-types';
 import type { StoreApi } from 'zustand/vanilla';
 import { PaintLayersContents } from './PaintLayers';
 import { LayerProperties } from './LayerProperties';
+import { LayerOrderResult } from './LayerOrderResult';
 import { LayerList } from './LayerList';
 import { LayerActionButtons } from './LayerActionButtons';
 import { PropertyAction } from './PropertyAction';
@@ -52,6 +53,7 @@ export const SidebarLayers = memo(function SidebarLayers({
         layerPicker={layerPicker}
         projectPicker={projectPicker}
       />
+      <LayerOrderResult store={rows} />
     </section>
   );
 });
