@@ -15,7 +15,7 @@ type Setup = Omit<Recipe, 'space'> & {
   wires?: CuratedMission['solutionWires'];
 };
 
-const nudge = { position: 4, angle: 0.03 };
+const nudge = { position: 8, angle: 0.0873 };
 
 /** Construction hints of CH05 missions in LANGS order, kept out of the browser by the Worker. */
 export const WALLED3D_FINAL = new Map<Level, readonly string[]>();

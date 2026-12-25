@@ -1,5 +1,6 @@
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
+import { campaignId } from '../src/shared/machine-curated-campaign.ts';
 import { LANGS } from '../src/shared/langs.ts';
 import { translatedFinalHint } from './machine-campaign-hint-text.ts';
 import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
@@ -29,7 +30,7 @@ const walledFinal = [...FINAL_HINTS_A, ...FINAL_HINTS_B];
 const translated = new Map<number, readonly string[]>([
   ...WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]] as const),
   ...SPATIAL_MISSIONS.map(({ level, solution }) => [ids.get(level)!, spatialFinal(solution.map(rampPose))] as const),
-  ...WORKSHOP_MISSIONS.map(({ level }) => [ids.get(level)!, WORKSHOP_FINAL.get(level)!] as const),
+  ...WORKSHOP_MISSIONS.map(({ level }) => [campaignId(ids.get(level)!), WORKSHOP_FINAL.get(level)!] as const),
   ...[...WALLED3D_MISSIONS, ...WALLED3D_LATE_MISSIONS].map(
     ({ level }) => [ids.get(level)!, WALLED3D_FINAL.get(level)!] as const,
   ),
@@ -49,8 +50,9 @@ export function campaignHintResponse(request: Request): Response {
   if (!raw || !/^-?(?:0|[1-9]\d{0,15})$/.test(raw)) return invalidMission();
   const missionId = Number(raw);
   if (!Number.isSafeInteger(missionId) || String(missionId) !== raw) return invalidMission();
-  const hint =
-    translated.get(missionId)?.[langIndex] ?? translatedFinalHint(lang, missionId) ?? finalHints.get(missionId);
+  // A room can still run the mission a revision replaced; both have the same construction.
+  const listed = campaignId(missionId);
+  const hint = translated.get(listed)?.[langIndex] ?? translatedFinalHint(lang, listed) ?? finalHints.get(listed);
   if (!hint) return Response.json({ error: 'Mission not found' }, { status: 404, headers });
   return Response.json({ missionId, hint }, { headers });
 }

@@ -1,7 +1,7 @@
 import { openPanel } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { curatedMission } from '../src/shared/machine-curated-campaign.ts';
+import { campaignId, curatedMission } from '../src/shared/machine-curated-campaign.ts';
 import { CAMPAIGN_HINT_PATH } from '../src/kinetic/campaign-hint-client.ts';
 
 export async function campaignHintsSmoke(a: Page, b: Page, requests: string[]) {
@@ -15,7 +15,8 @@ export async function campaignHintsSmoke(a: Page, b: Page, requests: string[]) {
   await hints.getByRole('button', { name: 'Reveal direction hint' }).click();
   assert.equal(await hints.locator('li').count(), 2);
   assert.equal(requests.length, 0, 'The first two conceptual hints make no construction request');
-  await a.route('**' + CAMPAIGN_HINT_PATH + '?mission=-3', (route) => route.fulfill({ status: 503, body: '{}' }), {
+  const path = '**' + CAMPAIGN_HINT_PATH + '?mission=' + campaignId(-3);
+  await a.route(path, (route) => route.fulfill({ status: 503, body: '{}' }), {
     times: 1,
   });
   await hints.getByRole('button', { name: 'Reveal construction hint' }).click();

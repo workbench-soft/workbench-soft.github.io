@@ -1,7 +1,8 @@
-import { curatedMission } from '../shared/machine-curated-campaign.ts';
+import { campaignId, curatedMission } from '../shared/machine-curated-campaign.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { locked } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
+import { campaignRecords } from './campaign-notebook-revisions.ts';
 import { openCampaignNotebook } from './campaign-notebook-storage.ts';
 import { notebookKey } from './campaign-notebook-record.ts';
 import type { CampaignRunMetrics } from './campaign-notebook-result.ts';
@@ -15,7 +16,7 @@ export async function loadCampaignRecords(level?: number) {
   const db = await openCampaignNotebook();
   try {
     const records = (await db.list()).filter((record) =>
-      level === undefined ? !!curatedMission(record.level) : record.level === level,
+      level === undefined ? !!curatedMission(record.level) : campaignId(record.level) === campaignId(level),
     );
     const current = await Promise.all(
       records.map(async (record) => {
@@ -23,7 +24,10 @@ export async function loadCampaignRecords(level?: number) {
         return identity && notebookKey(identity) === record.key ? record : undefined;
       }),
     );
-    return current.filter((record) => record !== undefined);
+    return campaignRecords(
+      current.filter((record) => record !== undefined),
+      level,
+    );
   } finally {
     db.close();
   }
