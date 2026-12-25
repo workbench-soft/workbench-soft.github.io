@@ -6,6 +6,8 @@ import { fill } from './i18n/define.ts';
 import { partName } from './part-name.ts';
 import { toolHintCopy } from './tool-hint-copy.ts';
 
+const touch = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+
 /** The notice shown when the person picks a tool or a part to place. */
 export function toolHint(discarded: boolean, kind: Kind | null, tool: Tool): string {
   const t = toolHintCopy();
@@ -16,7 +18,11 @@ export function toolHint(discarded: boolean, kind: Kind | null, tool: Tool): str
     : tool === 'link'
       ? t.link
       : tool === 'pan'
-        ? t.pan
-        : t.select;
+        ? touch()
+          ? t.panTouch
+          : t.pan
+        : touch()
+          ? t.selectTouch
+          : t.select;
   return (discarded ? t.discarded : '') + hint;
 }
