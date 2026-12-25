@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
-import { promisify } from 'node:util';
 import { openAndroid } from './kinetic-android-driver.ts';
-import { TALKBACK, talkbackFinger } from './kinetic-android-talkback-touch.ts';
+import { talkbackSwitch } from './kinetic-android-talkback-switch.ts';
+import { talkbackFinger } from './kinetic-android-talkback-touch.ts';
 import { clearUserData, restoreUserData, saveUserData } from './kinetic-android-user-data.ts';
 import { design, launchMission } from './kinetic-ios-first-mission.ts';
 import { iphonePage } from './kinetic-ios-page.ts';
@@ -13,20 +12,9 @@ import { choosePart } from './kinetic-ios-parts-panel.ts';
 const { ANDROID_SERIAL: serial, KINETIC_SCREENSHOT_DIR: shots = '.', ADB: program = 'adb' } = process.env;
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'https://games.workbench-soft.com';
 assert.ok(serial, 'ANDROID_SERIAL names the connected phone');
-const shell = async (command: string) =>
-  (await promisify(execFile)(program, ['-s', serial, 'shell', command])).stdout.trim();
-const NAMES = ['enabled_accessibility_services', 'accessibility_enabled', 'touch_exploration_enabled'];
-const before = await Promise.all(NAMES.map((name) => shell('settings get secure ' + name)));
-const back = NAMES.map((name, index) =>
-  before[index] === 'null' || !before[index]
-    ? `settings delete secure ${name}`
-    : `settings put secure ${name} '${before[index]}'`,
-).join('; ');
-const [width, height] = (await shell('wm size'))
-  .match(/(\d+)x(\d+)\s*$/)!
-  .slice(1)
-  .map(Number);
-
+const screenReader = await talkbackSwitch(serial, program);
+const { shell, width, height } = screenReader;
+const glass = (name: string) => screenReader.glass(`${shots}/${name}.png`);
 const device = await openAndroid(serial, shots, program);
 const finger = await talkbackFinger(serial, program, width, height);
 let talking = false;
@@ -63,14 +51,12 @@ try {
   await device.open(origin + '/games/kinetic/?lang=en');
   await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
   await page.calibrate();
-  // The phone switches TalkBack off by itself, even if this computer stops in the middle.
-  await shell(`nohup sh -c "sleep 200; ${back}" >/dev/null 2>&1 &`);
-  const others = before[0] && before[0] !== 'null' ? before[0] + ':' : '';
-  await shell(`settings put secure ${NAMES[0]} '${others}${TALKBACK}'; settings put secure ${NAMES[1]} 1`);
+  await screenReader.on();
   await delay(6000);
   await device.front();
   talking = true;
-  console.log('TALKBACK on, touch exploration', await shell('settings get secure ' + NAMES[2]));
+  console.log('TALKBACK on, touch exploration', await shell('settings get secure touch_exploration_enabled'));
+  await glass('talkback-on');
   await launchMission(page, true);
   await device.read(listen);
   const start = await design(page);
@@ -86,10 +72,13 @@ try {
   await delay(1500);
   await page.until('the end of the run', () => document.getElementById('mode')?.textContent !== 'RUNNING');
   console.log('TALKBACK said', JSON.stringify(await device.read(() => (globalThis as { said?: string[] }).said)));
-  await device.shot('talkback');
+  await glass('talkback-end');
   console.log('PASS first mission with TalkBack');
+} catch (error) {
+  await glass('talkback-failed');
+  throw error;
 } finally {
-  await shell(back);
+  await screenReader.off();
   finger.close();
   await delay(1500);
   await quiet();

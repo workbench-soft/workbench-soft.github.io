@@ -1,7 +1,6 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
-export const TALKBACK = 'com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService';
 const EV = { SYN: 0, KEY: 1, ABS: 3 };
 const AXIS = { slot: 47, x: 53, y: 54, id: 57 };
 const BTN_TOUCH = 330;
