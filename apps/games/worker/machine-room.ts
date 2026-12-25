@@ -12,6 +12,7 @@ import { runtimeOf } from './machine-mode-context.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 import { loadMachineRoom, roomSaveFailedNotice } from './machine-room-load.ts';
+import { RoomIntake } from './machine-room-intake.ts';
 import { RoomDeletion } from './machine-room-delete.ts';
 
 export class MachineRoom extends DurableObject<Env> {
@@ -22,6 +23,9 @@ export class MachineRoom extends DurableObject<Env> {
   private readonly inspection = new MachineInspection();
   private readonly modes: RoomModes;
   private readonly deletion: RoomDeletion;
+  private readonly intake = new RoomIntake();
+  private readonly changed = () => this.sendState();
+  private readonly failed = () => this.saveFailed();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -31,13 +35,15 @@ export class MachineRoom extends DurableObject<Env> {
     this.deletion = new RoomDeletion(ctx.storage);
     this.session = new MachineRoomSession(ctx.storage);
     this.modes = roomModes(this.session, this.peers, ctx.storage, this.queue, this.inspection);
-    void ctx.blockConcurrencyWhile(() => this.deletion.start(() => loadMachineRoom(env, this.parts)));
+    void ctx.blockConcurrencyWhile(() =>
+      this.deletion.start(() => this.intake.start(env, ctx.storage, () => loadMachineRoom(env, this.parts))),
+    );
   }
   async fetch(request: Request): Promise<Response> {
     const send = (ws: WebSocket) => this.sendState(ws);
     return this.queue.run(async () => {
-      const deleted = await this.deletion.answer(request, this.parts);
-      if (deleted) return deleted;
+      const refused = this.intake.answer() ?? (await this.deletion.answer(request, this.parts));
+      if (refused) return refused;
       // The first snapshot depends on the game mode, so its record loads before admission.
       await runtimeOf(this.modes).catch(() => {});
       return fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session);
@@ -58,14 +64,7 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   private hooks() {
-    return checkpointHooks(
-      this.session,
-      this.peers,
-      this.queue,
-      () => this.sendState(),
-      () => this.saveFailed(),
-      this.inspection,
-    );
+    return checkpointHooks(this.session, this.peers, this.queue, this.changed, this.failed, this.inspection);
   }
   private saveFailed() {
     roomSaveFailedNotice(this.parts);
@@ -75,14 +74,7 @@ export class MachineRoom extends DurableObject<Env> {
   async webSocketClose(ws: WebSocket): Promise<void> {
     if (this.deletion.gone) return void finishPeerClose(ws);
     this.inspection.remove(ws);
-    await closeRoomPeer(
-      this.session,
-      this.peers,
-      this.queue,
-      ws,
-      () => this.sendState(),
-      () => this.saveFailed(),
-    );
+    await closeRoomPeer(this.session, this.peers, this.queue, ws, this.changed, this.failed);
   }
 
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
