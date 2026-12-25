@@ -30,7 +30,36 @@ and status messages. Preview updates and Apply each expose their own state.
 - Undo and Redo restore the matching pixels. Shared rooms stay read-only for
   this effect.
 
+## Browser evidence
+
+The [browser check](../scripts/paint-browser-tilt-shift.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml). It opens a 480 x 320
+crop of a [public domain photo of Yosemite](https://commons.wikimedia.org/wiki/File:Tunnel_view,_Yosemite.jpg)
+by Ted Wakabayashi, with a clear strip and a half-clear strip added. The place
+of the band is worked out from the settings, apart from Paint's own code.
+
+| Blur | Position | Width | Angle | Fine detail left outside the band |
+| ---- | -------- | ----- | ----- | --------------------------------- |
+| 60   | 50       | 25    | 0     | 3.9%                              |
+| 60   | 75       | 40    | 0     | 3.4%                              |
+| 60   | 30       | 20    | 90    | 3.9%                              |
+| 100  | 50       | 20    | 35    | 2.8%                              |
+
+- **Sharp band** each byte inside it is unchanged, in the preview and after Apply.
+- **Alpha** each pixel keeps its alpha.
+- **History** Cancel changes no byte and adds no step. Apply is one step, and
+  Undo and Redo are exact.
+- **Refusals** a selection and a shared room each show their reason, and no
+  write goes to the room.
+
+Checked with Chromium 134 on Windows 11 on 2026-12-25. The 4 results look right
+in my own look at them. Phones and other browsers aren't part of this check.
+
 ## Changes
+
+### 2026-12-25
+
+Add the browser check. It found no defect.
 
 ### 2026-12-14
 
