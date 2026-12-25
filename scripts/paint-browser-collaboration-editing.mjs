@@ -46,9 +46,11 @@ export async function verifySharedEditing(first, second) {
 
   await first.locator('[data-tool="brush"]').click();
   await first.locator('#color').fill('#ffaa00');
-  await startStroke(first, { x: 200, y: 400 }, { x: 400, y: 400 });
+  // Firefox has one mouse for all windows, so the second editor draws before the first presses.
   await draw(second, '#008800', { x: 200, y: 450 }, { x: 400, y: 450 });
-  await applyEncoded(first, await exportEncoded(second));
+  const remote = await exportEncoded(second);
+  await startStroke(first, { x: 200, y: 400 }, { x: 400, y: 400 });
+  await applyEncoded(first, remote);
   assert.deepEqual(await pixel(first, 300, 450), [255, 255, 255, 255], 'Remote projection waits for active gesture');
   await first.mouse.up();
   await exchange(first, second);

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { storedPng } from './paint-browser-engine-steps.mjs';
 import { projectAdmissionFixture } from './paint-browser-project-admission-fixture.mjs';
 import {
   openAdmissionFile,
@@ -52,10 +53,12 @@ export async function verifyRecoveryBlobFallback(browser, url) {
     await saved(page);
     const original = await readAdmissionPixels(page);
     const [initial] = await durableRecord(page);
-    assert.equal(initial.project.layers[0].png[0], 'Blob');
-    await rejectNextBlobWrite(page);
+    // A private WebKit window rejects each Blob itself, so the fallback runs there without help.
+    const real = storedPng === 'arrayBuffer';
+    assert.equal(initial.project.layers[0].png[0], real ? 'ArrayBuffer' : 'Blob');
+    if (!real) await rejectNextBlobWrite(page);
     const { before, later } = await prepareCancellationHistory(page);
-    await page.waitForFunction(() => window.paintBlobWriteRejected === true);
+    if (!real) await page.waitForFunction(() => window.paintBlobWriteRejected === true);
     await saved(page);
     const [draft, metadata] = await durableRecord(page);
     assert.equal(draft.id, initial.id);

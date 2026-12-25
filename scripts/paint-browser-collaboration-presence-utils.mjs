@@ -5,13 +5,18 @@ export async function relayPresence(from, to) {
   await to.evaluate((states) => window.paintCollaboration.presence.apply(states), states);
 }
 
+// The drag of a viewer pans the canvas, which then glides to a stop. The point is measured
+// again until the cursor lands on it.
 export async function hoverPresence(page, point) {
-  const box = await page.locator('#stage').boundingBox();
-  await page.mouse.move(box.x + (point.x * box.width) / 960, box.y + (point.y * box.height) / 600);
-  await page.waitForFunction((point) => {
-    const cursor = window.paintCollaboration.presence.local()?.cursor;
-    return cursor && Math.abs(cursor.x - point.x) < 2 && Math.abs(cursor.y - point.y) < 2;
-  }, point);
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const box = await page.locator('#stage').boundingBox();
+    await page.mouse.move(box.x + (point.x * box.width) / 960, box.y + (point.y * box.height) / 600);
+    const cursor = await page.evaluate(
+      () => new Promise((done) => setTimeout(() => done(window.paintCollaboration.presence.local()?.cursor), 200)),
+    );
+    if (cursor && Math.abs(cursor.x - point.x) < 2 && Math.abs(cursor.y - point.y) < 2) return;
+  }
+  assert.fail('The published cursor follows the mouse to ' + JSON.stringify(point));
 }
 
 export async function assertPresencePixel(page, point, color, exists = true) {

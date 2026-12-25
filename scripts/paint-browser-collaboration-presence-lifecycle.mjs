@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mousePointerId } from './paint-browser-engine-steps.mjs';
 import { digest, exportEncoded, startStroke } from './paint-browser-collaboration-utils.mjs';
 import {
   assertEmptyPresence,
@@ -15,14 +16,15 @@ export async function verifyPresenceLifecycle(first, second) {
   await first.locator('#size').fill('20');
   await first.locator('#opacity').fill('100');
   await startStroke(first, { x: 200, y: 200 }, { x: 400, y: 200 });
-  await first.waitForFunction(() => window.paintCollaboration.presence.local()?.stroke?.points.length > 1);
+  // WebKit can deliver the last moves after the driver's call returns.
+  await first.waitForFunction(() => window.paintCollaboration.presence.local()?.stroke?.points.at(-1).x > 398);
   await relayPresence(first, second);
   await assertPresencePixel(second, { x: 300, y: 200 }, '#00aa77');
   assert.equal(await digest(second), targetPixels, 'Live peer strokes occupy the presence overlay, not artwork');
   assert.deepEqual(await exportEncoded(second), targetDocument, 'Presence delivery never appends raster operations');
   await first
     .locator('#viewport')
-    .dispatchEvent('pointercancel', { pointerId: 1, pointerType: 'mouse', bubbles: true });
+    .dispatchEvent('pointercancel', { pointerId: mousePointerId, pointerType: 'mouse', bubbles: true });
   assert.equal(
     await first.evaluate(() => window.paintCollaboration.presence.local().stroke),
     null,

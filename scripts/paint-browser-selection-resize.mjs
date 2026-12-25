@@ -42,7 +42,13 @@ export async function verifySelectionResize(browser, url) {
     await page.goto(url);
     await page.locator('#layerList .layer-row').first().waitFor();
     await installResizeProbe(page);
-    assert.equal(await page.locator('#stage').evaluate((stage) => getComputedStyle(stage).userSelect), 'none');
+    assert.equal(
+      await page.locator('#stage').evaluate((stage) => {
+        const style = getComputedStyle(stage);
+        return style.userSelect ?? style.webkitUserSelect;
+      }),
+      'none',
+    );
     await openSelectionResizeFixture(page);
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Layered project opened.');
     await page.locator('[data-tool="rectSelect"]').click();
