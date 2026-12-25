@@ -2433,7 +2433,7 @@
     "foldwell": {
       "tagline": "Ein einfacher Dateimanager, der sich die zuletzt geöffnete Datei merkt.",
       "lede": "Foldwell zeigt Dateien vom Handy, USB-Stick oder NAS in einer Liste. Die zuletzt geöffnete Datei bleibt markiert, auch wenn das System die App beendet hat.",
-      "links": [],
+      "links": ["Downloads"],
       "groups": [
         {
           "features": [

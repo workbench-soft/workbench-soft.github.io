@@ -2472,7 +2472,7 @@
     "foldwell": {
       "tagline": "Un explorateur de fichiers simple qui retient le dernier fichier ouvert.",
       "lede": "Foldwell montre les fichiers d’un téléphone, d’une clé USB ou d’un NAS dans une seule liste. Le dernier fichier ouvert reste marqué, même si le système a fermé l’application.",
-      "links": [],
+      "links": ["Téléchargements"],
       "groups": [
         {
           "features": [

@@ -2412,7 +2412,7 @@
     "foldwell": {
       "tagline": "Un explorador de archivos sencillo que recuerda el último archivo abierto.",
       "lede": "Foldwell muestra los archivos del teléfono, una memoria USB o un NAS en una sola lista. El último archivo abierto sigue marcado, aunque el sistema cierre la app.",
-      "links": [],
+      "links": ["Descargas"],
       "groups": [
         {
           "features": [

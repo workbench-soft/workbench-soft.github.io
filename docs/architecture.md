@@ -38,6 +38,7 @@ The `/paint/` route uses `src/paint/editor` and a generated `public/paint/editor
 | Tripforge pages | `tripforge/`                | Jekyll              |
 | Lumiere pages   | `lumiere/`                  | Jekyll              |
 | Memoire pages   | `memoire/`                  | Jekyll              |
+| Foldwell pages  | `foldwell/`                 | Jekyll              |
 | Langflip page   | `langflip/`                 | copied as is        |
 | Astrology pages | `src/content/astrology/`    | Astro, into `dist/` |
 | Root files      | `app-ads.txt`, `robots.txt` | copied as is        |
@@ -49,7 +50,7 @@ flowchart LR
   components --> pages["src/pages/[...lang].astro<br/>/ and /code/"]
   scripts["src/scripts/field.ts<br/>WebGL2 shader"] --> components
   pages --> astro["astro build"] --> dist["dist/"]
-  jekyll["memories-mobile/, shuttrix/, skyaltar/, tripforge/, lumiere/, memoire/"] --> jb["Jekyll build"] --> site["_site/"]
+  jekyll["memories-mobile/, shuttrix/, skyaltar/, tripforge/, lumiere/, memoire/, foldwell/"] --> jb["Jekyll build"] --> site["_site/"]
   dist --> site
   root["langflip/, app-ads.txt, robots.txt"] --> site
   site --> pages_["GitHub Pages"]

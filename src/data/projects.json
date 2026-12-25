@@ -2959,7 +2959,7 @@
   },
   {
     "id": "foldwell",
-    "kind": "internal",
+    "kind": "app",
     "repo": "foldwell",
     "hue": 145,
     "code": "FLD",
@@ -2968,7 +2968,12 @@
     "lede": "Foldwell shows the files on a phone, a flash drive or a home NAS in one list. The last opened file stays marked, even after the system closed the app.",
     "platforms": ["Android", "iOS", "Web"],
     "stack": ["Expo", "React Native", "Kotlin", "Swift"],
-    "links": [],
+    "links": [
+      {
+        "href": "https://github.com/workbench-soft/workbench-soft.github.io/releases?q=foldwell-v",
+        "label": "Downloads"
+      }
+    ],
     "groups": [
       {
         "features": [

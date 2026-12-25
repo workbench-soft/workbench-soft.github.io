@@ -158,6 +158,11 @@ jobs:
         with:
           source: ./memoire
           destination: ./_site/memoire
+      - name: Build the Foldwell pages
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./foldwell
+          destination: ./_site/foldwell
       - name: Build the SongCatcher pages
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:

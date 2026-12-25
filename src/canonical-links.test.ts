@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, it } from 'vitest';
 
 // Jekyll names each page's .html address as canonical, so the links point there too.
-const jekyll = ['memories-mobile', 'shuttrix', 'skyaltar', 'tripforge', 'lumiere', 'memoire'];
+const jekyll = ['memories-mobile', 'shuttrix', 'skyaltar', 'tripforge', 'lumiere', 'memoire', 'foldwell'];
 const guides = readdirSync('memories-mobile/guides').flatMap((f) => (f === 'index.md' ? [] : [f.replace(/\.md$/, '')]));
 const pages = ['about', 'privacy-policy', ...guides].join('|');
 const files = (dir: string): string[] =>
