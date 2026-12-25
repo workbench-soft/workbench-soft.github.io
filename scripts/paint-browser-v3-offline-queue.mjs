@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { authorizedPage, joinRoom, roomInvite, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
+import { joinRoom, roomInvite, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
 import { captureStrokeRaster, expectedStrokeMerge, rasterDigest } from './paint-browser-stroke-merge.mjs';
-import { drawOffline, goOffline, imagePoint, recordCommits, stepHistory } from './paint-browser-v3-offline-steps.mjs';
-import { waitTabRelease } from './paint-browser-v3-offline-raster.mjs';
+import {
+  drawOffline,
+  goOffline,
+  imagePoint,
+  recordCommits,
+  reopenRoom,
+  stepHistory,
+} from './paint-browser-v3-offline-steps.mjs';
 import { closeRoom, openV3EditRoom } from './paint-browser-v3-edit-steps.mjs';
 import { openV3RetouchProject, retouchLayers } from './paint-browser-v3-retouch-project.mjs';
 import { select } from './paint-browser-versioned-utils.mjs';
@@ -65,13 +71,7 @@ export async function verifyV3OfflineQueue(harness, url) {
 
     await editor.close();
     await context.setOffline(false);
-    const { content, serviceOrigin, errors } = harness;
-    editor = await authorizedPage(context, url, content, serviceOrigin, errors, 'join-only');
-    await editor.getByRole('button', { name: 'Saved shared projects' }).click();
-    const saved = editor.getByRole('dialog', { name: 'Saved shared projects' });
-    await waitTabRelease(editor);
-    await saved.getByRole('button', { name: 'Reconnect and retry changes' }).click();
-    await saved.waitFor({ state: 'hidden' });
+    editor = await reopenRoom(context, url, harness);
     const after = await waitV3Generation(editor, 1);
     const fresh = await harness.client({ joinOnly: true });
     await joinRoom(fresh, await roomInvite(owner, 'viewer'), 'Fresh viewer');

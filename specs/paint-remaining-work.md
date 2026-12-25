@@ -73,8 +73,10 @@ after an interrupted request, in the authenticated local Worker test.
   - [x] C10b: the session draws into the queue, shows it and sends it in order.
         Tests: `room-v3-session-queue*.test.ts` and
         `scripts/paint-browser-v3-offline-queue.mjs`. Depends on: C10a.
-  - [ ] C10c: a refused request on untouched pixels goes back into the queue, an
+  - [x] C10c: a refused request on untouched pixels goes back into the queue, an
         overlap becomes the rejected draft. Depends on: C10b.
+        Evidence: `room-v3-session-requeue.test.ts` and
+        `scripts/paint-browser-v3-offline-lost.mjs`.
   - [ ] C10d: an incoming change waits for the stroke under way. Depends on: C10b.
   - [ ] C10e: Undo and Redo of own strokes without connection. Depends on: C10b.
 
@@ -263,7 +265,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 - Updated: 2026-12-26. Baseline: `eb98be43`.
 - Active ownership: C10, branches `wbs-34-v3-offline-*`.
-- Next: C10c. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+- Next: C10d. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.

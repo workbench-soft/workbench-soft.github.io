@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { authorizedPage, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitTabRelease } from './paint-browser-v3-offline-raster.mjs';
 
 /** The place of an image pixel on the page. */
 export async function imagePoint(page, { x, y }) {
@@ -25,23 +26,20 @@ export async function drawOffline(page, stroke, waiting) {
   return waitRoomPixels(page, before, { changed: true });
 }
 
-/** Keeps the body of each commit request. A lost reply reaches the service, but not the page. */
+/** Keeps the body of each commit request. `cut` stops each one on its way, as a dead network does. */
 export async function recordCommits(context, serviceOrigin) {
   const route = serviceOrigin + '/v1/rooms/*/commits';
   const requests = [];
-  let lost = 0;
+  let cut = false;
   await context.route(route, async (request) => {
     if (request.request().method() !== 'POST') return request.continue();
     const body = request.request().postData();
     requests.push({ id: JSON.parse(body).id, body });
-    if (!lost) return request.continue();
-    lost--;
-    await request.fetch();
-    return request.abort('failed');
+    return cut ? request.abort('failed') : request.continue();
   });
   return {
     requests,
-    loseReply: () => void lost++,
+    cut: (value) => void (cut = value),
     stop: () => context.unroute(route),
   };
 }
@@ -59,4 +57,15 @@ export async function stepHistory(page, pages, count, undone, done) {
     for (const target of pages) await waitRoomPixels(target, expected);
     assert.equal(await page.locator(button).isDisabled(), true, `${button} stops at the strokes of its author`);
   }
+}
+
+/** A new tab of the same person, after the old one was killed. */
+export async function reopenRoom(context, url, { content, serviceOrigin, errors }) {
+  const page = await authorizedPage(context, url, content, serviceOrigin, errors, 'join-only');
+  await page.getByRole('button', { name: 'Saved shared projects' }).click();
+  const saved = page.getByRole('dialog', { name: 'Saved shared projects' });
+  await waitTabRelease(page);
+  await saved.getByRole('button', { name: 'Reconnect and retry changes' }).click();
+  await saved.waitFor({ state: 'hidden' });
+  return page;
 }

@@ -62,6 +62,20 @@ export function createQueueJournal(database: IDBPDatabase<CorrectionJournalSchem
         throw error instanceof SharedRoomFailure ? error : new SharedRoomFailure('storage');
       }
     },
+    /** Moves a refused request back to the front, ahead of the strokes drawn after it. */
+    async requeue(stroke: NewQueuedStroke, base: string): Promise<QueuedStroke> {
+      const tx = database.transaction(['queue', 'queueBase', 'pending'], 'readwrite');
+      const entry = await tx.objectStore('pending').get(key);
+      if (!entry || entry.rejected || entry.receipt || entry.draft.commit.id !== stroke.id)
+        throw new SharedRoomFailure('conflict');
+      const [first] = await tx.objectStore('queue').getAll(queueRange(key), 1);
+      const queued = { ...stroke, key, order: (first?.order ?? 1) - 1 };
+      await tx.objectStore('pending').delete(key);
+      await tx.objectStore('queue').add(queued);
+      await tx.objectStore('queueBase').put(base, [key, stroke.revision]);
+      await tx.done;
+      return queued;
+    },
     async removeQueued(stroke: QueuedStroke) {
       const tx = database.transaction(['queue', 'queueBase'], 'readwrite');
       await releaseQueued(tx, stroke);

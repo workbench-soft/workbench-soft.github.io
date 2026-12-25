@@ -56,6 +56,10 @@ Each finished stroke goes through this queue, with or without a connection:
   exact request.
 - **Overlap** a peer edit on the same pixels turns the stroke into the rejected
   draft. The later strokes stay queued and count as waiting.
+- **Older base** the service refuses a request when any peer saved first. If the
+  pixels under the stroke are the same, the stroke returns to the front of the
+  queue and goes out with its ID on the newest document. After 5 refusals in a
+  row the room waits like after a lost network.
 - **Refused** commands that need a confirmed revision wait for the connection.
   A revoked or expired member can't draw, and the cached copy still exports the
   waiting strokes.

@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
+import { verifyV3LostStroke } from './paint-browser-v3-offline-lost.mjs';
 import { verifyV3OfflineQueue } from './paint-browser-v3-offline-queue.mjs';
 import { verifyV3ServiceBackup } from './paint-browser-v3-service-backup.mjs';
 import { verifyV3ServiceDisjoint } from './paint-browser-v3-service-disjoint.mjs';
@@ -23,6 +24,7 @@ const steps = {
   lifecycle: verifyV3ServiceLifecycle,
   disjoint: verifyV3ServiceDisjoint,
   offline: verifyV3OfflineQueue,
+  lost: verifyV3LostStroke,
   text: verifyV3ServiceText,
   transform: verifyV3ServiceTransform,
 };
