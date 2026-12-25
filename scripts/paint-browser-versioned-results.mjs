@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { drag, pixel } from './paint-browser-move.mjs';
 import { select, settled, snapshot, source, sameSource } from './paint-browser-versioned-utils.mjs';
 import { verifyCancelledInpaintLoad } from './paint-browser-versioned-inpaint-cancel.mjs';
+import { verifyTiltShiftRefusal } from './paint-browser-tilt-shift-refusals.mjs';
 
 export async function verifyVersionedMaskedResult(owner, editor) {
   await select(owner, 'Pattern');
+  await verifyTiltShiftRefusal(owner, 'Open a local project to use Tilt Shift.');
   const before = await source(owner),
     outside = await pixel(owner, 2, 50);
   await owner.locator('[data-tool="rectSelect"]').click();

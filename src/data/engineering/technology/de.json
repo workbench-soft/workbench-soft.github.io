@@ -30,6 +30,7 @@
     "onnx": "Shuttrix berechnet den Tiefeneffekt für Portrait und Mini mit ONNX Runtime. Die Unschärfemaske entsteht auf dem Smartphone.",
     "whisper": "Farnear verwendet Whisper für Untertitel und MediaPipe für den Videohintergrund. Beide Modelle verarbeiten die Daten auf dem Gerät.",
     "sherpa": "Lumiere Player erkennt Hey Lumi mit sherpa-onnx. Die lokale Erkennung startet die Auswertung des Sprachbefehls erst nach dem Stichwort.",
+    "gigaam": "KeepPad liest russische Notizen über eine Person mit GigaAM v3 auf dem Handy. Das Modell schreibt die Laute, die es hört. Das passt zu Wörtern, die ein Kind erfindet.",
     "exiftool": "Media Organizer liest Aufnahmedatum, Kamera und GPS vor dem Sortieren. ExifTool bietet eine Schnittstelle für Metadaten vieler Foto- und Videoformate.",
     "audio": "Guitar Upscale spielt gesampelte MIDI-Instrumente mit Hall und Delay im Browser. smplr liefert die Samples und Web Audio mischt die Wiedergabe.",
     "notation": "Guitar Upscale rendert Noten mit alphaTab. Konva zeichnet die interaktiven Ansichten für Klavierrolle und Griffbrett.",

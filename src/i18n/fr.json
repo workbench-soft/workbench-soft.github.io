@@ -308,7 +308,7 @@
             ],
             [
               "Journal d’une personne",
-              "Des notes sur ce qu’une personne a fait et dit, avec la date et l’âge. Touchez une note pour la modifier ou la supprimer, et ajoutez des photos et vidéos du téléphone ou de la bibliothèque. Les photos du jour s’affichent à côté de chaque note, et un Google Doc lié se met à jour dans les deux sens."
+              "Des notes sur ce qu’une personne a fait et dit, avec la date et l’âge. Touchez une note pour la modifier ou la supprimer, et ajoutez des photos et vidéos du téléphone ou de la bibliothèque. Les photos du jour s’affichent à côté de chaque note, et un Google Doc lié se met à jour dans les deux sens. Une note de KeepPad arrive avec son enregistrement et un bouton de lecture."
             ],
             [
               "Recherche par ce que montre une photo",
@@ -692,7 +692,11 @@
             ],
             [
               "Les notes sur une personne vont dans Memories",
-              "Une note qui commence par le nom d’une personne de Memories rejoint son journal sur le NAS de la maison."
+              "Une note qui commence par le nom d’une personne de Memories rejoint son journal sur le NAS de la maison. Son enregistrement part avec elle."
+            ],
+            [
+              "Le russe, mot pour mot",
+              "Sur Android, un second modèle vocal lit sur le téléphone les notes en russe sur une personne. Il écrit les mots inventés comme il les entend, et KeepPad apprend vos graphies grâce à vos corrections. Le modèle de 225 Mo se télécharge dans les réglages."
             ],
             [
               "KeepPad Pro",

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { engine } from './paint-browser-engine-steps.mjs';
 import { drag } from './paint-browser-move.mjs';
+import { verifyPanelWidth } from './paint-browser-panel-width.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 
 export async function verifyEditorForms(browser, url, axe) {
@@ -90,4 +91,5 @@ export async function verifyEditorForms(browser, url, axe) {
   } finally {
     await page.close();
   }
+  await verifyPanelWidth(browser, url);
 }

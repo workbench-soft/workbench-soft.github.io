@@ -123,6 +123,7 @@
     "Remove ads": "expo-iap が Google Play Billing で商品を売ります。購入の復元で、同じアカウントの新しい端末でも戻ります。",
     "Loud sound from the phone speaker": "ネイティブのモジュールが、音を最大音量で内蔵スピーカーに送ります。増幅で 6 dB 上げ、音が終わると音量を戻します。",
     "Notes about a person go to Memories": "アプリはメモの最初の言葉を Memories の名前と照らし合わせます。整えて日付を付けたメモが、WebDAV でその日記に入ります。",
+    "Russian, word for word": "GigaAM v3 が sherpa-onnx でメモの録音を書き取ります。アプリはモデルのファイルを一度だけダウンロードし、ハッシュを確かめ、途切れたダウンロードを再開します。",
     "KeepPad Pro": "expo-iap が Google Play で Pro を売り、Pro のモジュールがロックされた操作の前に確かめます。返金されると、次の起動で Pro が切れます。",
     "Fast scroll": "スタジオ共通の fast-scroll パッケージがメモ一覧を包みます。リストは毎フレームつまみに追従し、iOS と Web は標準のスクロールバーのままです。",
     "Notes in the phone backup": "Android 自動バックアップがメモのデータベースと設定を Google ドライブにコピーします。アプリ設定のバックアップルールが録音とサインイントークンを除外します。",

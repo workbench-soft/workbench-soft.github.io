@@ -181,7 +181,7 @@
           },
           {
             "name": "Journal about a person",
-            "text": "Notes on what a person did and said, with the date and age. Tap a note to edit or delete it, and add photos and videos from the phone or the library. Photos of that day show beside each note, and a linked Google Doc stays in step both ways."
+            "text": "Notes on what a person did and said, with the date and age. Tap a note to edit or delete it, and add photos and videos from the phone or the library. Photos of that day show beside each note, and a linked Google Doc stays in step both ways. A note from KeepPad brings its recording, with a play button."
           },
           {
             "name": "Search by what a photo shows",
@@ -952,7 +952,11 @@
           },
           {
             "name": "Notes about a person go to Memories",
-            "text": "A note that opens with the name of someone in Memories goes to their journal on the home NAS."
+            "text": "A note that opens with the name of someone in Memories goes to their journal on the home NAS. Its recording goes along."
+          },
+          {
+            "name": "Russian, word for word",
+            "text": "On Android a second speech model reads Russian notes about a person on the phone. It writes made-up words as it hears them, and KeepPad learns your own spellings from your fixes. The model is a 225 MB download from Settings."
           },
           {
             "name": "KeepPad Pro",

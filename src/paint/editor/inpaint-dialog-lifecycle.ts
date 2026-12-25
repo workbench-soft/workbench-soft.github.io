@@ -18,6 +18,14 @@ export function cancelAi() {
   release?.();
 }
 
+/** Drops a running or reviewed repair at once and keeps the dialog open with the reason. */
+export function interruptInpaint(status: string) {
+  if (!inpaint.aiRequest) return;
+  const release = stopGeneration();
+  inpaint.aiFormState.update({ status });
+  release?.();
+}
+
 export function discardFloatingReview() {
   if (!inpaint.aiFloating || !inpaint.aiFormState?.getSnapshot().preview) return;
   const release = stopGeneration();
