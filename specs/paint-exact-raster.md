@@ -89,15 +89,25 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: implemented, main checks pending. Evidence: the check passes with zero tolerance in Firefox 135 and WebKit 18.4 in a [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) on 2026-12-24. No step needed a probe.
 - [x] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: the limits are measured in each engine, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: implemented, main checks pending. Evidence: the same [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) passes in Chromium 134, Firefox 135 and WebKit 18.4 with the Chromium limits. Only the input allowance of Firefox is wider, see "Calculated pixels".
 - [x] X08: the soft edge of a selection has the same width in each browser. Depends on: none. Paths: `src/paint/engine/mask-feather.ts`. Acceptance: the blur that Paint uses without canvas filters follows a Gaussian of the chosen Feather, as canvas `blur()` does. State: implemented, main checks pending. Evidence: `mask-feather-spread.test.ts` fails before the change and passes after it for a Feather of 2 to 32 px. In the pinned WebKit 18.4, the largest error of Clear in a soft selection fell from 9.7 to 2.9 levels in a [measuring run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51567495249). Found while measuring X07.
+- [ ] X09: the pencil, the shapes and the Clone stamp match calculated pixels in 3 engines. Depends on: X04, X07. Paths: `scripts/paint-browser-exact-*.mjs`. State: planned. Evidence: none. Acceptance:
+  - X09a: the pencil at 2 sizes, 1 of them above its 3 px cap, matches a round stroke of that width.
+  - X09b: the line, the arrow, and the filled and outlined rectangle and ellipse match the share of each pixel that their geometry covers.
+  - X09c: the Clone stamp matches the original pixels at the sampled offset, with a transparent area past the edge of the layer and with a stroke that crosses its own source.
+  - X09d: each run also compares the painted pixels with a wrong opacity, offset, width or shape size, and fails unless each one breaks the limit.
+  - X09e: the limits are measured in Chromium, Firefox and WebKit, with the reason for each one wider than the limit of the other tools.
 
 ## Continuation
 
-- Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `6c289f6e`.
-- Active ownership: none.
-- Next: calculated pixels for the pencil, shapes and Clone stamp.
+- Updated: 2026-12-25. Baseline: `workbench-soft.github.io` at `eb45f833`.
+- Active ownership: X09 on branch `claude/paint-exact-pencil-shapes-clone`.
+- Next: X09, calculated pixels for the pencil, shapes and Clone stamp.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-25 X09 plan
+
+- The pencil, shapes and Clone stamp get the calculated comparison that the brush, eraser and fill have. The browser draws a shape with its own edge smoothing, so its expected edge is the exact area a shape covers in a pixel. The check stays in the raster step of the cold restart jobs.
 
 ### 2026-12-24 X06 and X07
 
