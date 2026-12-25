@@ -1,5 +1,4 @@
-import type { Kind } from './machine.ts';
-import type { Entry } from './machine-physics-bodies.ts';
+import type { Body, Kind } from './machine.ts';
 import type { MachineSoundImpact } from './machine-sound-types.ts';
 
 // This palette describes audible surfaces; it never changes fixture materials.
@@ -33,7 +32,10 @@ export function soundMaterial(kind: Kind): Material {
   return materials[kind] ?? 'metal';
 }
 
-export function impactSource(a: Entry, b: Entry) {
+/** A part in a hit, in either engine. */
+export type ImpactSide = { model: Pick<Body, 'id' | 'kind'>; body: { isDynamic(): boolean } };
+
+export function impactSource(a: ImpactSide, b: ImpactSide) {
   // Instruments retain their own voice regardless of which cargo strikes them.
   if (Object.hasOwn(instruments, a.model.kind)) return a.model;
   if (Object.hasOwn(instruments, b.model.kind)) return b.model;

@@ -1,0 +1,112 @@
+# Paint: remaining work
+
+Work list for the open requirements of the
+[Paint delivery specification](../docs/paint-delivery-spec.md) and
+[P26](../docs/paint-retouch.md). Ticket WBS-34.
+
+## One-pager
+
+- **Problem** 12 of 13 delivery packages and 7 of 8 retouch packages are open.
+  Their documents mix work that code can close with work that needs a person.
+- **Outcome** each item below is merged with evidence. What is left then needs a
+  device, an account, a payment or an independent reviewer.
+- **Current state** audited on 2026-12-25 at main `eb45f833`. Paint browser,
+  service, endurance and production checks were green.
+- **Next** the first unchecked item of each group. The groups run in parallel.
+
+## Scope and non-goals
+
+- **In scope** code, checks, measurements on this kind of PC, and docs.
+- **Elsewhere** A04 to A09 stay in [accessibility](paint-accessibility.md), and
+  the pencil, shapes and Clone stamp in [exact raster](paint-exact-raster.md).
+- **Out of scope** the 100 to 500 MP engine of
+  [large image import](paint-large-image-import.md). It is a separate project
+  and isn't part of P01 to P26.
+- **Rules** version 3 rooms stay off in production. No check writes to the live
+  room service without the owner's yes.
+
+## Rooms (W09)
+
+Paths: `src/paint/collaboration/`, `apps/paint/`, `scripts/paint-browser-v3-*`.
+Acceptance for each V3 edit: one durable operation, exact peer pixels and layers,
+author-local Undo and Redo, viewer and locked-layer refusal, and one replay
+after an interrupted request, in the authenticated local Worker test.
+
+- [ ] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
+- [ ] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
+      Depends on: C01.
+- [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+- [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
+      Depends on: C02.
+- [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
+      stated refusal where a result can't be made safe (P16.3). Depends on: C02.
+- [ ] C06: peers see a live preview of a retouch stroke (P14.2).
+- [ ] C07: Undo of an own stroke survives a peer stroke on another part of the
+      same layer (P17.2). An overlap still refuses.
+- [ ] C08: room backup and restore tool, with a drill against the local Worker
+      (P12.3).
+
+## Quality evidence
+
+Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
+`paint-upscale-real.yml` and their docs.
+
+- [ ] Q01: the Smart select photo check runs on main and covers more pictures,
+      drawings with separate parts included (P06.1, P06.3).
+- [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
+      engines (P05.1).
+- [ ] Q03: local repair on licensed photographs, with exact pixels outside the
+      mask and an error against the original (P08.3).
+- [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
+      memory, license and platform (P09.1).
+- [ ] Q05: more photographs and drawings in the upscale quality check (P09.3).
+- [ ] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
+      (R02, R01).
+- [ ] Q07: emulated pen input on the retouch tools (R06).
+- [ ] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
+      refusal in rooms (paint-tilt-shift).
+
+## Performance and browsers
+
+Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
+`paint-browser.yml`, `paint-endurance.yml` and their docs.
+
+- [ ] M01: correction preview latency for a layer, a selection and the
+      composition, against 100 ms p95 and 30 frames per second (P25.8). A miss
+      gets a measured fix.
+- [ ] M02: shared traffic, awareness rate and replay time against the local
+      Worker, with budgets (P20.3).
+- [ ] M03: memory budgets from measured main runs (P20.3).
+- [ ] M04: startup of the published React editor (P20.1).
+- [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
+      engine can't run is named with its reason.
+- [ ] M06: a long mixed retouch session on an 8 MP photo (R08).
+
+## Interface and docs
+
+Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
+
+- [ ] U01: the property panel, tool guides and status messages in 9 languages
+      (P21). Depends on: A06.
+- [ ] U02: the New, Export, Inpaint, Upscale and Recent dialogs in 9 languages
+      (P21). Depends on: U01.
+- [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
+- [ ] U04: Liquify opens from the Retouch group too (R06).
+- [ ] D01: the acceptance table, architecture, collaboration and correction docs
+      match the code (P24.1).
+
+## Needs a person
+
+- **W02, W01** Windows acceptance with a real disconnect, then the standalone
+  page can go.
+- **W05** 2 paid Gemini requests on the fixed pictures.
+- **W09** 2 physical devices on staging, then the owner's choice to turn V3 on.
+- **W03, W04, W08, W10, W11, W12** real phones, Safari, stylus, screen reader and
+  Windows high contrast.
+- **R02 to R05, R08, W13** an independent review of portraits and of the release.
+
+## Continuation
+
+- Updated: 2026-12-25. Baseline: `eb45f833`.
+- Active ownership: the `paint-*` claims on the feature queue.
+- Each item is ticked in the PR that delivers it, with its evidence in one line.

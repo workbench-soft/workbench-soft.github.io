@@ -1,0 +1,28 @@
+/* A finger needs a target of 44 by 44 px. The doubled :root wins over the size of a single control. */
+@media (pointer: coarse) {
+  :root:root :is(button, select, textarea, summary, input:not([type='checkbox'], [type='radio'])) {
+    min-width: var(--wbs-component-button-minimum);
+    min-height: var(--wbs-component-button-minimum);
+  }
+  :root:root label:has(> input:is([type='checkbox'], [type='radio'])) {
+    min-height: var(--wbs-component-button-minimum);
+  }
+  :root:root .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--wbs-component-button-minimum);
+  }
+  :root:root summary {
+    align-content: center;
+  }
+}
+/* The file buttons and the icon keep one header row on narrow phones. The link has its own name. */
+@media (pointer: coarse) and (max-width: 400px) {
+  .brand {
+    justify-content: center;
+    min-width: var(--wbs-component-button-minimum);
+  }
+  .brand strong {
+    display: none;
+  }
+}

@@ -107,7 +107,7 @@ charges its budget. A message passes in this order:
 | Unauthorized delete, run, revoke | Role and owner checks in the room                              | `machine-private-invitations`, run-control tests |
 | Viewer escalation                | Viewer role rejected before the edit bucket                    | `machine-peer-quota`, `machine-member-socket`    |
 | Guessing a private room id       | 96-bit random id, cookie path-scoped, no listing               | Private body and invitation tests                |
-| XSS in names and levels          | React text rendering, no `innerHTML` with user text            | Component tests; `nosniff` and frame headers     |
+| XSS in names and levels          | React text rendering, no `innerHTML` with user text            | `kinetic-script-text-smoke`; frame headers       |
 | Oversized or recursive frames    | Byte limits before `JSON.parse`; parsers bound depth and count | `machine-protocol-fuzz`, `machine-body-fuzz`     |
 | Malformed or fuzzed messages     | Typed parsers return nothing; invalid budget closes the socket | `machine-protocol-fuzz`, `machine-peer-junk`     |
 | Rate abuse on one socket         | Edit, cursor, read and invalid buckets                         | `machine-peer-quota`, `machine-peer-junk`        |
@@ -180,8 +180,13 @@ charges its budget. A message passes in this order:
 
 ### Security bug
 
-1. **Contain** turn off the feature flag or roll back to the last verified
-   Worker version, as in [12-operations](12-operations.md).
+1. **Contain** set `KINETIC_NEW_ROOMS` to `"off"` in `apps/games/wrangler.jsonc`
+   and deploy through the Games workflow, or roll back to the last verified
+   Worker version, as in [12-operations](12-operations.md). The switch refuses
+   new public, private and forked rooms before they write anything. Existing
+   rooms stay open. A new public link opens a workshop on the device, and the
+   Workshop button says that it could not open. It is the
+   only server switch; for any other feature, roll back.
 2. **Fix** add a failing test first, then the fix, through a PR merged
    under the main-first policy.
 3. **Record** add a dated entry to this file and to `08-status.md`.
@@ -195,6 +200,10 @@ charges its budget. A message passes in this order:
   24-hex id opens a room. Public rooms are public by design.
 - **Native identity** native and anonymous sockets count individually until
   secure native identity lands (PRG-S03).
+- **Build tools** on 2026-12-25 `pnpm audit` lists 2 high advisories, down
+  from 1 critical and 26 high; packages that ship to players have none. Both
+  are for `domutils` 3, which `@astrojs/preact` brings in to prerender our
+  own pages. The fix needs a new major of `css-select` upstream.
 - **Production gates** load, eviction and WAN measurements stay with W01 and
   PRG-S10; this file does not claim them.
 
