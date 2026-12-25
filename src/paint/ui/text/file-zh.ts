@@ -17,7 +17,6 @@ export const zh: FileCopy = {
   newDialogFailed: '无法打开新建图像窗口。',
   recentSaveFailed: '无法保存当前项目。请先保存再替换。',
   alreadyLoading: '已有图像正在加载。',
-  tooLarge: '图像过大。上限：{0}。',
   noLayerMemory: '图层内存不足，无法保留原始图像。',
   opened: '图像已在本地打开。',
   invalidSize: '请输入有效尺寸，最大 8 百万像素。',
@@ -44,4 +43,5 @@ export const zh: FileCopy = {
   sharedWait: '请等待共享更改保存，或选择可见且未锁定的像素图层。',
   sharedStrokeFailed: '无法记录共享笔触。请重新绘制。',
   sharedUnsupported: '此共享项目不支持该操作。',
+  tooLarge: '图像过大。最多 {0} 兆像素，每边 {1} px。',
 };

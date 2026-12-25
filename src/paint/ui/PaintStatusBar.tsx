@@ -1,6 +1,7 @@
 import { ViewportButtons } from './ViewportControls';
 import type { ReactNode } from 'react';
 import { initialEditorStatus } from '../../../public/paint/modules/editor-status.js';
+import { uiText } from './ui-text';
 
 // Initial engine-owned status and viewport controls; the live viewport port mounts into the controls.
 export function PaintStatusContents({
@@ -12,6 +13,7 @@ export function PaintStatusContents({
   dimensions?: ReactNode;
   controls?: ReactNode;
 }) {
+  const text = uiText().dialog;
   return (
     <>
       <span id="status" role="status">
@@ -31,7 +33,7 @@ export function PaintStatusContents({
           <circle cx="9" cy="9" r="2" />
           <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
         </svg>
-        <span>Drop images onto canvas</span>
+        <span>{text.dropHint}</span>
       </span>
       <span id="dimensions">{dimensions}</span>
       <div className="zoom-controls">{controls ?? <ViewportButtons />}</div>

@@ -33,6 +33,7 @@ export function SharedRoomDialog({ kind, port, state, busy, close, trigger, tool
           <>
             <Dialog.Overlay className="paint-modal-overlay" />
             <PaintModalContent
+              lang="en"
               className="paint-modal-content shared-room-dialog"
               aria-busy={busy}
               onEscapeKeyDown={(event) => {

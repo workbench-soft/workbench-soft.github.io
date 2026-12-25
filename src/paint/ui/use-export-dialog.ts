@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { exportOptions, initialExportValues, scaledSize, updateExportValue } from './export-values';
 import type { ExportRequest, ExportValues, RegisterExportView } from './export-types';
+import { translate } from './translate';
+import { uiText } from './ui-text';
 
 export function useExportDialog(register: RegisterExportView) {
   const [request, setRequest] = useState<ExportRequest | null>(null);
@@ -44,7 +46,7 @@ export function useExportDialog(register: RegisterExportView) {
     running.current = false;
     setBusy(false);
     if (result.status === 'saved') close();
-    else if (result.status === 'error') setError(result.message || 'Could not export image.');
+    else if (result.status === 'error') setError(translate(result.message || uiText().dialog.exportFailed).text);
   }
 
   function change<K extends keyof ExportValues>(key: K, value: ExportValues[K]) {

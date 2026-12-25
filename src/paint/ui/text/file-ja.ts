@@ -17,7 +17,6 @@ export const ja: FileCopy = {
   newDialogFailed: '新規画像のウィンドウを開けません。',
   recentSaveFailed: '現在のプロジェクトを保存できません。置き換える前に保存してください。',
   alreadyLoading: '別の画像を読み込み中です。',
-  tooLarge: '画像が大きすぎます。上限：{0}。',
   noLayerMemory: '元の画像を残すためのレイヤーメモリが足りません。',
   opened: '画像を端末内で開きました。',
   invalidSize: '8 メガピクセルまでの有効なサイズを入力してください。',
@@ -44,4 +43,5 @@ export const ja: FileCopy = {
   sharedWait: '共有の保存を待つか、表示中でロックされていない画像レイヤーを選んでください。',
   sharedStrokeFailed: '共有の線を記録できません。もう一度描いてください。',
   sharedUnsupported: 'この共有プロジェクトはこの操作に対応していません。',
+  tooLarge: '画像が大きすぎます。上限は {0} メガピクセル、1 辺 {1} px です。',
 };

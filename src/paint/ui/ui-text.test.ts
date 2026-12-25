@@ -24,7 +24,7 @@ it('keeps the names and numbers of each text in each language', async () => {
   const english = uiText();
   for (const language of others) {
     await loadUiText(language);
-    for (const area of ['action', 'file', 'guide', 'layer', 'panel'] as const) {
+    for (const area of Object.keys(english) as (keyof typeof english)[]) {
       const text: Record<string, string> = uiText()[area];
       expect(Object.keys(text)).toEqual(Object.keys(english[area]));
       for (const [key, value] of Object.entries(english[area])) expect(marks(text[key]), key).toEqual(marks(value));
@@ -60,6 +60,21 @@ it('knows each message the engine says', async () => {
   expect([...new Set(said)].filter((text) => translate(text).lang === 'en')).toEqual([]);
 });
 
+it('knows each message the dialogs get from the engine', async () => {
+  await loadUiText('ko');
+  const files = Object.entries(sources).filter(
+    ([path]) =>
+      /\/(editor-forms|image-import|inpaint-|model-|neural-upscale|recent-|recovery-recent|seedvr2-|shortcut-reference|upscale-)/.test(
+        path,
+      ) && !path.includes('preview-labels'),
+  );
+  const texts = files.flatMap(([, source]) =>
+    [...source.matchAll(/'([A-Z][^'\n]+ [^'\n]*[.…?)])'/g)].map(([, text]) => text),
+  );
+  expect(texts.length).toBeGreaterThan(80);
+  expect([...new Set(texts)].filter((text) => translate(text).lang === 'en')).toEqual([]);
+});
+
 it('translates the reason inside a message and leaves a name alone', async () => {
   await loadUiText('de');
   const { action, file } = uiText();
@@ -68,6 +83,16 @@ it('translates the reason inside a message and leaves a name alone', async () =>
   expect(translate('Saved locally: Color. Original and undo/redo retained.').text).toBe(
     fill(file.savedLocally, 'Color'),
   );
+  await loadUiText('ru');
+  const { job } = uiText();
+  expect(translate('Photo (x4plus) · 67 MB saved').text).toBe(job.photo + ' · ' + fill(job.saved, '67 MB'));
+  expect(translate('Photo (x4plus) · 12.5 MB / 67 MB').text).toBe(job.photo + ' · 12.5 MB / 67 MB');
+  expect(translate('Preparing Photo (x4plus) inference · 512 px tiles…').lang).toBe('ru');
+  expect(translate('Choose up to 50 megapixels and 16384 pixels per side.').text).toContain('16384');
+  await loadUiText('de');
   expect(translate('Select a comet')).toEqual({ text: 'Select a comet', lang: 'en' });
   expect(uiLanguage()).toBe('de');
+  await loadUiText('en');
+  const fault = 'Unexpected neural model output dimensions.';
+  expect(translate(fault).text).toBe(fault);
 });

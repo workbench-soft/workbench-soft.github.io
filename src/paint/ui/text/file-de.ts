@@ -18,7 +18,6 @@ export const de: FileCopy = {
   newDialogFailed: 'Der Dialog für ein neues Bild ließ sich nicht öffnen.',
   recentSaveFailed: 'Das aktuelle Projekt konnte nicht gespeichert werden. Speichern Sie es vor dem Ersetzen.',
   alreadyLoading: 'Ein Bild wird bereits geladen.',
-  tooLarge: 'Bild zu groß. Maximum: {0}.',
   noLayerMemory: 'Zu wenig Ebenenspeicher für das Originalbild.',
   opened: 'Bild lokal geöffnet.',
   invalidSize: 'Geben Sie eine gültige Größe bis 8 Megapixel ein.',
@@ -45,4 +44,5 @@ export const de: FileCopy = {
   sharedWait: 'Warten Sie auf das Speichern, oder wählen Sie eine sichtbare, entsperrte Rasterebene.',
   sharedStrokeFailed: 'Der geteilte Strich wurde nicht erfasst. Zeichnen Sie ihn erneut.',
   sharedUnsupported: 'Dieses geteilte Projekt unterstützt die Aktion nicht.',
+  tooLarge: 'Bild zu groß. Höchstens {0} Megapixel und {1} px pro Seite.',
 };

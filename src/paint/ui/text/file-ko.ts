@@ -17,7 +17,6 @@ export const ko: FileCopy = {
   newDialogFailed: '새 이미지 창을 열 수 없습니다.',
   recentSaveFailed: '현재 프로젝트를 저장할 수 없습니다. 바꾸기 전에 저장하세요.',
   alreadyLoading: '이미지를 이미 불러오는 중입니다.',
-  tooLarge: '이미지가 너무 큽니다. 최대: {0}.',
   noLayerMemory: '원본 이미지를 보관할 레이어 메모리가 부족합니다.',
   opened: '이미지를 기기에서 열었습니다.',
   invalidSize: '8메가픽셀 이하의 올바른 크기를 입력하세요.',
@@ -44,4 +43,5 @@ export const ko: FileCopy = {
   sharedWait: '공유 변경이 저장될 때까지 기다리거나 보이고 잠기지 않은 픽셀 레이어를 선택하세요.',
   sharedStrokeFailed: '공유 획을 기록할 수 없습니다. 다시 그리세요.',
   sharedUnsupported: '이 공유 프로젝트는 이 작업을 지원하지 않습니다.',
+  tooLarge: '이미지가 너무 큽니다. 최대 {0}메가픽셀, 한 변 {1} px입니다.',
 };
