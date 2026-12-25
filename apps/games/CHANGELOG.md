@@ -6,11 +6,20 @@
 - Kinetic custom missions: the author can name a part that the payload must touch on its way. Players see the rule beside the goal.
 - Kinetic custom missions: the author and player forms have full-size buttons with a clear gap on a phone.
 - Kinetic game modes: the mode panel is easy to read and tap on a phone, the time left counts down, and the keyboard stays in the panel after each action. The message line says when a round starts or ends and when it is your turn, also with the inspector closed.
+- Kinetic game modes: the keyboard stays in the mode panel after Start, Pass turn and End round, and every choice in it is easy to tap on a phone.
+- Kinetic Competition: an attempt submitted after the build time has run out no longer counts.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
 - Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.
 - Kinetic on phones: after a failed run, Fix the design, Retry and Show hint stay in reach, also with the phone on its side.
 - Kinetic on phones: the board fills the screen again after you search for a part and close the panel. Before, an empty band stayed under it.
+- Kinetic game modes: a ready player whose connection drops as the round starts keeps their place, and a room that reconnects together no longer blocks a player's next action.
+- Kinetic: a player who joins a room on a mission no longer loses the connection 15 seconds later.
+- Kinetic game modes: the turn and build timers count down, a message says when your turn comes or a round starts and ends, and Run is off with the reason while a mode forbids it.
+- Kinetic Competition: you see the result of each attempt, and the plan of a machine that a rival shared. After the round every plan is open.
+- Kinetic game modes: New round lets the host pick the next mission, and the panel is easier to read on phones.
+- Kinetic game modes: the host keeps the role through a reload, a lost connection or a server restart. After 30 seconds away it passes to another player.
+- Kinetic game modes: a refused change says why, such as "Wait for your turn to build". Before, a general message covered the reason.
 - Kinetic Competition works in the editor: each player builds in their own machine, and a lost connection or a server restart brings them back to it. A round also stops a run that is still going.
 - Kinetic on phones with a notch: buttons, panels and dialogs stay clear of the status bar, the camera cutout and the home indicator in portrait and landscape.
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.

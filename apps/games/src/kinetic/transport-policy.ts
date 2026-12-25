@@ -1,13 +1,15 @@
 import type { EditorState } from './state.ts';
+import { modeRunBlock } from './mode-client.ts';
 import { policyBlock } from './room-policy-state.ts';
 
 type Transport = { play: boolean; pause: boolean; reset: boolean; blockedReason?: string };
 type Run = { step: boolean; speed: boolean; stepReason: string; speedReason: string };
 
-/** Disables run and reset controls the owner's room rules reserve, with the reason. */
+/** Disables run and reset controls the owner's room rules or the game mode reserve, with the reason. */
 export function gatedTransport<T extends Transport>(s: EditorState, model: T): T {
-  const runBlock = policyBlock(s, 'run'),
-    resetBlock = policyBlock(s, 'reset');
+  const mode = modeRunBlock(s),
+    runBlock = policyBlock(s, 'run') ?? mode,
+    resetBlock = policyBlock(s, 'reset') ?? mode;
   if (!runBlock && !resetBlock) return model;
   return {
     ...model,
@@ -19,7 +21,7 @@ export function gatedTransport<T extends Transport>(s: EditorState, model: T): T
 }
 
 export function gatedRun<T extends Run>(s: EditorState, run: T): T {
-  const block = policyBlock(s, 'run');
+  const block = policyBlock(s, 'run') ?? modeRunBlock(s);
   if (!block) return run;
   return { ...run, step: false, speed: false, stepReason: block, speedReason: block };
 }

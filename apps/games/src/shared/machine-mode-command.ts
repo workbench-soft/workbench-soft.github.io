@@ -36,26 +36,6 @@ export type ModeCommand =
   | { t: 'role-claim' | 'role-request'; specialty: Specialty }
   | { t: 'turn-pass'; turnId: number };
 
-export const NOTICE_CODES = [
-  'host-only',
-  'not-player',
-  'not-ready',
-  'phase',
-  'role-mechanic',
-  'role-electrician',
-  'role-operator',
-  'role-taken',
-  'not-your-turn',
-  'stale-turn',
-  'run-policy',
-  'competition-locked',
-  'history-blocked',
-  'queued',
-  'invalid',
-] as const;
-export type ModeNoticeCode = (typeof NOTICE_CODES)[number];
-export type ModeNotice = { t: 'mode-notice'; code: ModeNoticeCode };
-
 export const isModeCommandType = (value: unknown): value is ModeCommandType =>
   MODE_COMMANDS.includes(value as ModeCommandType);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
