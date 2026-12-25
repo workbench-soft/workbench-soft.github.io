@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint with a screen reader:** Layers, Properties, Alignment and Selection are headings, the canvas has a role, and the zoom button tells its level.
 - **Paint keyboard focus:** a dialog scrolls to the control that Tab reaches. When Undo, Redo or a layer button turns itself off, the next button takes the focus. Before, the keyboard went back to the start of the page.
 - **Paint on touch screens:** each button, slider, field and checkbox is at least 44 px in both directions, in the editor and its dialogs. Layer buttons were 30 px and sliders 16 px high.
 - **Paint in a narrow window:** Export stays on the screen. Between 851 and 1120 px, or with large text, it was past the right edge and could not be reached.
