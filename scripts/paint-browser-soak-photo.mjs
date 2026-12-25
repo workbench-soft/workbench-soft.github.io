@@ -9,13 +9,14 @@ import { verifyExactExport } from './paint-browser-soak-photo-export.mjs';
 import { verifyExactHistory, verifyRecovered, waitForAutosave } from './paint-browser-soak-photo-history.mjs';
 import { retouchRound } from './paint-browser-soak-photo-round.mjs';
 import { digest, openPhoto, size } from './paint-browser-soak-photo-source.mjs';
-import { checkPhotoSession, summarizeSession } from './paint-browser-soak-photo-summary.mjs';
+import { checkPhotoSession } from './paint-browser-soak-photo-limits.mjs';
+import { summarizeSession } from './paint-browser-soak-photo-summary.mjs';
 import { createSoakReport } from './paint-browser-soak-report.mjs';
 import { hookFrames, observeRetouchStrokes } from './paint-browser-soak-retouch-observer.mjs';
 
 // M06: one page retouches a real 8 MP portrait for many rounds without a reload.
 assert.equal(process.env.PAINT_BROWSER_DIST, '1', 'run against the actual compiled editor');
-const rounds = Number(process.env.PAINT_PHOTO_ROUNDS || 24);
+const rounds = Number(process.env.PAINT_PHOTO_ROUNDS || 40);
 const { chromium } = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'))('playwright');
 const { server, url } = await startPaintServer();
 const report = { ...createSoakReport(), size, rounds: [] };
@@ -54,7 +55,9 @@ try {
   assert.deepEqual(errors, []);
   report.summary = summarizeSession(report);
   console.log(JSON.stringify({ photoSession: report.summary }, null, 1));
-  checkPhotoSession(report);
+  const { measured, misses } = checkPhotoSession(report.summary);
+  console.log(JSON.stringify({ photoSessionLimits: measured }));
+  assert.deepEqual(misses, [], 'the session stays inside its limits');
   report.passed = true;
 } finally {
   await browser?.close();

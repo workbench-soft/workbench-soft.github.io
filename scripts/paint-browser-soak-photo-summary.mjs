@@ -29,5 +29,3 @@ export function summarizeSession({ rounds, edits, sessionMs, reopenMs, export: s
     listeners: memory.map(({ dom }) => dom.jsEventListeners),
   };
 }
-
-export function checkPhotoSession() {}

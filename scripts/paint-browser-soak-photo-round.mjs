@@ -46,7 +46,8 @@ async function push(page, round) {
   await page.locator('#liquifyTool').click();
   const dialog = page.getByRole('dialog', { name: 'Liquify' });
   const canvas = dialog.getByRole('application', { name: 'Image to reshape' }).locator('canvas').first();
-  await canvas.waitFor();
+  // The canvas moves aside once the brush settings show.
+  await dialog.getByRole('slider', { name: 'Strength' }).waitFor();
   const box = await canvas.boundingBox();
   const [x, y] = [box.x + box.width * (0.42 + (round % 4) * 0.05), box.y + box.height * 0.36];
   await page.mouse.move(x, y);
