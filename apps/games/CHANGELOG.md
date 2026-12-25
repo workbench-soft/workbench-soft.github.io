@@ -5,6 +5,7 @@
 - Kinetic 3D: all five lifting blocks work. Two loads hang on one rope at any depth, the heavier one lifts the other at the ratio of the block, and a load at the block holds the pair.
 - Kinetic 3D: the toothed rack, the ratchet pulley and both chain links work. A pinion moves the rack in any plane and the whole drive stops at its end, the ratchet turns one way only, and a chain folds through depth.
 - Kinetic 3D: compressors, the air valve and both air pistons work. A hose runs through depth, pressure pushes a piston along its own rail at any angle, and a vented piston springs back.
+- Kinetic on phones: the goals no longer cover the view picker and the depth slider of a 3D mission, and the slider is tall enough for a finger.
 - Kinetic sound: hits are heard in 3D runs, each part with the sound of its material. Hits on the walls and floors of a mission are heard in 2D and 3D.
 - Kinetic workshop: the game mode panel loads after you join a room, so the workshop opens with less to download.
 - Kinetic: the owner of a private workshop can delete it for everyone, after a confirmation. Results already on a player's device stay.

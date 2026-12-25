@@ -11,8 +11,8 @@ Work record for W11 and requirement P21 of the
   borders are too faint and forced colors hide the active tool.
 - **Outcome** the editor works from the keyboard, at 400% zoom and in phone
   portrait and landscape, checked by browser scripts.
-- **Current state** the audit and A01 to A04 are done.
-- **Next** A05.
+- **Current state** the audit and A01 to A05 are done.
+- **Next** A06.
 - **Stays open** screen readers, real touch and stylus, and the manual WCAG 2.2
   AA sign-off need a person and devices.
 
@@ -88,7 +88,7 @@ emulation. Each gap below was reproduced.
       dialogs is at least 44 px in both axes with a coarse pointer.
 - [x] A04: Focus. Depends on: none. Dialogs scroll the focused control into view.
       A button that disables itself hands focus to its neighbor.
-- [ ] A05: Names, roles and headings. Depends on: none.
+- [x] A05: Names, roles and headings. Depends on: none.
 - [ ] A06: Palette in nine languages with `lang` marks on localized parts.
       Depends on: A05. A test compares the catalogs, and checks that each
       visible label is part of its accessible name.
@@ -140,3 +140,9 @@ emulation. Each gap below was reproduced.
   focus to the nearest working button of their group. Before the change, Export
   hid its confirm button and Undo left the focus on the page. The standalone page
   keeps its old focus, since it goes away after W02.
+- **A05, 2026-12-25** `scripts/paint-browser-a11y-names.mjs` passes in Chromium
+  134 on the compiled and the standalone editor. Layers is a second level heading
+  like the tool name, and Properties, Alignment and Selection sit one level below.
+  The canvas area has the `application` role, since it handles its own keys.
+  The zoom button is named "84%, actual size". Each other label was already part
+  of its name.
