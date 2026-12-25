@@ -5,7 +5,7 @@ import type { PropertyPanelControls } from './property-panel-types';
 export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanelControls }) {
   return (
     <>
-      <div className="eyebrow section-label">Alignment</div>
+      <h3 className="eyebrow section-label">Alignment</h3>
       <label>Smart snapping {controls?.advanced('snapEnabled') ?? <InitialAdvancedSetting id="snapEnabled" />}</label>
       <label>Rulers {controls?.advanced('rulersEnabled') ?? <InitialAdvancedSetting id="rulersEnabled" />}</label>
       <label>Smart guides {controls?.advanced('guidesEnabled') ?? <InitialAdvancedSetting id="guidesEnabled" />}</label>
@@ -22,7 +22,7 @@ export function PaintAlignmentSelection({ controls }: { controls?: PropertyPanel
       </label>
       {controls?.action('addGuide') ?? <InitialPropertyAction id="addGuide" />}
       {controls?.action('clearGuides') ?? <InitialPropertyAction id="clearGuides" />}
-      <div className="eyebrow section-label">Selection</div>
+      <h3 className="eyebrow section-label">Selection</h3>
       {controls?.action('liftCopy') ?? <InitialPropertyAction id="liftCopy" />}
       <label>
         Use solid background instead of automatic repair

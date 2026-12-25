@@ -35,7 +35,7 @@ export function PaintLayersContents({
 }: Props) {
   return (
     <>
-      <div className="eyebrow">Layers</div>
+      <h2 className="eyebrow">Layers</h2>
       {properties ?? <InitialLayerProperties />}
       <div
         className="layer-list"
