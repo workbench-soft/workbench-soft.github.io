@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 import type { Browser } from 'playwright';
 import { contextToolsSmoke } from './kinetic-context-tools-smoke.ts';
+import { mobileResultCard } from './kinetic-mobile-result-card.ts';
 import { mobileSafeArea } from './kinetic-mobile-safe-area.ts';
 import { mobileTouchTargets } from './kinetic-mobile-touch-targets.ts';
 import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
@@ -16,6 +17,7 @@ import { historyReady, historySaved } from './kinetic-history-support.ts';
 export async function mobileUxSmoke(browser: Browser, origin: string) {
   if (browser.browserType().name() === 'chromium') {
     await mobileSafeArea(browser, origin);
+    await mobileResultCard(browser, origin);
     await firstCampaignTouch(browser, origin);
     await firstCampaignTaps(browser, origin);
     const samples = [];
