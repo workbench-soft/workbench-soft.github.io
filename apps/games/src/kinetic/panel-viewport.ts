@@ -1,6 +1,17 @@
 import type { PanelController } from './panel-controller.ts';
 import type { PanelId } from './panel-model.ts';
 
+/** A keyboard can shrink the panel past the field that opened it. */
+function revealField() {
+  const field = document.activeElement?.closest<HTMLElement>('input, textarea');
+  const body = field?.closest<HTMLElement>('.panel-body');
+  if (!field || !body) return;
+  const box = field.getBoundingClientRect();
+  const area = body.getBoundingClientRect();
+  if (box.bottom > area.bottom) body.scrollTop += box.bottom - area.bottom + 4;
+  if (box.top < area.top) body.scrollTop -= area.top - box.top + 4;
+}
+
 export function bindPanelViewport(root: HTMLElement, state: PanelController, cancel: () => void) {
   const resize = () => {
     const viewport = window.visualViewport;
@@ -22,6 +33,7 @@ export function bindPanelViewport(root: HTMLElement, state: PanelController, can
     state.top = top;
     if (previous !== state.model.compact) state.mobilePanel = null;
     state.update();
+    requestAnimationFrame(revealField);
     if (id && !state.model.visible[id]) document.getElementById('toggle-' + id)?.focus({ preventScroll: true });
   };
   resize();

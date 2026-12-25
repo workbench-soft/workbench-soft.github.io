@@ -12,6 +12,8 @@ export async function iphoneAcceptance(device: Device, origin: string) {
   const step = async (name: string, run: () => Promise<void>) => {
     const started = performance.now();
     try {
+      // A failed step can leave the keyboard open.
+      await device.read(() => (document.activeElement as HTMLElement | null)?.blur());
       await page.calibrate();
       await run();
       console.log(`PASS ${name} ${Math.round(performance.now() - started)}ms`);
