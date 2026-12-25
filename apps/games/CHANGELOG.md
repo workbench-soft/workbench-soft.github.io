@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic on phones: the board fills the screen again after you search for a part and close the panel. Before, an empty band stayed under it.
 - Kinetic Competition works in the editor: each player builds in their own machine, and a lost connection or a server restart brings them back to it. A round also stops a run that is still going.
 - Kinetic on phones with a notch: buttons, panels and dialogs stay clear of the status bar, the camera cutout and the home indicator in portrait and landscape.
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
