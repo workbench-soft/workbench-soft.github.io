@@ -162,3 +162,30 @@ rematch проверяются сервером. Проверить 2/4/12 уч�
   deadlines), competitor worlds, pending evaluations and results reload from
   storage after a reconnect or room restart; pending evaluations restart
   from tick 0 and give the same result.
+
+### 2026-12-25 Complete matches in all four modes (#387, #407, #408)
+
+Browsers played these matches, not people. **The matches with people stay open.**
+
+- **Played** on commit `da1c0398`, on a local Worker, through the real interface:
+  each mode with 2, 4 and 12 separate browser contexts, the last one a phone.
+  Every match went from the lobby to the result and into the next round. In
+  each one a player left and returned, and the Worker was killed and started
+  again in the middle. All 12 passed: `scripts/kinetic-modes-acceptance.ts`.
+- **Load** four rooms at once, 12 members each, for 30 seconds; half of each
+  room dropped out and came back. Every member ended with the same round, an
+  accepted edit took exactly one turn, and all 120 attempts were checked. The
+  slowest 5% of edits settled in 24 ms or more. This is one computer, not a
+  network of players: `scripts/kinetic-modes-load.ts`.
+- **Faults** a failed mode write changes no role, turn or competitor world:
+  `worker/machine-mode-storage-fault.test.ts`.
+- **Found and fixed**
+  - Competition could not be played: the editor dropped the snapshot of a
+    competitor's machine, and after a restart it reconnected without end.
+  - A guest on a mission lost the connection 15 seconds after joining.
+  - The host role went to whoever returned first after a restart.
+  - A ready player whose connection dropped at the start became a spectator.
+  - The timers stood still, a refusal hid its reason, an attempt showed no
+    result, and a shared machine was not shown.
+- **By design** edits of different parts sent in the same instant settle by
+  revision: one is accepted, the others become drafts.
