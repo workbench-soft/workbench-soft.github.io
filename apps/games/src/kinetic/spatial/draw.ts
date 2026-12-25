@@ -4,6 +4,7 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { paintDrawing } from './chute-overlay.ts';
+import { paintSpatialAir } from './air-overlay.ts';
 import { paintSpatialFire } from './fire-overlay.ts';
 import { cutawayEye, cutOpacity, CUT_FADE_MS, depthRange, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
@@ -75,6 +76,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSpatialLinks(s, camera, parts, skip);
   paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
+  paintSpatialAir(s, camera, skip, now, reducedMotion);
   const smoking = paintSpatialFire(s, camera, skip, now, reducedMotion);
   paintSpatialTerrainLabels(s, camera);
   paintSpatialGoals(s, camera);

@@ -4,6 +4,10 @@ import { PPM } from '../machine-physics-scale.ts';
 import { distance, type Realm } from '../machine-realm.ts';
 import { STEP, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
+import { flowOn, forwardOf } from './spatial-fields.ts';
+import { spatialRotorAxis } from './spatial-joints.ts';
+import { spatialPresses } from './spatial-press.ts';
+import { axleDot } from './spatial-transmission-graph.ts';
 import { spatialDepth } from './spatial-catalog.ts';
 import { rotate } from './spatial-pose.ts';
 import { touches } from './spatial-touch.ts';
@@ -25,13 +29,28 @@ function touching(a: SpatialEntry, b: SpatialEntry) {
 }
 
 /** Rapier's side of the shared W18 rules. */
-export function spatialRealm(world: World, colliders: Map<number, Body>): Realm<SpatialEntry> {
+export function spatialRealm(
+  world: World,
+  entries: readonly SpatialEntry[],
+  colliders: Map<number, Body>,
+): Realm<SpatialEntry> {
+  // A belt fan turns with its shaft but blows the way it was placed.
+  const facing = new Map(entries.filter(({ rotor }) => rotor).map((entry) => [entry, forwardOf(entry)]));
   return {
     at: ({ body }) => body.translation(),
     centre: ({ body }) => body.worldCom(),
     velocity: ({ body }) => body.linvel(),
     mass: ({ body }) => body.mass(),
     axis: ({ body }, local) => rotate(body.rotation(), local),
+    spin: ({ rotor, body }) => (rotor ? axleDot(spatialRotorAxis(rotor), body.angvel()) : body.angvel().z),
+    gravity: () => world.gravity.y,
+    jointed: ({ body }) => {
+      let held = false;
+      world.impulseJoints.forEachJointHandleAttachedToRigidBody(body.handle, () => (held = true));
+      return held;
+    },
+    blow: (air, from, target, mass) => flowOn(air, from, facing.get(from) ?? forwardOf(from), target, mass),
+    presses: spatialPresses(world, entries, colliders),
     loose: ({ body }) => body.isDynamic(),
     wake: ({ body }) => body.wakeUp(),
     force: ({ body }, { x, y, z }) => body.applyImpulse({ x: x * STEP, y: y * STEP, z: z * STEP }, true),
