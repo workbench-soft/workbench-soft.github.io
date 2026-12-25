@@ -3,6 +3,8 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { ModePanel } from '../components/kinetic/ModePanel.tsx';
 import { modeView, onModeView, sendMode } from './mode-client.ts';
+import { updateFeedback } from './feedback-ui.ts';
+import { runTextCopy } from './run-text-copy.ts';
 import { updateTransport } from './transport-ui.ts';
 import { modeCopy } from './mode-copy.ts';
 
@@ -19,7 +21,7 @@ export function updateModePanel(s: EditorState) {
       canPlay: !!s.member && s.member.role !== 'viewer',
       connected,
       onCommand: (cmd) => {
-        sendMode(s, cmd);
+        if (!sendMode(s, cmd)) return updateFeedback('notice', runTextCopy().reconnect);
         // A new round starts with the choice of its mission; a rematch keeps the last one.
         if (cmd.t === 'mode-round' && !cmd.rematch) document.getElementById('campaign-open')?.click();
       },

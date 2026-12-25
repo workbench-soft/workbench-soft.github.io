@@ -19,7 +19,9 @@ export type ModeView = {
 
 const views = new WeakMap<EditorState, ModeView>();
 const synced = new WeakSet<WebSocket>();
-const wakes = new WeakMap<EditorState, ReturnType<typeof setTimeout>>();
+type Timers = WeakMap<EditorState, ReturnType<typeof setTimeout>>;
+const wakes: Timers = new WeakMap();
+const arrivals: Timers = new WeakMap();
 const listeners = new Set<(s: EditorState) => void>();
 
 export const modeView = (s: EditorState) => views.get(s);
@@ -32,8 +34,11 @@ export function modeRunBlock(s: EditorState): string | undefined {
   return code && modeCopy()[code === 'competition-locked' ? 'runLocked' : code];
 }
 
+/** False when the connection just dropped and the command could not leave. */
 export function sendMode(s: EditorState, cmd: ModeCommand) {
-  if (s.socket?.readyState === WebSocket.OPEN) s.socket.send(JSON.stringify(cmd));
+  if (s.socket?.readyState !== WebSocket.OPEN) return false;
+  s.socket.send(JSON.stringify(cmd));
+  return true;
 }
 
 // Ask the server to settle a timer or an absence exactly when it falls due.
@@ -45,8 +50,14 @@ function scheduleWake(s: EditorState, view: ModeView) {
   const round = state.turn ? turnWake(state.turn, away) : state.competition?.deadline;
   const due = Math.min(hostWake(state) ?? Infinity, (state.phase === 'playing' && round) || Infinity);
   if (due === Infinity) return;
-  const delay = Math.max(0, due + view.skew - Date.now()) + 250;
-  wakes.set(
+  wakeIn(wakes, s, Math.max(0, due + view.skew - Date.now()) + 250);
+}
+
+// When a whole room rejoins, a wake for each arrival would spend the server's allowance
+// for this player's own commands, so arrivals share one wake.
+function wakeIn(timers: Timers, s: EditorState, delay: number) {
+  clearTimeout(timers.get(s));
+  timers.set(
     s,
     setTimeout(() => sendMode(s, { t: 'mode-wake' }), Math.min(delay, 2 ** 31 - 1)),
   );
@@ -63,7 +74,7 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     return true;
   }
   const current = views.get(s)?.state;
-  if (msg.t === 'peers' && current && current.mode !== 'free') sendMode(s, { t: 'mode-wake' });
+  if (msg.t === 'peers' && current && current.mode !== 'free') wakeIn(arrivals, s, 250);
   if (msg.t !== 'mode' || !msg.state || typeof msg.now !== 'number') return false;
   const view: ModeView = {
     state: msg.state as ModeState,
