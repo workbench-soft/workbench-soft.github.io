@@ -8,6 +8,7 @@ type Guidepup = {
   stop(): Promise<void>;
   press(key: string, options: Capture): Promise<void>;
   spokenPhraseLog(): Promise<string[]>;
+  itemText(): Promise<string>;
 };
 export type Reader = {
   /** Speech counts until one second of silence. `wait` is how long the first word may take. */
@@ -33,6 +34,8 @@ export async function screenReader(name: string | undefined, page: Page): Promis
       const log = await reader.spokenPhraseLog();
       const fresh = log.slice(heard);
       heard = log.length;
+      // VoiceOver's own hint can be all that was caught. The item under its cursor holds the name it says first.
+      if (name === 'voiceOver') fresh.push('item: ' + (await reader.itemText()));
       return fresh.join(' | ');
     },
     stop: () => reader.stop(),
