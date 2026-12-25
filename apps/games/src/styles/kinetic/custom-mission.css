@@ -1,0 +1,33 @@
+/* Author and player forms of custom missions (P04): full touch targets with a clear gap. */
+.custom-mission :is(button, select, summary, input:not([type='checkbox'], [type='radio'])) {
+  min-height: var(--wbs-size-control-minimum);
+}
+.custom-mission summary {
+  align-content: center;
+}
+.custom-mission :is(fieldset, form) {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  min-width: 0;
+  margin-block: var(--wbs-layout-control-gap);
+}
+.custom-mission :is(fieldset, form) > button {
+  justify-self: start;
+}
+.custom-mission label:has([type='checkbox']) {
+  min-height: var(--wbs-size-control-minimum);
+  align-content: center;
+}
+.custom-mission ul {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.custom-mission li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+}
