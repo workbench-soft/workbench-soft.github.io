@@ -32,7 +32,7 @@ export function PaintViewportSurface() {
           <div id="cloneAnchor" className="clone-indicator" hidden />
         </div>
       </div>
-      <span id="keyTargetStatus" role="status" />
+      <span id="keyTargetStatus" className="spoken" role="status" />
       <div id="axisCursor" className="clone-indicator" aria-hidden="true" hidden />
       <div id="imageImportFeedback">
         <span id="imageImportMessage" role="status" />

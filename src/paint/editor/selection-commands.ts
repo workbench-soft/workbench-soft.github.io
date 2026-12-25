@@ -36,6 +36,13 @@ export function deleteSelection() {
   remember(before);
   renderDocument();
   renderLayers();
+  say('Selected pixels deleted.');
+}
+
+export function deselect() {
+  const { selected } = input;
+  clearMask();
+  if (selected && !input.selected) say('Selection cleared.');
 }
 
 export function selectAll() {

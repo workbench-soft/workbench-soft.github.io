@@ -7,7 +7,7 @@ import { liftSelection } from './selection-lift.js';
 import { editText } from './text-edit.js';
 import { openAi } from './inpaint-dialog.js';
 import { clearMask } from './selection-state.js';
-import { deleteSelection, invert, selectAll } from './selection-commands.js';
+import { deleteSelection, deselect, invert, selectAll } from './selection-commands.js';
 import { centerMoveLayer } from './transform-keyboard.js';
 import { cancelSmart } from './smart-selection.js';
 
@@ -31,7 +31,7 @@ export function initializePublishProperties() {
     invert: invert,
     centerMoveLayer: centerMoveLayer,
     smartCancel: cancelSmart,
-    deselect: clearMask,
+    deselect,
     clear: deleteSelection,
   });
   ui.propertyPresentation.publish(document);
