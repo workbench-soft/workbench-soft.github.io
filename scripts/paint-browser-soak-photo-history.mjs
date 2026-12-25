@@ -5,18 +5,22 @@ import { digest } from './paint-browser-soak-photo-source.mjs';
 const steps = 3;
 
 async function walk(page, button, expected, message) {
-  for (const digestBefore of expected) {
+  let pressed;
+  for (const state of expected) {
+    pressed = Date.now();
     await page.locator(button).click();
-    assert.equal(await digest(page), digestBefore, message);
+    assert.equal(await digest(page), state, message);
   }
   assert.equal(await page.locator(button).isDisabled(), true, message + ' and stops there');
+  return pressed;
 }
 
-/** Undo and Redo give the exact bytes of the last 3 edits. states ends with the current picture. */
+/** Undo and Redo give the exact bytes of the last 3 edits. states ends with the current picture.
+ * Returns the time of the last Redo. */
 export async function verifyExactHistory(page, states, message) {
   assert.equal(await digest(page), states.at(-1), message + ' shows the last edit');
   await walk(page, '#undo', states.slice(-steps - 1, -1).reverse(), message + ': Undo is exact');
-  await walk(page, '#redo', states.slice(-steps), message + ': Redo is exact');
+  return walk(page, '#redo', states.slice(-steps), message + ': Redo is exact');
 }
 
 async function savedAt(page) {
@@ -32,7 +36,7 @@ async function savedAt(page) {
   });
 }
 
-/** Waits until the autosave holds the edits made before `edited`. */
+/** Waits until the autosave holds a change made at `edited`. */
 export async function waitForAutosave(page, edited) {
   const start = performance.now();
   while ((await savedAt(page)) < edited) {

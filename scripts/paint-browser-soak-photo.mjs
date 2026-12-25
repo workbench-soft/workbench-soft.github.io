@@ -37,9 +37,10 @@ try {
     assert.notEqual(states.at(-1), states.at(-2), tool + ' changes the photo');
   };
   const start = performance.now();
+  let edited;
   for (let round = 0; round < rounds; round++) {
     const result = await retouchRound(page, round, onEdit);
-    await verifyExactHistory(page, states, 'Round ' + (round + 1));
+    edited = await verifyExactHistory(page, states, 'Round ' + (round + 1));
     const memory = await sampleSoakMemory(session, browserSession);
     report.rounds.push({ ...result, memory });
     const { pssBytes, heap } = memory;
@@ -47,7 +48,7 @@ try {
   }
   report.sessionMs = performance.now() - start;
   report.edits = states.length - 1;
-  await waitForAutosave(page, await page.evaluate(() => Date.now()).then((now) => now - 1));
+  await waitForAutosave(page, edited);
   report.export = await verifyExactExport(page, states.at(-1));
   report.reopenMs = await verifyRecovered(page, states);
   assert.deepEqual(errors, []);

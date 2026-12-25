@@ -43,7 +43,7 @@ async function sampleFrom(page, [x, y]) {
 
 async function push(page, round) {
   const start = performance.now();
-  await chooseRetouchTool(page, 'liquify');
+  await page.locator('#liquifyTool').click();
   const dialog = page.getByRole('dialog', { name: 'Liquify' });
   const canvas = dialog.getByRole('application', { name: 'Image to reshape' }).locator('canvas').first();
   await canvas.waitFor();
