@@ -1,7 +1,8 @@
 import { extendTransparentRgb } from './upscale-alpha.js';
 import { upscaleTileGeometry, upscaleTilePlan } from './upscale-tile-plan.js';
+import { packUpscaleAlpha, writeUpscaleAlpha } from './upscale-tile-alpha.js';
 import { packUpscaleTile } from './upscale-tile-input.js';
-import { writeUpscaleTile } from './upscale-tile-output.js';
+import { validatePrediction, writeUpscaleTile } from './upscale-tile-output.js';
 import type { UpscaleTileInference } from './upscale-tile-types.js';
 
 export async function upscaleTiles(
@@ -28,6 +29,16 @@ export async function upscaleTiles(
         writeUpscaleTile(result, rgba, w, h, scale, opaque, geometry, prediction);
       } finally {
         prediction?.dispose?.();
+      }
+      const alpha = opaque ? null : packUpscaleAlpha(rgba, w, geometry, scratch);
+      if (alpha) {
+        const outline = await infer(alpha, geometry.width, geometry.height);
+        try {
+          validatePrediction(outline, geometry.width * 4, geometry.height * 4);
+          writeUpscaleAlpha(result, rgba, w, h, scale, geometry, outline.data);
+        } finally {
+          outline?.dispose?.();
+        }
       }
       progress(++done, total);
     }

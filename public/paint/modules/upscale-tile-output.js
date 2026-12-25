@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/upscale-tile-output.ts. Do not edit directly.
 import { sampleUpscaleAlpha } from './upscale-alpha.js';
-function validatePrediction(prediction, width, height) {
+export function validatePrediction(prediction, width, height) {
   if (!prediction || typeof prediction !== 'object') throw new Error('Unexpected neural model output dimensions.');
   const { dims, data } = prediction;
   if (

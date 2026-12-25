@@ -19,6 +19,7 @@ try {
     'upscale-attempts',
     'upscale-tile-plan',
     'upscale-tile-input',
+    'upscale-tile-alpha',
     'upscale-tile-output',
     'upscale-plan',
     'upscale-alpha',
