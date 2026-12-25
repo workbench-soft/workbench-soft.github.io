@@ -4,5 +4,9 @@
   "categories": {
     "correctness": "error"
   },
+  "rules": {
+    // The browser tests extend Vitest's `test` with a page, so the rule needs its name.
+    "vitest/no-standalone-expect": ["error", { "additionalTestBlockFunctions": ["test"] }]
+  },
   "env": { "worker": true, "es2024": true }
 }
