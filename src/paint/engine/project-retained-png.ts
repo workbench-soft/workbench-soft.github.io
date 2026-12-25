@@ -44,7 +44,8 @@ export async function drawProjectPng(
     await image.decode();
     if (image.naturalWidth !== width || image.naturalHeight !== height) throw Error('Incorrect layer size.');
     const canvas = acquire();
-    canvas.getContext('2d')!.drawImage(image, 0, 0);
+    // The import draws in main memory too: Chrome's GPU rounds a color profile differently.
+    canvas.getContext('2d', { willReadFrequently: true })!.drawImage(image, 0, 0);
     if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
     return canvas;
   } finally {
