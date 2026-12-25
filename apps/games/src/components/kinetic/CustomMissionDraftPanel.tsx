@@ -22,7 +22,7 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
   useEffect(() => heading.current?.focus(), []);
   const t = customAuthoringCopy();
   return (
-    <section aria-label={t.heading} lang={t.lang}>
+    <section class="custom-mission" aria-label={t.heading} lang={t.lang}>
       <h3 ref={heading} tabIndex={-1}>
         {t.heading}
       </h3>
