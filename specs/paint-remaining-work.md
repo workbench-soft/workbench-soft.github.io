@@ -42,8 +42,9 @@ after an interrupted request, in the authenticated local Worker test.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
 - [ ] C06: peers see a live preview of a retouch stroke (P14.2).
-- [ ] C07: Undo of an own stroke survives a peer stroke on another part of the
+- [x] C07: Undo of an own stroke survives a peer stroke on another part of the
       same layer (P17.2). An overlap still refuses.
+      Evidence: `scripts/paint-browser-v3-service-disjoint.mjs`, #PRNUM.
 - [ ] C08: room backup and restore tool, with a drill against the local Worker
       (P12.3).
 

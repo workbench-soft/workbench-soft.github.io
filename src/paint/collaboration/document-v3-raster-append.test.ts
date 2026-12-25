@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { requireV3RasterTarget } from './document-v3-raster-append';
 import { createV3EditorRasterTarget } from './room-v3-editor-raster-target';
-import { currentRasterChain } from './room-v3-raster-history-plan';
+import { editableRasterChain } from './room-v3-raster-history-plan';
 import { v2Id, v2Layer, v2Peer } from './document-v2-fixture';
 import type { LayerObject } from './document-v2-types';
 
@@ -28,7 +28,7 @@ function admitted(object: LayerObject | null | undefined) {
   } catch {
     write = false;
   }
-  return [targets.allowed(v2Layer, 1), write, currentRasterChain(chain, { raster } as never, v2Peer)];
+  return [targets.allowed(v2Layer, 1), write, editableRasterChain(chain, { raster } as never)];
 }
 
 it('treats an empty object record from an opened or merged layer as plain pixels', () => {
