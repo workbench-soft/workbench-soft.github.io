@@ -38,6 +38,10 @@ describe('transient presence validation', () => {
     ])
       expect(validatePaintPresence(presence(patch), size)).toBeNull();
     expect(validatePaintPresence(presence({ stroke }), size)?.stroke).toEqual(stroke);
+    for (const tool of ['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn', 'clone'])
+      expect(validatePaintPresence(presence({ tool, stroke: { ...stroke, tool } }), size)?.stroke?.tool).toBe(tool);
+    for (const tool of ['text', 'transform', 'smart', 'constructor'])
+      expect(validatePaintPresence(presence({ stroke: { ...stroke, tool } }), size)).toBeNull();
     expect(() => validatePresenceIdentity({ name: 'Artist', color: '#abcdef80' })).toThrow();
   });
 

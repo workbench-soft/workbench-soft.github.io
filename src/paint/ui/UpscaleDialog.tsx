@@ -2,6 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { PaintModalContent } from './PaintModalContent';
 import { useCallback } from 'react';
 import type { RefObject } from 'react';
+import { uiText } from './ui-text';
 
 type Props = {
   open: boolean;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export function UpscaleDialog({ open, formHost, parking, cancel, trigger }: Props) {
+  const text = uiText().upscale;
   // The form and its canvas survive close/reopen, including pending cache callbacks.
   const attach = useCallback(
     (slot: HTMLDivElement | null) => {
@@ -32,12 +34,9 @@ export function UpscaleDialog({ open, formHost, parking, cancel, trigger }: Prop
             trigger.current?.focus({ preventScroll: true });
           }}
         >
-          <div className="eyebrow">Neural super-resolution</div>
-          <Dialog.Title>AI upscale image</Dialog.Title>
-          <Dialog.Description className="guide">
-            Enlarge the visible image with a neural model. Local models process it on this device; private SeedVR2 sends
-            the image to your configured ComfyUI instance.
-          </Dialog.Description>
+          <div className="eyebrow">{text.eyebrow}</div>
+          <Dialog.Title>{text.title}</Dialog.Title>
+          <Dialog.Description className="guide">{text.help}</Dialog.Description>
           <div ref={attach} />
         </PaintModalContent>
       </Dialog.Portal>

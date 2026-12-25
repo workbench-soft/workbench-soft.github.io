@@ -25,8 +25,8 @@ export function admitRoomV3LayerDraft(raw: unknown, identity: RoomV3DraftIdentit
     const basis = readDocumentV3(before);
     const next = readDocumentV3(after);
     if (basis.raster.epoch !== epoch) throw new SharedRoomFailure('operation');
-    const { changes } = admitV3LayerEdit(basis, next, authority, expectedRevision, id);
-    return { draft, assets: newCorrectionAssets(next.assets, basis.assets), changes, basis };
+    const { changes, result } = admitV3LayerEdit(basis, next, authority, expectedRevision, id);
+    return { draft, assets: newCorrectionAssets(next.assets, basis.assets), changes, result, basis };
   } finally {
     before.destroy();
     after.destroy();

@@ -39,6 +39,7 @@ it('localizes only retouch tools and falls back to English', () => {
 it('keeps the canonical Retouch order with the moved Clone stamp', () => {
   expect(retouchGroup.items.map((item) => item.id)).toEqual([
     'smudge',
+    'liquify',
     'spotHealing',
     'healing',
     'clone',

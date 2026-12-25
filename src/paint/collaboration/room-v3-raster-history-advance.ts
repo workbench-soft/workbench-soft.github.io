@@ -47,6 +47,7 @@ export function advanceRasterHistory(
   admission: Admission,
   mode: CorrectionHistoryMode,
   before?: RasterHistoryPatch,
+  covered?: (layerId: string, revision: number) => boolean,
 ) {
   const { basis, draft, operation } = admission;
   const { epoch, expectedRevision } = draft.commit;
@@ -72,7 +73,7 @@ export function advanceRasterHistory(
     chain.cursor++;
   } else {
     if (mode !== 'undo' && mode !== 'redo') throw new SharedRoomFailure('operation');
-    const plan = planRasterHistory(history, basis, draft.memberId, mode);
+    const plan = planRasterHistory(history, basis, draft.memberId, mode, covered);
     if (
       before ||
       !chain ||

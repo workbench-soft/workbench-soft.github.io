@@ -39,7 +39,7 @@ random holes of 10 to 40 px in 6 licensed photos.
 The [check](../scripts/paint-browser-repair-photos.mjs) runs on main in the
 [picture workflow](../.github/workflows/paint-pictures.yml). It paints a magenta
 square into a photo, selects it, repairs it in the editor and compares the
-result with the photo before the damage. The 4 photos are public domain and pinned by
+result with the photo before the damage. The 5 photos are public domain and pinned by
 SHA-256 in the [manifest](../scripts/paint-browser-auto-photography-fixtures.mjs).
 
 | Place, size of the square | One even color | Smooth | Texture | Detail kept by Texture |

@@ -20,6 +20,8 @@ function gestures() {
   }));
 }
 export function prepareRasterGesture() {
+  // A stroke on text or on an object is a held document edit with complete pixels.
+  if (shared.sharedDocumentEdits.pending) return prepareEdit;
   const commands = shared.sharedEditor?.commands?.raster;
   return commands ? gestures().prepare(commands) : prepareEdit;
 }

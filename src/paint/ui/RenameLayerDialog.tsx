@@ -4,8 +4,10 @@ import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import type { RenameLayerRequest } from './layer-types';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function RenameLayerDialog() {
+  const text = uiText().dialog;
   const [request, setRequest] = useState<RenameLayerRequest | null>(null);
   const [name, setName] = useState('');
   const trigger = useRef<HTMLElement | null>(null);
@@ -36,8 +38,8 @@ export function RenameLayerDialog() {
             else document.getElementById('layerRename')?.focus({ preventScroll: true });
           }}
         >
-          <Dialog.Title>Rename layer</Dialog.Title>
-          <Dialog.Description className="guide">Choose a name to identify this layer.</Dialog.Description>
+          <Dialog.Title>{text.renameTitle}</Dialog.Title>
+          <Dialog.Description className="guide">{text.renameHelp}</Dialog.Description>
           <form
             onSubmit={(event) => {
               event.preventDefault();
@@ -47,17 +49,17 @@ export function RenameLayerDialog() {
             }}
           >
             <label>
-              Layer name
+              {text.layerName}
               <input ref={input} type="text" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} />
             </label>
             <div className="dialog-actions">
               <Dialog.Close asChild>
                 <Button variant="secondary" type="button">
-                  Cancel
+                  {text.cancel}
                 </Button>
               </Dialog.Close>
               <Button variant="secondary" type="submit" disabled={!name.trim()}>
-                Rename
+                {text.rename}
               </Button>
             </div>
           </form>

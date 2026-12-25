@@ -36,17 +36,24 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
-- [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
-- [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
+- [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
+- [x] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
-- [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
+      Evidence: `scripts/paint-browser-v3-service-transform.mjs`, #2858.
+- [x] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
-- [ ] C06: peers see a live preview of a retouch stroke (P14.2).
+      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. Upscale:
+      `scripts/paint-browser-v3-resize.mjs`.
+- [x] C06: peers see a live preview of a retouch stroke (P14.2).
+      Evidence: `scripts/paint-browser-v3-service-preview.mjs`, #2873.
 - [x] C07: Undo of an own stroke survives a peer stroke on another part of the
       same layer (P17.2). An overlap still refuses.
       Evidence: `scripts/paint-browser-v3-service-disjoint.mjs`, #2842.
-- [ ] C08: room backup and restore tool, with a drill against the local Worker
+- [x] C08: room backup and restore tool, with a drill against the local Worker
       (P12.3).
+      Evidence: `apps/paint/test/room-backup.test.mjs`,
+      `scripts/paint-browser-v3-service-backup.mjs`, #2877.
 
 ## Quality evidence
 
@@ -59,14 +66,17 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
       on main. 2 misses of Fast and AI mode fixed in
       [#2831](https://github.com/workbench-soft/workbench-soft.github.io/pull/2831) and
       [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
-- [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
+- [x] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
+      Evidence: [11 text steps](paint-exact-raster.md#text-layers) with zero tolerance.
 - [x] Q03: local repair on licensed photographs, with exact pixels outside the
       mask and an error against the original (P08.3).
-      Evidence: [9 places in 4 photos](../docs/paint-texture-repair.md#photo-evidence).
-- [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
+      Evidence: [9 places in 5 photos](../docs/paint-texture-repair.md#photo-evidence).
+- [x] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
-- [ ] Q05: more photographs and drawings in the upscale quality check (P09.3).
+      Evidence: [3 models in the browser, SeedVR2 through ComfyUI](../docs/paint-upscale-real.md#which-models-paint-offers-2026-12-25). SeedVR2 and a real GPU are not measured.
+- [x] Q05: more photographs and drawings in the upscale quality check (P09.3).
+      Evidence: [6 photo crops and 5 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
 - [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
       Evidence: [2 portraits](../docs/paint-retouch.md#liquify-and-smudge-on-portraits-2026-12-25).
@@ -94,6 +104,11 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
 - [x] M04: startup of the published React editor (P20.1). Evidence: 20 starts each of
       the build and the live page in
       [Published React editor](../docs/paint-editor-performance.md#published-react-editor).
+- [x] M07: a reopened project keeps the pixels of a see-through picture with a
+      color profile in Chrome and Edge 159 (P10, P25.7). Found in the Windows
+      dry run. Evidence, 2026-12-25: `verifyTaggedProfileCorrection`, the layer
+      and the container checks pass in Edge 159 and Chromium 134, and
+      `project-retained-png.test.ts` keeps the canvas setting.
 - [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
       engine can't run is named with its reason.
 - [ ] M06: a long mixed retouch session on an 8 MP photo (R08).
@@ -107,13 +122,24 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       `ui-text.test.ts` knows each engine message, and `verifyPanelLanguage`
       finds no English in the Russian and Japanese panel. The list of shortcuts
       moves to U02.
-- [ ] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
-      the list of shortcuts in 9 languages
-      (P21). Depends on: U01.
-- [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
-- [ ] U04: Liquify opens from the Retouch group too (R06).
-- [ ] D01: the acceptance table, architecture, collaboration and correction docs
-      match the code (P24.1).
+- [x] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
+      the list of shortcuts in 9 languages (P21). Depends on: U01. Evidence,
+      2026-12-25: `verifyDialogLanguage` opens each of them in Russian and
+      Japanese at 1280 and 390 px. It fails when the texts do not load.
+- [x] U03: the shared room interface in 9 languages (P21). Depends on: U01.
+      Evidence, 2026-12-25: `verifyRoomLanguage` opens the sharing buttons, the
+      5 dialogs and the room status in Russian and Japanese at 1280 and 390 px.
+      It uses an injected port in place of a room service. `ui-text-rooms.test.ts`
+      knows each message of the shared editor. The page now carries the language
+      of the editor.
+- [x] U04: Liquify opens from the Retouch group too (R06). Evidence, 2026-12-25:
+      `verifyLiquifyPalette` opens it by click and by Enter, keeps the current
+      tool, returns the focus and shows the reason when a locked layer blocks it.
+- [x] D01: the acceptance table, architecture, collaboration and correction docs
+      match the code (P24.1). Evidence, 2026-12-25: rows P05, P06, P07, P10, P21
+      and P26 of the [acceptance table](../docs/paint-final-acceptance.md) name
+      the current checks. The guides name each control as the editor does, and
+      `guide-names.test.ts` keeps them equal.
 
 ## Needs a person
 

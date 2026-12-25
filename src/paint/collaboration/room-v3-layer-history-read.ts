@@ -13,6 +13,8 @@ import {
 
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 const token = (value: unknown): value is string => typeof value === 'string' && /^(\d{1,16}:\d{1,16})?$/.test(value);
+const layerKey = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{32}$/.test(value);
+const pixelToken = (value: unknown): value is string => value === '' || v2Uuid(value);
 const isObject = (value: unknown): value is object => typeof value === 'object' && value !== null;
 const scalar = (value: unknown): value is LayerValue => ['string', 'number', 'boolean'].includes(typeof value);
 
@@ -23,7 +25,8 @@ function requireStored(valid: boolean): asserts valid {
 function readHead(raw: unknown): LayerHistoryHead {
   requireStored(correctionFields(raw, ['key', 'item', 'token']));
   const { key, item, token: state } = raw;
-  requireStored(typeof key === 'string' && key.length < 64 && token(item) && token(state));
+  const valid = typeof key === 'string' && key.endsWith('/result') ? pixelToken : token;
+  requireStored(typeof key === 'string' && key.length < 64 && valid(item) && valid(state));
   return { key, item, token: state };
 }
 
@@ -31,12 +34,17 @@ function readChange(raw: unknown): LayerHistoryChange {
   const fields = ['layerId', 'field', 'before', 'after', 'from', 'to'];
   requireStored(correctionFields(raw, isObject(raw) && 'peer' in raw ? [...fields, 'peer'] : fields));
   const { layerId, field, before, after, from, to, peer } = raw;
-  requireStored(typeof layerId === 'string' && /^[a-f0-9]{32}$/.test(layerId));
+  requireStored(layerKey(layerId));
   requireStored(layerFields.includes(field as LayerField) && scalar(before) && scalar(after) && before !== after);
   requireStored(token(from) && token(to) && from !== to);
   requireStored(field === 'deleted' ? typeof peer === 'string' && peer.length < 80 : peer === undefined);
   const change = { layerId, field: field as LayerField, before, after, from, to };
   return peer === undefined ? change : { ...change, peer: peer as string };
+}
+
+function readResult(raw: unknown) {
+  requireStored(correctionFields(raw, ['layerId', 'from']) && layerKey(raw.layerId) && pixelToken(raw.from));
+  return { layerId: raw.layerId, from: raw.from };
 }
 
 export function readLayerHistory(raw: unknown, epoch: number): LayerHistory {
@@ -48,13 +56,20 @@ export function readLayerHistory(raw: unknown, epoch: number): LayerHistory {
   const { revision } = raw;
   let previous = 0;
   const steps = raw.steps.map((step: unknown) => {
-    const fields = ['id', 'revision', 'changes'];
+    const drawn = isObject(step) && 'result' in step;
+    const fields = ['id', 'revision', 'changes', ...(drawn ? ['result'] : [])];
     const undone = correctionFields(step, [...fields, 'undoneAt']);
     requireStored(undone || correctionFields(step, fields));
-    requireStored(v2Uuid(step.id) && integer(step.revision) && Array.isArray(step.changes) && !!step.changes.length);
+    requireStored(v2Uuid(step.id) && integer(step.revision) && Array.isArray(step.changes));
+    requireStored(drawn || step.changes.length > 0);
     requireStored(step.revision > previous && step.revision <= revision && step.changes.length <= 256);
     previous = step.revision;
-    const value = { id: step.id, revision: step.revision, changes: step.changes.map(readChange) };
+    const value = {
+      id: step.id,
+      revision: step.revision,
+      changes: step.changes.map(readChange),
+      ...(drawn ? { result: readResult(step.result) } : {}),
+    };
     if (!undone) return value;
     requireStored(integer(step.undoneAt) && step.undoneAt > step.revision && step.undoneAt <= revision);
     return { ...value, undoneAt: step.undoneAt };

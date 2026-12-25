@@ -31,6 +31,15 @@ These are the reference categories in
 electrical and field controls, including the additions below. Browser-engine automation is separate evidence and
 must not be presented as a physical-device or screen-reader pass.
 
+## Automated run on a connected Android phone
+
+`node scripts/kinetic-android-acceptance.ts` drives Chrome on an unlocked phone
+with USB debugging. Set `ANDROID_SERIAL` to its number from `adb devices`. It
+taps, swipes, rotates, opens the keyboard, leaves the browser and presses Back
+through Android, then measures the frame rate of 240 parts in 2D and 3D. It
+opens one tab of its own. Saved Kinetic projects and settings are copied first
+and put back at the end. If a run is cut off, the next run puts them back.
+
 ## Checks on each applicable device
 
 1. Open [Kinetic Studio](https://games.workbench-soft.com/games/kinetic/).

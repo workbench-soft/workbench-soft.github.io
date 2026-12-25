@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { digest } from './paint-browser-collaboration-utils.mjs';
 import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitForBrowser } from './paint-browser-wait.mjs';
 import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
-export const liveLayers = (room) => room.properties.filter((layer) => !layer.deleted);
+/** Live layers with the object record that the newest result left on each. */
+export const liveLayers = (room) =>
+  room.properties.filter((layer) => !layer.deleted).map((layer) => ({ ...layer, object: room.objects[layer.id] }));
 
 /** An owner shares, and an editor and a viewer join. The editor is the author of each step. */
 export async function openV3EditRoom({ client }, prepare, expectedLayers) {
@@ -31,9 +34,11 @@ export async function verifyV3EditSteps({ owner, editor, viewer }, steps) {
   for (const { name, run, operations = 0, check } of steps) {
     const previous = states.at(-1).room;
     await run(editor);
-    await editor.waitForFunction(
+    await waitForBrowser(
+      editor,
       async (revision) => (await window.paintAuthorized.v3ServerDocument()).revision > revision,
       previous.revision,
+      { label: `Saved edit: ${name}` },
     );
     const room = await waitV3Generation(editor, 1);
     assert.equal(room.revision, previous.revision + 1, `${name} is one durable operation`);

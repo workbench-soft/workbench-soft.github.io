@@ -11,8 +11,8 @@ Work record for W11 and requirement P21 of the
   borders are too faint and forced colors hide the active tool.
 - **Outcome** the editor works from the keyboard, at 400% zoom and in phone
   portrait and landscape, checked by browser scripts.
-- **Current state** the audit and A01 to A08 are done.
-- **Next** A09.
+- **Current state** A01 to A09 are done.
+- **Next** the checks that need a person.
 - **Stays open** screen readers, real touch and stylus, and the manual WCAG 2.2
   AA sign-off need a person and devices.
 
@@ -97,8 +97,9 @@ emulation. Each gap below was reproduced.
       through the same path as the pointer, so pixels and history match.
 - [x] A08: Announce results of Undo, Redo, zoom, layer order and selection
       commands in nine languages. Depends on: A06.
-- [ ] A09: Evidence. Depends on: A01 to A08. Full browser suite in both modes,
-      the Paint guides and the open items.
+- [x] A09: Evidence. Depends on: A01 to A08. On 2026-12-25 the full browser suite
+      passed in Chromium 134 on the compiled editor and on the standalone page,
+      with the code of #2851. The guide names the keyboard and the languages.
 
 ## Decisions
 
@@ -151,7 +152,7 @@ emulation. Each gap below was reproduced.
   missing from its name. The palette, Color correction, Tilt Shift, Liquify and
   the localized retouch settings carry a `lang` mark. `verifyPaletteLanguage` passes
   in Chromium 134 for Russian, German, Japanese and a language Paint lacks. The
-  rest of the page stays English until U01 to U03.
+  rest of the page followed with U01 to U03.
 - **A07, 2026-12-25** `src/paint/ui/install-canvas-keys.ts` sends the keys to the
   editor as pointer events. `verifyCanvasKeys` passes in Chromium 134: a brush
   stroke and a rectangle match the pixels of the same mouse path, each is one
@@ -164,4 +165,4 @@ emulation. Each gap below was reproduced.
   hidden live regions tell the zoom and the new place of a layer. The texts are in
   `result-copy.ts` in nine languages. A message without a translation is marked
   as English until U01. In a shared room Undo reports through the room status, so
-  its text belongs to U03.
+  its text came with U03.

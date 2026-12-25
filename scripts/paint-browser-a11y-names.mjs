@@ -28,9 +28,9 @@ export async function verifyNames(browser, url) {
     assert.deepEqual(wrong, [], 'Each name holds the visible label');
     const zoom = page.locator('#zoom');
     await page.locator('#plus').click();
-    const level = await zoom.innerText();
-    // The standalone button has no other name than its text.
-    assert.ok(((await zoom.getAttribute('aria-label')) ?? level).startsWith(level), 'Zoom names its level');
+    // The zoom still moves, so one call reads both. The standalone button has no other name than its text.
+    const [level, name] = await zoom.evaluate((node) => [node.innerText, node.getAttribute('aria-label')]);
+    assert.ok((name ?? level).startsWith(level), 'Zoom names its level');
     assert.equal(await page.locator('#stage').getAttribute('role'), 'application', 'The canvas area has a role');
     const outline = await page
       .locator('.options :is(h2, h3)')

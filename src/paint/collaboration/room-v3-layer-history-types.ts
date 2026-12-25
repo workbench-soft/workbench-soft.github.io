@@ -13,7 +13,14 @@ export type LayerHistoryChange = {
   /** Newest work of a peer on a layer that the step adds or deletes. */
   peer?: string;
 };
-export type LayerHistoryStep = { id: string; revision: number; changes: LayerHistoryChange[]; undoneAt?: number };
+export type LayerHistoryStep = {
+  id: string;
+  revision: number;
+  changes: LayerHistoryChange[];
+  /** The step ID is also the ID of its result operation. `from` names the result state before it. */
+  result?: { layerId: string; from: string };
+  undoneAt?: number;
+};
 /** Says which earlier field state an Undo or a Redo brought back. */
 export type LayerHistoryHead = { key: string; item: string; token: string };
 export type LayerHistory = {

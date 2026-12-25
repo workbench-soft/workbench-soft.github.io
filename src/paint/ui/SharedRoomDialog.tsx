@@ -8,6 +8,7 @@ import {
   type SharedRoomDialogKind,
 } from './shared-room-dialog-labels';
 import { SharedRoomDialogBody } from './SharedRoomDialogBody';
+import { uiText } from './ui-text';
 import { SharedRoomFeedback } from './SharedRoomFeedback';
 export type { SharedRoomDialogKind } from './shared-room-dialog-labels';
 type Props = {
@@ -21,6 +22,7 @@ type Props = {
 };
 
 export function SharedRoomDialog({ kind, port, state, busy, close, trigger, toolbar }: Props) {
+  const { room } = uiText();
   return (
     <Dialog.Root
       open={kind !== null}
@@ -51,8 +53,8 @@ export function SharedRoomDialog({ kind, port, state, busy, close, trigger, tool
                 element?.focus({ preventScroll: true });
               }}
             >
-              <Dialog.Title>{titles[kind]}</Dialog.Title>
-              <Dialog.Description className="guide">{descriptions[kind]}</Dialog.Description>
+              <Dialog.Title>{room[titles[kind]]}</Dialog.Title>
+              <Dialog.Description className="guide">{room[descriptions[kind]]}</Dialog.Description>
               <SharedRoomFeedback error={state.error}>
                 <SharedRoomDialogBody kind={kind} port={port} state={state} busy={busy} close={close} />
               </SharedRoomFeedback>

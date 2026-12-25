@@ -1,9 +1,9 @@
-/* A phone on its side has room for the result or for the part tools and a second headline. */
+/* A phone on its side has no row for the headline: the result card shows it, and then the board needs the room. */
 @container studio (max-height: 400px) {
   .studio-layout:has(.run-outcome) #context-part-tools-dock {
     display: none;
   }
-  .studio-layout:has(.run-outcome) #mission-attempt-announcement {
+  .studio-layout #mission-attempt-announcement:not(:empty) {
     position: absolute;
     width: 1px;
     height: 1px;

@@ -21,7 +21,10 @@ correct blend order and masked layer corrections; latency and memory at the
 8-million-pixel boundary still require measurement.
 
 Direct regressions cover stack prefix, identity, capacity, neutral edits,
-preview dimensions, compositing order and stale capture cleanup. This slice
-does not yet expose the composition target in the React panel or change live
-document capture, project recovery, export or shared editing. It introduces
-no startup bundle dependency. These integration and release gates remain open.
+preview dimensions, compositing order and stale capture cleanup. It
+introduces no startup bundle dependency.
+
+The React panel, document capture, project recovery and export use the
+composition target since the
+[interactive target](paint-composition-correction.md#interactive-whole-composition-target).
+Shared editing uses it only in version 3 rooms, which are off in production.

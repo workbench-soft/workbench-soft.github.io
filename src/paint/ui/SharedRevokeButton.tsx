@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { focusAfterSharedRemoval } from './shared-action-focus';
 import { useSharedConfirmation } from './use-shared-confirmation';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function SharedRevokeButton({
   label,
@@ -18,6 +19,7 @@ export function SharedRevokeButton({
 }) {
   const { confirming, trigger, cancel, change } = useSharedConfirmation();
   const description = useId();
+  const { room } = uiText();
   if (!confirming)
     return (
       <Button variant="secondary" type="button" ref={trigger} disabled={disabled} onClick={() => change(true)}>
@@ -46,7 +48,7 @@ export function SharedRevokeButton({
           {confirm}
         </Button>
         <Button variant="secondary" type="button" ref={cancel} disabled={disabled} onClick={() => change(false)}>
-          Cancel
+          {room.cancel}
         </Button>
       </div>
     </div>

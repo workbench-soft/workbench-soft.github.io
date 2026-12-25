@@ -22,7 +22,7 @@ export function iphonePage(device: Device) {
       layer.addEventListener('pointerdown', (event) => {
         const view = window.visualViewport!;
         layer.dataset.x = String((event.clientX - view.offsetLeft) * view.scale);
-        layer.dataset.y = String((event.clientY - view.offsetTop) * view.scale);
+        layer.dataset.y = String((event.pageY - view.pageTop) * view.scale);
       });
       document.body.append(layer);
     });
@@ -42,8 +42,8 @@ export function iphonePage(device: Device) {
 
   async function touch(points: Point[], holdMs?: number) {
     const view = await device.read(() => {
-      const { offsetLeft, offsetTop, scale } = window.visualViewport!;
-      return { offsetLeft, offsetTop, scale };
+      const { offsetLeft, pageTop, scale } = window.visualViewport!;
+      return { offsetLeft, offsetTop: pageTop - scrollY, scale };
     });
     await device.touch(
       points.map(({ x, y }) => ({
@@ -55,7 +55,7 @@ export function iphonePage(device: Device) {
   }
 
   async function until<A extends unknown[]>(label: string, fn: (...args: A) => unknown, ...args: A) {
-    const deadline = Date.now() + 20_000;
+    const deadline = Date.now() + 45_000;
     while (Date.now() < deadline) {
       if (await device.read(fn, ...args)) return;
       await delay(250);

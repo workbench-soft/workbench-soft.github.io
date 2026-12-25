@@ -34,6 +34,10 @@ Smart selection can recognize an object or select foreground pixels. After a suc
 
 The **?** button at the lower-right opens a non-modal shortcut reference above the editor. It lists tool keys, editing commands, canvas navigation and selection modifiers, plus the current tool's modifier hints. Escape closes it and returns focus to the help button; clicking elsewhere dismisses it. The reference stays separate from the properties panel so it does not consume workspace height.
 
+Paint follows the language of your browser: English, Russian, German, French, Spanish, Chinese, Japanese, Korean or Norwegian. This guide uses the English names.
+
+The drawing area works from the keyboard. Focus it, then move the target with the arrow keys, by one pixel with Shift. Enter clicks, or starts and ends a drag. Escape cancels it.
+
 ## Work with layers
 
 Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
@@ -46,7 +50,7 @@ Select a visible, unlocked raster layer in a local project. Open **Tilt Shift** 
 
 ## Liquify
 
-Select a visible, unlocked raster layer in a local project and open **Liquify** in the sidebar. Choose **Push**, **Pucker (shrink)**, **Bloat (enlarge)** or **Reconstruct (restore)**, set the brush size, strength and soft edge, then drag on the preview. **Show original** compares the result with the layer. **Apply** updates the layer as one undo step, and **Cancel** leaves it unchanged.
+Select a visible, unlocked raster layer in a local project and open **Liquify** in the Retouch group or in the sidebar. Choose **Push**, **Pucker (shrink)**, **Bloat (enlarge)** or **Reconstruct (restore)**, set the brush size, strength and soft edge, then drag on the preview. **Show original** compares the result with the layer. **Apply** updates the layer as one undo step, and **Cancel** leaves it unchanged.
 
 With the preview focused, the arrow keys move the brush and Shift moves it further. Space starts and ends a stroke, and Escape drops it. Plus, minus and zero zoom and fit the image. Liquify does not work in shared rooms yet.
 

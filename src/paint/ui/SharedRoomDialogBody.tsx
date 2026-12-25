@@ -7,6 +7,7 @@ import { SharedMemberManager } from './SharedMemberManager';
 import { SharedRecoveryPanel } from './SharedRecoveryPanel';
 import { SharedGenerationPanel } from './SharedGenerationPanel';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function SharedRoomDialogBody({
   kind,
@@ -26,13 +27,14 @@ export function SharedRoomDialogBody({
   if (kind === 'join') return <JoinProjectForm {...props} />;
   if (kind === 'recovery') return <SharedRecoveryPanel {...props} />;
   if (kind === 'versions') return <SharedGenerationPanel {...props} state={state} />;
+  const { room } = uiText();
   return (
     <>
       <SharedInviteManager port={port} busy={busy} />
       <SharedMemberManager port={port} busy={busy} />
       <div className="dialog-actions">
         <Button variant="secondary" type="button" disabled={busy} onClick={close}>
-          Close
+          {room.close}
         </Button>
       </div>
     </>

@@ -3,6 +3,8 @@ import { editorSaveMessage } from '../collaboration/editor-status-model';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
 import { Button } from '@workbench-soft/web-ui/button';
+import { translate } from './translate';
+import { fill, uiText } from './ui-text';
 
 export function SharedHistoricalProjectPanel({ state, port }: { state: EditorStatusSnapshot; port: EditorStatusPort }) {
   const action = useSharedRoomAction();
@@ -19,27 +21,16 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
       });
     });
   }
+  const { people, versions } = uiText();
   return (
-    <section className="shared-project-panel" aria-label="Shared project" aria-busy={action.busy}>
+    <section className="shared-project-panel" aria-label={people.shared} aria-busy={action.busy}>
       <strong>{state.projectName}</strong>
-      <p>
-        {state.replacementDraft
-          ? 'Saved replacement draft · View only'
-          : `Version ${state.historicalEpoch} · View only`}
-      </p>
+      <p>{state.replacementDraft ? versions.draftView : fill(versions.versionView, state.historicalEpoch ?? '')}</p>
       <p role="status" aria-live="polite" aria-atomic="true">
-        {editorSaveMessage(state)}
+        {translate(editorSaveMessage(state)).text}
       </p>
-      <p>
-        {state.replacementDraft
-          ? 'This is the saved local replacement candidate, not the current server artwork. Drawing and changes are disabled.'
-          : 'This historical copy is available for this viewing session only. Drawing and changes are disabled.'}
-      </p>
-      <p>
-        {state.replacementDraft
-          ? 'Export this copy to keep it. After leaving, use Saved shared projects to reconcile the exact saved request.'
-          : 'Export this copy to keep it. After leaving, reopen the current artwork from Saved shared projects.'}
-      </p>
+      <p>{state.replacementDraft ? versions.draftHelp : versions.versionHelp}</p>
+      <p>{state.replacementDraft ? versions.draftKeep : versions.versionKeep}</p>
       <SharedRoomActionError error={action.error} />
       <div className="shared-project-actions">
         <Button
@@ -48,7 +39,7 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
           disabled={action.busy}
           onClick={() => void action.run(async () => port.exportProject())}
         >
-          Export project copy
+          {people.exportCopy}
         </Button>
         <Button
           variant="secondary"
@@ -56,7 +47,7 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
           disabled={action.busy}
           onClick={(event) => void leave(event.currentTarget)}
         >
-          Leave shared project
+          {people.leave}
         </Button>
       </div>
     </section>

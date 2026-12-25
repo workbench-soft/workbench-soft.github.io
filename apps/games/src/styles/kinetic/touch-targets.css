@@ -35,3 +35,10 @@
     margin-block: var(--wbs-layout-control-gap);
   }
 }
+
+/* iPhone Safari zooms the page into a field with smaller text and stays there, so this wins over every panel. */
+@media (pointer: coarse) {
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+    font-size: max(16px, var(--wbs-typography-body-size, 16px)) !important;
+  }
+}

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { readPngRgba } from './paint-browser-correction-png-oracle.mjs';
+import { verifyStaleUpscaleSaves } from './paint-browser-upscale-stale-saves.mjs';
 import { installUpscaleFixture } from './paint-browser-upscale-fixture.mjs';
 
 export async function verifyUpscaleResults(browser, url) {
@@ -39,8 +41,8 @@ export async function verifyUpscaleResults(browser, url) {
     await page.locator('#upscaleSave').click();
     const saved = await saving;
     assert.equal(saved.suggestedFilename(), 'paint-upscaled-6x4.png');
-    const bytes = [...(await readFile(await saved.path()))];
-    assert.deepEqual(await page.evaluate((data) => window.paintUpscaleFixture.decode(data), bytes), expected);
+    const file = readPngRgba(await readFile(await saved.path()));
+    assert.deepEqual(file, expected.pixels, 'the saved PNG holds the exact pixels');
     assert.deepEqual(await snapshot(), before, 'PNG save leaves layers, pixels and unsaved status intact');
     page.once('dialog', (dialog) => dialog.dismiss());
     await page.locator('#upscaleUse').click();
@@ -70,30 +72,4 @@ export async function verifyUpscaleResults(browser, url) {
   } finally {
     await page.close();
   }
-}
-
-async function verifyStaleUpscaleSaves(page, downloads) {
-  const start = downloads.length;
-  await page.evaluate(() => {
-    const fixture = window.paintUpscaleFixture;
-    fixture.hold();
-    void fixture.upscale.actions.save();
-    void fixture.upscale.actions.save();
-  });
-  const pending = await page.evaluate(() => window.paintUpscaleFixture.pending.length);
-  await page.locator('#upscaleClose').click();
-  await page.locator('#upscale').click();
-  await page.evaluate(() => {
-    const fixture = window.paintUpscaleFixture;
-    fixture.complete();
-    fixture.hold();
-    void fixture.upscale.actions.save();
-    fixture.release(0, false);
-  });
-  await page.evaluate(() => {
-    const fixture = window.paintUpscaleFixture;
-    fixture.complete();
-    fixture.release(1, true);
-  });
-  return { pending, downloads: downloads.length - start, status: await page.locator('#upscaleStatus').textContent() };
 }

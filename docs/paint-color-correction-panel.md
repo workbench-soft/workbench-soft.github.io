@@ -83,8 +83,10 @@ lock preservation and pixel equivalence. Per-interaction real browser and
 accessibility checks remain required after the editor port is connected.
 
 The [analysis panel](paint-color-correction-scopes.md) provides worker scopes
-and white-balance picking. Next: selection and composition targets, shared collaboration and measured
-reference-device and real-image quality acceptance.
+and white-balance picking. The panel also corrects a selection
+and the [whole composition](paint-composition-correction.md#interactive-whole-composition-target).
+Open: version 3 rooms in production, physical devices and an independent review
+of real pictures.
 
 ## P25.6 ordered corrections
 

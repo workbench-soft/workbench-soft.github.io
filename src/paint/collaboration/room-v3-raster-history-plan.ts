@@ -29,6 +29,7 @@ export function planRasterHistory(
   snapshot: DocumentV3Snapshot,
   memberId: string,
   direction: 'undo' | 'redo',
+  covered: (layerId: string, revision: number) => boolean = () => false,
 ) {
   if (!rasterHistoryIsCurrent(stored, snapshot, memberId)) return null;
   const history = liveRasterHistory(stored, snapshot, memberId);
@@ -44,7 +45,7 @@ export function planRasterHistory(
   for (const chain of history.chains) {
     if (!editableRasterChain(chain, snapshot)) continue;
     const step = chain.steps[direction === 'undo' ? chain.cursor - 1 : chain.cursor];
-    if (!step) continue;
+    if (!step || covered(chain.layerId, step.revision)) continue;
     const priority = direction === 'undo' ? step.revision : step.undoneAt;
     if (priority === undefined || (best && best.priority >= priority)) continue;
     const original = snapshot.raster.operations.find((op) => op.id === step.id);

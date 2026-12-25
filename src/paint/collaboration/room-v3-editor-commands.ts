@@ -6,9 +6,12 @@ import { createV3LayerEditorCommands } from './room-v3-editor-layers';
 import { createV3DocumentEditorCommands } from './room-v3-editor-document';
 import type { DocumentV2Layer } from './document-v2-types';
 
-const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
+const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand', 'smart']);
 // Retouch tools whose strokes passed the shared v3 acceptance. V1 and V2 rooms keep refusing them.
 const retouchTools = new Set(['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn', 'clone']);
+
+// These tools publish complete pixels through the document command.
+const resultTools = new Set(['text', 'transform', 'inpaint']);
 
 export function createV3EditorCommands(options: {
   session: () => RoomV3Session;
@@ -52,7 +55,8 @@ export function createV3EditorCommands(options: {
         return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };
       if (raster && rasterTool && options.role() !== 'viewer' && status.phase === 'ready')
         return { allowed: true, reason: null };
-      if (localTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)
+      const available = localTools.has(tool) || (resultTools.has(tool) && !!layers && !!restore && !status.rejected);
+      if (available && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)
         return { allowed: true, reason: null };
       return {
         allowed: false,

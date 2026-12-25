@@ -29,7 +29,7 @@ export async function rename(page, name) {
 export async function reloadShared(page, content, serviceOrigin) {
   const { epoch, revision } = await snapshot(page, 'confirmed');
   await page.reload();
-  await page.locator('#layerList .layer-row').waitFor();
+  await page.locator('#layerList .layer-row').first().waitFor();
   await page.addScriptTag({ content });
   await page.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
   await page.getByRole('button', { name: 'Saved shared projects' }).click();
@@ -42,7 +42,7 @@ export async function reloadShared(page, content, serviceOrigin) {
 
 export async function reopenCurrent(page, content, serviceOrigin, epoch, current) {
   await page.reload();
-  await page.locator('#layerList .layer-row').waitFor();
+  await page.locator('#layerList .layer-row').first().waitFor();
   await page.addScriptTag({ content });
   await page.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
   await page.getByRole('button', { name: 'Saved shared projects' }).click();

@@ -9,6 +9,7 @@ import { setAltHeld } from './temporary-tools.js';
 import { refreshCloneIndicators } from './pointer-indicators.js';
 import { say } from './tool-settings.js';
 import { createExportController } from '../../../public/paint/modules/export-controller.js';
+import { loadRgbaPng } from './exact-png.js';
 import { downloadBlob } from './download-blob.js';
 
 export function initializeExport() {
@@ -26,8 +27,7 @@ export function initializeExport() {
     },
     say,
     saveBlob: (blob, name) => downloadBlob(blob, name, surfaces.image.ownerDocument),
-    loadRgbaPng: (): Promise<typeof import('../engine/export-rgba-png.js')> =>
-      import(new URL('./modules/export-rgba-png.js', import.meta.url).href),
+    loadRgbaPng,
   });
   ui.download = ui.exporter.open;
 }

@@ -60,8 +60,8 @@ cancellation guard before and after reads, yields between strips, and
 returns only complete results. The caller must own the source and recipe
 snapshot and must not reuse a live mutable raster without a revision guard.
 
-This is a prerequisite for a full-resolution editor/React measurement port;
-the current panel still displays explicitly labeled preview measurements.
+The [correction session](#real-correction-session-integration) connects this
+reader to the panel. Preview measurements stay the default there.
 The reader can accept original or already corrected row pixels, but it does
 not itself capture editor targets, render a draft, or schedule a worker.
 
@@ -108,10 +108,8 @@ reference rendering. At 517 × 265, the largest observed strip canvas was
 65,142 pixels; all 18 temporary canvases were reset to zero dimensions.
 This is functional Canvas evidence, not a cross-device latency or memory SLA.
 
-The browser-quality suite now builds these fixtures from source. The target
-adapters are not yet exported by the generated renderer or connected to
-the editor session/UI; the current panel still uses preview measurements.
-No production runtime bundle or startup import changes in this checkpoint.
+The browser-quality suite builds these fixtures from source. The generated
+renderer exports the adapters, and the correction session uses them.
 
 ### Explicit full-resolution request UI contract
 
@@ -138,10 +136,8 @@ late success and error, stale replies, malformed density totals, supersession
 and synchronous failure. The permanent Vitest tests and Chromium scenario
 exercise the boundary with a controlled test capability; the browser
 scenario includes native keyboard activation, focus, error/status and axe
-checks. The pinned React/browser run remains necessary. The existing
-generated editor does not yet advertise this optional capability: connecting
-the real target adapters and rebuilding the generated renderer/engine is
-still required before the feature is available in production.
+checks. The pinned React/browser run remains necessary. The published
+editor offers the capability, see the next section.
 
 ### Real correction session integration
 
@@ -162,12 +158,8 @@ scenarios in Chromium 144 passed in an isolated harness. The new permanent
 browser checks additionally exercise a 1024 × 130 striped project: the
 full-resolution layer and composition histograms must retain 40/40/220
 percentiles that the resampled preview loses, and the original source pixels
-must remain unchanged. The pinned generated bundle parity and browser tests
-must run before this draft can ship. No generated assets have been edited by
-hand; the pinned esbuild 0.28.2 and repository checkout are unavailable in
-the cloud execution environment. Run the repository's pinned
-`mise x -- pnpm paint:engine` on the integration branch, commit the generated
-assets, and verify the existing renderer gzip budget and startup import gates.
+must remain unchanged. `paint-browser-full-scope-real-ui.mjs` runs
+them on the built editor in the browser suite.
 
 Physical-device latency, real photographic reference review, authenticated
 shared-session behavior and final independent acceptance remain separate

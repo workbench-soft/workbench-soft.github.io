@@ -17,7 +17,9 @@ in a local Paint project. A sharp band separates two areas of soft blur.
 The preview renders from a bounded copy. Apply renders into a new layer canvas
 and commits only while the captured document and layer are current. Original
 layer alpha is preserved. Existing color corrections render on top of the new
-pixels. A text layer, an active selection or a shared room blocks this effect.
+pixels. A text layer or an active selection blocks this effect. So does a shared
+room, apart from a version 3 room, where Apply saves one layer result. Version 3
+rooms are off in production.
 
 The controls use the existing Paint panel and modal styling, range fields,
 and status messages. Preview updates and Apply each expose their own state.
@@ -27,8 +29,8 @@ and status messages. Preview updates and Apply each expose their own state.
 - A high-frequency photo stays sharp inside the band and softens away from it.
 - Position, width and angle move the band in the preview and applied output.
 - Transparent pixels stay transparent. Cancel leaves history unchanged.
-- Undo and Redo restore the matching pixels. Shared rooms stay read-only for
-  this effect.
+- Undo and Redo restore the matching pixels. Rooms before version 3 refuse this
+  effect with a reason.
 
 ## Browser evidence
 
@@ -49,7 +51,7 @@ of the band is worked out from the settings, apart from Paint's own code.
 - **Alpha** each pixel keeps its alpha.
 - **History** Cancel changes no byte and adds no step. Apply is one step, and
   Undo and Redo are exact.
-- **Refusals** a selection and a shared room each show their reason, and no
+- **Refusals** a selection and a version 2 room each show their reason, and no
   write goes to the room.
 
 Checked with Chromium 134 on Windows 11 on 2026-12-25. The 4 results look right
@@ -59,7 +61,8 @@ in my own look at them. Phones and other browsers aren't part of this check.
 
 ### 2026-12-25
 
-Add the browser check. It found no defect.
+- Add the browser check. It found no defect.
+- Save the effect in version 3 rooms, off in production.
 
 ### 2026-12-14
 

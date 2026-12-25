@@ -31,7 +31,7 @@ correction preservation and Undo/Redo. The browser uses a controlled
 service fixture rather than production credentials.
 
 The conservative same-layer peer conflict rule remains. Real device
-verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance, stroke presence, generation
+verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance, generation
 transitions and the full P25 acceptance matrix remain required.
 Production V3 reservations stay disabled.
 
@@ -39,8 +39,10 @@ Production V3 reservations stay disabled.
 
 Layers of an opened project file accept strokes in v3 rooms. Such a layer keeps
 an empty object record, for example `{ text: null }`, and still counts as plain
-pixels. Text, extracted objects and layers with a retained original stay
-refused until they have their own operation.
+pixels. A lifted object and its source layer accept strokes too, since their
+record only names the pair. A stroke on text or on a layer with a retained
+original is saved as a [result](paint-shared-raster-v3.md), which turns the
+text or the original into pixels.
 
 ## Smudge
 
