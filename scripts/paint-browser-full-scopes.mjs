@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
-import { step } from './paint-browser-engine-steps.mjs';
+import { engine, step } from './paint-browser-engine-steps.mjs';
+
+// WebKit on Linux blends a canvas over 65,536 px on another path than a small one, and the two round
+// differently. The strips stay below that size and the whole picture is above it.
+const allowed = engine === 'webkit' ? 0.02 : 0;
 
 async function verifyCompositionScopes(page) {
-  const composition = await page.evaluate(() => window.paintFullScopes.verifyCompositionScopeTarget());
+  if (allowed) console.log(`${engine} allows ${allowed} of a scope to differ: it rounds small canvases differently`);
+  const composition = await page.evaluate(
+    (allowed) => window.paintFullScopes.verifyCompositionScopeTarget(allowed),
+    allowed,
+  );
   assert.equal(composition.cases, 9);
   assert.equal(composition.scratchCanvases, 18);
   assert.ok(composition.maxPixels <= 65_536);

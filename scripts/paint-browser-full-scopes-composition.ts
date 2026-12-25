@@ -17,7 +17,7 @@ import {
   rejects,
 } from './paint-browser-full-scopes-fixture.js';
 
-export async function verifyCompositionScopeTarget() {
+export async function verifyCompositionScopeTarget(allowed = 0) {
   const canvas = source(19);
   const second = source(57);
   const hidden = source(71);
@@ -56,7 +56,7 @@ export async function verifyCompositionScopeTarget() {
         { layers, size, preceding: stack, makeCanvas: factory, assertCurrent: noop, yieldControl },
         { settings, enabled },
       );
-      equalScopes(result, expected);
+      equalScopes(result, expected, allowed);
       assertReleased();
     }
     staged.width = staged.height = 0;
