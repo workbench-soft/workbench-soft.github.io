@@ -57,7 +57,9 @@ describe('Room competition results', () => {
   });
 
   it('shows the server-ranked results', () => {
-    expect(document.querySelector('ol')?.textContent).toBe('Place 1 · Player 2 · 2 parts, 30 ticks · Attempts: 2');
+    expect(document.querySelector('ol')?.textContent).toBe(
+      'Place 1 · Player 2 · solved, parts: 2, ticks: 30 · Attempts: 2',
+    );
     expect(buttons()).toEqual(expect.arrayContaining([text.rematch, text.newRound]));
   });
 

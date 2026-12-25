@@ -1,3 +1,4 @@
+import type { ModeNoticeCode } from './machine-mode-notice.ts';
 import { isPartGroupEdit, SAVE_PART_GROUP, REMOVE_PART_GROUP } from './machine-part-groups.ts';
 import { validNamedPort } from './machine-wire-roles.ts';
 import { isPart } from './machine.ts';
@@ -31,7 +32,8 @@ export type EditReject = {
   rev: number;
   reason: 'conflict' | 'invalid' | 'id-reused';
   // W17: why an invalid edit broke a wall, zone or niche rule.
-  code?: PlacementCode;
+  // N06–N08: the game mode rule that refused it.
+  code?: PlacementCode | ModeNoticeCode;
 };
 
 const object = (value: unknown): value is Record<string, unknown> =>
