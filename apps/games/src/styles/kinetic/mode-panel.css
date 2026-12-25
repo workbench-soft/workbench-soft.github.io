@@ -1,39 +1,70 @@
-/* Room game mode (N05–N08): one choice per row, and actions that wrap with a clear gap. */
-.mode-panel :is(summary, button, select, .mode-setup label) {
-  min-height: var(--wbs-size-control-minimum);
+.mode-panel,
+.mode-panel section,
+.mode-setup {
+  display: grid;
+  gap: var(--wbs-layout-group-gap);
+  min-width: 0;
 }
-.mode-panel summary {
+.mode-panel :is(p, ul, ol, h4, figure) {
+  margin: 0;
+}
+.mode-panel > summary {
   align-content: center;
+  min-block-size: var(--wbs-component-button-minimum);
   cursor: pointer;
 }
-.mode-panel ul,
-.mode-panel ol {
-  margin: var(--wbs-layout-control-gap) 0;
+.mode-panel > :is(p, ul, div, section, fieldset, button) {
+  margin-block-start: var(--wbs-layout-group-gap);
+}
+.mode-panel :is(ul, ol) {
   padding: 0;
   list-style: none;
+}
+.mode-panel li + li {
+  margin-block-start: var(--wbs-spacing-xs);
+}
+.mode-panel [aria-current='step'] {
+  font-weight: 700;
+}
+.mode-panel :is(button, select) {
+  min-block-size: var(--wbs-component-button-minimum);
+  justify-self: start;
+}
+.mode-panel output strong {
+  display: block;
 }
 .mode-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--wbs-layout-control-gap);
-  margin-block: var(--wbs-layout-control-gap);
 }
 .mode-setup {
-  display: grid;
-  gap: var(--wbs-layout-control-gap);
-  min-width: 0;
-  margin: var(--wbs-layout-group-gap) 0 0;
+  margin: 0;
   padding: var(--wbs-layout-panel-padding-minimum);
-  border: var(--wbs-border-default) solid var(--wbs-color-border);
-  border-radius: var(--wbs-radius-control);
+  border: 1px solid var(--wbs-color-border);
+  border-radius: var(--wbs-component-panel-radius);
 }
 .mode-setup label {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-content: center;
   align-items: center;
   column-gap: var(--wbs-layout-control-gap);
+  min-block-size: var(--wbs-component-button-minimum);
 }
 .mode-setup small {
   grid-column: 2;
+  color: var(--wbs-color-muted);
+}
+.mode-machine {
+  display: block;
+  width: 100%;
+  max-block-size: 200px;
+  background: var(--wbs-color-canvas);
+  border: 1px solid var(--wbs-color-border);
+  border-radius: var(--wbs-component-panel-radius);
+}
+.mode-machine line {
+  stroke: var(--wbs-color-accent);
+  stroke-width: 3;
 }

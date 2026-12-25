@@ -39,7 +39,7 @@ async function round(host: Page, guest: Page, mode: (typeof MODES)[number]) {
   await assertFocusKept(host, title + ' round');
   await modePanel(host).getByText(playing).first().waitFor();
   await assertModePanel(host, title + ' round');
-  await guest.locator('#notice', { hasText: `${title} · Round running` }).waitFor();
+  await guest.locator('#notice', { hasText: `${title}: Round running` }).waitFor();
   if (time) {
     const before = await secondsLeft(host);
     await host.waitForTimeout(2100);

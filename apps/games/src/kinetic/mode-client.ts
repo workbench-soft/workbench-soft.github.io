@@ -1,11 +1,13 @@
 import type { EditorState } from './state.ts';
 import type { ModeState } from '../shared/machine-mode-types.ts';
-import { NOTICE_CODES, type ModeCommand, type ModeNoticeCode } from '../shared/machine-mode-command.ts';
-import { turnWake } from '../shared/machine-mode-turns.ts';
+import type { ModeCommand } from '../shared/machine-mode-command.ts';
+import { isModeNoticeCode } from '../shared/machine-mode-notice.ts';
+import { authorizeAction } from '../shared/machine-mode-policy.ts';
+import { hostWake, turnWake } from '../shared/machine-mode-turns.ts';
 import type { Blueprint } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
-import { modeAnnouncement } from './mode-announce.ts';
 import { modeCopy } from './mode-copy.ts';
+import { modeNews } from './mode-view-model.ts';
 
 export type ModeView = {
   state: ModeState;
@@ -17,26 +19,45 @@ export type ModeView = {
 
 const views = new WeakMap<EditorState, ModeView>();
 const synced = new WeakSet<WebSocket>();
-const wakes = new WeakMap<EditorState, ReturnType<typeof setTimeout>>();
+type Timers = WeakMap<EditorState, ReturnType<typeof setTimeout>>;
+const wakes: Timers = new WeakMap();
+const arrivals: Timers = new WeakMap();
 const listeners = new Set<(s: EditorState) => void>();
 
 export const modeView = (s: EditorState) => views.get(s);
 export const onModeView = (listener: (s: EditorState) => void) => listeners.add(listener);
 
+/** Why the game mode keeps this player from running the machine now, if it does. */
+export function modeRunBlock(s: EditorState): string | undefined {
+  const view = views.get(s);
+  const code = view && authorizeAction(view.state, view.you, { kind: 'run' });
+  return code && modeCopy()[code === 'competition-locked' ? 'runLocked' : code];
+}
+
+/** False when the connection just dropped and the command could not leave. */
 export function sendMode(s: EditorState, cmd: ModeCommand) {
-  if (s.socket?.readyState === WebSocket.OPEN) s.socket.send(JSON.stringify(cmd));
+  if (s.socket?.readyState !== WebSocket.OPEN) return false;
+  s.socket.send(JSON.stringify(cmd));
+  return true;
 }
 
 // Ask the server to settle a timer or an absence exactly when it falls due.
 function scheduleWake(s: EditorState, view: ModeView) {
   clearTimeout(wakes.get(s));
   const { state } = view;
-  if (state.phase !== 'playing') return;
+  if (state.mode === 'free') return;
   const away = state.players.find((p) => p.participantId === state.turn?.active)?.awayAt;
-  const due = state.turn ? turnWake(state.turn, away) : state.competition?.deadline;
-  if (due === undefined) return;
-  const delay = Math.max(0, due + view.skew - Date.now()) + 250;
-  wakes.set(
+  const round = state.turn ? turnWake(state.turn, away) : state.competition?.deadline;
+  const due = Math.min(hostWake(state) ?? Infinity, (state.phase === 'playing' && round) || Infinity);
+  if (due === Infinity) return;
+  wakeIn(wakes, s, Math.max(0, due + view.skew - Date.now()) + 250);
+}
+
+// When a whole room rejoins, a wake for each arrival would spend the server's allowance
+// for this player's own commands, so arrivals share one wake.
+function wakeIn(timers: Timers, s: EditorState, delay: number) {
+  clearTimeout(timers.get(s));
+  timers.set(
     s,
     setTimeout(() => sendMode(s, { t: 'mode-wake' }), Math.min(delay, 2 ** 31 - 1)),
   );
@@ -49,13 +70,11 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     socket.send(JSON.stringify({ t: 'mode-sync' }));
   }
   if (msg.t === 'mode-notice') {
-    const code = msg.code as ModeNoticeCode;
-    if (NOTICE_CODES.includes(code)) updateFeedback('notice', modeCopy()[code]);
+    if (isModeNoticeCode(msg.code)) updateFeedback('notice', modeCopy()[msg.code]);
     return true;
   }
   const current = views.get(s)?.state;
-  if (msg.t === 'peers' && current && current.mode !== 'free' && current.phase === 'playing')
-    sendMode(s, { t: 'mode-wake' });
+  if (msg.t === 'peers' && current && current.mode !== 'free') wakeIn(arrivals, s, 250);
   if (msg.t !== 'mode' || !msg.state || typeof msg.now !== 'number') return false;
   const view: ModeView = {
     state: msg.state as ModeState,
@@ -63,9 +82,9 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     worlds: msg.worlds as ModeView['worlds'],
     skew: Date.now() - msg.now,
   };
-  const announcement = modeAnnouncement(views.get(s), view, modeCopy());
+  const news = modeNews(current, view, modeCopy());
+  if (news) updateFeedback('notice', news);
   views.set(s, view);
-  if (announcement) updateFeedback('notice', announcement);
   scheduleWake(s, view);
   for (const listener of listeners) listener(s);
   return true;

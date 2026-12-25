@@ -17,7 +17,7 @@ export function reconciled(ctx: ModeContext, state: ModeState, now: number): Mod
   if (host !== next.host) next = { ...next, host };
   const connected = connectedIds(ctx);
   for (const player of next.players)
-    if (!connected.has(player.participantId) && player.awayAt === undefined && next.phase === 'playing')
+    if (!connected.has(player.participantId) && player.awayAt === undefined)
       next = markAway(next, player.participantId, now);
   if (next.phase !== 'playing') return next;
   if (next.mode === 'turns' && next.turn) {
