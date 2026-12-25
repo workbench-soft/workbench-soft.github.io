@@ -4,17 +4,17 @@ import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedMembers } from './use-shared-members';
 import { SharedRoomActionError } from './SharedRoomFeedback';
 import { Button } from '@workbench-soft/web-ui/button';
+import { translate } from './translate';
+import { fill, uiText } from './ui-text';
 
 export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPort; busy: boolean }) {
   const state = useSharedMembers(port);
   const pending = state.busy || busy;
+  const { people } = uiText();
   return (
-    <section aria-label="Project members" aria-busy={pending}>
-      <h3>Project members</h3>
-      <p className="guide">
-        Changing a role ends the member’s current session so they can reconnect with the new role. Revoking access
-        disconnects them from this project.
-      </p>
+    <section aria-label={people.members} aria-busy={pending}>
+      <h3>{people.members}</h3>
+      <p className="guide">{people.membersHelp}</p>
       <Button
         variant="secondary"
         type="button"
@@ -22,19 +22,19 @@ export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPo
         disabled={pending}
         onClick={() => void state.refresh()}
       >
-        Refresh members
+        {people.refreshMembers}
       </Button>
-      {!state.members && !state.error && <p role="status">Loading members…</p>}
+      {!state.members && !state.error && <p role="status">{people.loadingMembers}</p>}
       <ul className="shared-room-list">
         {state.members?.map((member) => (
           <li key={member.id}>
             <p>
               <strong>
-                {member.role === 'owner' ? 'Owner (you)' : member.role === 'editor' ? 'Editor' : 'Viewer'}
+                {member.role === 'owner' ? people.ownerYou : member.role === 'editor' ? people.editor : people.viewer}
               </strong>{' '}
               · {member.id.slice(0, 8)}
             </p>
-            <p className="guide">Access expires {sharedExpiry(member.expiresAt)}</p>
+            <p className="guide">{fill(people.accessExpires, translate(sharedExpiry(member.expiresAt)).text)}</p>
             {member.role !== 'owner' && (
               <div className="shared-project-actions">
                 <Button
@@ -43,12 +43,12 @@ export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPo
                   disabled={pending}
                   onClick={() => void state.update(member.id, member.role === 'viewer' ? 'editor' : 'viewer')}
                 >
-                  Make {member.id.slice(0, 8)} {member.role === 'viewer' ? 'an editor' : 'a viewer'}
+                  {fill(member.role === 'viewer' ? people.makeEditor : people.makeViewer, member.id.slice(0, 8))}
                 </Button>
                 <SharedRevokeButton
-                  label={`Revoke access for ${member.id.slice(0, 8)}`}
-                  confirm="Revoke member access"
-                  warning="This member will lose access and need a new invitation to return. Copies they exported cannot be recalled."
+                  label={fill(people.revokeNamed, member.id.slice(0, 8))}
+                  confirm={people.revoke}
+                  warning={people.revokeHelp}
                   disabled={pending}
                   run={() => state.revoke(member.id)}
                 />

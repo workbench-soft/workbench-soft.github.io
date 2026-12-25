@@ -7,7 +7,7 @@ export function browserLocale() {
   return typeof navigator === 'undefined' ? 'en' : navigator.language;
 }
 
-/** The shipped language of a locale. Localized parts carry it as `lang`, since the page is English. */
+/** The shipped language of a locale. The editor sets it as the `lang` of the page. */
 export function paintLanguage(locale = browserLocale()): PaintLanguage {
   const language = locale.toLowerCase().split(/[-_]/)[0];
   const key = language === 'no' ? 'nb' : language;

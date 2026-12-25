@@ -54,3 +54,8 @@ export async function encodeRgbaPng(context, width, height, source) {
     { type: 'image/png' },
   );
 }
+export async function encode(canvas) {
+  const context = canvas.getContext('2d');
+  const png = context && (await encodeRgbaPng(context, canvas.width, canvas.height));
+  return png || new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+}

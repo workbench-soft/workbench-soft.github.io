@@ -1,6 +1,6 @@
 import type { PaintLanguage } from './paint-language';
 import { resultCopy, resultLocales } from './result-copy';
-import { engineFaults } from './engine-faults';
+import { engineFaults, roomFault } from './engine-faults';
 import { en, type UiText } from './text/en';
 import { fill, uiLanguage, uiText } from './ui-text';
 
@@ -28,8 +28,8 @@ function learn(english: string, find: Find) {
 }
 
 // The engine says these. The panel comes first, since "Color" is a setting there and a blend mode among the layers.
-const spoken = ['panel', 'guide', 'action', 'file', 'inpaint', 'job'] as const;
-const labels = ['layer', 'dialog', 'keys', 'upscale'] as const;
+const spoken = ['panel', 'guide', 'action', 'file', 'inpaint', 'job', 'fault', 'versions'] as const;
+const labels = ['layer', 'dialog', 'keys', 'upscale', 'room', 'people'] as const;
 for (const area of [...spoken, ...labels])
   for (const [key, english] of Object.entries(en[area]))
     // A label such as "Select {0}" would swallow each sentence that starts the same way.
@@ -65,5 +65,6 @@ export function translate(message: string): { text: string; lang: PaintLanguage 
     const found = pattern.exec(message);
     if (found) return { text: fill(find(uiText()), ...found.slice(1).map(reason)), lang };
   }
-  return { text: message, lang: 'en' };
+  const fault = roomFault(message);
+  return fault ? { text: fault(uiText()), lang } : { text: message, lang: 'en' };
 }

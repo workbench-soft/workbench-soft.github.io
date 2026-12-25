@@ -3,8 +3,10 @@ import { createElement, Fragment } from 'react';
 import { createRoot } from 'react-dom/client';
 import { PaintHeaderContents } from '../src/paint/ui/PaintHeader.tsx';
 import { SharedRoomControls } from '../src/paint/ui/SharedRoomControls.tsx';
+import { loadUiText } from '../src/paint/ui/ui-text.ts';
 import { registerSharedRoomControls } from '../src/paint/collaboration/shared-room-port.ts';
 import { roomMembersFixture } from './paint-browser-room-members-fixture.mjs';
+import { roomVersionsFixture } from './paint-browser-room-versions-fixture.mjs';
 import { roomStatusFixture } from './paint-browser-room-status-fixture.mjs';
 
 let state = Object.freeze({ mode: 'local', busy: false });
@@ -62,10 +64,17 @@ const port = {
     recoveries = recoveries.filter((item) => item.id !== id);
   },
 };
-createRoot(document.querySelector('header')).render(
-  createElement(PaintHeaderContents, {
-    sharedProject: createElement(Fragment, null, status.view, createElement(SharedRoomControls, { target: document })),
-  }),
+void loadUiText().then(() =>
+  createRoot(document.querySelector('header')).render(
+    createElement(PaintHeaderContents, {
+      sharedProject: createElement(
+        Fragment,
+        null,
+        status.view,
+        createElement(SharedRoomControls, { target: document }),
+      ),
+    }),
+  ),
 );
 window.paintRoomControls = {
   attach: () => {
@@ -77,6 +86,10 @@ window.paintRoomControls = {
   },
   status: (historical) => status.attach(historical),
   local: () => update({ mode: 'local', busy: false }),
+  versions: () => {
+    Object.assign(port, roomVersionsFixture());
+    update({ mode: 'shared', busy: false, role: 'owner', documentVersion: 2, canCheckpoint: true });
+  },
   stale: () => {
     stale = true;
   },
