@@ -44,9 +44,15 @@ export async function openIphone(server: string, udid: string, shots: string): P
       const script = `const done = arguments[arguments.length - 1];
         Promise.resolve().then(() => (${fn})(...Array.from(arguments).slice(0, -1)))
           .then((value) => done({ value }), (error) => done({ error: String(error) }));`;
-      const result = await post<{ value: never; error?: string }>('/execute/async', { script, args });
-      if (result.error) throw new Error(result.error);
-      return result.value;
+      for (let attempt = 1; ; attempt++) {
+        const result = await post<{ value: never; error?: unknown }>('/execute/async', { script, args });
+        if (result.error === undefined) return result.value;
+        const reason = JSON.stringify(result.error);
+        // A string comes from the page. An object is the driver losing a page that loads on a slow Mac.
+        if (typeof result.error === 'string' || attempt === 3) throw new Error(reason);
+        console.log('IOS read again:', reason.slice(0, 200));
+        await delay(2000);
+      }
     },
     async open(url) {
       await post('/url', { url });
