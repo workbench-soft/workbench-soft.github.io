@@ -38,8 +38,9 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
 - [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
       Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
-- [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
+- [x] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-transform.mjs`, #PRNUM.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
 - [ ] C06: peers see a live preview of a retouch stroke (P14.2).
