@@ -2487,6 +2487,30 @@
           ]
         }
       ]
+    },
+    "stock-consensus": {
+      "tagline": "Eine tägliche Antwort je Moskauer Aktie: kaufen, halten oder verkaufen.",
+      "lede": "Ein Telegram-Bot für einen Privatanleger. An jedem Werktagmorgen zählt er Brokerurteile und Chartsignale für 20 bis 30 russische Aktien und schickt einen kurzen Bericht per Telegram und E-Mail. Der Bericht fasst offene Daten zusammen und ist keine Anlageberatung.",
+      "links": ["@moex_consensus_bot"],
+      "groups": [
+        {
+          "features": [
+            [
+              "Täglicher Bericht",
+              "Jede Aktie erhält eine Empfehlung für Tag, Monat und Jahr samt Stärke, etwa 13 von 14 Analysten. Der Bericht kommt werktags um 09:30 Uhr Moskauer Zeit."
+            ],
+            [
+              "Eigenes Portfolio",
+              "Die Liste beginnt mit 25 großen Moskauer Aktien. Eine Nachricht an den Bot fügt eine Aktie hinzu oder entfernt sie, bis zu 40."
+            ],
+            [
+              "Bericht per E-Mail",
+              "Derselbe Bericht geht auch an eine E-Mail-Adresse. Ihr Besitzer bestätigt sie einmal."
+            ],
+            ["Einladungslinks", "Fremde lässt der Bot nicht hinein. Der Admin erhält einen Link für genau eine Person."]
+          ]
+        }
+      ]
     }
   }
 }

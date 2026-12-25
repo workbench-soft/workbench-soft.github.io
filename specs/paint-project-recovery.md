@@ -108,8 +108,10 @@ Gaps reproduced or read in the code on the baseline:
       composition correction and history. Tests:
       `scripts/paint-browser-offline-cold-restart.mjs`. State: verified,
       no loss found. Chromium, Firefox and WebKit passed locally on 2026-12-24.
-- [ ] W04.8: physical devices: quota, crash and offline recovery. State: open,
-      needs a person and hardware.
+- [ ] W04.8: physical devices: quota, crash and offline recovery. State: partial.
+      An Android phone passes, see the
+      [phone check](../docs/paint-phone-check.md#result-2026-12-25). An iPhone and
+      a PC without network are open.
 
 ## Continuation
 

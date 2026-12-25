@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Консенсус акций counts about 30 investment houses:** its page names AZRI as the source of the forecasts.
+- **Консенсус акций among the client programs:** a Telegram bot that sends one daily answer per Moscow share. The Engineering catalog lists the Telegram Bot API.
+- **Smoothing in Paint keeps the pores:** a large brush evens out blotches on skin. Before, it blurred the pores and left the blotches.
+- **Paint shared rooms, version 3 test:** a room connects again by itself after the network was away. Before, it waited for a press on Reconnect.
+- **Dodge and Burn in Paint start gently:** Strength starts at 15%, so the first stroke looks natural on skin. A strength you set stays.
+- **Dodge and Burn in Paint end evenly:** the end of a stroke is no longer stronger than the rest.
+- **Spot healing in Paint keeps the pores:** a tap on real skin leaves its fine texture. Before, larger spots turned into a smooth, blurry disc.
 - **Paint Liquify opens without a jump:** the photo stays in place while the settings appear, so the first push lands where you aim.
 - **Paint keeps see-through photo colors in new Chrome and Edge:** a picture with a color profile looks the same after you reopen the project. Before, half-transparent pixels could change by 2 levels.
 - **KeepPad and Memories:** the projects describe the Russian speech model and the recording in a journal. The Engineering catalog lists GigaAM v3.

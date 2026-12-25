@@ -14,6 +14,7 @@ import { cancelPointers } from './pointer-edit.ts';
 import { fitWorkbench } from './fit-workbench.ts';
 import { compassMount } from './orbit-indicator.ts';
 import { isOrbitStep, resetOrbit, stepOrbit } from './orbit-step.ts';
+import { spatialController } from './spatial/mode.ts';
 import { outsideCount } from './offscreen-state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
@@ -21,6 +22,7 @@ const rendered = new WeakMap<EditorState, string>();
 function viewAction(s: EditorState, action: ViewAction) {
   if (isOrbitStep(action) && !s.orbit) return;
   cancelPointers(s, selectionEditCopy().moveBeforeView);
+  if (spatialController(s)?.viewAction(s, action)) return;
   if (action === 'select' || action === 'pan') setTool(s, action);
   else if (isOrbitStep(action)) stepOrbit(s, action);
   else if (action === 'reset-orientation') resetOrbit(s);
@@ -43,7 +45,11 @@ export function updateToolbar(s: EditorState) {
     h(WorkbenchTools, {
       model,
       onAction: (action) => viewAction(s, action),
-      onOrbitPress: (event) => beginViewRotation(s, event, 'control'),
+      onOrbitPress: (event) => {
+        const spatial = spatialController(s);
+        if (spatial) spatial.pressCompass(s, event);
+        else beginViewRotation(s, event, 'control');
+      },
       onCompass: compassMount(s),
     }),
     el('view-tools'),

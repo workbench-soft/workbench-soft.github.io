@@ -71,6 +71,7 @@
     "docker": "An earlier Memories synchronizer ran in Docker beside the NAS photo archive. A container kept its runtime and dependencies together on the host.",
     "service-worker": "Consdr caches the calculator with a service worker. The browser can reopen a previously loaded version without a network connection.",
     "opendata": "МедПоиск uses Wikidata coordinates for districts and stations. Its MapLibre map uses OpenStreetMap-derived tiles to show pharmacy locations alongside those landmarks.",
-    "smbj": "Foldwell uses smbj to list, copy and stream files on a home NAS. It speaks SMB2 and SMB3 in plain Java, so the Android app needs no native library for it."
+    "smbj": "Foldwell uses smbj to list, copy and stream files on a home NAS. It speaks SMB2 and SMB3 in plain Java, so the Android app needs no native library for it.",
+    "telegram-bot": "The stock consensus bot takes commands and sends its daily report through the Telegram Bot API. The reader needs no new app, and Telegram delivers messages free of charge."
   }
 }

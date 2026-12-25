@@ -81,7 +81,7 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       the property panel with moderate defaults. Zero strength leaves pixels
       unchanged. Decision: the retouch tools share one Strength value, as the
       drawing tools share Size; per-tool memory is not planned. Color and
-      Opacity are hidden for retouch tools. Strength starts at 50% and its
+      Opacity are hidden for retouch tools. Strength starts at 50% (15% for Dodge and Burn, R05f) and its
       label ships in nine languages. The startup bundle budget rose from
       90,000 to 90,100 gzip bytes for this control; main sat 17 bytes under
       the old limit. State: implemented. Evidence: `property-presentation`,
@@ -516,6 +516,116 @@ with a 44 px brush at 60%. Smudge pulls the hair 18 px onto the forehead with a
 - **Defect found** Smudge printed copies of the hair along its trail. The fix
   is under "Smudge trail" above.
 
+### Portrait review fixes (2026-12-25)
+
+An independent review used the retouch tools on real skin at native size, a
+1600 x 2200 crop of the pinned Jemison portrait, and on the same photo at
+2482 x 3102. Baseline: main `0447c629`. Jira: WBS-34. Each task is one PR.
+
+- [x] R03b: Spot Healing keeps skin texture. Depends on: none. Paths:
+      `src/paint/engine/spot-healing*.ts`,
+      `scripts/paint-browser-spot-skin*.mjs`, `.github/workflows/paint-pictures.yml`.
+      Cause: real pores differ by more than the donor limit of 100, so the
+      donor search refuses each patch and a smooth fill replaces the skin.
+      Acceptance: at the 8 places and 13 sizes of the review the fill keeps the
+      fine texture of the skin around it, the mark is gone, no eye, lash or hair
+      detail is copied, and the present spot checks pass. A check on main fails
+      on the old kernel. State: implemented. Evidence: "Skin texture after Spot
+      Healing" below.
+- [x] R05e: Even end of a Dodge or Burn stroke. Depends on: none. Paths:
+      `src/paint/engine/retouch-stroke*.ts`, `retouch-session.ts`.
+      Acceptance: the end of a stroke is no stronger than its middle, and a
+      short last movement still counts. State: implemented. Cause: a stroke
+      closed with a full dab wherever it stopped, on top of the last one. It
+      now adds only the share of a step that no dab covers yet. Evidence:
+      `retouch-stroke-end.test.ts`. With a 16 px brush the end was up to 32%
+      stronger than the middle in EV, and is now within 5%.
+- [x] R05f: Gentle first strength for Dodge and Burn. Depends on: none. Paths:
+      `src/paint/ui/first-strength.ts`, `PropertyPanel.tsx`. Acceptance: both
+      tools start at about 15%, the other tools at 50%, and a value the person
+      set stays. State: implemented. The tools still share one Strength. Until
+      the person moves it, Dodge and Burn offer 15% and the others 50%. The
+      offer sits in the panel, since the startup bundle has no room for it.
+      Evidence: `first-strength.test.ts`, `paint-browser-retouch-settings.mjs`.
+- [x] R05g: Smoothing evens blotches and keeps pores. Depends on: none. Paths:
+      `src/paint/engine/retouch-smoothing*.ts`, `retouch-session.ts`.
+      Acceptance: on the 2482 x 3102 portrait broad blotches drop more than the
+      fine texture does, edges stay, and a dab stays inside the time measured
+      under "Large canvas evidence". State: implemented. Evidence: "Smoothing on
+      large photos" below.
+
+#### Skin texture after Spot Healing
+
+A close match still comes from a whole nearby patch. When no patch is close
+enough, the brush now lays a smooth fill for tone and adds the fine detail of
+nearby skin on top. The donor limit of 100 stays, since it keeps eyes, lashes
+and hair out.
+
+- **Donor** the patch whose fine detail is as strong and as even as the skin
+  around the spot, from `spot-healing-texture-donor.ts`.
+- **Only fine detail** each pixel minus its local mean, scaled to the skin
+  around the spot and capped at 2.5 times its strength.
+- **Structure stays out** around an eye the detail measures 15 levels or more,
+  against 2 to 8 for pores. Over 12 the fill stays smooth, as before.
+
+Fine texture is the mean step of a pixel from its 4 neighbors, in the middle of
+the spot, as a share of the same measure in a ring just outside the brush.
+
+| Measure, 7 or 8 places                    | Before      | Now         |
+| ----------------------------------------- | ----------- | ----------- |
+| Native size, 16 to 120 px, under 35% kept | 31 of 64    | 0 of 64     |
+| 2482 x 3102 photo, 12 to 48 px, under 35% | 23 of 35    | 0 of 35     |
+| Lowest share of the ring                  | 4%          | 66%         |
+| Forehead mark, contrast left, 60 px brush | 14%, flat   | 39%         |
+| One dab in Node, 24 px, 60 px and 120 px  | 2, 6, 19 ms | 2, 8, 27 ms |
+
+A 24 px tap on the 8 MP canvas takes 55 to 57 ms at p95 on Windows 11, against the
+111 ms recorded on the Cloud PC in December.
+
+The [check](../scripts/paint-browser-spot-skin.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml): 7 places at 16 and
+60 px in the compiled editor. The texture must be 50% to 180% of the ring.
+Healed skin measured 66% to 156% and a flat fill at most 34%, so 50% parts the
+two with room on both sides. With the old kernel the check fails at 7 of 14.
+Shared rooms take the pixels of the same kernel.
+
+- **Known limit** Healing Brush next to a dark edge, such as the jaw or the
+  lips, pulls that color into the healed skin. Use a smaller brush there.
+- **Known limit** Dodge at a high strength brings the red of skin to its limit
+  first, so the skin turns flat. Use about 15%.
+- **Known limit** a spot on an edge, such as the outline of a cheek, still
+  gets a soft fill across the edge.
+
+#### Smoothing on large photos
+
+The brush averaged 3 x 3 px at each size. On a large photo that took the pores
+and left the blotches, the reverse of R05. The size now sets what it smooths.
+
+- **Up to 16 px** the brush works as before, on single pixels.
+- **From 48 px** it moves the local mean of the skin toward the mean a quarter
+  of the brush away, and takes a quarter of the old 3 x 3 effect. Between the
+  two sizes the effect blends.
+- **Edges** samples come in opposite pairs, so a soft shadow keeps its shape. A
+  difference of 32 levels counts as an edge and stays.
+
+Share left after a zigzag at the first strength of 50%. Pores are single
+pixels, and blotches are 5 to 41 px wide.
+
+| Place and brush              | Pores before | Pores now | Blotches before | Blotches now |
+| ---------------------------- | ------------ | --------- | --------------- | ------------ |
+| 2482 x 3102, cheek, 40 px    | 43%          | 89%       | 96%             | 75%          |
+| 2482 x 3102, forehead, 60 px | 39%          | 104%      | 96%             | 57%          |
+| Native size, cheek, 80 px    | 69%          | 107%      | 99%             | 65%          |
+| Native size, cheek, 40 px    | 67%          | 99%       | 95%             | 45%          |
+
+- **Time** a 64 px stroke on the 8 MP canvas takes 3.4 ms a frame at p95, against
+  3 ms before. One dab in Node takes 2.3 ms at 64 px and 18 ms at 200 px, up
+  from 0.6 and 4.6 ms. The largest read at 64 px is 106 x 106 px.
+- **Check** [the skin check](../scripts/paint-browser-smoothing-skin.mjs) runs on
+  main and fails on the old brush.
+- **Known limit** at 100% over many passes a brush of 40 px still softens pores,
+  and skin next to a hard edge can shift by up to 4 levels.
+
 ### Portrait evidence (2026-12-23)
 
 The [runner](../scripts/paint-browser-healing-portrait.mjs) reads the same
@@ -549,7 +659,7 @@ The times are the p95 of 2 runs on a busy desktop PC, so they are not a budget.
 | Tool      | Pointer down  | Frame     | Pointer up | Largest read and write |
 | --------- | ------------- | --------- | ---------- | ---------------------- |
 | Healing   | 95 to 118 ms  | 4 to 6 ms | 6 to 7 ms  | 82 x 82 px             |
-| Smoothing | 136 to 144 ms | 3 ms      | 4 ms       | 68 x 68 px             |
+| Smoothing | 136 to 144 ms | 3 ms      | 4 ms       | 68 x 68 px, then 106   |
 | Dodge     | 56 to 118 ms  | 2 to 3 ms | 3 to 9 ms  | 66 x 66 px             |
 | Burn      | 53 to 69 ms   | 2 ms      | 3 to 4 ms  | 66 x 66 px             |
 

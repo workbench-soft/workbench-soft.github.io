@@ -24,7 +24,7 @@ it('persists a raster draft before sending and retries the exact bytes after a l
     };
     const competing = prepareRoomV3Raster({ identity, state, input, id: v2Id(89), assertCurrent: () => {} });
     f.loseResponse();
-    await expect(session.raster(input)).rejects.toMatchObject({ code: 'network' });
+    await expect(session.raster(input)).resolves.toBe('queued');
     const pending = await journal.read();
     expect(pending?.draft.version).toBe(2);
     expect(pending?.draft.commit).toEqual(JSON.parse(f.requests[1]!));

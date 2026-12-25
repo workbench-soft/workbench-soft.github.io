@@ -13,6 +13,20 @@ export type V3SessionStatus = {
   busy: boolean;
   revision: number | null;
   pending: boolean;
+  /** Finished strokes on this device that no request carries yet. */
+  queued: number;
+  /** The queued strokes, the saved request and a stroke that is being written. */
+  waiting: number;
+  /** A finished stroke is being written on this device. */
+  saving: boolean;
+  /** A new stroke may start. */
+  canDraw: boolean;
+  /** Drawing goes on without a connection. */
+  offline: boolean;
+  /** A finished stroke can be kept, even while another one is on its way. */
+  accepts: boolean;
+  /** The last stroke didn't fit on this device. */
+  full: boolean;
   rejected: boolean;
   error: SharedRoomError | null;
   canUndo: boolean;

@@ -6,10 +6,12 @@ import { createV3SessionRuntime } from './room-v3-session-runtime';
 import { createV3SessionTransport } from './room-v3-session-transport';
 import { createV3SessionConnect } from './room-v3-session-connect';
 import { createV3SessionReceive } from './room-v3-session-receive';
+import { createV3SessionDraw } from './room-v3-session-draw';
 import { createV3SessionRetry } from './room-v3-session-retry';
 import { createV3CheckpointCommands } from './room-v3-session-checkpoint';
 import { createV3SessionResize } from './room-v3-session-resize';
 import type { SharedReplacementCheckpoint } from './shared-room-replacement';
+import type { V3RasterInput } from './room-v3-prepare-raster';
 import type { ShareSource } from './share-source-types';
 import type { V3SessionOptions, V3SessionStatus, V3RestoreInput } from './room-v3-session-types';
 
@@ -29,6 +31,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const changed = (status: V3SessionStatus) => {
     options.changed?.(status);
     retry.changed(status);
+    draw.changed(status);
   };
   const runtime = createV3SessionRuntime({ ...options, changed }, ports, state, owner, () => transport.disconnect());
   const transport = createV3SessionTransport(
@@ -45,7 +48,8 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     beforeConnect: () => generation.reconcile(options.epoch),
     reconcile: commands.reconcile,
   });
-  const retry = createV3SessionRetry(options, runtime.snapshot, connection.connect);
+  const retry = createV3SessionRetry(options, runtime.snapshot, connection.connect, runtime.fail);
+  const draw = createV3SessionDraw({ ports, state, runtime, uuid, send: commands.send });
   const replaceGeneration = (task: typeof generation.checkpoint) =>
     runtime.action(async () => {
       const receipt = await task();
@@ -65,7 +69,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     awareness: transport.awareness,
     presenceSize: state.presenceSize,
     edit: submit(commands.edit),
-    raster: submit(commands.raster),
+    raster: (input: V3RasterInput) => draw.raster(structuredClone(input)),
     layers: submit(commands.layers),
     document: submit(commands.document),
     checkpoint: () => replaceGeneration(generation.checkpoint),
@@ -76,9 +80,9 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       const captured = structuredClone(input);
       return replaceGeneration(() => generation.restore(captured));
     },
-    undo: () => runtime.action(() => commands.inverse('undo')),
-    redo: () => runtime.action(() => commands.inverse('redo')),
-    retry: () => runtime.action(() => state.refresh().then(() => commands.retry())),
+    undo: () => draw.step('undo', commands.inverse),
+    redo: () => draw.step('redo', commands.inverse),
+    retry: () => runtime.action(() => state.refresh().then(() => commands.send())),
     close() {
       if (closing) return closing;
       owner.abort();

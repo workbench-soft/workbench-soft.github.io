@@ -6,12 +6,12 @@ Work list for the open requirements of the
 
 ## One-pager
 
-- **Problem** 12 of 13 delivery packages and 7 of 8 retouch packages are open.
+- **Problem** 12 of 13 delivery packages and 7 of 8 retouch packages were open.
   Their documents mixed work that code can close with work that needs a person.
 - **Outcome** each item below is merged with evidence. What is left then needs a
   device, an account, a payment or an independent reviewer.
-- **Current state** each item below is merged as of 2026-12-25. The audit
-  started at main `eb45f833`.
+- **Current state** each ticked item below is merged as of 2026-12-26.
+  The audit started at main `eb45f833`.
 - **Next** the list under [Needs a person](#needs-a-person).
 
 ## Scope and non-goals
@@ -37,13 +37,15 @@ after an interrupted request, in the authenticated local Worker test.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
 - [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
-      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852. Both make a
+      layer of their own, so a locked layer has no case here.
 - [x] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
       Evidence: `scripts/paint-browser-v3-service-transform.mjs`, #2858.
 - [x] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
-      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. Upscale:
+      Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. The refusal on
+      a locked layer: `scripts/paint-browser-v3-locked-tools.mjs`. Upscale:
       `scripts/paint-browser-v3-resize.mjs`.
 - [x] C06: peers see a live preview of a retouch stroke (P14.2).
       Evidence: `scripts/paint-browser-v3-service-preview.mjs`, #2873.
@@ -54,6 +56,82 @@ after an interrupted request, in the authenticated local Worker test.
       (P12.3).
       Evidence: `apps/paint/test/room-backup.test.mjs`,
       `scripts/paint-browser-v3-service-backup.mjs`, #2877.
+- [x] C09: a version 3 room connects again by itself after an outage, as version 2
+      does (P18.1). Found with a real phone. The waits go from 1 to 30 s, and a
+      network report of the browser connects at once.
+      Evidence: `room-v3-session-retry.test.ts`.
+- [x] C10: draw on in a version 3 room without connection (P18.1). Version 2 keeps
+      a queue of strokes. Version 3 kept 1 unsent change and then refused each
+      tool until the room was connected. Depends on: C09. Acceptance: 3 strokes
+      without connection, a killed tab and a peer stroke end in equal pixels, and
+      a stroke that is under way when the network drops stays. See
+      [the design](#design-of-c10).
+  - [x] C10a: a bounded stroke queue in the journal, counted and exported by the
+        recovery copy. Evidence: `room-v3-queue-journal.test.ts`,
+        `room-v3-queue-recovery.test.ts`.
+  - [x] C10b: the session draws into the queue, shows it and sends it in order.
+        Tests: `room-v3-session-queue*.test.ts` and
+        `scripts/paint-browser-v3-offline-queue.mjs`. Depends on: C10a.
+  - [x] C10c: a refused request on untouched pixels goes back into the queue, an
+        overlap becomes the rejected draft. Depends on: C10b.
+        Evidence: `room-v3-session-requeue.test.ts` and
+        `scripts/paint-browser-v3-offline-lost.mjs`.
+  - [x] C10d: an incoming change waits for the stroke under way. Depends on: C10b.
+        Evidence: `room-v3-editor-gesture.test.ts` and
+        `scripts/paint-browser-v3-offline-gesture.mjs`.
+  - [x] C10e: Undo and Redo of own strokes without connection. Depends on: C10b.
+        Evidence: `room-v3-session-offline-history.test.ts` and the Undo part of
+        `scripts/paint-browser-v3-offline-queue.mjs`.
+
+### Design of C10
+
+Baseline: main `eb98be43`. The journal holds 1 `pending` entry with the exact
+request bytes. A stroke needs phase `ready` and an empty journal.
+
+**Data.** Database version 7 adds 2 stores. The old stores keep their shape, so an
+old journal needs no conversion: its 1 entry is the head and goes out first.
+
+- `queue`, key `[room key, order]`: `{ id, mode, epoch, revision, layerId, patch,
+  before }`. `patch` holds the new pixels, `before` the pixels the author saw.
+- `queueBase`, key `[room key, revision]`: the confirmed document at that
+  revision, stored once for all strokes drawn on it.
+- **Limits** 500 strokes and 64 MB per room member. A full queue or a full disk
+  refuses the next stroke and shows the storage message. Saved strokes stay.
+
+**One way for each stroke.** The session reads `before` in the same tick in which
+the stroke ends. It saves the stroke in the queue, shows it, then sends if it can.
+Structure, checkpoint, resize, restore, corrections and AI results stay outside
+the queue. They need a confirmed revision and an empty queue.
+
+**Local view.** The confirmed document stays as it is. The editor gets a copy with
+the unsent patches on top. A patch whose operation is already in the confirmed
+document isn't drawn twice.
+
+**Sending.** Queue head to `pending` is 1 transaction. The request is encoded
+against the newest confirmed document with the ID from the queue. From then on the
+`pending` rules hold: a lost reply repeats the same bytes and the same ID.
+
+**Failure paths.**
+
+- **A peer painted on the same pixels** `before` differs from the confirmed
+  pixels. The stroke becomes the rejected draft that exists today. The later
+  strokes stay queued, visible, counted and part of the exported copy. They go on
+  after the person discards the draft.
+- **The layer is locked, hidden or gone** same path, with the document of
+  `queueBase` as the base of the draft.
+- **409 for a sent stroke** the service keeps a receipt for each accepted ID, so
+  409 proves that the stroke wasn't accepted. Untouched pixels: the stroke returns
+  to the head of the queue with its ID. Touched pixels: rejected draft.
+- **Access revoked or expired** no new stroke, no request. The queue stays on the
+  device, and the cached copy exports it.
+- **A new generation** (checkpoint, resize or restore by a peer) the old strokes
+  aren't replayed. The cached copy of the old version exports them.
+- **An Undo that no longer applies** is dropped, since it holds no artwork.
+  The peer's pixels stay.
+
+**Stroke under way.** The tool stays allowed when the connection drops, so the
+gesture isn't canceled. An incoming change waits until the gesture ends, unless it
+locks, hides or deletes that layer.
 
 ## Quality evidence
 
@@ -145,6 +223,25 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       the current checks. The guides name each control as the editor does, and
       `guide-names.test.ts` keeps them equal.
 
+## Android phone (W03, W04, W10, W11)
+
+Paths: `scripts/paint-android-*.mjs`, `docs/paint-phone-check.md`. A phone on USB
+opens a local Paint in one own tab of its Chrome. The check reads no other tab.
+
+- [x] D02: finger and stylus strokes through Android's own input, pinch, Undo and
+      Redo with exact pixels (P05, P21). Acceptance: the events arrive as `touch`
+      and `pen`, and Undo restores each pixel.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D03: a reload, a killed tab, a lost connection and a full storage keep the
+      picture and its history (P10, W04.8). Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D04: stroke time and memory at 8 MP, and Upscale on the phone (P09, P20).
+      Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D05: accessibility rules, touch targets and no sideways scroll at the real
+      size of the phone (P21). Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+
 ## Needs a person
 
 - **W02, W01** Windows acceptance with a real disconnect, then the standalone
@@ -155,14 +252,21 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
   `scripts/person-steps/paint-gemini-real.ps1`.
 - **W06** SeedVR2 and a separate graphics card, see
   [not measured](../docs/paint-upscale-real.md#not-measured).
-- **W09** 2 physical devices on staging, then the owner's choice to turn V3 on.
-- **W03, W04, W08, W10, W11, W12** real phones, Safari, stylus, screen reader and
-  Windows high contrast.
-- **R02 to R05, R08, W13** an independent review of portraits and of the release.
+- **W09** the owner's choice to turn version 3 rooms on, after the
+  check with 2 devices.
+- **W13** the owner's yes to a full production smoke, which writes test rooms to
+  the live service.
+- **W04** the owner's choice whether Paint asks the browser to keep projects.
+- **W03, W04, W08, W10, W11, W12** an iPhone, Safari, a real stylus, a screen
+  reader, Windows high contrast and native speakers for the 9 languages.
+- **R01, R07** Smudge at 8 MP on real hardware (R01b) and version 3 rooms in
+  production.
+- **R02 to R05, R08, W13** AI reviewers judged the portraits and the release. A
+  person has not.
 
 ## Continuation
 
-- Updated: 2026-12-25. Baseline: `6113d357`.
+- Updated: 2026-12-26. Baseline: `eb98be43`.
 - Active ownership: none.
 - Next: the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.

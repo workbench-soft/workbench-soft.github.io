@@ -24,7 +24,7 @@ describe('durable v3 room membership', () => {
       expect(saved.initialization?.author).toBe(f.owner.id);
       expect(saved.initialized).toBe(false);
       const recovered = await recoverV3Projection(saved, f.storage, f, new AbortController().signal);
-      expect(recovered.pending).toBe(true);
+      expect(recovered.pending).toBe(1);
       expect(recovered.projection.document.layers[0]?.colorCorrection).toEqual(f.source.layers[0]!.colorCorrection);
       expect(recovered.projection.document.compositionCorrection).toEqual(f.source.compositionCorrection);
       const ready = await resumeV3Membership(f, saved.id);

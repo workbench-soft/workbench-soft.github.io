@@ -1,18 +1,15 @@
 # Shared accessibility checks
 
-The archive is the official `@workbench-soft/accessibility-checks` 0.1.3 release,
+The archive is the official `@workbench-soft/accessibility-checks` 0.2.11 release,
 not a local package build. Its SHA-256 is
-`a0fe0799e0e08702f1cf90ecd32ca4cd2fd85dad2a95b3d40a106100b886a8cc`.
+`ddf45b8813782c7a77b1e3142e6f13147b8d58035b59115a49f788e386a1f136`.
 
 Source: workbench-soft/workspace commit
-`eae1712e802fae0f995474e066861db88c1e93d8`, package tree
-`9174d9e0a775f3d98026e89e8e9cb640d7fc76fb`.
+`6b855ebab49c32092562df944eda166e3bede227`, package tree
+`372d5e01f208ad735f01b8e500a5221828361e37`.
 
-Release: <https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.1.3>.
+Release: <https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.2.11>.
 
-The adjacent digest and manifest are the published release proof. The rollout
-verified all 56 packed source files and modes against their exact GitHub blobs;
-only the release's documented package-manager metadata normalization is allowed.
-The dependency lock installs these exact bytes, and the binary attribute prevents
-line-ending conversion. A newer release requires new proof and full consumer
-checks before acceptance.
+The adjacent digest and manifest are the published release proof. The dependency
+lock installs these exact bytes, and the binary attribute prevents line-ending
+conversion. A newer release requires new proof and full consumer checks.

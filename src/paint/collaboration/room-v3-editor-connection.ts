@@ -46,7 +46,9 @@ export async function connectRoomV3Editor(
     busy: port.busy,
     resize: options.enableCheckpoints,
     failed: options.onError,
-    ...(port.rasterV3 ? { rasterTarget: raster.allowed, layers: raster.layers, restore } : {}),
+    ...(port.rasterV3
+      ? { rasterTarget: raster.allowed, released: raster.release, layers: raster.layers, restore }
+      : {}),
   });
   session = await openRoomV3Session({
     ...options,
@@ -61,7 +63,8 @@ export async function connectRoomV3Editor(
           leave,
           exportProject: port.exportProject,
         });
-      } else if (next.revision !== state?.revision) {
+      } else if (next.revision !== state?.revision || projection.raster !== raster.shown()) {
+        await raster.strokeEnds(projection, port.busy, guard);
         await raster.project(() => lease!.replace(projection, guard));
       }
       guard();

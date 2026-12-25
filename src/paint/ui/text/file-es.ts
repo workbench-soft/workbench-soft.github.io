@@ -42,6 +42,11 @@ export const es: FileCopy = {
   sharedLayerFailed: 'No se pudo cambiar la capa compartida.',
   sharedWait: 'Espera a que se guarde, o elige una capa de píxeles visible y desbloqueada.',
   sharedStrokeFailed: 'No se pudo capturar el trazo compartido. Dibújalo de nuevo.',
+  sharedStrokeSaving: 'Guardando el trazo compartido…',
+  sharedStrokeSaved: 'Trazo compartido guardado.',
+  sharedStrokeKept: 'El trazo está guardado en este dispositivo. Se enviará cuando vuelva la conexión.',
+  sharedStrokeSame: 'No cambió ningún píxel.',
+  sharedStrokeUnsaved: 'No se pudo guardar el trazo. Revisa el estado del proyecto compartido antes de continuar.',
   sharedUnsupported: 'Este proyecto compartido no admite esta acción.',
   tooLarge: 'Imagen demasiado grande. Máximo {0} megapíxeles y {1} px por lado.',
 };

@@ -43,6 +43,13 @@ export const de: FileCopy = {
   sharedLayerFailed: 'Die geteilte Ebene konnte nicht geändert werden.',
   sharedWait: 'Warten Sie auf das Speichern, oder wählen Sie eine sichtbare, entsperrte Rasterebene.',
   sharedStrokeFailed: 'Der geteilte Strich wurde nicht erfasst. Zeichnen Sie ihn erneut.',
+  sharedStrokeSaving: 'Geteilter Strich wird gespeichert…',
+  sharedStrokeSaved: 'Geteilter Strich gespeichert.',
+  sharedStrokeKept:
+    'Der Strich ist auf diesem Gerät gespeichert. Er wird gesendet, sobald die Verbindung wieder da ist.',
+  sharedStrokeSame: 'Keine Pixel geändert.',
+  sharedStrokeUnsaved:
+    'Der Strich konnte nicht gespeichert werden. Prüfen Sie den Status des gemeinsamen Projekts, bevor Sie weitermachen.',
   sharedUnsupported: 'Dieses geteilte Projekt unterstützt die Aktion nicht.',
   tooLarge: 'Bild zu groß. Höchstens {0} Megapixel und {1} px pro Seite.',
 };

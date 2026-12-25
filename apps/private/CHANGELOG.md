@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Give each catalog and download recovery state its own accessibility audit, with
+  `@workbench-soft/accessibility-checks` 0.2.11. Each language runs in the light
+  and the dark theme, and a new language joins without a test edit. (WBS-40)
+
 - Bound stalled release metadata requests so a download can be retried. Keep the
   download stream independent of the metadata deadline.
 

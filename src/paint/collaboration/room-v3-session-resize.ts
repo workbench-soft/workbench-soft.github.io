@@ -17,7 +17,7 @@ export function createV3SessionResize(options: {
   const { journal, identity, writer } = ports;
   return async (basis: Pick<RoomV3State, 'epoch' | 'revision'>, source: ShareSource) => {
     if (options.enabled !== true) throw new SharedRoomFailure('operation');
-    if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+    if (!(await journal.idle())) throw new SharedRoomFailure('conflict');
     const current = await state.refresh();
     function assertCurrent() {
       signal.throwIfAborted();

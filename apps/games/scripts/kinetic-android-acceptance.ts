@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { openAndroid } from './kinetic-android-driver.ts';
+import { spatialTouch } from './kinetic-android-fingers.ts';
 import { busyRun } from './kinetic-android-frames.ts';
 import { recordSpeed, startup } from './kinetic-android-speed.ts';
 import { clearUserData, restoreUserData, saveUserData } from './kinetic-android-user-data.ts';
@@ -14,8 +15,11 @@ assert.ok(ANDROID_SERIAL, 'ANDROID_SERIAL names the connected phone');
 const device = await openAndroid(ANDROID_SERIAL, KINETIC_SCREENSHOT_DIR, ADB);
 const page = iphonePage(device);
 const failed: string[] = [];
+/** A pattern for the names of the steps to run, such as `240 parts` or `launch|keyboard`. */
+const only = new RegExp(process.env.KINETIC_STEPS ?? '');
 
 async function step(name: string, run: () => Promise<unknown>) {
+  if (!only.test(name)) return;
   try {
     await run();
     console.log('PASS', name);
@@ -44,7 +48,7 @@ try {
   await quietPage();
   console.log('ANDROID saved', await device.read(saveUserData));
   await device.read(clearUserData);
-  await step('touch, rotation, keyboard and app switch', () => iphoneAcceptance(device, origin));
+  await iphoneAcceptance(device, origin, only).catch((error: Error) => failed.push(error.message));
   await device.rotate(false);
   await recordSpeed(device);
   await step('start on 4G', async () => {
@@ -63,6 +67,10 @@ try {
       'menu after Back',
       () => !!document.querySelector('[data-menu-mode="campaigns"]')?.checkVisibility(),
     );
+  });
+  await step('fingers in 3D', async () => {
+    await menu();
+    await spatialTouch(page, device);
   });
   for (const mode of ['workshop', 'workshop3d'] as const)
     await step(mode + ' with 240 parts', async () => {

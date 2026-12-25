@@ -37,6 +37,43 @@ are not live editor or multi-device acceptance tests. Production v3
 reservations remain disabled until those integration and generation gates,
 including author-local history, are completed.
 
+## Stroke queue
+
+Database version 7 keeps finished strokes behind the one pending request. Each
+entry holds the operation ID, the new pixels and the pixels under them. The
+confirmed document under the strokes is stored once per revision. The queue
+stops at 500 strokes or 64 MB, and a full disk is reported as a storage error.
+The cached copy shows and exports the queue. A new generation refuses to start
+while strokes wait. The design is in the
+[remaining work](../specs/paint-remaining-work.md#design-of-c10).
+
+Each finished stroke goes through this queue, with or without a connection:
+
+- **Draw** the raster tools stay on in the offline and connecting states. The
+  editor shows the confirmed document with the waiting strokes on top.
+- **Send** a connected room sends the oldest stroke first, one request at a
+  time, encoded against the newest confirmed document. A lost reply repeats the
+  exact request.
+- **Overlap** a peer edit on the same pixels turns the stroke into the rejected
+  draft. The later strokes stay queued and count as waiting.
+- **Older base** the service refuses a request when any peer saved first. If the
+  pixels under the stroke are the same, the stroke returns to the front of the
+  queue and goes out with its ID on the newest document. After 5 refusals in a
+  row the room waits like after a lost network.
+- **Stroke under way** an incoming change waits until the person lifts the
+  pointer. It shows at once if it locks, hides or deletes the layer under the
+  stroke, which ends the stroke.
+- **Undo and Redo** work on own strokes without a connection and wait in the same
+  queue. An Undo goes out only if no peer has painted on its pixels. Otherwise it
+  is dropped, and the peer's pixels stay.
+- **Refused** commands that need a confirmed revision wait for the connection.
+  A revoked or expired member can't draw, and the cached copy still exports the
+  waiting strokes.
+- **Full** a full queue or disk shows the storage error. Drawing opens again
+  after an older stroke is sent.
+
+The room goes offline as soon as the browser reports that the network is gone.
+
 ## Verification checkpoint
 
 [Branch CI 47784319105](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47784319105)

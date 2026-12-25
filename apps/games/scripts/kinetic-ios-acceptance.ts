@@ -6,10 +6,11 @@ import { partsSearch } from './kinetic-ios-parts-search.ts';
 import { iphonePage } from './kinetic-ios-page.ts';
 
 /** KUX07 to KUX10 on a phone, first written for Mobile Safari. A failed step is recorded, and the next one still runs. */
-export async function iphoneAcceptance(device: Device, origin: string) {
+export async function iphoneAcceptance(device: Device, origin: string, only = /./) {
   const page = iphonePage(device);
   const failed: string[] = [];
   const step = async (name: string, run: () => Promise<void>) => {
+    if (!only.test(name)) return;
     const started = performance.now();
     try {
       // A failed step can leave the keyboard open.

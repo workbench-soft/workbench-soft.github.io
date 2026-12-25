@@ -9,11 +9,12 @@ import { openSpotEndurance, spots } from './paint-browser-soak-spot-fixture.mjs'
 const size = 64;
 const strokes = 12;
 // The probe pixel sits on the dark spot for Healing and on the skin beside it for the others.
+// Smoothing can move green and blue and leave red, so it compares the whole pixel.
 const tools = [
-  { tool: 'healing', strength: 100, halo: 8, dx: 0, changed: (after, before) => after > before + 60 },
-  { tool: 'smoothing', strength: 100, halo: 1, dx: 12, changed: (after, before) => after !== before },
-  { tool: 'dodge', strength: 50, halo: 0, dx: 12, changed: (after, before) => after > before },
-  { tool: 'burn', strength: 50, halo: 0, dx: 12, changed: (after, before) => after < before },
+  { tool: 'healing', strength: 100, halo: 8, dx: 0, changed: ([after], [before]) => after > before + 60 },
+  { tool: 'smoothing', strength: 100, halo: 20, dx: 12, changed: (after, before) => String(after) !== String(before) },
+  { tool: 'dodge', strength: 50, halo: 0, dx: 12, changed: ([after], [before]) => after > before },
+  { tool: 'burn', strength: 50, halo: 0, dx: 12, changed: ([after], [before]) => after < before },
 ];
 
 async function exerciseTool(page, entry, targets, point) {
@@ -31,7 +32,7 @@ async function exerciseTool(page, entry, targets, point) {
     await page.mouse.move(...point(x + 50, y), { steps: 10 });
     await page.mouse.up();
     const after = await pixel(page, x + entry.dx, y);
-    assert.ok(entry.changed(after[0], before[0]), `${entry.tool} changes ${x},${y}: ${before} to ${after}`);
+    assert.ok(entry.changed(after, before), `${entry.tool} changes ${x},${y}: ${before} to ${after}`);
   }
   const { reads, writes, down, move, up, frames } = await page.evaluate(() => window.retouchStrokes.read());
   const limit = (size + 2 + entry.halo * 2) ** 2;

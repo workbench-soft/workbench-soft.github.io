@@ -26,7 +26,7 @@ export function PrecisePanel({ pose, enabled, onApply, locale, saveBlocked = '' 
   useLayoutEffect(() => {
     if (!changed) return;
     setDraft(pose);
-    setStatus(refreshStatus(draft, pose, dirty, copy.lang));
+    setStatus((current) => refreshStatus(draft, pose, dirty, copy.lang, current));
     setDirty(false);
     setInvalid(-1);
     setChanges([false, false, false]);
@@ -93,7 +93,7 @@ export function PrecisePanel({ pose, enabled, onApply, locale, saveBlocked = '' 
           {copy.apply}
         </button>
         <output id="precise-status">{status}</output>
-        <output id="precise-save-status">{saveBlocked}</output>
+        <span id="precise-save-status">{saveBlocked}</span>
       </form>
     </details>
   );

@@ -5,7 +5,7 @@ export function LibraryEntry({ reason }: { reason: string }) {
   return (
     <section class="library-entry" lang={copy.lang}>
       <p>{copy.hint}</p>
-      <output id="library-edit-reason" lang="en" hidden={!reason}>
+      <output id="library-edit-reason" aria-live="off" lang="en" hidden={!reason}>
         {reason}
       </output>
     </section>

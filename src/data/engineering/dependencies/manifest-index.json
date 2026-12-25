@@ -1434,6 +1434,22 @@
       ]
     },
     {
+      "id": "stock-consensus",
+      "packages": [
+        "@types/node",
+        "knip",
+        "oxfmt",
+        "oxlint",
+        "serde",
+        "serde_json",
+        "typescript",
+        "ureq",
+        "vitest",
+        "worker",
+        "wrangler"
+      ]
+    },
+    {
       "id": "app-updater",
       "packages": [
         "androidx.swiperefreshlayout:swiperefreshlayout",
@@ -1582,6 +1598,7 @@
         "knip",
         "lucide",
         "numpy",
+        "opencv-python-headless",
         "oxlint",
         "oxlint-tsgolint",
         "patchright",

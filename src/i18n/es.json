@@ -2460,6 +2460,33 @@
           ]
         }
       ]
+    },
+    "stock-consensus": {
+      "tagline": "Una respuesta diaria por cada acción de Moscú: comprar, mantener o vender.",
+      "lede": "Un bot de Telegram para un inversor particular. Cada mañana laborable cuenta las opiniones de los brókeres y las señales de los gráficos de 20 a 30 acciones rusas y envía un informe breve por Telegram y correo. El informe resume datos abiertos y no es asesoramiento de inversión.",
+      "links": ["@moex_consensus_bot"],
+      "groups": [
+        {
+          "features": [
+            [
+              "Informe diario",
+              "Cada acción recibe una indicación para el día, el mes y el año, con su fuerza, por ejemplo 13 de 14 analistas. El informe llega los días laborables a las 09:30, hora de Moscú."
+            ],
+            [
+              "Cartera propia",
+              "La lista empieza con 25 grandes acciones de Moscú. Un mensaje al bot añade o quita una acción, hasta 40."
+            ],
+            [
+              "Informe por correo",
+              "El mismo informe llega también a una dirección de correo. Su dueño la confirma una vez."
+            ],
+            [
+              "Enlaces de invitación",
+              "El bot está cerrado a desconocidos. El administrador obtiene un enlace válido para una persona."
+            ]
+          ]
+        }
+      ]
     }
   }
 }

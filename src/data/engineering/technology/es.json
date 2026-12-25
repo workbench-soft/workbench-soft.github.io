@@ -71,6 +71,7 @@
     "docker": "Un sincronizador anterior de Memories se ejecutaba en Docker junto al archivo del NAS. El contenedor agrupaba el entorno y sus dependencias.",
     "service-worker": "Consdr guarda la calculadora en caché con un service worker. El navegador puede reabrir una versión ya cargada sin conexión.",
     "opendata": "МедПоиск usa coordenadas de distritos y estaciones de Wikidata. El mapa con datos de OpenStreetMap muestra las farmacias cerca de esos puntos.",
-    "smbj": "Foldwell usa smbj para listar, copiar y transmitir archivos de un NAS. Habla SMB2 y SMB3 en Java puro, así la app de Android no necesita código nativo para ello."
+    "smbj": "Foldwell usa smbj para listar, copiar y transmitir archivos de un NAS. Habla SMB2 y SMB3 en Java puro, así la app de Android no necesita código nativo para ello.",
+    "telegram-bot": "El bot de consenso bursátil recibe órdenes y envía su informe diario con la Telegram Bot API. El lector no instala otra aplicación y el envío de mensajes es gratuito."
   }
 }

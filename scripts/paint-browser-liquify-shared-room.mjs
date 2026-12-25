@@ -47,7 +47,7 @@ export async function verifyV3SharedLiquify(browser, url, content) {
     try {
       await apply.click();
       await page.waitForFunction(() => window.paintV3Fixture.snapshot().status.busy);
-      assert.deepEqual(await liquifyRaster(page), before, 'Only the confirmed projection changes room pixels');
+      assert.deepEqual(await liquifyRaster(page), preview, 'The finished edit shows before the service confirms it');
       assert.equal((await snapshot()).commits, 0);
     } finally {
       await page.evaluate(() => window.paintV3Fixture.resume());

@@ -5,7 +5,10 @@ export function LinkLimit({ used, limit, locale }: { used: number; limit: number
   const copy = linkLimitCopy(locale);
   return (
     <div class="field" lang={copy.lang}>
-      {copy.label} <output id="link-count">{used + ' / ' + limit}</output>
+      {copy.label}{' '}
+      <output id="link-count" aria-live="off">
+        {used + ' / ' + limit}
+      </output>
     </div>
   );
 }

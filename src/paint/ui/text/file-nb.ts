@@ -42,6 +42,11 @@ export const nb: FileCopy = {
   sharedLayerFailed: 'Kunne ikke endre det delte laget.',
   sharedWait: 'Vent til endringene er lagret, eller velg et synlig, ulåst pikselag.',
   sharedStrokeFailed: 'Kunne ikke fange det delte strøket. Tegn det på nytt.',
+  sharedStrokeSaving: 'Lagrer det delte strøket…',
+  sharedStrokeSaved: 'Det delte strøket er lagret.',
+  sharedStrokeKept: 'Strøket er lagret på denne enheten. Det sendes når tilkoblingen er tilbake.',
+  sharedStrokeSame: 'Ingen piksler ble endret.',
+  sharedStrokeUnsaved: 'Strøket kunne ikke lagres. Sjekk statusen for det delte prosjektet før du fortsetter.',
   sharedUnsupported: 'Dette delte prosjektet støtter ikke handlingen.',
   tooLarge: 'Bildet er for stort. Maks {0} megapiksler og {1} px per side.',
 };

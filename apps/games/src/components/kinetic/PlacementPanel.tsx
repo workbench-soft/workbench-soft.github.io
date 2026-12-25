@@ -57,8 +57,14 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
           )}
         </>
       )}
-      <output id="placement-status" aria-live="polite">
-        {statusIsError ? <span id="placement-angle-error">{model.status}</span> : model.status}
+      <output id="placement-status" aria-live="off">
+        {statusIsError ? (
+          <span id="placement-angle-error" role="alert">
+            {model.status}
+          </span>
+        ) : (
+          model.status
+        )}
       </output>
       <button
         id="place-center"

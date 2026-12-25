@@ -64,7 +64,7 @@ it('knows each message the dialogs get from the engine', async () => {
   await loadUiText('ko');
   const files = Object.entries(sources).filter(
     ([path]) =>
-      /\/(editor-forms|image-import|inpaint-|model-|neural-upscale|recent-|recovery-recent|seedvr2-|shortcut-reference|upscale-)/.test(
+      /\/(editor-forms|image-import|inpaint-|model-|neural-upscale|recent-|recovery-recent|seedvr2-|shared-v3-raster-gestures|shortcut-reference|upscale-)/.test(
         path,
       ) && !path.includes('preview-labels'),
   );

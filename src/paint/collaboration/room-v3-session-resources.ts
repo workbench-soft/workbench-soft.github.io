@@ -1,6 +1,7 @@
 import { SharedRoomFailure } from './room-api';
 import { createRoomV3Api } from './room-v3-api';
 import { openRoomV3Journal } from './room-v3-journal';
+import { openV3SessionQueue } from './room-v3-session-queue';
 import { roomV3DraftKey } from './room-v3-draft';
 import { openRoomStorage } from './room-storage';
 import { createRoomAssetCache } from './room-assets-cache';
@@ -19,6 +20,7 @@ export async function openV3SessionResources(options: V3SessionOptions, signal: 
   const id = roomV3DraftKey(identity);
   const journal = await openRoomV3Journal(identity, options.journalName);
   try {
+    const queue = await openV3SessionQueue(journal, identity);
     const storage = await openRoomStorage(options.assetDatabase ?? 'paint:authorized-shared:v3-assets');
     try {
       options.assertActive();
@@ -31,6 +33,7 @@ export async function openV3SessionResources(options: V3SessionOptions, signal: 
         credential,
         api,
         journal,
+        queue,
         cache,
         writer,
         close() {

@@ -1,0 +1,77 @@
+{
+  "summary": "A Rust Worker keeps the clients and sends the reports. A small collector reads the ideas of investment houses and posts them to the Worker.",
+  "parts": [
+    {
+      "name": "Rust",
+      "role": "holds the voting rules, the source parsers and the report text, with no network code."
+    },
+    {
+      "name": "Cloudflare Workers, D1",
+      "role": "answers the bot, reads chart ratings, stores the clients and sends the daily report."
+    },
+    {
+      "name": "GitHub Actions",
+      "role": "runs the collector that reads the broker calls and checks and deploys the Worker."
+    }
+  ],
+  "flow": [
+    "The collector saves the latest broker calls for each share before the report.",
+    "At 09:30 Moscow time the Worker asks for the chart ratings and the prices.",
+    "The rules count one vote per signal or broker and pick the action with the most votes.",
+    "The Worker sends the report to Telegram and email, and a second run repeats only failed sends."
+  ],
+  "links": [
+    {
+      "to": "AZRI",
+      "text": "Public ideas of about 30 Russian investment houses, with the target, the date and the horizon of each."
+    },
+    {
+      "to": "TradingView",
+      "text": "Prices, moving averages, oscillators and index ratings, about 15 minutes late."
+    },
+    {
+      "to": "Telegram Bot API",
+      "text": "Takes the commands and delivers the report."
+    }
+  ],
+  "design": {
+    "scale": [
+      "A few invited readers with up to 40 shares each.",
+      "Free to run: one Worker, one small database and no paid data feed."
+    ],
+    "data": [
+      "The database holds the clients, their shares, the latest broker calls and the sent reports.",
+      "Ideas older than a year don't vote, and each house votes once per horizon."
+    ],
+    "interfaces": [
+      "Telegram posts each command to the Worker as a webhook.",
+      "The collector sends its results to a protected address of the Worker."
+    ],
+    "reliability": [
+      "The collector reads a failed page again, up to 3 times, and keeps the last saved ideas.",
+      "A record of each send stops the same report from arriving twice."
+    ],
+    "security": [
+      "Only invited chats get an answer with data, and each invite link works once.",
+      "The webhook and the collector address each check a secret."
+    ],
+    "performance": [
+      "Broker calls load ahead of time, so the report waits only for the chart ratings.",
+      "One request reads the ratings of the whole portfolio."
+    ],
+    "operations": [
+      "Unit tests cover the votes and the parsers, and end to end tests run the bot against stand-in services.",
+      "Each push to main runs the checks and a separate release."
+    ],
+    "tradeoffs": [
+      "Telegram and email over WhatsApp, since WhatsApp needs a business account and charges for messages.",
+      "Equal votes over weighted ones, so the reader can check the count by hand."
+    ]
+  },
+  "features": {
+    "Daily report": "The day counts chart ratings and the index. The month adds ideas of up to 3 months, and the year counts one longer idea per house. A target near the price means hold, and so does a tie.",
+    "Own portfolio": "Commands add and remove tickers in the database. The bot checks each new ticker against the exchange list first.",
+    "Report by email": "The Worker sends the letter through Cloudflare Email Routing, which accepts only confirmed addresses.",
+    "Invite links": "The Worker stores a random code for each link and marks the code as used when a person opens the bot."
+  }
+}

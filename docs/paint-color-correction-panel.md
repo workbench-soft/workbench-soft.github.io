@@ -185,6 +185,10 @@ The preview follows the slider at 41 to 60 frames per second on a laptop with a
 graphics card. The slowest p95 from input to canvas write is 54.2 ms. P25.8 asks
 for at least 30 frames per second and at most 100 ms.
 
+The servers of GitHub have no graphics card and reach 22.6 to 24 frames per
+second. The check there asks for 75% of the slider's own rate, at most 30. A
+phone is not measured.
+
 ### What was wrong
 
 - **Skipped frames** the worker needs about 15 ms for one 512×256 preview, and

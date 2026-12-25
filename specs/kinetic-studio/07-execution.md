@@ -97,7 +97,8 @@ N08 (соревнование). Все четыре режима входят в
       progression, custom levels, parity; пользователь не попадает
       в тупик и не теряет чертёж.
       Тест P01 с новым игроком снят владельцем 2026-12-25.
-      **Осталось:** проверка на Android-телефоне.
+      Первая миссия пройдена касаниями на Pixel 11 Pro XL 2026-12-25.
+      **Осталось:** ссылки на комнату открываются в браузере, а не в приложении.
 - [x] M01–M06: >=200 полезных вариантов и >=60 behavior families,
       physical effect, 2D/3D representation, validation, tests, docs;
       нет декоративного механизма, выдаваемого за функциональный.
@@ -111,15 +112,20 @@ N08 (соревнование). Все четыре режима входят в
       **Осталось:** CH07, генератор V3 со стенами и нишами.
 - [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
       complete visual/audio feedback, reduced motion, low-quality fallback.
-      **Осталось:** телефон, ручное сравнение графики и
-      прослушивание звука.
+      Касания и 240 деталей проверены на Pixel 11 Pro XL 2026-12-25.
+      Сравнение графики и прослушивание звука людьми сняты владельцем.
+      **Осталось:** клавиатура на лежащем телефоне и два пальца в 3D.
 - [ ] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
       Масштаб 100, 200 и 400%, контраст, forced colors и работа
       с клавиатуры пройдены 2026-12-24 на рабочей версии `f8cb3bd9`
       ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51621584982)).
       Вычитка переводов носителями снята владельцем 2026-12-25.
-      **Осталось:** NVDA, VoiceOver, TalkBack.
+      NVDA на Windows пройден 2026-12-25 на рабочем сайте (`07dae741`):
+      первая миссия от меню до победы без указателя, каждое имя, роль, поле
+      и итог озвучены ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51798050691)).
+      Проверку повторяет `kinetic-screen-reader.yml`.
+      **Осталось:** VoiceOver, TalkBack.
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
@@ -129,7 +135,9 @@ N08 (соревнование). Все четыре режима входят в
       Полные партии 2, 4 и 12 браузеров прошли в каждом режиме на локальном
       Worker с его перезапуском ([запись](09-multiplayer-modes.md)).
       Партии с людьми сняты владельцем 2026-12-25.
-      **Осталось:** проверка режимов в рабочей версии.
+      Все четыре режима и личная миссия пройдены в рабочей версии `acb7ced4`
+      тремя браузерами ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)).
+      **Осталось:** откат и журналы в рабочей версии (S02, нужен Cloudflare).
 - [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
@@ -142,7 +150,8 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
-      **Осталось:** отчёты с эталонных телефонов и сетей.
+      Pixel 11 Pro XL: 59–60 FPS на 240 деталях, меню готово за 1,2 с на 4G.
+      **Осталось:** слабый телефон, запуск мастерской на 4G и шаг физики.
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
       stress tests, observability and rollback runbook, production
       deployment and smoke with exact release SHA.

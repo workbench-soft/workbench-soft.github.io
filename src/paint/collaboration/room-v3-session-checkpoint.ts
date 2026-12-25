@@ -19,7 +19,7 @@ export function createV3CheckpointCommands(options: {
   const submit = () => submitV3Checkpoint({ ...ports, signal, uploadAssets: writer.upload });
   async function replace(restore?: V3RestoreInput) {
     if ((restore ? options.enableRestores : options.enabled) !== true) throw new SharedRoomFailure('operation');
-    if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+    if (!(await journal.idle())) throw new SharedRoomFailure('conflict');
     const current = await state.refresh();
     const requireRole = (role: string) => {
       if (role === 'viewer' || (!restore && role !== 'owner')) throw new SharedRoomFailure('access');
@@ -51,7 +51,7 @@ export function createV3CheckpointCommands(options: {
   async function read(input: V3RestoreInput) {
     if (options.enableRestores !== true) throw new SharedRoomFailure('operation');
     const requireIdle = async () => {
-      if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+      if (!(await journal.idle())) throw new SharedRoomFailure('conflict');
     };
     await requireIdle();
     const current = state.current().state;

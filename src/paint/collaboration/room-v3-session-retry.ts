@@ -1,3 +1,4 @@
+import { SharedRoomFailure } from './room-api';
 import { roomScheduler } from './room-session-types';
 import type { V3SessionOptions, V3SessionStatus } from './room-v3-session-types';
 
@@ -6,6 +7,7 @@ export function createV3SessionRetry(
   { scheduler = roomScheduler, events = globalThis.window }: V3SessionOptions,
   status: () => V3SessionStatus,
   connect: () => Promise<void>,
+  fail: (cause: SharedRoomFailure) => void,
 ) {
   let timer: ReturnType<typeof scheduler.schedule> | null = null;
   let attempts = 0;
@@ -31,7 +33,12 @@ export function createV3SessionRetry(
     attempts = 0;
     run();
   };
+  // An open socket can stay silent for minutes after the network is gone.
+  const offline = () => {
+    if (status().phase === 'ready') fail(new SharedRoomFailure('network'));
+  };
   events?.addEventListener('online', online);
+  events?.addEventListener('offline', offline);
   return {
     changed({ phase }: V3SessionStatus) {
       if (phase === 'ready') attempts = 0;
@@ -41,6 +48,7 @@ export function createV3SessionRetry(
     dispose() {
       cancel();
       events?.removeEventListener('online', online);
+      events?.removeEventListener('offline', offline);
     },
   };
 }

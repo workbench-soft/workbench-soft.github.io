@@ -12,11 +12,10 @@ export function placementEditReason(s: PlacementAccess, status?: SaveStatus): st
   if (!s.connected) return s.localSend ? copy.reopenLocal : copy.reconnect;
   if (s.running || s.phase !== 'edit') return copy.reset;
   if (s.member?.role === 'viewer') return copy.viewer;
+  // A save also holds back the scene for a moment. That needs no recovery, so say only one reason.
+  if (s.localSend && status === 'local-saving') return copy.localSaving;
   if (!canEditScene(s)) return copy.control;
-  if (s.localSend) {
-    if (status === 'local-saved' || status === 'local-conflict-saved') return '';
-    return status === 'local-saving' ? copy.localSaving : copy.localRecover;
-  }
+  if (s.localSend) return status === 'local-saved' || status === 'local-conflict-saved' ? '' : copy.localRecover;
   if (!s.member?.participantId) return copy.membership;
   if (!supportsVersionedEdits(s.revision)) return copy.protocol;
   if (status === 'error') return copy.storageError;

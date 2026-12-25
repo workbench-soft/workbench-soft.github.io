@@ -1,7 +1,7 @@
 // oxlint-disable unicorn/consistent-function-scoping -- each function is sent to the page as text, so its helpers must be inside.
 /* These functions run in the page. A copy of the person's Kinetic data waits in its own database during the test. */
 
-/** Copy every Kinetic database and all local settings. An older copy is kept, because it is the original. */
+/** Copy every Kinetic database and the local settings. An older copy is kept, because it is the original. */
 export async function saveUserData() {
   const done = <T>(request: IDBRequest<T>) =>
     new Promise<T>((resolve, reject) => {
@@ -67,8 +67,10 @@ export async function restoreUserData() {
     }
     db.close();
   }
-  localStorage.clear();
-  for (const [key, value] of Object.entries(settings)) localStorage.setItem(key, String(value));
+  for (const key of Object.keys(localStorage)) if (key.startsWith('kinetic')) localStorage.removeItem(key);
+  // Other apps of the site keep their settings here too, so theirs are left alone.
+  for (const [key, value] of Object.entries(settings))
+    if (key.startsWith('kinetic')) localStorage.setItem(key, String(value));
   await done(indexedDB.deleteDatabase('phone-test-copy'));
   return counts.join(', ');
 }
@@ -94,5 +96,5 @@ export async function clearUserData() {
     }
     db.close();
   }
-  localStorage.clear();
+  for (const key of Object.keys(localStorage)) if (key.startsWith('kinetic')) localStorage.removeItem(key);
 }

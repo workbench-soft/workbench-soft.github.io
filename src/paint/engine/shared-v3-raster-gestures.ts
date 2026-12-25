@@ -5,6 +5,12 @@ import { createRegionPatch } from '../../../public/paint/modules/collaboration-r
 type Layer = { id: number; layerKey: string; canvas: HTMLCanvasElement };
 type Snapshot = { layers: readonly Layer[] };
 
+const results = {
+  true: 'Shared stroke saved.',
+  false: 'No pixels changed.',
+  queued: 'Stroke kept on this device. It is sent once the connection is back.',
+};
+
 export function createV3RasterGestures<S extends Snapshot>(ports: {
   commands: () => SharedV3RasterCommands | undefined;
   active: () => Layer;
@@ -67,8 +73,8 @@ export function createV3RasterGestures<S extends Snapshot>(ports: {
       };
       feedback('Saving shared stroke...');
       void held.commands.commit({ ...held.stamp, patch }).then(
-        (saved) => feedback(saved ? 'Shared stroke saved.' : 'No pixels changed.'),
-        () => feedback('The stroke could not be confirmed. Check the shared project status before continuing.'),
+        (saved) => feedback(results[String(saved) as keyof typeof results]),
+        () => feedback('The stroke could not be saved. Check the shared project status before continuing.'),
       );
     },
   };

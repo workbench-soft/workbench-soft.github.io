@@ -12,9 +12,16 @@ const partId = (key: string) => {
 };
 
 // Say whether an unfinished entry was refreshed for the same part or dropped for another one.
-export function refreshStatus(previous: PoseSnapshot, next: PoseSnapshot, dirty: boolean, locale?: string) {
-  if (!dirty) return '';
+// With nothing unfinished, the part has just arrived: its last message stays, so a screen reader gets to it.
+export function refreshStatus(
+  previous: PoseSnapshot,
+  next: PoseSnapshot,
+  dirty: boolean,
+  locale?: string,
+  current = '',
+) {
   const before = partId(previous.key);
+  if (!dirty) return before && before === partId(next.key) ? current : '';
   if (!before || before === partId(next.key)) return preciseCopy(locale).refreshed;
   return preciseRefreshCopy(locale).discarded.replace('{name}', previous.name || before);
 }

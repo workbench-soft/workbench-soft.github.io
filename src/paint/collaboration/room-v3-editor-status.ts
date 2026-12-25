@@ -3,8 +3,9 @@ import type { RoomV3State } from './room-v3-state';
 import type { EditorStatusError, EditorStatusSnapshot } from './editor-status-types';
 
 export function v3EditorStatus(status: V3SessionStatus, state: RoomV3State): Partial<EditorStatusSnapshot> {
-  const error: EditorStatusError | null =
-    status.error === null
+  const error: EditorStatusError | null = status.full
+    ? 'storage'
+    : status.error === null || (status.offline && status.error === 'network')
       ? null
       : status.error === 'access'
         ? 'access'
@@ -22,8 +23,8 @@ export function v3EditorStatus(status: V3SessionStatus, state: RoomV3State): Par
     role: state.member.role,
     connection: status.phase === 'ready' ? 'connected' : status.phase === 'connecting' ? 'connecting' : 'offline',
     providerSynced: status.phase === 'ready',
-    localReady: true,
-    pendingOperations: Number(status.pending),
+    localReady: !status.saving,
+    pendingOperations: status.waiting,
     durable: status.phase === 'ready' && !status.pending && !status.busy && error === null,
     error,
   };
