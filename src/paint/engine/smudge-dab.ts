@@ -38,6 +38,11 @@ export function createSmudgeDab<P extends Patch>(
     const cx = Math.floor(point.x + 1e-9);
     const cy = Math.floor(point.y + 1e-9);
     if (!initial && cx === center.x && cy === center.y) return null;
+    // The strength belongs to an eighth of the brush. A shorter step lays down and
+    // loses its share, so the trail doesn't depend on how many dabs it takes.
+    const share = Math.min(1, Math.hypot(cx - center.x, cy - center.y) / (size / 8));
+    const deposit = 1 - (1 - strength) ** share;
+    const keep = strength ** share;
     center = { x: cx, y: cy };
     const left = cx - radius;
     const top = cy - radius;
@@ -63,14 +68,14 @@ export function createSmudgeDab<P extends Patch>(
         }
         // Both mixes read the original destination and carried pigment, not a
         // pixel already changed by this dab. Interpolation respects alpha.
-        blendMaskedPixel(next, k, patch.data, i, weight * (1 - strength));
+        blendMaskedPixel(next, k, patch.data, i, weight * (1 - keep));
         const coverage = weight * (selection ? selection[i + 3] / 255 : 1);
         if (!coverage) continue;
         const r = patch.data[i];
         const g = patch.data[i + 1];
         const b = patch.data[i + 2];
         const a = patch.data[i + 3];
-        blendMaskedPixel(patch.data, i, pickup, k, coverage * strength);
+        blendMaskedPixel(patch.data, i, pickup, k, coverage * deposit);
         if (r !== patch.data[i] || g !== patch.data[i + 1] || b !== patch.data[i + 2] || a !== patch.data[i + 3])
           changed = true;
       }
