@@ -1,5 +1,6 @@
 import type { ChangeEvent, ReactNode, Ref } from 'react';
 import { InitialLayerProperties, InitialLayerActions, InitialProjectActions } from './InitialLayerControls';
+import { uiText } from './ui-text';
 
 function fileChange(run?: (file: File) => void) {
   if (!run) return undefined;
@@ -33,15 +34,16 @@ export function PaintLayersContents({
   layerPicker,
   projectPicker,
 }: Props) {
+  const { layer } = uiText();
   return (
     <>
-      <h2 className="eyebrow">Layers</h2>
+      <h2 className="eyebrow">{layer.layers}</h2>
       {properties ?? <InitialLayerProperties />}
       <div
         className="layer-list"
         id="layerList"
         role="list"
-        aria-label="Layer stack"
+        aria-label={layer.stack}
         data-paint-react={list ? '' : undefined}
       >
         {list}
@@ -67,7 +69,7 @@ export function PaintLayersContents({
         hidden
         onChange={fileChange(openProjectFile)}
       />
-      <p className="guide">Top layers cover lower layers. Drag to reorder; double-click a name to rename.</p>
+      <p className="guide">{layer.help}</p>
     </>
   );
 }

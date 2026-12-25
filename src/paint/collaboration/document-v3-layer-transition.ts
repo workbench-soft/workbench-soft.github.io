@@ -1,33 +1,28 @@
-import { sameDocumentV2Operation } from './document-v2-operation-equality';
 import { addedCorrection, addedLayers } from './document-v3-layer-added';
+import { appendedResult } from './document-v3-layer-result';
 import {
   changedLayerFields,
   requireLayerWriter,
   type LayerChange,
-  type LayerEditBasis,
   type LayerEditSnapshot,
   type LayerWriter,
 } from './document-v3-layer-fields';
 
 /** A merge adds one layer and deletes 2. Its Redo restores one and deletes 2. */
 const maxLifecycleChanges = 3;
+/** A lifted selection adds one layer and clears its pixels on the source. */
+const maxResultLifecycleChanges = 1;
 
-function requireSameArtwork(before: LayerEditBasis, after: LayerEditBasis) {
-  if (
-    before.epoch !== after.epoch ||
-    JSON.stringify(before.header) !== JSON.stringify(after.header) ||
-    before.operations.length !== after.operations.length ||
-    before.operations.some((operation, index) => !sameDocumentV2Operation(operation, after.operations[index]!))
-  )
-    throw new Error('Layer edits cannot mix raster edits.');
-}
-
-function requireSingleEdit(changes: readonly LayerChange[], added: number) {
+function requireSingleEdit(changes: readonly LayerChange[], added: number, result: boolean) {
   const lifecycle = changes.filter(({ field }) => field === 'deleted').length;
   const properties = changes.filter(({ field }) => field !== 'deleted' && field !== 'order');
   const supported = properties.length
-    ? properties.length === changes.length && properties.every(({ layerId }) => layerId === changes[0]!.layerId)
-    : changes.length > 0 && added <= 1 && lifecycle <= maxLifecycleChanges;
+    ? !result &&
+      properties.length === changes.length &&
+      properties.every((item) => item.layerId === changes[0]!.layerId)
+    : (result || changes.length > 0) &&
+      added <= 1 &&
+      lifecycle <= (result ? maxResultLifecycleChanges : maxLifecycleChanges);
   if (!supported) throw new Error('Unsupported layer edit.');
 }
 
@@ -41,9 +36,9 @@ export function admitV3LayerEdit(
   requestId: unknown,
 ) {
   requireLayerWriter(writer, expectedRevision);
-  requireSameArtwork(before.raster, after.raster);
+  const result = appendedResult(before, after, writer, requestId);
   const added = addedLayers(before, after, writer);
   const changes = [...added, ...changedLayerFields(before, after)];
-  requireSingleEdit(changes, added.length);
-  return { changes, correction: addedCorrection(before, after, added, writer, requestId) };
+  requireSingleEdit(changes, added.length, !!result);
+  return { changes, result, correction: addedCorrection(before, after, added, writer, requestId) };
 }

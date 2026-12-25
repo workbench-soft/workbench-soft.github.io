@@ -11,6 +11,8 @@ import { installKeepFocus } from './keep-focus';
 import { initializeFocusParity } from '../editor/focus-parity';
 import { installCanvasKeys } from './install-canvas-keys';
 import { installSharedRooms } from '../collaboration/install-shared-rooms';
+import { installShellText } from './shell-text';
+import { loadUiText } from './ui-text';
 
 const installed = new WeakSet<Document>();
 
@@ -19,6 +21,12 @@ export function installPaintEditor() {
   if (installed.has(document)) return;
   installed.add(document);
   installSharedRooms(document);
+  void loadUiText().then(installParts);
+}
+
+// Each part draws once, so the texts have to be there first.
+function installParts() {
+  installShellText(document, window);
   installInpaintDialog();
   installRecentDialog();
   installUpscaleDialog();

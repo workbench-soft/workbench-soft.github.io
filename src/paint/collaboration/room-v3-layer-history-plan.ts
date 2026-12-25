@@ -1,5 +1,6 @@
 import type { DocumentV3Snapshot } from './document-v3-read';
 import { canEditLayerField, type LayerFieldEdit } from './document-v3-layer-fields';
+import { layerResultReady } from './room-v3-layer-history-result';
 import {
   layerFieldToken,
   layerPeerWork,
@@ -41,6 +42,7 @@ export function planLayerHistory(
       (step.undoneAt === undefined) === undo &&
       step.revision > floor &&
       step.changes.every(editable) &&
+      layerResultReady(history, snapshot, memberId, step, undo) &&
       keepsLayer(step.changes),
   );
   const priority = (step: (typeof ready)[number]) => (undo ? step.revision : step.undoneAt!);
@@ -51,5 +53,5 @@ export function planLayerHistory(
     field: change.field,
     value: target(change),
   }));
-  return { stepId: step.id, priority: priority(step), edits };
+  return { stepId: step.id, priority: priority(step), edits, result: !!step.result };
 }

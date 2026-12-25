@@ -9,6 +9,9 @@ import type { AdvancedSettingsPort, AdvancedSettingsState } from './advanced-set
 import type { PropertyActionsPort, PropertyActionsState } from './property-actions-types';
 import type { ToolSettingsPort, ToolSettingsState } from './tool-settings-types';
 import type { PropertyPresentationPort } from './property-panel-types';
+import { keyText } from './tool-title';
+import { translate } from './translate';
+import { uiLanguage } from './ui-text';
 
 export type PropertyPanelPorts = {
   tool: ToolSettingsPort;
@@ -44,11 +47,12 @@ export function PropertyPanel({ ports, stores, modifierHost }: Props) {
           presentation.hints.map(([modifier, key, label]) => (
             <span
               key={modifier + key + label}
+              lang={uiLanguage()}
               data-modifier={modifier}
               data-active={String(presentation.modifiers[modifier])}
             >
-              <kbd>{key}</kbd>
-              {label}
+              <kbd>{keyText(key)}</kbd>
+              {translate(label).text}
             </span>
           )),
           modifierHost,

@@ -1,3 +1,4 @@
+/** The reference is a crop of the picture at the output size, so it holds detail the source lost. */
 export async function realUpscaleFixture(page, photo, name, { width = 64, height = 48 } = {}) {
   const fixture = await page.evaluate(
     async ({ photo, name, width, height }) => {
@@ -5,12 +6,10 @@ export async function realUpscaleFixture(page, photo, name, { width = 64, height
       const ctx = reference.getContext('2d');
       if (photo) {
         const image = new Image();
-        image.src = photo;
+        image.src = photo.url;
         await image.decode();
-        const scale = Math.max(reference.width / image.width, reference.height / image.height);
-        const w = image.width * scale;
-        const h = image.height * scale;
-        ctx.drawImage(image, (reference.width - w) / 2, (reference.height - h) / 2, w, h);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(image, ...photo.crop, 0, 0, reference.width, reference.height);
       } else {
         ctx.scale(width / 64, height / 48);
         ctx.fillStyle = '#254db5';

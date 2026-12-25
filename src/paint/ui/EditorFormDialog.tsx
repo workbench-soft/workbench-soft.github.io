@@ -5,8 +5,11 @@ import { useEffect, useRef, useState } from 'react';
 import { EditorFormFields } from './EditorFormFields';
 import type { EditorFormRequest, FormValues } from './editor-form-types';
 import { Button } from '@workbench-soft/web-ui/button';
+import { translate } from './translate';
+import { uiText } from './ui-text';
 
 export function EditorFormDialog() {
+  const text = uiText().dialog;
   const [request, setRequest] = useState<EditorFormRequest | null>(null);
   const [values, setValues] = useState<FormValues>({});
   const pending = useRef<EditorFormRequest | null>(null);
@@ -50,8 +53,8 @@ export function EditorFormDialog() {
                 if (trigger.current?.isConnected) trigger.current.focus({ preventScroll: true });
               }}
             >
-              <Dialog.Title>{form.title}</Dialog.Title>
-              <Dialog.Description className="guide">{form.description}</Dialog.Description>
+              <Dialog.Title>{translate(form.title).text}</Dialog.Title>
+              <Dialog.Description className="guide">{translate(form.description).text}</Dialog.Description>
               <form
                 noValidate
                 onSubmit={(event) => {
@@ -65,16 +68,16 @@ export function EditorFormDialog() {
                   setValue={(id, value) => setValues((previous) => ({ ...previous, [id]: value }))}
                 />
                 <p className="paint-form-error" role="status">
-                  {error}
+                  {translate(error).text}
                 </p>
                 <div className="dialog-actions">
                   <Dialog.Close asChild>
                     <Button variant="secondary" type="button">
-                      Cancel
+                      {text.cancel}
                     </Button>
                   </Dialog.Close>
                   <Button variant="secondary" type="submit" disabled={Boolean(error)}>
-                    {form.submitLabel}
+                    {translate(form.submitLabel).text}
                   </Button>
                 </div>
               </form>

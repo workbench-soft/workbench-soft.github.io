@@ -4,6 +4,8 @@ export const modelsModules = [
   'inpaint',
   'inpaint-uniform',
   'inpaint-harmonic',
+  'inpaint-donor-area',
+  'inpaint-donor-trend',
   'inpaint-donor-search',
   'inpaint-donor',
   'inpaint-seam',

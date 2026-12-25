@@ -36,9 +36,11 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
-- [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
-- [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
+- [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
+- [x] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-transform.mjs`, #2858.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
 - [ ] C06: peers see a live preview of a retouch stroke (P14.2).
@@ -61,11 +63,13 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
       [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
 - [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
-- [ ] Q03: local repair on licensed photographs, with exact pixels outside the
+- [x] Q03: local repair on licensed photographs, with exact pixels outside the
       mask and an error against the original (P08.3).
+      Evidence: [9 places in 5 photos](../docs/paint-texture-repair.md#photo-evidence).
 - [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
-- [ ] Q05: more photographs and drawings in the upscale quality check (P09.3).
+- [x] Q05: more photographs and drawings in the upscale quality check (P09.3).
+      Evidence: [6 photo crops and 4 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
 - [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
       Evidence: [2 portraits](../docs/paint-retouch.md#liquify-and-smudge-on-portraits-2026-12-25).
@@ -101,10 +105,15 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
 
 Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 
-- [ ] U01: the property panel, tool guides and status messages in 9 languages
-      (P21). Depends on: A06.
-- [ ] U02: the New, Export, Inpaint, Upscale and Recent dialogs in 9 languages
-      (P21). Depends on: U01.
+- [x] U01: the property panel, tool guides and status messages in 9 languages
+      (P21). Depends on: A06. Evidence, 2026-12-25: `src/paint/ui/text/`,
+      `ui-text.test.ts` knows each engine message, and `verifyPanelLanguage`
+      finds no English in the Russian and Japanese panel. The list of shortcuts
+      moves to U02.
+- [x] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
+      the list of shortcuts in 9 languages (P21). Depends on: U01. Evidence,
+      2026-12-25: `verifyDialogLanguage` opens each of them in Russian and
+      Japanese at 1280 and 390 px. It fails when the texts do not load.
 - [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
 - [ ] U04: Liquify opens from the Retouch group too (R06).
 - [ ] D01: the acceptance table, architecture, collaboration and correction docs

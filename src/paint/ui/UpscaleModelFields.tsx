@@ -1,12 +1,15 @@
 import type { UpscaleActions, UpscaleSettingsState } from './upscale-dialog-types';
+import { translate } from './translate';
+import { fill, uiText } from './ui-text';
 
 type Props = { state: UpscaleSettingsState; setOption: UpscaleActions['setOption'] };
 
 export function UpscaleModelFields({ state, setOption }: Props) {
+  const text = uiText().upscale;
   return (
     <>
       <label>
-        Model
+        {text.model}
         <select
           id="upscaleModel"
           aria-describedby="upscaleProcessingLocation"
@@ -14,21 +17,19 @@ export function UpscaleModelFields({ state, setOption }: Props) {
           disabled={state.busy}
           onChange={(e) => setOption('model', e.target.value)}
         >
-          <option value="photo">Photo — Real-ESRGAN x4plus (high quality)</option>
-          <option value="video">Video / artwork — AnimeVideo v3</option>
-          <option value="general">General — Real-ESRGAN v3 (fast)</option>
+          <option value="photo">{text.photo}</option>
+          <option value="video">{text.video}</option>
+          <option value="general">{text.general}</option>
           <option id="seedvr2Option" value="seedvr2" hidden={!state.seedVisible} disabled={!state.seedAvailable}>
-            SeedVR2 3B (private ComfyUI, highest detail)
+            {text.seed}
           </option>
         </select>
       </label>
       <p id="upscaleProcessingLocation" className="guide" role="status">
-        {state.model === 'seedvr2'
-          ? 'Private processing: your image is sent to your configured ComfyUI instance.'
-          : 'Local processing: your image stays on this device. Model files may need to be downloaded.'}
+        {state.model === 'seedvr2' ? text.seedPlace : text.localPlace}
       </p>
       <label id="upscaleFactorField" hidden={state.model === 'seedvr2'}>
-        Enlargement
+        {text.factor}
         <select
           id="upscaleFactor"
           value={state.factor}
@@ -44,14 +45,15 @@ export function UpscaleModelFields({ state, setOption }: Props) {
 }
 
 export function SeedVR2Fields({ state, setOption }: Props) {
+  const text = uiText().upscale;
   return (
     <>
       <p id="seedvr2Availability" className="guide" hidden={!state.seedVisible || state.seedAvailable}>
-        {state.seedReason ? 'Private SeedVR2: ' + state.seedReason : ''}
+        {state.seedReason ? fill(text.seedReason, translate(state.seedReason).text) : ''}
       </p>
       <div id="seedvr2Settings" hidden={state.model !== 'seedvr2'}>
         <label>
-          Target short edge (px)
+          {text.shortEdge}
           <input
             id="seedvr2Resolution"
             type="number"
@@ -63,7 +65,7 @@ export function SeedVR2Fields({ state, setOption }: Props) {
           />
         </label>
         <label>
-          Maximum long edge (px)
+          {text.longEdge}
           <input
             id="seedvr2Maximum"
             type="number"
@@ -82,12 +84,9 @@ export function SeedVR2Fields({ state, setOption }: Props) {
             disabled={state.busy}
             onChange={(e) => setOption('half', e.target.checked)}
           />{' '}
-          Pre-resize to 50% with Lanczos (reference workflow)
+          {text.half}
         </label>
-        <p className="guide">
-          Uses your ComfyUI SeedVR2 3B Q4_K_M and VAE. The image is sent to your configured ComfyUI instance.
-          Transparency is restored from the original image after SeedVR2 processing.
-        </p>
+        <p className="guide">{text.seedHelp}</p>
       </div>
     </>
   );

@@ -9,6 +9,7 @@ import { lastAuthorRaster, rasterHistoryIsCurrent } from './room-v3-raster-histo
 import { planCombinedHistory, type StoredV3Histories } from './room-v3-combined-history-plan';
 import type { RasterHistory, RasterHistoryPatch } from './room-v3-raster-history-types';
 import { advanceLayerHistory, clearLayerRedo } from './room-v3-layer-history-advance';
+import { dropCoveredSteps, underAppliedResult } from './room-v3-history-covered';
 import { readLayerHistory } from './room-v3-layer-history-read';
 import type { LayerHistory } from './room-v3-layer-history-types';
 
@@ -21,9 +22,22 @@ function clearCorrectionRedo(history: CorrectionHistory) {
   return history;
 }
 
+export function advanceCombinedHistory(
+  raw: StoredV3Histories,
+  admission: Admission,
+  mode?: CorrectionHistoryMode,
+  before?: RasterHistoryPatch,
+): NextV3Histories {
+  const { basis, draft } = admission.value;
+  const next = advanceHistories(raw, admission, mode, before);
+  if (mode === 'undo' || mode === 'redo') return next;
+  const raster = readRasterHistory(raw.raster, basis, draft.memberId);
+  return dropCoveredSteps({ raster, layers: readLayerHistory(raw.layers, draft.commit.epoch) }, next);
+}
+
 // Plan and advance against the same stores in a single transaction.
 // New edits clear redo across every domain, not just the edited target.
-export function advanceCombinedHistory(
+function advanceHistories(
   raw: StoredV3Histories,
   admission: Admission,
   mode?: CorrectionHistoryMode,
@@ -57,7 +71,7 @@ export function advanceCombinedHistory(
     return {
       ...clearedLayers,
       ...(direction ? {} : { correction: clearCorrectionRedo(correction) }),
-      raster: advanceRasterHistory(raw.raster, admission.value, mode, before),
+      raster: advanceRasterHistory(raw.raster, admission.value, mode, before, underAppliedResult(layers)),
     };
   }
   if (before !== undefined) throw new SharedRoomFailure('operation');

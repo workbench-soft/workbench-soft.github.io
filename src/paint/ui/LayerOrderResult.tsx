@@ -4,7 +4,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import type { LayerListState } from './layer-types';
 import { resultCopy } from './result-copy';
 import { SpokenResult } from './SpokenResult';
-import { fill } from './status-text';
+import { fill } from './ui-text';
 
 /** Position 1 is the top layer, as in the list. */
 export function layerPlace({ rows, activeId }: LayerListState) {

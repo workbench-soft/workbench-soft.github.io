@@ -1,19 +1,20 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { runRealUpscaleCase } from './paint-browser-upscale-real-case.mjs';
 import { verifyRealUpscaleCache } from './paint-browser-upscale-real-cache.mjs';
 import { measureRealUpscaleMemory } from './paint-browser-upscale-real-memory.mjs';
+import { loadUpscalePictures, runUpscalePictures } from './paint-browser-upscale-real-pictures.mjs';
+import { loadUpscaleScan } from './paint-browser-upscale-real-scan.mjs';
 
 const model = process.env.PAINT_UPSCALE_MODEL;
 assert.ok(['general', 'video', 'photo'].includes(model), 'Choose a real shipped model');
 const directory = process.env.PAINT_UPSCALE_EVIDENCE;
 await mkdir(directory, { recursive: true });
-const photoBytes = await readFile(process.env.PAINT_UPSCALE_PHOTO);
-const photo = 'data:image/png;base64,' + photoBytes.toString('base64');
+const scan = await loadUpscaleScan();
+const pictures = await loadUpscalePictures();
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
 const { server, url } = await startPaintServer();
@@ -23,7 +24,7 @@ const denied = [];
 const workers = [];
 const evidence = {
   model,
-  photoSha256: createHash('sha256').update(photoBytes).digest('hex'),
+  photoSha256: scan.sha256,
   cases: [],
   denied,
   errors,
@@ -43,7 +44,15 @@ try {
   });
   await page.goto(url);
   await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
-  evidence.cases.push(await runRealUpscaleCase(page, { model, scale: 2, photo, name: 'photo-2x', directory }));
+  evidence.cases.push(
+    await runRealUpscaleCase(page, {
+      model,
+      scale: 2,
+      photo: scan.small,
+      name: 'photo-2x',
+      directory,
+    }),
+  );
   evidence.cache = await verifyRealUpscaleCache(page, model);
   await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
   const origin = new URL(url).origin;
@@ -57,15 +66,12 @@ try {
   await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
   await page.waitForFunction(() => document.querySelector('#layerList').textContent.includes('photo-2x'));
   evidence.cases.push(await runRealUpscaleCase(page, { model, scale: 4, name: 'transparent-offline-4x', directory }));
+  evidence.pictures = await runUpscalePictures(page, { model, directory, pictures });
   if (model === 'general') {
-    for (const fixture of [
-      { name: 'photo-tiled-offline-4x', width: 320, height: 240, cancel: true },
-      { name: 'photo-editable-limit-offline-4x', width: 1000, height: 500, apply: true },
-      { name: 'photo-export-limit-offline-4x', width: 1500, height: 1000, exportOnly: true },
-    ]) {
+    for (const fixture of scan.large) {
       evidence.cases.push(
         await measureRealUpscaleMemory(browser, context, page, directory, fixture.name, () =>
-          runRealUpscaleCase(page, { model, scale: 4, photo, directory, tiled: true, ...fixture }),
+          runRealUpscaleCase(page, { model, scale: 4, directory, tiled: true, ...fixture }),
         ),
       );
     }

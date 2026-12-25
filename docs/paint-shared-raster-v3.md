@@ -23,9 +23,15 @@ them back. A merge is one added layer and 2 deleted ones in the same
 commit. A deleted layer stays in the document as a tombstone, so Undo
 restores the same layer. A new layer can carry its own correction. The
 Worker refuses a layer edit when it also touches the
-header, a raster operation or a correction. A locked layer keeps its
-name, opacity and blend until it is unlocked. Import, text, transform
-and AI results are still refused.
+header, an existing raster operation or a correction. A locked layer
+keeps its name, opacity and blend until it is unlocked.
+
+A layer edit can also append one result: complete pixels for one
+visible, unlocked layer, with its text or object record. Text, an
+import, a stroke on text, a move, a rotation, a resize and each edit of
+selected pixels use it. The browser crops a result to the
+pixels that change. The operation carries the ID of its request, and
+the Worker refuses another author, an old revision or a second result.
 
 Tests exercise real Yjs patch preparation and correction preservation,
 stale and viewer rejection, protected layers, and actual Worker

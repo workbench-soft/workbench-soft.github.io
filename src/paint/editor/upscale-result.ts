@@ -30,7 +30,7 @@ export function initializeUpscaleResult() {
   });
   upscale.upscaleResultExport = createUpscaleResultExport({
     result: () => upscale.upscaleResultView.getSnapshot().result,
-    encode: (canvas) => encodeExactPng(canvas),
+    encode: encodeExactPng,
     download: (blob, name) => downloadBlob(blob, name, surfaces.image.ownerDocument),
     status: (status) => upscale.upscaleFeedback.update({ status }),
   });

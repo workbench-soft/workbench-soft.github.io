@@ -4,8 +4,9 @@ P09/P20/P22: the [real neural upscale workflow](../.github/workflows/paint-upsca
 uses each shipped model (General v3, AnimeVideo v3 and Photo x4plus) with the actual compiled
 React editor, model/runtime downloads, cache and worker. No model, runtime or worker is mocked.
 
-Each model processes a public Penn-Fudan photo crop (64×48 to 128×96) and a transparent synthetic
-fixture (64×48 to 256×192). The first run downloads and checks the pinned assets. The second reloads
+Each model processes a crop of a public domain NASA portrait (64×48 to 128×96) and a transparent synthetic
+fixture (64×48 to 256×192), then the 10 pictures below. Runs before 2026-12-25 used a Penn-Fudan photo,
+which has no clear license. The first run downloads and checks the pinned assets. The second reloads
 the editor in the same browser context with non-loopback requests denied by Playwright, using cached
 assets. The source project and undo/redo state must remain unchanged. The test independently
 verifies the stored SHA-256 hashes and lengths of runtime assets and the model hash.
@@ -22,6 +23,52 @@ This evidence excludes real GPU/VRAM exhaustion, large-image stress, SeedVR2, Ge
 browser-wide network isolation and physical device acceptance. See the
 [resource lifecycle evidence](paint-upscale-resources.md) for deterministic cleanup/fallback tests
 and the [delivery register](paint-delivery-spec.md) for remaining mandatory requirements.
+
+## Photos and drawings with a true original (2026-12-25)
+
+A picture that is enlarged and compared with a resized copy of itself favors
+interpolation. So each picture here starts as a crop of at least 384×256 px, is
+reduced to 96×64 px and is enlarged 4 times in the editor. The result is
+compared with the crop.
+
+Each cell has the structure (SSIM on brightness, 1 is equal) and the fine detail
+as a share of the original.
+
+| Picture                      | Interpolation | General v3 | AnimeVideo v3 | Photo x4plus |
+| ---------------------------- | ------------- | ---------- | ------------- | ------------ |
+| Face                         | 0.88, 0.40    | 0.87, 0.54 | 0.86, 0.52    | 0.86, 0.63   |
+| Mission patch with text      | 0.79, 0.44    | 0.82, 0.87 | 0.83, 0.70    | 0.82, 0.89   |
+| Cliff                        | 0.58, 0.28    | 0.62, 0.50 | 0.62, 0.36    | 0.54, 0.79   |
+| Cat                          | 0.76, 0.36    | 0.77, 0.49 | 0.75, 0.45    | 0.74, 0.71   |
+| Coffee cup                   | 0.82, 0.43    | 0.85, 0.64 | 0.84, 0.60    | 0.85, 0.63   |
+| Rocket                       | 0.88, 0.24    | 0.88, 0.53 | 0.88, 0.43    | 0.85, 0.83   |
+| Line drawing of a horse      | 0.84, 0.98    | 0.98, 1.01 | 0.96, 1.07    | 0.96, 1.01   |
+| Line drawing of a bee        | 0.86, 0.96    | 0.98, 1.01 | 0.96, 1.08    | 0.97, 1.02   |
+| Color butterfly, transparent | 0.84, 0.98    | 0.88, 1.14 | 0.90, 1.08    | 0.90, 1.12   |
+| Color owl, transparent       | 0.89, 0.94    | 0.92, 1.19 | 0.93, 1.10    | 0.93, 1.13   |
+
+- **Drawings** each model beats interpolation. On white paper General v3 gives
+  the best line drawings, 0.98 against 0.84 to 0.86.
+- **Photos** the models add detail, but it is partly invented. Structure is
+  better on the patch and the coffee cup with each model, and worse on the face.
+- **PSNR** interpolation wins it on the face, the cat and the rocket with each
+  model. PSNR prefers a blur to detail in a slightly wrong place.
+- **Time** 96×64 px takes about 1 s with General v3 and AnimeVideo v3 and 17 to
+  27 s with Photo x4plus, on the CPU of the author's PC.
+- **Own look** faces and the cat look sharp and a little painted. The letters on
+  the patch turn into signs that can't be read. This was the author's look.
+
+**Gate** each model has to add more detail than interpolation. On a drawing its
+structure has to be better too. On a photo it may be up to 0.06 lower.
+
+**Sources** 5 public domain photos from the
+[manifest](../scripts/paint-browser-auto-photography-fixtures.mjs), and 4
+drawings of [OpenMoji](https://openmoji.org) 15.0.0, CC BY-SA 4.0. Each file is
+pinned by SHA-256. The larger General v3 cases now compare with real crops of
+the 6204×7755 px portrait too: 1280×960, 4000×2000 and 6000×4000 px passed.
+
+**Known defect** the outline of a transparent drawing is only interpolated, so a
+line drawing without paper stays as blurry as before.
 
 ## First executed results (2026-12-05)
 

@@ -1,13 +1,15 @@
 import { useSyncExternalStore } from 'react';
 import type { RecoveryView } from './recent-projects-types';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function RecentRecoverySettings({ view, busy = false }: { view: RecoveryView; busy?: boolean }) {
+  const text = uiText().dialog;
   const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
   return (
     <>
       <p className="guide" id="recoveryGuide">
-        Local recovery stays in this browser. Pausing keeps existing projects; save a project file to keep new edits.
+        {text.recoveryHelp}
       </p>
       <div className="recent-settings">
         <label className="check">
@@ -20,7 +22,7 @@ export function RecentRecoverySettings({ view, busy = false }: { view: RecoveryV
             disabled={busy}
             onChange={(event) => view.setEnabled(event.target.checked)}
           />{' '}
-          Automatically save projects locally
+          {text.autosave}
         </label>
         <Button
           variant="secondary"
@@ -30,7 +32,7 @@ export function RecentRecoverySettings({ view, busy = false }: { view: RecoveryV
           disabled={busy || !state.canReset}
           onClick={view.reset}
         >
-          Revert to original
+          {text.revert}
         </Button>
       </div>
     </>
