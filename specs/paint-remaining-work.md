@@ -89,6 +89,10 @@ after an interrupted request, in the authenticated local Worker test.
       Tests: `room-lock-wait.test.ts`. Found by the two-device check: 1 of 4 runs that
       got as far as the killed tab opened a local project.
 
+- [x] C12: 2 people and a viewer in a room of the live service (P15, P18). Depends
+      on: none. Paths: `scripts/paint-live-rooms.mjs`. Evidence: passed on 2026-12-26,
+      see [live rooms](../docs/paint-final-acceptance.md#live-editor-and-live-rooms-2026-12-26).
+
 ### Design of C10
 
 Baseline: main `eb98be43`. The journal holds 1 `pending` entry with the exact
@@ -263,8 +267,6 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
   `scripts/person-steps/paint-two-devices.ps1` runs it.
   It passes with a second browser of the PC. On the phone only its first step has
   passed so far. Then the owner chooses whether to turn version 3 rooms on.
-- **W13** the owner's yes to a full production smoke, which writes test rooms to
-  the live service.
 - **W04** the owner's choice whether Paint asks the browser to keep projects.
 - **W03, W04, W08, W10, W11, W12** an iPhone, Safari, a real stylus, a screen
   reader, Windows high contrast and native speakers for the 9 languages.
@@ -275,7 +277,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 ## Continuation
 
-- Updated: 2026-12-26. Baseline: `c89c32bf`.
+- Updated: 2026-12-26. Baseline: `8a2c0311`.
 - Active ownership: none.
 - Next: the owner runs the 3 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
