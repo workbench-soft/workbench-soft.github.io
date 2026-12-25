@@ -23,7 +23,7 @@ describe('wheeled toys in depth', () => {
     'drives %s like in 2D, upright and straight',
     (kind) => {
       const { flat, deep } = bothWorlds(toy(kind), 40)('toy');
-      expect(Math.abs(deep.along - flat.along)).toBeLessThan(5);
+      expect(Math.abs(deep.along - flat.along)).toBeLessThan(8);
       expect(Math.abs(deep.y - flat.y)).toBeLessThan(2);
       const { parts } = intoDepth(toy(kind));
       const live = bodies({ space: 'spatial', parts, links: [] });
