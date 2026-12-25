@@ -180,8 +180,13 @@ charges its budget. A message passes in this order:
 
 ### Security bug
 
-1. **Contain** turn off the feature flag or roll back to the last verified
-   Worker version, as in [12-operations](12-operations.md).
+1. **Contain** set `KINETIC_NEW_ROOMS` to `"off"` in `apps/games/wrangler.jsonc`
+   and deploy through the Games workflow, or roll back to the last verified
+   Worker version, as in [12-operations](12-operations.md). The switch refuses
+   new public, private and forked rooms before they write anything. Existing
+   rooms stay open. A new public link opens a workshop on the device, and the
+   Workshop button says that it could not open. It is the
+   only server switch; for any other feature, roll back.
 2. **Fix** add a failing test first, then the fix, through a PR merged
    under the main-first policy.
 3. **Record** add a dated entry to this file and to `08-status.md`.

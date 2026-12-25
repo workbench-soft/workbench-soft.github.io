@@ -12,6 +12,10 @@
     // Room links, sockets and requested final hints run the Worker before static assets.
     "run_worker_first": ["/", "/games/ws/*", "/games/r/*", "/api/kinetic/campaign-hint", "/api/kinetic/client-event"],
   },
+  "vars": {
+    // "off" refuses new Kinetic rooms and keeps the existing ones open; specs/kinetic-studio/13-security-operations.md.
+    "KINETIC_NEW_ROOMS": "on",
+  },
   "ratelimits": [
     // New private rooms and forks per source network; specs/kinetic-studio/13-security-operations.md.
     { "name": "ROOM_CREATE_LIMIT", "namespace_id": "816207433", "simple": { "limit": 20, "period": 60 } },
