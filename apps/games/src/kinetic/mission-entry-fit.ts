@@ -1,6 +1,6 @@
 import type { EditorState } from './state.ts';
 import { restoreRunView } from './view-preferences.ts';
-import { PANEL_BREAKPOINT } from './panel-model.ts';
+import { compactWindow } from './panel-model.ts';
 import { workbenchBounds } from './workbench-bounds.ts';
 import { fitCamera } from './viewport-fit.ts';
 import { visibleSceneRegion, type Rectangle } from './visible-scene-centre.ts';
@@ -8,11 +8,7 @@ import { visibleSceneRegion, type Rectangle } from './visible-scene-centre.ts';
 const entered = new WeakMap<EditorState, number>();
 
 /** Frame a planar mission once, without fighting later manual zoom or room snapshots. */
-export function fitMissionOnEntry(
-  s: EditorState,
-  compact = typeof window !== 'undefined' && window.innerWidth <= PANEL_BREAKPOINT,
-  region?: Rectangle,
-) {
+export function fitMissionOnEntry(s: EditorState, compact = compactWindow(), region?: Rectangle) {
   if (!s.connected || s.width <= 1 || s.height <= 1 || entered.get(s) === s.level) return false;
   if (s.phase !== 'edit' && !s.runControl) return false;
   entered.set(s, s.level);

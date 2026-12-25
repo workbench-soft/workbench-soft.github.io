@@ -23,13 +23,15 @@ export function bindPanelViewport(root: HTMLElement, state: PanelController, can
     const bottom = (viewport?.height ?? innerHeight) + viewTop;
     const footer = document.querySelector('footer')?.getBoundingClientRect().height ?? 0;
     const height = Math.round(Math.max(1, Math.min(root.clientHeight - top, bottom - rootTop - top - footer)));
-    if (state.width === width && state.height === height && state.top === top) return;
+    const same = state.width === width && state.height === height && state.top === top;
+    if (same && state.windowHeight === innerHeight) return;
     cancel();
     const active = document.activeElement?.closest<HTMLElement>('[data-panel]');
     const id = active?.dataset.panel as PanelId | undefined;
     const previous = state.model.compact;
     state.width = width;
     state.height = height;
+    state.windowHeight = innerHeight;
     state.top = top;
     if (previous !== state.model.compact) state.mobilePanel = null;
     state.update();

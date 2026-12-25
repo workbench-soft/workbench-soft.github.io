@@ -77,4 +77,15 @@ describe('Panel layout and bounded resizing', () => {
     expect(panelLayout(wide(), NaN).canvasWidth).toBe(0);
     expect(panelLayout(wide(), -20).compact).toBe(true);
   });
+
+  it('keeps the sheet for a phone on its side that is wider than the breakpoint', () => {
+    for (const [width, height] of [
+      [872, 362],
+      [874, 402],
+      [956, 440],
+    ])
+      expect(panelLayout(wide(), width, null, height)).toMatchObject({ compact: true, canvasWidth: width });
+    expect(panelLayout(wide(), 872, null, 700).compact).toBe(false);
+    expect(panelLayout(wide(), 1280, null, 400).compact).toBe(false);
+  });
 });

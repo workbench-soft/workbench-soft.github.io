@@ -1,5 +1,5 @@
 import {
-  PANEL_BREAKPOINT,
+  compactViewport,
   MIN_CANVAS_WIDTH,
   PANEL_SEPARATOR_WIDTH,
   PANEL_MIN_WIDTH,
@@ -23,10 +23,11 @@ export function panelLayout(
   preferences: PanelPreferences,
   viewportWidth: number,
   mobilePanel: PanelId | null = null,
+  windowHeight = Infinity,
 ): PanelLayout {
   const prefs = normalizePanelPreferences(preferences);
   const viewport = Number.isFinite(viewportWidth) ? Math.max(0, Math.floor(viewportWidth)) : 0;
-  const compact = viewport <= PANEL_BREAKPOINT;
+  const compact = compactViewport(viewport, windowHeight);
   const visible = {
     library: compact ? mobilePanel === 'library' : !prefs.library.collapsed,
     inspector: compact ? mobilePanel === 'inspector' : !prefs.inspector.collapsed,

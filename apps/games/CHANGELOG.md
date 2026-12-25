@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic on a phone on its side: newer, wider phones now get the phone layout too. The start, the goal, a new part and its quick actions stay in view.
 - Kinetic on phones: picking a part after a failed run closes the result card, so the next tap places the part. On a sideways phone the board keeps enough room to drag it.
 - Kinetic on iPhone: the parts search stays in view above the on-screen keyboard, upright and sideways, and the page no longer zooms in when a text field opens.
 - Kinetic 3D: the library now has every part. Carts, wind-up toys, toy mice and spring jumpers drive and hop the way they point, and a toy running on the drum treadmill turns it.

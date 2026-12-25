@@ -58,7 +58,7 @@ body.kinetic-focused > header {
     text-overflow: ellipsis;
   }
 }
-@media (max-width: 850px) and (min-height: 401px) {
+@media (max-width: 850px) and (min-height: 401px), (max-width: 1000px) and (min-height: 401px) and (max-height: 480px) {
   body.kinetic-focused {
     grid-template-rows: 56px minmax(0, 1fr);
   }

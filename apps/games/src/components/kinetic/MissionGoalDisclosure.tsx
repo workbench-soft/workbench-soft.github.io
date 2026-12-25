@@ -1,13 +1,13 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { browserStorage } from '../../kinetic/library-preferences.ts';
-import { PANEL_BREAKPOINT } from '../../kinetic/panel-model.ts';
+import { compactWindow } from '../../kinetic/panel-model.ts';
 import { missionCopy } from './mission-copy.ts';
 
 const preference = 'kinetic.goals-collapsed.v1';
 
 function readCollapsed() {
-  const compact = typeof window !== 'undefined' && window.innerWidth <= PANEL_BREAKPOINT;
+  const compact = compactWindow();
   try {
     const saved = browserStorage()?.getItem(preference);
     return saved == null ? compact : saved === 'true';

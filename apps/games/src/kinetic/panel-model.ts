@@ -5,6 +5,12 @@ export type PanelWidths = Record<PanelId, number>;
 export type PanelLimits = { min: number; max: number };
 
 export const PANEL_BREAKPOINT = 850;
+/** A phone on its side is wider than the breakpoint, but too low for panels beside the board. */
+const LOW_WINDOW = { width: 1000, height: 480 };
+export const compactViewport = (width: number, height: number) =>
+  width <= PANEL_BREAKPOINT || (width <= LOW_WINDOW.width && height <= LOW_WINDOW.height);
+export const compactWindow = () =>
+  typeof window !== 'undefined' && compactViewport(window.innerWidth, window.innerHeight);
 export const MIN_CANVAS_WIDTH = 320;
 export const PANEL_SEPARATOR_WIDTH = 8;
 export const PANEL_MIN_WIDTH: PanelWidths = { library: 180, inspector: 220 };

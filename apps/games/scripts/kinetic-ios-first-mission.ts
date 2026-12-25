@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { firstCampaignFixture } from './kinetic-first-campaign-gesture.ts';
 import { settle, type IphonePage } from './kinetic-ios-page.ts';
+import { choosePart, openParts, slowRun } from './kinetic-ios-parts-panel.ts';
 
 const { series, first, level, kind } = firstCampaignFixture();
 
@@ -44,22 +45,16 @@ async function changed(page: IphonePage, label: string, act: () => Promise<void>
   return after;
 }
 
-async function chooseRamp(page: IphonePage) {
-  const choice = `.mission-part-choice[data-kind="${kind}"]`;
-  // The panel stays in search mode after a search. The same button brings the mission parts back.
-  if (!(await page.device.read((name) => document.querySelector(name)?.checkVisibility(), choice)))
-    await page.tap('#expand-library');
-  await page.tap(choice);
-}
-
 /** Place, move, rotate and undo in the first mission, all with touches on the glass. */
 export async function editMission(page: IphonePage, name: string) {
   const start = await design(page);
   const [ball] = level.parts;
   const [goal] = level.goals;
-  await page.tap('#toggle-library');
+  await openParts(page);
   await page.device.shot(name + '-parts');
-  await chooseRamp(page);
+  await choosePart(page, kind);
+  // Turning the phone keeps the zoom, which can leave the target under the toolbar.
+  await page.tap('#zoom-reset');
   const target = await page.boardPoint({ x: (ball.x + goal.x) / 2, y: (ball.y + goal.y) / 2 });
   const placed = await changed(page, 'Placing', () => page.touch([target]));
   assert.equal(placed.parts.length, start.parts.length + 1, 'One part joins the board');
@@ -84,14 +79,9 @@ export async function editMission(page: IphonePage, name: string) {
 /** One part on the board and a slow run, so a run is still going when the other app opens. */
 export async function prepareRun(page: IphonePage) {
   if ((await design(page)).parts.length === level.parts.length) {
-    await page.tap('#toggle-library');
-    await chooseRamp(page);
+    await choosePart(page, kind);
+    await settle();
     await page.tap('#board');
   }
-  await page.device.read(() => {
-    const speed = document.querySelector<HTMLSelectElement>('#run-speed')!;
-    speed.value = '0.25';
-    speed.dispatchEvent(new Event('change', { bubbles: true }));
-  });
-  await settle();
+  await slowRun(page);
 }
