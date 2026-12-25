@@ -9,7 +9,7 @@ import {
 
 describe('W05 curated campaign discovery', () => {
   it('combines title search with chapter, difficulty, concept and completion filters', () => {
-    const mission = CURATED_CAMPAIGN.find((item) => item.id === -3)!;
+    const mission = CURATED_CAMPAIGN.find((item) => item.replaces === -3)!;
     const completed = new Set([mission.id]);
     const filters = {
       ...initialCampaignFilters(),
