@@ -4,12 +4,14 @@ import { drag } from './paint-browser-move.mjs';
 export async function verifyV3RasterGestures(f, snapshot, waitRevision) {
   const { page } = f;
   const before = await f.pixel(8, 4);
+  let painted;
   await page.locator('[data-tool="brush"]').click();
   await page.evaluate(() => Reflect.get(window, 'paintV3Fixture').pause());
   try {
     await drag(page, { x: 5, y: 4 }, { x: 10, y: 4 });
     await page.waitForFunction(() => Reflect.get(window, 'paintV3Fixture').snapshot().status.busy);
-    assert.deepEqual(await f.pixel(8, 4), before, 'unconfirmed stroke restores the canonical surface');
+    painted = await f.pixel(8, 4);
+    assert.notDeepEqual(painted, before, 'The finished stroke shows before the service confirms it');
     assert.equal((await snapshot()).commits, 4);
     assert.equal(await page.locator('[data-tool="brush"]').getAttribute('aria-pressed'), 'true');
     await drag(page, { x: 5, y: 4 }, { x: 10, y: 4 });
@@ -18,8 +20,7 @@ export async function verifyV3RasterGestures(f, snapshot, waitRevision) {
     await page.evaluate(() => Reflect.get(window, 'paintV3Fixture').resume());
   }
   await waitRevision(6);
-  const painted = await f.pixel(8, 4);
-  assert.notDeepEqual(painted, before);
+  assert.deepEqual(await f.pixel(8, 4), painted, 'The confirmation keeps the pixels');
   assert.equal((await snapshot()).rasterOperations, 1);
   assert.equal((await snapshot()).correction.layers.length, 1);
   assert.equal((await snapshot()).correction.composition.records.length, 1);
