@@ -3,6 +3,7 @@ import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract
 import { checkedMaterial, PHYSICAL_PARAMETERS } from './machine-physical-parameters.ts';
 import { partPorts } from './machine-ports.ts';
 import { defaultOrientation, mechanismActions, ROTATION_STEP } from './machine-mechanism-actions.ts';
+import { soundMaterial } from './machine-sound-material.ts';
 import { instanceParameters } from './machine-instance-parameters.ts';
 
 export const CATALOG_CONTRACT_VERSION = 1;
@@ -35,5 +36,7 @@ export function mechanismContract(kind: Kind) {
     orientation: { default: defaultOrientation(kind), step: ROTATION_STEP, unit: 'rad' },
     actions: mechanismActions(kind),
     render: { icon: kind, model: kind },
+    /** The voice of an impact. Metal is the default of machines, tools and metal parts. */
+    audio: { impact: soundMaterial(kind) },
   } as const;
 }
