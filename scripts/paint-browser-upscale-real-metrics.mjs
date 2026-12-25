@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+
 // Compare RGB composited over white independently of alpha, including transparent regions.
 export async function measureRealUpscale(page, reference, scale, exported) {
   return page.evaluate(
@@ -43,7 +45,8 @@ export async function measureRealUpscale(page, reference, scale, exported) {
         return { mae: absolute / count, rmse, psnr: rmse ? 20 * Math.log10(255 / rmse) : null, range: max - min };
       };
       const alpha = (x, y) => original[(y * source.width + x) * 4 + 3];
-      let maxAlphaError = 0;
+      // Clear and solid areas have to stay exact. Elsewhere the outline is compared with the original.
+      const alphaError = { solid: 0, neural: 0, interpolation: 0 };
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const sx = Math.min(source.width - 1, Math.max(0, (x + 0.5) / scale - 0.5));
@@ -56,17 +59,19 @@ export async function measureRealUpscale(page, reference, scale, exported) {
           const dy = sy - y0;
           const top = (1 - dx) * alpha(x0, y0) + dx * alpha(x1, y0);
           const bottom = (1 - dx) * alpha(x0, y1) + dx * alpha(x1, y1);
-          maxAlphaError = Math.max(
-            maxAlphaError,
-            Math.abs(actual[(y * w + x) * 4 + 3] - (top * (1 - dy) + bottom * dy)),
-          );
+          const smooth = top * (1 - dy) + bottom * dy;
+          const p = (y * w + x) * 4 + 3;
+          if (smooth === 0 || smooth === 255)
+            alphaError.solid = Math.max(alphaError.solid, Math.abs(actual[p] - smooth));
+          alphaError.neural += Math.abs(actual[p] - expected[p]) / (w * h);
+          alphaError.interpolation += Math.abs(smooth - expected[p]) / (w * h);
         }
       }
       const png = (canvas) => canvas.toDataURL('image/png');
       return {
         width: output.width,
         height: output.height,
-        maxAlphaError,
+        alphaError,
         neural: compare(actual),
         interpolation: compare(rgba(baseline)),
         images: { source: png(source), reference: png(target), interpolation: png(baseline) },
@@ -74,4 +79,9 @@ export async function measureRealUpscale(page, reference, scale, exported) {
     },
     { reference, scale, exported },
   );
+}
+
+export function assertRealUpscaleOutline({ solid, neural, interpolation }) {
+  assert.equal(solid, 0, 'Clear and solid areas stay exact');
+  assert.ok(neural <= interpolation, `The outline error ${neural} is at most that of interpolation, ${interpolation}`);
 }

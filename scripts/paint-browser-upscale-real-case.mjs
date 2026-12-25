@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { realUpscaleFixture } from './paint-browser-upscale-real-fixture.mjs';
-import { measureRealUpscale } from './paint-browser-upscale-real-metrics.mjs';
+import { assertRealUpscaleOutline, measureRealUpscale } from './paint-browser-upscale-real-metrics.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
 import { verifyRealUpscaleApplication } from './paint-browser-upscale-real-apply.mjs';
 import { saveRealUpscalePng } from './paint-browser-upscale-real-export.mjs';
@@ -73,7 +73,7 @@ export async function runRealUpscaleCase(page, options) {
     assert.equal(metrics.width, width * scale);
     assert.equal(metrics.height, height * scale);
     if (tiled) assert.ok(tileCount !== null && tileCount > 1, 'Actual model must complete multiple tiles');
-    assert.ok(metrics.maxAlphaError <= 1, 'Alpha follows expected interpolation');
+    assertRealUpscaleOutline(metrics.alphaError);
     assert.ok(metrics.neural.mae <= 45 && metrics.neural.range > 40, 'Nondegenerate color fidelity sanity bound');
     assert.deepEqual(await resourceArtwork(page), before, 'Preview does not alter source document or history');
     if (apply) {

@@ -25,6 +25,7 @@ export const modelsModules = [
   'upscale-attempts',
   'upscale-tile-plan',
   'upscale-tile-input',
+  'upscale-tile-alpha',
   'upscale-tile-output',
   'upscale-runtime',
   'upscale-runtime-request',

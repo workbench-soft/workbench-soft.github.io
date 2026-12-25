@@ -5,7 +5,7 @@ uses each shipped model (General v3, AnimeVideo v3 and Photo x4plus) with the ac
 React editor, model/runtime downloads, cache and worker. No model, runtime or worker is mocked.
 
 Each model processes a crop of a public domain NASA portrait (64×48 to 128×96) and a transparent synthetic
-fixture (64×48 to 256×192), then the 10 pictures below. Runs before 2026-12-25 used a Penn-Fudan photo,
+fixture (64×48 to 256×192), then the 11 pictures below. Runs before 2026-12-25 used a Penn-Fudan photo,
 which has no clear license. The first run downloads and checks the pinned assets. The second reloads
 the editor in the same browser context with non-loopback requests denied by Playwright, using cached
 assets. The source project and undo/redo state must remain unchanged. The test independently
@@ -14,8 +14,8 @@ verifies the stored SHA-256 hashes and lengths of runtime assets and the model h
 Artifacts preserve the exact photo fixture hash, browser version, provider/progress observations,
 timings, reference, interpolation baseline and actual neural PNGs, with alpha error, MAE, RMSE and
 PSNR. The reference is the original crop or authored illustration, resized to output dimensions.
-Metrics compare RGB composited on white; alpha is checked separately against pixel-centred bilinear
-interpolation. The MAE ≤45 and color range >40 bounds are provisional nondegeneracy sanity checks,
+Metrics compare RGB composited on white; alpha is compared with the original and has to be at least as close as pixel-centred
+bilinear interpolation. Fully clear and solid areas have to stay exact. The MAE ≤45 and color range >40 bounds are provisional nondegeneracy sanity checks,
 not a claim that the neural model universally beats interpolation. Review the actual outputs for
 artifacts and record model-specific quality findings before final P09 acceptance.
 
@@ -34,18 +34,19 @@ compared with the crop.
 Each cell has the structure (SSIM on brightness, 1 is equal) and the fine detail
 as a share of the original.
 
-| Picture                      | Interpolation | General v3 | AnimeVideo v3 | Photo x4plus |
-| ---------------------------- | ------------- | ---------- | ------------- | ------------ |
-| Face                         | 0.88, 0.40    | 0.87, 0.54 | 0.86, 0.52    | 0.86, 0.63   |
-| Mission patch with text      | 0.79, 0.44    | 0.82, 0.87 | 0.83, 0.70    | 0.82, 0.89   |
-| Cliff                        | 0.58, 0.28    | 0.62, 0.50 | 0.62, 0.36    | 0.54, 0.79   |
-| Cat                          | 0.76, 0.36    | 0.77, 0.49 | 0.75, 0.45    | 0.74, 0.71   |
-| Coffee cup                   | 0.82, 0.43    | 0.85, 0.64 | 0.84, 0.60    | 0.85, 0.63   |
-| Rocket                       | 0.88, 0.24    | 0.88, 0.53 | 0.88, 0.43    | 0.85, 0.83   |
-| Line drawing of a horse      | 0.84, 0.98    | 0.98, 1.01 | 0.96, 1.07    | 0.96, 1.01   |
-| Line drawing of a bee        | 0.86, 0.96    | 0.98, 1.01 | 0.96, 1.08    | 0.97, 1.02   |
-| Color butterfly, transparent | 0.84, 0.98    | 0.88, 1.14 | 0.90, 1.08    | 0.90, 1.12   |
-| Color owl, transparent       | 0.89, 0.94    | 0.92, 1.19 | 0.93, 1.10    | 0.93, 1.13   |
+| Picture                             | Interpolation | General v3 | AnimeVideo v3 | Photo x4plus |
+| ----------------------------------- | ------------- | ---------- | ------------- | ------------ |
+| Face                                | 0.88, 0.40    | 0.87, 0.54 | 0.86, 0.52    | 0.86, 0.63   |
+| Mission patch with text             | 0.79, 0.44    | 0.82, 0.87 | 0.83, 0.70    | 0.82, 0.89   |
+| Cliff                               | 0.58, 0.28    | 0.62, 0.50 | 0.62, 0.36    | 0.54, 0.79   |
+| Cat                                 | 0.76, 0.36    | 0.77, 0.49 | 0.75, 0.45    | 0.74, 0.71   |
+| Coffee cup                          | 0.82, 0.43    | 0.85, 0.64 | 0.84, 0.60    | 0.85, 0.63   |
+| Rocket                              | 0.88, 0.24    | 0.88, 0.53 | 0.88, 0.43    | 0.85, 0.83   |
+| Line drawing of a horse             | 0.84, 0.98    | 0.98, 1.01 | 0.96, 1.07    | 0.96, 1.01   |
+| Line drawing of a bee               | 0.86, 0.96    | 0.98, 1.01 | 0.96, 1.08    | 0.97, 1.02   |
+| Line drawing of an owl, transparent | 0.88, 0.94    | 0.98, 1.01 | 0.97, 1.03    | 0.98, 1.02   |
+| Color butterfly, transparent        | 0.84, 0.98    | 0.96, 1.15 | 0.95, 1.11    | 0.96, 1.14   |
+| Color owl, transparent              | 0.89, 0.94    | 0.97, 1.21 | 0.97, 1.13    | 0.97, 1.15   |
 
 - **Drawings** each model beats interpolation. On white paper General v3 gives
   the best line drawings, 0.98 against 0.84 to 0.86.
@@ -62,13 +63,16 @@ as a share of the original.
 structure has to be better too. On a photo it may be up to 0.06 lower.
 
 **Sources** 5 public domain photos from the
-[manifest](../scripts/paint-browser-auto-photography-fixtures.mjs), and 4
+[manifest](../scripts/paint-browser-auto-photography-fixtures.mjs), and 5
 drawings of [OpenMoji](https://openmoji.org) 15.0.0, CC BY-SA 4.0. Each file is
 pinned by SHA-256. The larger General v3 cases now compare with real crops of
 the 6204×7755 px portrait too: 1280×960, 4000×2000 and 6000×4000 px passed.
 
-**Known defect** the outline of a transparent drawing is only interpolated, so a
-line drawing without paper stays as blurry as before.
+**Outline** the model also enlarges the transparency of a picture, as a gray
+picture of its own. Until 2026-12-25 it was only interpolated, so a line drawing
+without paper stayed blurry. The mean error of the owl's outline fell from 9.2
+to 1.5 levels with General v3. Clear and solid areas stay exact. A tile with an
+outline takes 2 runs of the model, and any other tile takes 1.
 
 ## First executed results (2026-12-05)
 

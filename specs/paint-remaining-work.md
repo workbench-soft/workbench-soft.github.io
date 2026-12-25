@@ -68,7 +68,7 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
 - [x] Q05: more photographs and drawings in the upscale quality check (P09.3).
-      Evidence: [6 photo crops and 4 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
+      Evidence: [6 photo crops and 5 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
 - [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
       Evidence: [2 portraits](../docs/paint-retouch.md#liquify-and-smudge-on-portraits-2026-12-25).
