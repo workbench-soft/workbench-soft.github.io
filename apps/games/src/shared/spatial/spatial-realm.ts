@@ -1,9 +1,10 @@
 import type { World } from '@dimforge/rapier3d-deterministic-compat';
 import { shapedSpec } from '../machine-part-shape.ts';
 import { PPM } from '../machine-physics-scale.ts';
-import { distance, type Realm, type Vec } from '../machine-realm.ts';
+import { distance, type Realm } from '../machine-realm.ts';
 import { STEP, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
+import { level, spatialCreatures } from './spatial-creatures.ts';
 import { flowOn, forwardOf } from './spatial-fields.ts';
 import { shatter } from './spatial-impacts.ts';
 import { spatialRotorAxis } from './spatial-joints.ts';
@@ -35,12 +36,6 @@ function touching(a: SpatialEntry, b: SpatialEntry) {
 const spin = ({ rotor, body }: SpatialEntry) =>
   rotor ? axleDot(spatialRotorAxis(rotor), body.angvel()) : body.angvel().z;
 
-/** A direction along the ground; a part that points straight up or down heads right. */
-function level({ x, z }: Vec): Vec {
-  const length = Math.hypot(x, z);
-  return length < 0.01 ? { x: 1, y: 0, z: 0 } : { x: x / length, y: 0, z: z / length };
-}
-
 /** Rapier's side of the shared W18 rules. */
 export function spatialRealm(
   world: World,
@@ -71,6 +66,7 @@ export function spatialRealm(
     wake: ({ body }) => body.wakeUp(),
     force: ({ body }, { x, y, z }) => body.applyImpulse({ x: x * STEP, y: y * STEP, z: z * STEP }, true),
     impulse: ({ body }, push) => body.applyImpulse(push, true),
+    ...spatialCreatures(world, items, colliders),
     setVelocity: ({ body }, v) => body.setLinvel(v, true),
     touching,
     vanish: ({ body }) => {

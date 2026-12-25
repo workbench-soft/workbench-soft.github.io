@@ -2,6 +2,7 @@ import type { World } from 'planck';
 import type { Entry } from './machine-physics-bodies.ts';
 import { touching, trackStrikes } from './machine-fire-strikes.ts';
 import { airOn, blowFrom } from './machine-air-flows.ts';
+import { planarCreatures } from './machine-planar-creatures.ts';
 import { shatter } from './machine-prop-impact.ts';
 import { cutPlanarRopes } from './machine-rope-cut.ts';
 import type { Body } from './machine.ts';
@@ -32,6 +33,7 @@ export const planarRealm = (world: World, entries: readonly Entry[], items: Body
   wake: ({ body }) => body.setAwake(true),
   force: ({ body }, newtons) => body.applyForceToCenter(newtons, true),
   impulse: ({ body }, push) => body.applyLinearImpulse(push, body.getWorldCenter(), true),
+  ...planarCreatures(world),
   setVelocity: ({ body }, v) => {
     body.setLinearVelocity(v);
     body.setAwake(true);

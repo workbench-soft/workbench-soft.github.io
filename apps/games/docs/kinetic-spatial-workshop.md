@@ -46,6 +46,10 @@ Place a counterweighted lever from **Structure** and drop a load on its light ar
 
 Place a **Nail** inside a plank, a loose wheel or a gear without a motor. The nail holds the first part it goes through, and that part turns about the length of the nail. Turn the nail to swing the part into depth. A rope ties to the end of a plank or seesaw nearer the anchor.
 
+## Let the animals out
+
+Build a floor from beams side by side. A mouse runs to toy cheese it can see and away from a cat, and a cat runs after a mouse or to open food, across the floor and into depth. Fixed parts block their view. A pedestrian walks the way it faces and turns back at a wall. A monkey pedals its belt while it sees a banana. A tug on its rope opens a curtain for good. A lizard flicks a slow object in front of it up and forward.
+
 ## Spring a surprise
 
 Scissors cut each rope at their blades on a high signal or when a moving part hits them. A needle, a flame, a shot or a spinning wheel pops a balloon. Drive a jack-in-the-box or a delay box with a belt: after its turns it throws what is in front of it or on top of it. A wind-up toy drives where it points for five seconds. A kettle over a flame whistles after two seconds, sends a high signal and blows steam along its spout.

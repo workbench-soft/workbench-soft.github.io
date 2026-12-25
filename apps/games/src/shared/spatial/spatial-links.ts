@@ -72,7 +72,8 @@ export function connectSpatialLinks(
       const joint = anchor && !ropes.has(anchor) && rope(R, world, ends, link);
       if (!joint) continue;
       ropes.add(anchor);
-      ropeHandles(items).add(joint.handle);
+      const { winch } = PARTS[parts.get(anchor)!.kind];
+      ropeHandles(items).set(joint.handle, (winch ? winchMaximum(link.length, winch) : link.length) / PPM);
     }
     if (!link.type) spring(R, world, ends, link);
   }
