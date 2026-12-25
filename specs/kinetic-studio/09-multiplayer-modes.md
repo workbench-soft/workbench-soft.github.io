@@ -158,6 +158,7 @@ rematch проверяются сервером. Проверить 2/4/12 уч�
   with names, roles, ready, invite and leave, a per-mode status line and the
   results table. All strings ship in the 9 languages; server notices travel
   as codes and are translated on the client.
+  Keyboard focus stays in the panel when an action removes its own button.
 - **Recovery (PRG-S09)** mode, roles, turn, timers (absolute server
   deadlines), competitor worlds, pending evaluations and results reload from
   storage after a reconnect or room restart; pending evaluations restart

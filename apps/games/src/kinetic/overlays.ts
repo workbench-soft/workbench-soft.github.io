@@ -15,11 +15,11 @@ import { paintWorldLimit } from './offscreen-overlay.ts';
 import { paintLocked } from './locked-overlay.ts';
 import { paintAcceleratedLabel } from './accelerated-labels.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
-import { paintFireOverlay } from './fire-overlay.ts';
-import { paintLightOverlay } from './light-overlay.ts';
-import { paintAirOverlay } from './air-overlay.ts';
+import { lazyEffects } from './part-effects-loader.ts';
 
 export { paintGoals } from './goal-overlay.ts';
+
+const paintEffects = lazyEffects();
 
 export function paintParts(s: EditorState, accelerated: boolean) {
   paintWorldLimit(s);
@@ -51,9 +51,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
       }
     } else shape(s, p);
   }
-  paintFireOverlay(s);
-  paintLightOverlay(s);
-  paintAirOverlay(s);
+  paintEffects(s);
   paintLocked(s);
   paintOverlapWarnings(s);
   const dragged = s.drag && s.current.get(s.drag.id);
