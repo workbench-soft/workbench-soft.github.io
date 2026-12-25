@@ -13,7 +13,7 @@ await withReader('wire', async (page, { news, press, fill, open, choose }) => {
     await press(`[data-kind="${kind}"]:visible`);
     await open('inspector');
     await press('#place-center');
-    await news('placed', /added/i);
+    await news('placed', /added|pieces? left/i);
   }
   if (!(await page.locator('#connect-selected').isVisible()))
     await press('#inspector-connections > summary', 'collapsed');

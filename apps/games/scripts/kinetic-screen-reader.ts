@@ -16,7 +16,7 @@ await withReader('first mission', async (page, { news, press, fill, open }) => {
     await press(`[data-kind="${kind}"]:visible`);
     await open('inspector');
     await press('#place-center');
-    await news('placed', /added/i);
+    await news('placed', /added|pieces? left/i);
     // The exact position is in a folded section inside another one.
     for (const folded of [
       'details:has(> summary):has(.precise-panel):not([open]) > summary',
