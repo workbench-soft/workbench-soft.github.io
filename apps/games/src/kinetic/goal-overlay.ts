@@ -1,3 +1,4 @@
+import { PARTS, type Part } from '../shared/machine.ts';
 import type { Goal } from '../shared/machine-level-types.ts';
 import { sceneBounds } from './viewport-fit.ts';
 import type { EditorState } from './state.ts';
@@ -26,6 +27,12 @@ export function goalCaption(goal: Goal, complete: boolean, locale?: string) {
   );
 }
 
+/** A tall target part, such as the 80 px wheel, must not cover its own caption. */
+export function goalCaptionLift(goal: Pick<Goal, 'id'>, parts: readonly Part[]) {
+  const target = parts.find((part) => part.id === goal.id);
+  return Math.max(36, target ? PARTS[target.kind].h / 2 + 16 : 0);
+}
+
 export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalProgress'>) {
   const mission = getLevel(s.level);
   const t = canvasLabelCopy();
@@ -50,7 +57,7 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
     s.g.setLineDash([]);
     s.g.font = '11px system-ui';
     s.g.fillStyle = '#a9f3ba';
-    s.g.fillText(goalCaption(goal, complete), goal.x - 30, goal.y - 36);
+    s.g.fillText(goalCaption(goal, complete), goal.x - 30, goal.y - goalCaptionLift(goal, mission!.parts));
     s.g.restore();
   }
 }

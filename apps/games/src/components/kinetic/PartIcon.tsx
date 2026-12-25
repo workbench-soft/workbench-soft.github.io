@@ -13,8 +13,10 @@ export function PartIcon({ kind }: { kind: Kind }) {
   const label = circuitLabel(p.signal, p.countTarget),
     hoist = kind === 'liftingBlock' || p.hoistRatio,
     coil = p.spring || p.compliant || p.catapult;
-  const width = Math.min(76, p.w / 2);
-  const height = Math.min(48, p.h / 2);
+  // Fill the icon like the basic parts do: at half size a relay was 6 px wide in the phone strip.
+  const fit = Math.min(76 / p.w, 48 / p.h, 1);
+  const width = p.w * fit;
+  const height = p.h * fit;
   return (
     <svg viewBox="0 0 100 64" aria-hidden="true">
       {p.buoyancy ? (
@@ -26,7 +28,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       ) : (
         <rect x={50 - width / 2} y={32 - height / 2} width={width} height={height} rx="3" fill={p.color} />
       )}
-      {p.oneWay ? <path d="M24 23h52" stroke="#e9f8ff" strokeWidth="3" /> : null}
+      {p.oneWay ? <path d="M24 23h52" stroke="#e9f8ff" stroke-width="3" /> : null}
       {p.massOffsetX !== undefined ? (
         <circle cx={50 + (p.massOffsetX * width) / p.w} cy="32" r="3" fill="#182b40" />
       ) : null}
@@ -34,52 +36,52 @@ export function PartIcon({ kind }: { kind: Kind }) {
         <path
           d={p.belt > 0 ? 'M24 32h48l-8-6m8 6-8 6' : 'M76 32H28l8-6m-8 6 8 6'}
           stroke="#182b40"
-          strokeWidth="3"
+          stroke-width="3"
           fill="none"
         />
       ) : null}
       {coil ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
-      {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
-      {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
+      {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" stroke-width="3" fill="none" /> : null}
+      {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" stroke-width="2" fill="none" /> : null}
       {hoist ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
       {p.weldMount ? <rect x="43" y="27" width="14" height="10" fill="#182b40" /> : null}
       {p.rack ? <path d="M20 32l5-6 5 12 5-12 5 12 5-12 5 12 5-6h20" stroke="#182b40" fill="none" /> : null}
-      {p.slide && !p.rack ? <path d="M35 32h30l-6-5m6 5-6 5" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
+      {p.slide && !p.rack ? <path d="M35 32h30l-6-5m6 5-6 5" stroke="#182b40" stroke-width="2" fill="none" /> : null}
       {p.pivot ? <circle cx={50 + ((p.pivotOffset ?? 0) * width) / p.w} cy="32" r="6" fill="#182b40" /> : null}
       {p.field === 'magnet' ? <MagneticIcon kind={kind} /> : null}
       {p.pneumatic ? <PneumaticIcon profile={p.pneumatic} /> : null}
       {p.field === 'fan' ? <path d="M44 22v20l14-10Z" fill="#182b40" /> : null}
       {label ? (
-        <text x="50" y="36" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#182b40">
+        <text x="50" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="#182b40">
           {label}
         </text>
       ) : null}
       {p.signal === 'sensor' ? (
-        <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray={p.sensorMode ? undefined : '4 3'} />
+        <path d="M28 32h44" stroke="#182b40" stroke-width="3" stroke-dasharray={p.sensorMode ? undefined : '4 3'} />
       ) : null}
       {p.sensorMode === 'pressure' || (p.sensorMode === 'limit' && p.rockAngle === undefined) ? (
-        <text x="50" y="26" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#182b40">
+        <text x="50" y="26" text-anchor="middle" font-size="9" font-weight="bold" fill="#182b40">
           {p.sensorMode === 'pressure' ? p.sensorMass + ' kg' : 'LIMIT'}
         </text>
       ) : null}
       {p.signal === 'timer' ? (
         <>
-          <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="2" fill="none" />
-          <path d="M50 25v7l5 3" stroke="#182b40" strokeWidth="2" fill="none" />
+          <circle cx="50" cy="32" r="10" stroke="#182b40" stroke-width="2" fill="none" />
+          <path d="M50 25v7l5 3" stroke="#182b40" stroke-width="2" fill="none" />
         </>
       ) : null}
       {p.transmission ? (
         <>
           <circle cx="50" cy="32" r="5" fill="#182b40" />
-          {p.clutch ? <path d="M42 32h16M50 24v16" stroke="#f8f2cd" strokeWidth="2" /> : null}
+          {p.clutch ? <path d="M42 32h16M50 24v16" stroke="#f8f2cd" stroke-width="2" /> : null}
           <circle
             cx="50"
             cy="32"
             r={Math.min(19, p.w / 4 - 3)}
             stroke="#182b40"
-            strokeWidth="2"
+            stroke-width="2"
             fill="none"
-            strokeDasharray={p.transmission === 'gear' ? '3 2' : undefined}
+            stroke-dasharray={p.transmission === 'gear' ? '3 2' : undefined}
           />
         </>
       ) : null}
@@ -87,7 +89,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.motor !== undefined && kind !== 'switchedHamster' ? (
         <>
           <circle cx="50" cy="32" r="5" fill="#111923" />
-          <path d="M50 32 L67 32" stroke="#111923" strokeWidth="3" />
+          <path d="M50 32 L67 32" stroke="#111923" stroke-width="3" />
         </>
       ) : null}
     </svg>
