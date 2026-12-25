@@ -30,6 +30,7 @@
     "onnx": "Shuttrix 通过 ONNX Runtime 运行为 Portrait 和 Mini 提供景深的模型。手机在本地计算模糊区域。",
     "whisper": "Farnear 用 Whisper 转写语音，并用 MediaPipe 分离视频背景。两种模型都在设备上处理通话数据。",
     "sherpa": "Lumiere Player 用 sherpa-onnx 监听 Hey Lumi。设备识别到简短的唤醒词后再开始识别指令。",
+    "gigaam": "KeepPad 在手机上用 GigaAM v3 识别关于某人的俄语笔记。模型按听到的声音书写，适合孩子自创的词。",
     "exiftool": "Media Organizer 在整理文件前读取拍摄时间、相机和 GPS。ExifTool 为多种照片和视频格式提供统一的元数据接口。",
     "audio": "Guitar Upscale 在浏览器中播放带混响和延迟的 MIDI 采样乐器。smplr 提供采样，Web Audio 负责路由和混音。",
     "notation": "Guitar Upscale 用 alphaTab 显示乐谱。Konva 绘制交互式钢琴卷帘和吉他指板。",
