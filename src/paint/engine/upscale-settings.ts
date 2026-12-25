@@ -11,7 +11,7 @@ function derive(state: Omit<UpscaleSettingsState, 'startDisabled'>): UpscaleSett
 
 export function createUpscaleSettings(renderNative: (state: UpscaleSettingsState) => void) {
   let state = derive({
-    model: 'photo',
+    model: 'general',
     factor: '4',
     resolution: '2560',
     maximum: '4096',

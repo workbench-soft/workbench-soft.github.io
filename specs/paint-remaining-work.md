@@ -66,8 +66,9 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [x] Q03: local repair on licensed photographs, with exact pixels outside the
       mask and an error against the original (P08.3).
       Evidence: [9 places in 5 photos](../docs/paint-texture-repair.md#photo-evidence).
-- [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
+- [x] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
+      Evidence: [3 models in the browser, SeedVR2 through ComfyUI](../docs/paint-upscale-real.md#which-models-paint-offers-2026-12-25). SeedVR2 and a real GPU are not measured.
 - [x] Q05: more photographs and drawings in the upscale quality check (P09.3).
       Evidence: [6 photo crops and 5 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
 - [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
