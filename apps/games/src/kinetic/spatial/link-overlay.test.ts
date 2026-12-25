@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Link, Part } from '../../shared/machine.ts';
 import { graphics } from '../reference-detail-test-context.ts';
 import type { EditorState } from '../state.ts';
+import { paintSpatialHoists } from './hoist-strands.ts';
 import { paintSpatialLinks } from './link-overlay.ts';
 import { aimCamera, makeCamera } from './views.ts';
 
@@ -9,12 +10,13 @@ const size = { width: 800, height: 600 };
 const part = (id: string, kind: Part['kind'], x: number, z: number): Part => ({ id, kind, x, y: 0, z, a: 0 });
 const parts = [part('anchor', 'ropeAnchor', 0, 0), part('ball', 'ball', 0, 100), part('plank', 'plank', 200, 0)];
 
-function paint(links: Partial<Link>[], hidden: string[] = [], phase = 'edit') {
+function paint(links: Partial<Link>[], hidden: string[] = [], phase = 'edit', more: Part[] = []) {
   const { g, fake } = graphics();
   const camera = makeCamera('top');
   aimCamera(camera, { ...size, view: 'top', target: [0, 0, 0], scale: 1, yaw: 0, pitch: 0 });
   const state = { g, ...size, phase, selected: '', signals: new Set(), design: { links } } as unknown as EditorState;
-  paintSpatialLinks(state, camera, parts, new Set(hidden));
+  for (const paintAll of [paintSpatialLinks, paintSpatialHoists])
+    paintAll(state, camera, [...parts, ...more], new Set(hidden));
   return fake;
 }
 
@@ -34,6 +36,23 @@ describe('ropes, springs and wires in the 3D view', () => {
     const short = { id: 'r', from: 'anchor', to: 'plank', type: 'rope' as const, length: 120 };
     expect(paint([short]).setLineDash).toHaveBeenCalledWith([5, 4]);
     expect(paint([short], [], 'running').stroke).not.toHaveBeenCalled();
+  });
+
+  it('draws an air hose in the colour of its pressure', () => {
+    const tank = part('tank', 'airCompressor', -100, 0);
+    const hoses = (from: string) =>
+      paint([{ id: 'h', from, to: 'plank', type: 'hose', length: 100 }], [], 'edit', [tank]);
+    expect(hoses('tank').strokeStyle).toBe('#45c9e3');
+    expect(hoses('anchor').strokeStyle).toBe('#71899c');
+  });
+
+  it('hangs a load on both strands of a double lift, from the port of a block turned into depth', () => {
+    const block = { ...part('block', 'ratioLift', -200, 0), q: [0, -Math.SQRT1_2, 0, Math.SQRT1_2] as Part['q'] };
+    const fake = paint([{ id: 'h', from: 'block', to: 'ball', type: 'hoistRight', length: 200 }], [], 'edit', [block]);
+    expect(fake.moveTo.mock.calls.map((at) => at.map(Math.round))).toEqual([
+      [200, 346],
+      [200, 350],
+    ]);
   });
 
   it('leaves out other links and the links of parts the cut hides', () => {

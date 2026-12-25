@@ -1,43 +1,13 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { drag } from './paint-browser-move.mjs';
 import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { select } from './paint-browser-versioned-utils.mjs';
 import { closeRoom, liveLayers, openV3EditRoom, verifyV3EditSteps } from './paint-browser-v3-edit-steps.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
+import { createText, editText, importImage } from './paint-browser-v3-text-actions.mjs';
 import { openV3RetouchProject, retouchLayers } from './paint-browser-v3-retouch-project.mjs';
 
 const top = (room) => liveLayers(room).at(-1);
-
-async function importImage(page) {
-  const png = await page.evaluate(() => {
-    const canvas = Object.assign(document.createElement('canvas'), { width: 120, height: 40 });
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#a531bb';
-    context.fillRect(10, 5, 100, 30);
-    return canvas.toDataURL().split(',')[1];
-  });
-  const file = { name: 'Imported.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') };
-  await page.locator('#layerFile').setInputFiles(file);
-}
-
-async function createText(page) {
-  await page.locator('[data-tool="text"]').click();
-  await page.locator('#textContent').fill('Shared');
-  await page.locator('#size').fill('12');
-  await page.locator('#color').fill('#112233');
-  await drag(page, { x: 4, y: 4 }, { x: 4, y: 4 });
-}
-
-const editText = (value, during) => async (page) => {
-  await select(page, 'Shared');
-  await page.locator('[data-tool="text"]').click();
-  await page.locator('#editText').click();
-  const dialog = page.getByRole('dialog', { name: 'Edit text layer' });
-  await dialog.getByRole('textbox', { name: 'Text', exact: true }).fill(value);
-  await during?.();
-  await dialog.getByRole('button', { name: 'Apply text' }).click();
-};
 
 const steps = [
   {

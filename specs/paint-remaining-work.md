@@ -36,7 +36,8 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
-- [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+- [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #PRNUM.
 - [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
@@ -66,9 +67,11 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
 - [ ] Q05: more photographs and drawings in the upscale quality check (P09.3).
-- [ ] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
+- [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
-- [ ] Q07: emulated pen input on the retouch tools (R06).
+      Evidence: [2 portraits](../docs/paint-retouch.md#liquify-and-smudge-on-portraits-2026-12-25).
+- [x] Q07: emulated pen input on the retouch tools (R06).
+      Evidence: [7 tools and Liquify](../docs/paint-retouch.md#pen-input-2026-12-25).
 - [x] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
       refusal in rooms (paint-tilt-shift).
       Evidence: [browser evidence](paint-tilt-shift.md#browser-evidence), 4 settings.

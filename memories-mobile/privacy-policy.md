@@ -1,12 +1,12 @@
 ---
 title: Memories Privacy Policy
 description: Memories keeps your photos, their places and your NAS login on your phone and your NAS. Google AdMob shows the ads in the app.
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-25
 ---
 
 # Memories Privacy Policy
 
-Last updated: 17 November 2026
+Last updated: 25 December 2026
 
 Memories shows "on this day" photo memories from your own NAS. The app
 sends no data to the developer. Your photos, their places and your NAS
@@ -35,8 +35,9 @@ Google AdMob, which collects the data listed under "Ads".
   date and GPS point of your camera photos and uploads them to your NAS
   when you ask. Phone sort and auto sort rename the camera files and move
   them into dated folders inside DCIM. The app asks once before auto
-  upload and auto sort run, and either runs only after you say yes. After an upload the app deletes
-  the phone copy, unless you turn on "Keep a copy on the phone". Free up
+  upload and auto sort run, and either runs only after you say yes. After an upload the phone
+  copy stays for the time you set under Settings, "Phone to NAS", from 1
+  day to always. Then the app checks the NAS copy and deletes the phone copy. Free up
   moves the phone copies to the trash or deletes them when you ask. You
   can take the grant back in Android Settings, Apps, Memories.
 - **Photos and videos, and their location** are asked for together.

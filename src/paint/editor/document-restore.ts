@@ -9,6 +9,7 @@ import { publishCorrectionDisplay, renderDocument, settleOpacity } from './docum
 import { renderLayers } from './layer-presentation.js';
 import { activeLayer } from './document-state.js';
 import { renderOverlay } from './selection-preview.js';
+import { say } from './tool-settings.js';
 import { fit } from './viewport-navigation.js';
 import { clearMask } from './selection-state.js';
 import { refreshHistory } from './project-open.js';
@@ -59,24 +60,18 @@ export function restore(state: DocumentSnapshot, prepared?: HTMLCanvasElement) {
   });
 }
 
-export function undo() {
+function step(direction: 'undo' | 'redo') {
   if (input.gesture || model.loadingProject || shared.sharedHold) return;
-  if (shared.sharedEditor?.active) return shared.sharedEditor.commands?.undo();
+  if (shared.sharedEditor?.active) return shared.sharedEditor.commands?.[direction]();
   settleOpacity();
-  const change = model.history.undo(documentState);
+  const change = model.history[direction](documentState);
   if (!change) return;
   restore(change.state);
   if (change.clearMask) clearMask();
   refreshHistory();
+  const { past, next } = model.history;
+  say(direction === 'undo' ? 'Undone. Steps left: ' + past.length : 'Redone. Steps left: ' + next.length);
 }
 
-export function redo() {
-  if (input.gesture || model.loadingProject || shared.sharedHold) return;
-  if (shared.sharedEditor?.active) return shared.sharedEditor.commands?.redo();
-  settleOpacity();
-  const change = model.history.redo(documentState);
-  if (!change) return;
-  restore(change.state);
-  if (change.clearMask) clearMask();
-  refreshHistory();
-}
+export const undo = () => step('undo');
+export const redo = () => step('redo');

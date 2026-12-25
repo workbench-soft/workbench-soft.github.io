@@ -50,8 +50,13 @@ describe('port geometry and guarded drive snapping', () => {
       'rope-load',
     );
     const first = portPreview(s)!;
-    expect(first.source).toEqual({ x: 400, y: 52 });
-    expect(first.line).toMatchObject({ from: { x: 400, y: 52 }, to: { x: 400, y: 220 }, directed: true, valid: true });
+    expect(first.source).toEqual({ x: 400, y: 52, z: 0 });
+    expect(first.line).toMatchObject({
+      from: { x: 400, y: 52, z: 0 },
+      to: { x: 400, y: 220 },
+      directed: true,
+      valid: true,
+    });
     expect(portRange(s.design.parts[0], s.design.parts[1], 'hoistLeft').distance).toBe(168);
     expect(portPreview(s)).toBe(first);
     s.design = { ...s.design, parts: s.design.parts.map((part) => (part.id === 'load' ? { ...part, x: 500 } : part)) };
