@@ -15,6 +15,8 @@ export async function firstCampaignTaps(browser: Browser, origin: string) {
     [320, 568],
     [390, 844],
     [844, 390],
+    // A Pixel on its side: wider than the panel breakpoint, still a phone.
+    [872, 362],
   ]) {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true });
     try {

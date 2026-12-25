@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { viewport } from './kinetic-ios-interruptions.ts';
 import type { IphonePage } from './kinetic-ios-page.ts';
+import { openSearch } from './kinetic-ios-parts-panel.ts';
 import { reachable } from './kinetic-ios-reachable.ts';
 
 /** The real keyboard over the parts search: no zoom, and the field and Close stay above it. */
 export async function partsSearch(page: IphonePage, name: string) {
   const before = await viewport(page);
-  await page.tap('#toggle-library');
-  if (!(await page.device.read(reachable, '#parts-search'))) await page.tap('#expand-library');
+  await openSearch(page);
   await page.tap('#parts-search');
   await delay(1500);
   assert.ok(await page.device.keyboardShown(), 'The on-screen keyboard is open');

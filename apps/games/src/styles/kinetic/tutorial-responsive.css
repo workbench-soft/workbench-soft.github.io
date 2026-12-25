@@ -8,7 +8,7 @@
     outline-color: Highlight;
   }
 }
-@media (max-width: 850px) {
+@media (max-width: 850px), (max-width: 1000px) and (max-height: 480px) {
   body:has(#tutorial-guide) {
     grid-template-rows: 64px auto minmax(0, 1fr);
   }
@@ -18,7 +18,7 @@
     grid-template-rows: 48px auto minmax(0, 1fr);
   }
 }
-@media (max-width: 850px) {
+@media (max-width: 850px), (max-width: 1000px) and (max-height: 480px) {
   .tutorial-guide {
     display: block;
     padding: 8px 12px;

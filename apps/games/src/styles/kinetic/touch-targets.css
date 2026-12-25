@@ -1,6 +1,8 @@
 /* Touch layouts: every control is 44px tall and 8px from the next one (KUX01, KUX04). */
 /* The 320px by 234px zoom layout keeps its tighter header, or the mission name would not fit. */
-@media (max-width: 850px) and (min-height: 401px), (min-width: 561px) and (max-height: 400px) {
+@media (max-width: 850px) and (min-height: 401px),
+  (max-width: 1000px) and (min-height: 401px) and (max-height: 480px),
+  (min-width: 561px) and (max-height: 400px) {
   body > header,
   body > header > .session {
     gap: var(--wbs-layout-control-gap);

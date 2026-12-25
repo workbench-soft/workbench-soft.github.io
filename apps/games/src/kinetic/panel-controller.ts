@@ -5,6 +5,7 @@ import { readPanelPreferences, savePanelPreferences } from './panel-preferences.
 export class PanelController {
   preferences: PanelPreferences;
   width = 1280;
+  windowHeight = Infinity;
   height: number | null = null;
   top = 0;
   mobilePanel: PanelId | null = null;
@@ -20,7 +21,7 @@ export class PanelController {
   }
   get model() {
     return {
-      ...panelLayout(this.preferences, this.width, this.mobilePanel),
+      ...panelLayout(this.preferences, this.width, this.mobilePanel, this.windowHeight),
       mobilePanel: this.mobilePanel,
       height: this.height,
       top: this.top,

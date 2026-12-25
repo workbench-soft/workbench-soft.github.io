@@ -1,4 +1,4 @@
-@media (max-width: 850px) {
+@media (max-width: 850px), (max-width: 1000px) and (max-height: 480px) {
   body {
     grid-template-rows: 64px minmax(0, 1fr);
   }
