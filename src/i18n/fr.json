@@ -2177,6 +2177,10 @@
               "Récents / Reprendre, Favoris, Appareils et Bibliothèque restent visibles. Filtrez films, séries, dessins animés, musique ou livres audio indépendamment de la destination ; Retour depuis une racine ramène aux récents. Les sélecteurs de destination et de type de contenu sont des commandes distinctes, bordées et visiblement espacées. Les films, séries, dessins animés, morceaux et livres audio sont d’abord triés par nom affiché dans l’ordre croissant. Chaque bibliothèque mémorise son sens de tri."
             ],
             [
+              "Filtrer cette liste",
+              "Tapez quelques mots pour réduire la liste ouverte. L’ordre des mots est libre, et la liste retrouve son ordre d’origine quand vous les effacez. Sur Android, le filtre fonctionne dans la liste d’accueil, la file d’attente et la liste des chapitres. « Rechercher dans toutes les bibliothèques » reprend vos mots dans tous les médias indexés. LG webOS, Windows et macOS affichent le filtre au-dessus des listes de médias, et la recherche globale reste sur l’écran d’accueil."
+            ],
+            [
               "Recherche dans le média avec un casque",
               "Suivant et Précédent via Bluetooth ou le système changent de morceau une fois par appui en musique et déplacent la lecture dans les livres audio et les films. Avance et retour rapides déplacent toujours la lecture. En mode Auto, un appui fait un saut de 5 secondes. Le saut augmente si l’appareil transmet un appui prolongé. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions »."
             ],
