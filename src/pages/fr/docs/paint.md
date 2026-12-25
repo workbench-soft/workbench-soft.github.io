@@ -8,14 +8,14 @@ description: Dessiner, retoucher, gérer des calques et améliorer des images lo
 
 ## Dessin et retouche
 
-Ouvrez une image ou une toile vide. Choisissez pinceau, crayon, gomme, ligne, rectangle, ellipse ou flèche et réglez les propriétés. Pour le tampon de duplication, maintenez Alt (Option sur Mac), cliquez sur la source, puis peignez à destination. Le cercle source suit le décalage ; le contour progressif adoucit les bords. Shift contraint les traits à huit directions, les lignes à 45 degrés et permet carrés et cercles. Ctrl (Command) dessine depuis le centre. Text (T) permet le texte multiligne, la police, la taille, la couleur, l’opacité, le gras et l’italique.
+Ouvrez une image ou une toile vide. Choisissez pinceau, crayon, gomme, ligne, rectangle, ellipse ou flèche et réglez les propriétés. Pour le tampon de duplication, maintenez Alt (Option sur Mac), cliquez sur la source, puis peignez à destination. Le cercle source suit le décalage ; le contour progressif adoucit les bords. Shift contraint les traits à huit directions, les lignes à 45 degrés et permet carrés et cercles. Ctrl (Command) dessine depuis le centre. **Texte** (T) permet le texte multiligne, la police, la taille, la couleur, l’opacité, le gras et l’italique.
 
 ## Retouche
 
-Le groupe Retouche contient Doigt, Correcteur localisé, Correcteur, Tampon de duplication, Lissage, Densité − et Densité +. Size, Intensité et Feather règlent chaque trait. À 0 % d'intensité, l'image reste inchangée.
+Le groupe Retouche contient Doigt, Correcteur localisé, Correcteur, Tampon de duplication, Lissage, Densité − et Densité +. **Taille**, Intensité et **Contour progressif** règlent chaque trait. À 0 % d'intensité, l'image reste inchangée.
 
 - **Correcteur localisé** touchez ou peignez un petit défaut, et Paint le remplit à partir des pixels voisins.
-- **Correcteur et Tampon de duplication** appuyez sur Set anchor puis touchez la source, ou cliquez-la avec Alt (Option sur Mac). Peignez ensuite la zone à corriger. Aligné garde la même distance à la source d’un trait à l’autre avec le Correcteur.
+- **Correcteur et Tampon de duplication** appuyez sur **Définir la source** puis touchez la source, ou cliquez-la avec Alt (Option sur Mac). Peignez ensuite la zone à corriger. Aligné garde la même distance à la source d’un trait à l’autre avec le Correcteur.
 - **Doigt, Lissage, Densité − et Densité +** faites glisser pour mélanger les couleurs, adoucir la texture fine, éclaircir ou assombrir. Gamme limite Densité − et Densité + aux ombres, aux tons moyens ou aux hautes lumières.
 
 Chaque trait s'annule en une seule étape. Les outils marchent à la souris, au stylet et au doigt, et les boutons répondent à Tab, Entrée et Espace.
@@ -26,7 +26,7 @@ Utilisez rectangle, ellipse, baguette magique ou sélection intelligente du prem
 
 ## Sélection intelligente et raccourcis clavier
 
-La sélection intelligente peut reconnaître un objet ou sélectionner les pixels du premier plan. Après une sélection réussie, Paint active automatiquement Move pour permettre de déplacer immédiatement le résultat. Un calque d’objet existant et déverrouillé est sélectionné et rendu déplaçable ; un objet verrouillé reste sélectionné avec une invitation à le déverrouiller.
+La sélection intelligente peut reconnaître un objet ou sélectionner les pixels du premier plan. Après une sélection réussie, Paint active automatiquement **Déplacer** pour permettre de déplacer immédiatement le résultat. Un calque d’objet existant et déverrouillé est sélectionné et rendu déplaçable ; un objet verrouillé reste sélectionné avec une invitation à le déverrouiller.
 
 Le bouton **?** en bas à droite ouvre au-dessus de l’éditeur une aide non modale des raccourcis. Elle répertorie les touches des outils, les commandes d’édition, la navigation sur la toile, les modificateurs de sélection et les indications de l’outil actif. Échap la ferme et rend le focus au bouton d’aide ; un clic à l’extérieur la ferme aussi. Cette aide est séparée du panneau des propriétés et ne réduit pas l’espace de travail.
 
@@ -52,21 +52,21 @@ Ouvrez la correction des couleurs et choisissez **Correction colorimétrique aut
 
 ## Export
 
-Export ou Ctrl/Command+S ouvre l’export PNG, JPEG ou WebP. Réglez dimensions ou préréglage, proportions, qualité et fond. JPEG ne conserve pas la transparence. Enregistrez le projet séparément pour poursuivre l’édition.
+**Exporter** ou Ctrl/Command+S ouvre l’export PNG, JPEG ou WebP. Réglez dimensions ou préréglage, proportions, qualité et fond. JPEG ne conserve pas la transparence. Enregistrez le projet séparément pour poursuivre l’édition.
 
 ## Retouche locale et suppression d’objets
 
-Sélectionnez la zone sur un calque modifiable et choisissez Inpaint selection. Local repair (smooth, free) reconstruit les fonds lisses ; Local repair (texture, free) cherche une texture proche et revient à la méthode lisse si nécessaire. Réglez la fusion des bords. Les deux modes traitent les pixels dans le navigateur, sans envoi d’image, compte ni téléchargement de modèle. Ils ne comprennent pas les instructions textuelles et ne garantissent pas la reconstruction sémantique. Annulez pour retrouver l’original.
+Sélectionnez la zone sur un calque modifiable et choisissez **Remplir la sélection par IA**. **Réparation locale (lisse, gratuite)** reconstruit les fonds lisses ; **Réparation locale (texture, gratuite)** cherche une texture proche et revient à la méthode lisse si nécessaire. Réglez la fusion des bords. Les deux modes traitent les pixels dans le navigateur, sans envoi d’image, compte ni téléchargement de modèle. Ils ne comprennent pas les instructions textuelles et ne garantissent pas la reconstruction sémantique. Annulez pour retrouver l’original.
 
 ## Agrandissement IA
 
-Choisissez AI upscale, le modèle Real-ESRGAN adapté aux photos, à l’animation ou à la vidéo et le facteur disponible 2× ou 4×. Le modèle est téléchargé à la première utilisation, puis exécuté localement dans un worker via WebGPU ou CPU. Les grandes images demandent temps et mémoire. Show original compare ; Save PNG enregistre ; Open as new image remplace explicitement le document par un résultat aplati. Générer ou exporter la prévisualisation ne modifie pas les calques. Vérifiez les détails que l’IA peut inventer.
+Choisissez **Agrandir par IA**, le modèle Real-ESRGAN adapté aux photos, à l’animation ou à la vidéo et le facteur disponible 2× ou 4×. Le modèle est téléchargé à la première utilisation, puis exécuté localement dans un worker via WebGPU ou CPU. Les grandes images demandent temps et mémoire. **Voir l’original** compare ; **Enregistrer en PNG** enregistre ; **Ouvrir comme nouvelle image** remplace explicitement le document par un résultat aplati. Générer ou exporter la prévisualisation ne modifie pas les calques. Vérifiez les détails que l’IA peut inventer.
 
 ## Enregistrement
 
-Save project conserve le document modifiable et marque sa révision enregistrée. Un export ne fait pas de même. Ouvrir, remplacer, créer ou quitter peut afficher un avertissement de modifications non enregistrées.
+**Enregistrer le projet** conserve le document modifiable et marque sa révision enregistrée. Un export ne fait pas de même. Ouvrir, remplacer, créer ou quitter peut afficher un avertissement de modifications non enregistrées.
 
-Pour reprendre après avoir fermé ou rechargé Paint, ouvrez **Recent files** dans la barre d’outils et sélectionnez votre projet. Si la récupération locale était activée, Paint ouvre la dernière copie de récupération enregistrée dans ce profil de navigateur, avec l’historique des modifications qu’elle contient. Téléchargez un fichier avec **Save project** pour conserver une copie séparée ou ouvrir le projet dans un autre navigateur.
+Pour reprendre après avoir fermé ou rechargé Paint, ouvrez **Fichiers récents** dans la barre d’outils et sélectionnez votre projet. Si la récupération locale était activée, Paint ouvre la dernière copie de récupération enregistrée dans ce profil de navigateur, avec l’historique des modifications qu’elle contient. Téléchargez un fichier avec **Enregistrer le projet** pour conserver une copie séparée ou ouvrir le projet dans un autre navigateur.
 
 Générez d’abord un aperçu avant/après de la zone sélectionnée. Appliquez la retouche ou annulez avec Échap pour conserver l’original et son historique.
 

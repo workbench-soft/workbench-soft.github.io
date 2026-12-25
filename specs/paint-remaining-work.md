@@ -123,8 +123,11 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 - [x] U04: Liquify opens from the Retouch group too (R06). Evidence, 2026-12-25:
       `verifyLiquifyPalette` opens it by click and by Enter, keeps the current
       tool, returns the focus and shows the reason when a locked layer blocks it.
-- [ ] D01: the acceptance table, architecture, collaboration and correction docs
-      match the code (P24.1).
+- [x] D01: the acceptance table, architecture, collaboration and correction docs
+      match the code (P24.1). Evidence, 2026-12-25: rows P05, P06, P07, P10, P21
+      and P26 of the [acceptance table](../docs/paint-final-acceptance.md) name
+      the current checks. The guides name each control as the editor does, and
+      `guide-names.test.ts` keeps them equal.
 
 ## Needs a person
 
