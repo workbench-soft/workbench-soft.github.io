@@ -42,7 +42,7 @@ Wähle eine sichtbare, entsperrte Rasterebene in einem lokalen Projekt. Öffne *
 
 ## Verflüssigen
 
-Wähle eine sichtbare, entsperrte Rasterebene in einem lokalen Projekt und öffne **Verflüssigen** in der Seitenleiste. Wähle **Verschieben**, **Zusammenziehen**, **Aufblasen** oder **Wiederherstellen**, stelle Größe, Stärke und weiche Kante ein und ziehe über die Vorschau. **Original anzeigen** vergleicht das Ergebnis mit der Ebene. **Anwenden** ändert die Ebene in einem Schritt, den du rückgängig machen kannst. **Abbrechen** lässt sie unverändert.
+Wähle eine sichtbare, entsperrte Rasterebene in einem lokalen Projekt und öffne **Verflüssigen** in der Gruppe Retusche oder in der Seitenleiste. Wähle **Verschieben**, **Zusammenziehen**, **Aufblasen** oder **Wiederherstellen**, stelle Größe, Stärke und weiche Kante ein und ziehe über die Vorschau. **Original anzeigen** vergleicht das Ergebnis mit der Ebene. **Anwenden** ändert die Ebene in einem Schritt, den du rückgängig machen kannst. **Abbrechen** lässt sie unverändert.
 
 Ist die Vorschau fokussiert, bewegen die Pfeiltasten den Pinsel, mit Shift weiter. Die Leertaste beginnt und beendet einen Strich, Escape verwirft ihn. Plus, Minus und Null zoomen und passen das Bild ein. In gemeinsamen Räumen funktioniert Verflüssigen noch nicht.
 

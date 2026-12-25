@@ -42,7 +42,7 @@ Selecciona una capa ráster visible y desbloqueada en un proyecto local. Abre **
 
 ## Licuar
 
-Selecciona una capa rasterizada visible y desbloqueada en un proyecto local y abre **Licuar** en la barra lateral. Elige **Empujar**, **Contraer**, **Inflar** o **Restaurar**, ajusta el tamaño, la intensidad y el borde del pincel y arrastra sobre la vista previa. **Mostrar original** compara el resultado con la capa. **Aplicar** cambia la capa en un solo paso que puedes deshacer y **Cancelar** la deja igual.
+Selecciona una capa rasterizada visible y desbloqueada en un proyecto local y abre **Licuar** en el grupo Retoque o en la barra lateral. Elige **Empujar**, **Contraer**, **Inflar** o **Restaurar**, ajusta el tamaño, la intensidad y el borde del pincel y arrastra sobre la vista previa. **Mostrar original** compara el resultado con la capa. **Aplicar** cambia la capa en un solo paso que puedes deshacer y **Cancelar** la deja igual.
 
 Con el foco en la vista previa, las flechas mueven el pincel y con Mayús avanza más. Espacio inicia y termina un trazo, Escape lo descarta. Más, menos y cero cambian el zoom y ajustan la imagen. Licuar todavía no funciona en salas compartidas.
 

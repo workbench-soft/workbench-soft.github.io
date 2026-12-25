@@ -6,27 +6,34 @@ type ButtonProps = {
   item: ToolItem;
   active: boolean;
   sampling?: boolean;
-  run?: (focusCanvas: boolean) => void;
+  run?: (focusCanvas: boolean, button: HTMLElement) => void;
+};
+
+const ids: Partial<Record<ToolItem['id'], string>> = {
+  upscale: 'upscale',
+  inpaint: 'aiInpaint',
+  liquify: 'liquifyTool',
 };
 
 // The initial shell and interactive palette share exactly the same tool presentation.
 export function ToolPaletteButton({ item, active, sampling = false, run }: ButtonProps) {
   const shortcut = toolShortcut(item.id);
-  const upscale = item.id === 'upscale';
+  // These open a dialog and leave the current tool as it is.
+  const dialog = item.id === 'upscale' || item.id === 'liquify';
   const [label, hint] = toolText(item.id);
   const title = shortcut ? `${hint} · ${shortcut}` : hint;
   return (
     <button
       type="button"
-      id={upscale ? 'upscale' : item.id === 'inpaint' ? 'aiInpaint' : undefined}
-      data-tool={upscale ? undefined : item.id}
+      id={ids[item.id]}
+      data-tool={dialog ? undefined : item.id}
       data-paint-react={run ? '' : undefined}
       data-sampling={item.id === 'clone' ? String(sampling) : undefined}
-      aria-pressed={upscale ? undefined : active}
+      aria-pressed={dialog ? undefined : active}
       aria-label={title}
       aria-keyshortcuts={shortcut}
       title={title}
-      onClick={run ? (event) => run(event.detail > 0) : undefined}
+      onClick={run ? (event) => run(event.detail > 0, event.currentTarget) : undefined}
     >
       <item.icon aria-hidden="true" strokeWidth={1.6} />
       <span>{label}</span>
