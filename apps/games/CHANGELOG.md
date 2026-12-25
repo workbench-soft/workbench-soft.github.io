@@ -276,6 +276,8 @@
 
 - Kinetic Studio adds 31 mechanical parts and matching practice missions, including hollow rings, shaped guides, a one-way shelf and spring bumpers.
 
+- **Games accessibility gate:** CI now checks every authored games test file, not only the Kinetic components. A test that draws a state without an accessibility audit fails.
+
 - **Kinetic interaction audits:** each state of the run result, mission hint, tutorial, soundtrack panel, startup screen, placement panel, part tile, context actions, 3D board and native Back button now has its own accessibility test.
 
 - **Kinetic replay accessibility:** localize saved replay controls, download and storage feedback, and timestamps in Russian.

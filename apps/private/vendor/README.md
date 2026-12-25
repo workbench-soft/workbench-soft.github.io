@@ -1,14 +1,14 @@
 # Shared accessibility checks
 
-The archive is the official `@workbench-soft/accessibility-checks` 0.2.13 release,
+The archive is the official `@workbench-soft/accessibility-checks` 0.2.16 release,
 not a local package build. Its SHA-256 is
-`4be4afc641d808d745d1211c567763324ad34f3ee8bde6fb4025fa62efb0b253`.
+`5fc5e877b35de5506653b4d66ae73e8e1c9f2458d8aa8a93e49a2cfa163e2aa8`.
 
 Source: workbench-soft/workspace commit
-`fe38e2d15d0e1a6653e6c3612180868286debaff`, package tree
-`00419db1e23b1e5b4819ab783406f738b05cd969`.
+`5830526e741e4919652785df9d15baed7d497236`, package tree
+`36f806e83392cbea27de10400e63350ea21a57bf`.
 
-Release: <https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.2.13>.
+Release: <https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.2.16>.
 
 The adjacent digest and manifest are the published release proof. The dependency
 lock installs these exact bytes, and the binary attribute prevents line-ending

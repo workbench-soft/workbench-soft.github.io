@@ -90,6 +90,23 @@ jobs:
       - if: matrix.app == 'games'
         run: mise run build
 
+  # Every test that draws a state must also audit it. It runs apart from check, since it reads every suite of the app.
+  accessibility:
+    needs: affected
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && needs.affected.outputs.run != 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise run a11y-coverage
+
   # The games deploy first, so the edge binds to a Worker that exists.
   deploy:
     needs: affected

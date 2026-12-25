@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, posix, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compareCatalogue } from './catalogue-check.ts';
 import { registeredCatalogues } from './define.ts';
@@ -17,7 +17,18 @@ const copyFiles = (dir: string): string[] =>
 const files = [...copyFiles(join(here, '..')), ...copyFiles(join(here, '../../components/kinetic'))];
 const key = (file: string) => relative(here, file).replaceAll('\\', '/');
 const sources = Object.fromEntries(files.map((file) => [key(file), readFileSync(file, 'utf8')]));
-const loaders = Object.fromEntries(files.map((file) => [key(file), () => import(/* @vite-ignore */ file)]));
+
+/** One import per folder, so a reader and the accessibility check can tell which modules run. */
+const folders: Record<string, (name: string) => Promise<unknown>> = {
+  '..': (name) => import(`../${name}-copy.ts`),
+  '../spatial': (name) => import(`../spatial/${name}-copy.ts`),
+  '../../components/kinetic': (name) => import(`../../components/kinetic/${name}-copy.ts`),
+};
+const load = (path: string) => {
+  const folder = folders[posix.dirname(path)];
+  if (!folder) throw new Error('Add the folder of ' + path + ' to folders');
+  return folder(posix.basename(path, '-copy.ts'));
+};
 
 /** Modules named `*-copy` that copy machine parts, not text. */
 const NOT_TEXT = new Set(['../clipboard-copy.ts', '../group-copy-selection.ts']);
@@ -42,7 +53,7 @@ describe('Kinetic catalogues', () => {
   });
 
   it('gives every language the shape and placeholders of English', async () => {
-    await Promise.all(textModules.map((path) => loaders[path]!()));
+    await Promise.all(textModules.map(load));
     const failures = [...registeredCatalogues()].flatMap(([name, catalogue]) =>
       KINETIC_LANGS.flatMap((lang) =>
         compareCatalogue(lang, catalogue.en, catalogue[lang]).map((issue) => `${name} ${lang} ${issue}`),

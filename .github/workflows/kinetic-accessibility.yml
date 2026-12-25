@@ -83,7 +83,7 @@ jobs:
   rendered-audits:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: apps/games

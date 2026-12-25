@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { beforeEach, expect, it, vi } from 'vitest';
 import { setTool } from './inspector.ts';
 import { placementState } from './placement-test-support.ts';

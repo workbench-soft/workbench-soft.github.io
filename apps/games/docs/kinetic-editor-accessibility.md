@@ -157,12 +157,13 @@ The game now registers the verified shared Vitest matcher and tests real Preact
 library details, library filters, part tiles and placement validation with axe.
 Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
 
-The pinned 0.2.0 interaction checker audits each authored Kinetic suite, and
-`mise x -- pnpm a11y:coverage` passes on every file in `src/components/kinetic`.
-The Kinetic editor accessibility workflow runs it before `a11y:focused`, so a
-new rendered interaction fails CI until it sits in its own `describe` with a
-`beforeEach` and one awaited `toBeAccessible()` test. Logic-only suites live in
-`src/kinetic`. Read-only DOM queries for setup sit in `dom-test-support.ts`.
+The pinned interaction checker reads every authored suite of the app: `src`,
+`worker` and `scripts`. It skips `src/server`, which draws no page. Run it with `mise run a11y-coverage`. The Games workflow
+runs it on each push to `main` that touches the app, and the Kinetic editor
+accessibility workflow runs it before `a11y:focused`. A new rendered interaction
+fails CI until it sits in its own `describe` with a `beforeEach` and one awaited
+`toBeAccessible()` test. Logic-only suites need no audit while no page is in
+reach. Read-only DOM queries for setup sit in `dom-test-support.ts`.
 Focused audits do not certify all WCAG 2.2 AA criteria or replace native
 screen-reader verification.
 
