@@ -1,13 +1,15 @@
 import { Checkbox } from '@workbench-soft/web-ui/checkbox';
 import type { ExportFieldProps } from './export-types';
+import { uiText } from './ui-text';
 
 export function ExportFormatFields({ values, change }: ExportFieldProps) {
+  const text = uiText().dialog;
   const jpeg = values.mime === 'image/jpeg';
   return (
     <>
       {values.mime !== 'image/png' && (
         <label>
-          Quality
+          {text.quality}
           <input
             id="exportQuality"
             type="range"
@@ -21,14 +23,14 @@ export function ExportFormatFields({ values, change }: ExportFieldProps) {
       )}
       <Checkbox
         id="exportTransparent"
-        label="Preserve transparency"
+        label={text.transparency}
         disabled={jpeg}
         checked={values.transparent}
         onCheckedChange={(checked) => change('transparent', checked)}
       />
       {(jpeg || !values.transparent) && (
         <label>
-          Background
+          {text.background}
           <input
             id="exportBackground"
             type="color"

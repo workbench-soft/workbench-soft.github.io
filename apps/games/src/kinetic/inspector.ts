@@ -25,6 +25,7 @@ import { updateDiagnostics } from './diagnostics-ui.ts';
 import { updateLocalDrafts } from './local-drafts-ui.ts';
 import { updateProgressBackups } from './progress-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
+import { dismissAttemptDetails } from './attempt-return.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
 import { selectGroupMember } from './saved-group-selection.ts';
@@ -81,6 +82,8 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, re
   cancelPointers(s);
   s.tool = next;
   const discarded = armPlacement(s, kind);
+  // The result card covers the board, so a touch that places a part would press Retry.
+  if (s.phase === 'edit' && (kind || next === 'link')) dismissAttemptDetails(s);
   // Remove the previous selection's controls before the new tool can receive input.
   if (next !== 'select' || kind) clearContextTools(s);
   updateToolCursor(s);

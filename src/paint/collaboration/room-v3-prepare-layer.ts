@@ -5,10 +5,16 @@ import { decodeRoomBytes, encodeRoomBytes } from './room-bytes';
 import { documentV2Roots } from './document-v2-types';
 import { requireLayerWriter, type LayerFieldEdit } from './document-v3-layer-fields';
 import { admitRoomV3LayerDraft, type RoomV3LayerDraft } from './room-v3-layer-draft';
+import type { V3ResultInput } from './room-v3-result-inverse';
 import { readRoomV3State, type RoomV3State } from './room-v3-state';
 import { roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
 
-export type V3LayerInput = { epoch: number; revision: number; fields: readonly LayerFieldEdit[] };
+export type V3LayerInput = {
+  epoch: number;
+  revision: number;
+  fields: readonly LayerFieldEdit[];
+  result?: V3ResultInput;
+};
 
 function applyLayerFields(doc: Y.Doc, fields: readonly LayerFieldEdit[]) {
   const layers = doc.getMap<Y.Map<unknown>>(documentV2Roots.layers);
@@ -37,7 +43,14 @@ type PrepareOptions<Input> = {
   assertCurrent: () => void;
 };
 export const prepareRoomV3Layer = (options: PrepareOptions<V3LayerInput>) =>
-  buildRoomV3LayerDraft(options, (doc) => applyLayerFields(doc, options.input.fields));
+  buildRoomV3LayerDraft(options, (doc) => {
+    const { fields, result, epoch, revision } = options.input;
+    applyLayerFields(doc, fields);
+    if (!result) return;
+    const common = { id: options.id, author: options.identity.memberId, epoch };
+    const operation = { ...common, ...result, kind: 'result', basedOnRevision: revision } as const;
+    doc.getArray(documentV2Roots.raster).push([structuredClone(operation)]);
+  });
 
 // Build the exact delta against the admitted document. Admission runs before
 // the draft is saved, so an unsafe edit can't occupy the outbox.

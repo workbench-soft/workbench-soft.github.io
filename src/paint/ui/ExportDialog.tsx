@@ -4,8 +4,10 @@ import { ExportFields } from './ExportFields';
 import { useExportDialog } from './use-export-dialog';
 import type { RegisterExportView } from './export-types';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function ExportDialog({ register }: { register: RegisterExportView }) {
+  const text = uiText().dialog;
   const state = useExportDialog(register);
   return (
     <Dialog.Root open={state.open} onOpenChange={(open) => !open && state.close()}>
@@ -21,11 +23,9 @@ export function ExportDialog({ register }: { register: RegisterExportView }) {
             state.trigger.current?.focus({ preventScroll: true });
           }}
         >
-          <div className="eyebrow">Finish your work</div>
-          <Dialog.Title>Export image</Dialog.Title>
-          <Dialog.Description className="guide">
-            Create a new image file. Your original canvas stays unchanged.
-          </Dialog.Description>
+          <div className="eyebrow">{text.finish}</div>
+          <Dialog.Title>{text.exportTitle}</Dialog.Title>
+          <Dialog.Description className="guide">{text.exportHelp}</Dialog.Description>
           <form
             id="exportForm"
             onSubmit={(event) => {
@@ -40,11 +40,11 @@ export function ExportDialog({ register }: { register: RegisterExportView }) {
             <div className="dialog-actions">
               <Dialog.Close asChild>
                 <Button variant="secondary" id="exportCancel" type="button">
-                  Cancel
+                  {text.cancel}
                 </Button>
               </Dialog.Close>
               <Button variant="primary" id="exportConfirm" type="submit" disabled={state.busy}>
-                Download image
+                {text.download}
               </Button>
             </div>
           </form>

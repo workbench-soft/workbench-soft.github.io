@@ -4,6 +4,7 @@ import { planCorrectionHistory } from './room-v3-history-plan';
 import { readRasterHistory } from './room-v3-raster-history-read';
 import { planRasterHistory, rasterHistoryIsCurrent } from './room-v3-raster-history-plan';
 
+import { underAppliedResult } from './room-v3-history-covered';
 import { readLayerHistory } from './room-v3-layer-history-read';
 import { planLayerHistory } from './room-v3-layer-history-plan';
 
@@ -27,7 +28,7 @@ export function planCombinedHistory(
   )
     return null;
   const a = planCorrectionHistory(correction, snapshot, memberId, direction, raster.floor);
-  const b = planRasterHistory(raster, snapshot, memberId, direction);
+  const b = planRasterHistory(raster, snapshot, memberId, direction, underAppliedResult(layers));
   const c = planLayerHistory(layers, snapshot, memberId, direction, raster.floor);
   const newest = Math.max(a?.priority ?? 0, b?.priority ?? 0, c?.priority ?? 0);
   if (c?.priority === newest) return { kind: 'layer' as const, plan: c };

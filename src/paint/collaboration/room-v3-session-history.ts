@@ -5,11 +5,13 @@ import { prepareRoomV3HistoryCorrection } from './room-v3-history-command';
 import { captureRasterHistoryPatch, sameRasterPatch } from './room-v3-raster-history-patch';
 import { planCombinedHistory } from './room-v3-combined-history-plan';
 
+import type { RoomAssetInput } from './room-project-types';
+import { inverseV3Result } from './room-v3-result-inverse';
 import type { RoomV3State } from './room-v3-state';
 
 export function createV3HistoryCommands(options: V3EditSession & { writable: () => Promise<RoomV3State> }) {
   const { ports, state, signal, uuid, guard, writable, retry } = options;
-  const { journal, identity, cache } = ports;
+  const { journal, identity, cache, writer } = ports;
   const pixels = (layerId: string) => {
     const layer = state.current().projection.raster.layers.find((item) => item.id === layerId);
     if (!layer) throw new SharedRoomFailure('conflict');
@@ -58,7 +60,13 @@ export function createV3HistoryCommands(options: V3EditSession & { writable: () 
         await journal.enqueue(draft, direction);
       } else if (selected.kind === 'layer') {
         const { epoch, revision } = current;
-        await journal.enqueue(edits.prepareLayer(current, { epoch, revision, fields: selected.plan.edits }), direction);
+        const { edits: fields, stepId } = selected.plan;
+        const undo = direction === 'undo';
+        const stage = (asset: RoomAssetInput) => writer.stage(asset, signal);
+        const result = selected.plan.result
+          ? await inverseV3Result({ snapshot, operationId: stepId, undo, read: cache.read, stage, signal })
+          : undefined;
+        await journal.enqueue(edits.prepareLayer(current, { epoch, revision, fields, result }), direction);
       } else {
         const prepared = await prepareRoomV3HistoryCorrection({
           identity,

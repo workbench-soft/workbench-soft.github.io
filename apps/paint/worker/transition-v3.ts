@@ -8,7 +8,7 @@ import type { V3Schema } from './schema-v3';
 import { transitionV2 } from './transition-v2';
 import { requireUnchangedRaster } from './correction-raster-identity';
 import { requireV3RasterAppend } from './raster-append-v3';
-import { changesLayers, requireV3LayerEdit } from './layer-edit-v3';
+import { appendsResult, changesLayers, requireV3LayerEdit } from './layer-edit-v3';
 import { verifyV3CorrectionAssets } from './correction-assets-v3';
 import { limits } from '../src/protocol';
 import { hash } from './bytes';
@@ -37,7 +37,7 @@ export async function transitionV3(
       if (!entry.stack) fail(400, 'invalid-initial-document');
       await remember(key, entry);
     }
-  } else if (body.type === 'commit' && changesLayers(room.doc, candidate)) {
+  } else if (body.type === 'commit' && (changesLayers(room.doc, candidate) || appendsResult(before, next))) {
     const correction = requireV3LayerEdit(room.doc, candidate, before, next, member, record.revision, body);
     if (correction) await remember(correction.key, correction.entry);
   } else {

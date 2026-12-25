@@ -17,7 +17,6 @@ export const nb: FileCopy = {
   newDialogFailed: 'Kunne ikke åpne vinduet for nytt bilde.',
   recentSaveFailed: 'Kunne ikke lagre det gjeldende prosjektet. Lagre det før du erstatter det.',
   alreadyLoading: 'Et bilde lastes allerede inn.',
-  tooLarge: 'Bildet er for stort. Maks: {0}.',
   noLayerMemory: 'Ikke nok lagminne til å beholde originalbildet.',
   opened: 'Bildet er åpnet lokalt.',
   invalidSize: 'Oppgi en gyldig størrelse, opptil 8 megapiksler.',
@@ -44,4 +43,5 @@ export const nb: FileCopy = {
   sharedWait: 'Vent til endringene er lagret, eller velg et synlig, ulåst pikselag.',
   sharedStrokeFailed: 'Kunne ikke fange det delte strøket. Tegn det på nytt.',
   sharedUnsupported: 'Dette delte prosjektet støtter ikke handlingen.',
+  tooLarge: 'Bildet er for stort. Maks {0} megapiksler og {1} px per side.',
 };

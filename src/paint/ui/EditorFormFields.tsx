@@ -1,4 +1,5 @@
 import type { EditorForm, FormValues } from './editor-form-types';
+import { translate } from './translate';
 
 type Props = {
   form: EditorForm;
@@ -16,7 +17,7 @@ export function EditorFormFields({ form, values, setValue }: Props) {
     };
     return (
       <label key={field.id}>
-        {field.label}
+        {translate(field.label).text}
         {field.type === 'textarea' ? (
           <textarea {...props} rows={4} />
         ) : (

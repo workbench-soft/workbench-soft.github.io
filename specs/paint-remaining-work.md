@@ -36,7 +36,8 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
-- [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+- [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
 - [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
@@ -108,9 +109,10 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       `ui-text.test.ts` knows each engine message, and `verifyPanelLanguage`
       finds no English in the Russian and Japanese panel. The list of shortcuts
       moves to U02.
-- [ ] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
-      the list of shortcuts in 9 languages
-      (P21). Depends on: U01.
+- [x] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
+      the list of shortcuts in 9 languages (P21). Depends on: U01. Evidence,
+      2026-12-25: `verifyDialogLanguage` opens each of them in Russian and
+      Japanese at 1280 and 390 px. It fails when the texts do not load.
 - [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
 - [ ] U04: Liquify opens from the Retouch group too (R06).
 - [ ] D01: the acceptance table, architecture, collaboration and correction docs

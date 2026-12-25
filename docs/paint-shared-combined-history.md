@@ -30,6 +30,11 @@ stroke. It also ends Undo of the own strokes under it. Own strokes on
 other pixels of the same layer keep their Undo and Redo. A peer
 result counts with its whole rectangle.
 
+Undo of an own result appends the pixels and the object record from
+before it, and Redo names the stored result again. A result step ends
+once a peer has painted on its layer. An own stroke under an applied
+result waits until that result is undone.
+
 Tests exercise interleaving, overlapping local strokes, exact retry
 and history after reopen, peer write protection and cross-domain redo
 invalidation. [Canvas gestures](paint-shared-raster-gestures.md) use
