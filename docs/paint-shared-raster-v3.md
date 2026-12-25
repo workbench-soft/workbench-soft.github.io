@@ -29,9 +29,15 @@ keeps its name, opacity and blend until it is unlocked.
 A layer edit can also append one result: complete pixels for one
 visible, unlocked layer, with its text or object record. Text, an
 import, a stroke on text, a move, a rotation, a resize and each edit of
-selected pixels use it. The browser crops a result to the
+selected pixels use it. Inpaint, a Smart select move and Tilt Shift
+use it too. The browser crops a result to the
 pixels that change. The operation carries the ID of its request, and
 the Worker refuses another author, an old revision or a second result.
+
+A peer change stops an Inpaint run or preview and a pending Smart
+select, says so, and keeps the room connected. The person runs the
+tool again on the new pixels. Upscale replaces the
+[generation](paint-shared-generation-v3.md) instead.
 
 Tests exercise real Yjs patch preparation and correction preservation,
 stale and viewer rejection, protected layers, and actual Worker

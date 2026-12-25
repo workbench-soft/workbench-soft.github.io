@@ -327,6 +327,13 @@
       "product": "Lumiere Player"
     },
     {
+      "id": "gigaam",
+      "name": "GigaAM v3",
+      "alternatives": ["Whisper", "Vosk"],
+      "project": "keeppad",
+      "product": "KeepPad"
+    },
+    {
       "id": "exiftool",
       "name": "ExifTool",
       "alternatives": ["Exiv2", "exifreader"],

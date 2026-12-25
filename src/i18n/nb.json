@@ -296,7 +296,7 @@
             ],
             [
               "Dagbok om en person",
-              "Notater om hva en person gjorde og sa, med dato og alder. Trykk på et notat for å endre eller slette det, og legg til bilder og videoer fra telefonen eller biblioteket. Bildene fra den dagen vises ved hvert notat, og et koblet Google-dokument holdes likt begge veier."
+              "Notater om hva en person gjorde og sa, med dato og alder. Trykk på et notat for å endre eller slette det, og legg til bilder og videoer fra telefonen eller biblioteket. Bildene fra den dagen vises ved hvert notat, og et koblet Google-dokument holdes likt begge veier. Et notat fra KeepPad kommer med opptaket og en avspillingsknapp."
             ],
             [
               "Søk etter det et bilde viser",
@@ -639,7 +639,11 @@
             ],
             [
               "Notater om en person går til Memories",
-              "Et notat som starter med navnet til noen i Memories, havner i dagboken deres på NAS-en hjemme."
+              "Et notat som starter med navnet til noen i Memories, havner i dagboken deres på NAS-en hjemme. Opptaket følger med."
+            ],
+            [
+              "Russisk, ord for ord",
+              "På Android leser en ekstra talemodell russiske notater om en person på telefonen. Den skriver oppdiktede ord slik den hører dem, og KeepPad lærer skrivemåtene dine av rettelsene. Modellen på 225 MB lastes ned i innstillingene."
             ],
             [
               "KeepPad Pro",

@@ -30,6 +30,7 @@
     "onnx": "Shuttrix ejecuta un modelo de profundidad con ONNX Runtime para Portrait y Mini. El teléfono calcula en local la máscara de desenfoque.",
     "whisper": "Farnear transcribe la voz con Whisper y separa el fondo del vídeo con MediaPipe. Los dos modelos procesan los datos en el dispositivo.",
     "sherpa": "Lumiere Player detecta Hey Lumi con sherpa-onnx. La detección local de una frase breve activa el reconocimiento del comando.",
+    "gigaam": "KeepPad lee en el teléfono las notas en ruso sobre una persona con GigaAM v3. El modelo escribe los sonidos que oye, algo adecuado para las palabras que inventa un niño.",
     "exiftool": "Media Organizer lee la fecha, la cámara y la ubicación antes de ordenar los archivos. ExifTool reúne los metadatos de muchos formatos en una interfaz.",
     "audio": "Guitar Upscale reproduce instrumentos MIDI muestreados con reverberación y retardo en el navegador. smplr aporta los sonidos y Web Audio mezcla la reproducción.",
     "notation": "Guitar Upscale muestra partituras con alphaTab. Konva dibuja los controles interactivos del piano y del mástil.",

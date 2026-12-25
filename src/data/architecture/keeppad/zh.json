@@ -123,6 +123,7 @@
     "Remove ads": "expo-iap 通过 Google Play Billing 出售这个商品。“恢复购买”能在同一账号的新手机上找回它。",
     "Loud sound from the phone speaker": "原生模块把每个声音送到内置扬声器，以最大音量播放。增益器再加 6 dB，声音结束后音量复原。",
     "Notes about a person go to Memories": "应用把笔记的第一个词与 Memories 里的名字比对。整理好并标上日期的笔记通过 WebDAV 进入那本日记。",
+    "Russian, word for word": "GigaAM v3 通过 sherpa-onnx 识别笔记的录音。应用只下载一次模型文件，校验哈希值，并能续传中断的下载。",
     "KeepPad Pro": "expo-iap 通过 Google Play 出售 Pro，一个 Pro 模块在每个锁定的操作前检查它。退款后，下次启动时 Pro 会关闭。",
     "Fast scroll": "工作室的 fast-scroll 包包住笔记列表。列表每帧跟随滑块移动，iOS 和网页保留自己的滚动条。",
     "Notes in the phone backup": "Android 自动备份把笔记数据库和设置复制到 Google 云端硬盘。应用配置里的备份规则排除录音和登录令牌。",
