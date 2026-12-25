@@ -291,6 +291,8 @@ G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
 and lessons ship in 9 languages. The desk lamp later gained a pull cord, a
 mirror setting and a G10 beam; mission −383 teaches the cord. It stays in
 the `appliance` family, so the family count does not change.
+The toaster’s own slice, `toastSlice`, joins `sliding-cargo`. Mission −471
+uses it, so the family count does not change.
 
 ## W18 G04 pipes, containers and props
 

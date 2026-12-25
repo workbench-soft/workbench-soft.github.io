@@ -1,5 +1,5 @@
 import type { Air } from './machine-air-flows.ts';
-import type { Body } from './machine.ts';
+import type { Body, Kind } from './machine.ts';
 
 /** Metres, y down. The planar world keeps z at 0. */
 export type Vec = { x: number; y: number; z: number };
@@ -59,8 +59,16 @@ export type Realm<E extends Thing> = {
   cutRopes: (e: E, reach?: number) => Thing[];
   /** Push of an air jet along the way `from` was placed, on a target of this mass. */
   blow: (air: Air, from: E, target: E, mass: number) => Vec | undefined;
+  /** Force of a flow from any point along a level or tilted way, for a target that already moves at `speed` along it. */
+  flow: (air: Air, origin: Vec, dir: Vec, target: E, speed: number) => Vec | undefined;
   /** Whether a loose body landed on `e` faster than `push` m/s since the last call. */
   presses: (e: E, push: number) => () => boolean;
+  /** Calls `press` at each such landing; run the result once per tick. */
+  onPress: (e: E, push: number, press: () => void) => () => void;
+  /** Whether two bodies press on each other after the last step. */
+  leans: (a: E, b: E) => boolean;
+  /** Puts a run-only body into the world and the live parts, `offset` px from the centre of its parent. */
+  spawn: (parent: E, id: string, kind: Kind, offset: Vec, velocity: Vec) => void;
   /** The hardest hit each watched part took in the last step, in N s. */
   strikes: (watched: readonly E[]) => () => ReadonlyMap<E, number>;
 };

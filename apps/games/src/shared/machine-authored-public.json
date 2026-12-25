@@ -24935,5 +24935,62 @@
         }
       }
     ]
+  },
+  {
+    "title": "Toast for two",
+    "description": "Get both slices of toast into the basket.",
+    "hint": "An empty toaster pops its own slice. Tilt it toward the basket and wire the socket to both toasters.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 480,
+        "y": 200,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 480,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-toaster",
+        "kind": "toaster",
+        "x": 350,
+        "y": 420,
+        "a": 0.3
+      },
+      {
+        "id": "challenge-slice",
+        "kind": "toastSlice",
+        "x": 361,
+        "y": 384,
+        "a": 0.3
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "count": 2,
+        "x": 480,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "toaster": 1
+    },
+    "budget": 1,
+    "wires": 2
   }
 ]

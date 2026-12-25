@@ -5,6 +5,7 @@ export default {
   powerStrip: 'Steckdosenleiste',
   deskLamp: 'Schreibtischlampe',
   toaster: 'Toaster',
+  toastSlice: 'Toastscheibe',
   vacuumCleaner: 'Staubsauger',
   kitchenMixer: 'Küchenmixer',
   electricMotor: 'Elektromotor',
@@ -14,7 +15,9 @@ export default {
     powerStrip: 'Leitet Strom von jedem Eingangskabel an alle angeschlossenen Geräte weiter.',
     deskLamp:
       'Leuchtet aus dem Schirm, solange sie Strom hat und ihr Schalter an ist. Ein Ruck am Seil der Zugschnur schaltet um. Lichtsensoren sehen den Strahl.',
-    toaster: 'Wirft nach 1 Sekunde Strom senkrecht hoch, was oben liegt.',
+    toaster:
+      'Wirft nach 1 Sekunde Strom senkrecht hoch, was oben liegt. Liegt nichts oben, springt einmal die eigene Toastscheibe heraus.',
+    toastSlice: 'Eine leichte Scheibe. Der Toaster wirft auch eine eigene aus.',
     vacuumCleaner: 'Zieht mit Strom leichte lose Gegenstände zu seiner Düse.',
     kitchenMixer: 'Dreht mit Strom seine Welle schnell, aber schwach. Verbinde ihn per Riemen mit einer Rolle.',
     electricMotor: 'Dreht mit Strom seinen Riemen langsam und mit viel Kraft.',
@@ -23,6 +26,11 @@ export default {
     title: 'Toast hoch',
     description: 'Bring den Ziegel auf das hohe Regal. Die Stahlkugel trifft auf dem Weg nach unten die Steckdose.',
     hint: 'Stell den Toaster unter den Ziegel und verbinde die Steckdose mit ihm.',
+  },
+  slices: {
+    title: 'Toast für zwei',
+    description: 'Bring beide Toastscheiben in den Korb.',
+    hint: 'Ein leerer Toaster wirft seine eigene Scheibe aus. Neige ihn zum Korb und verbinde die Steckdose mit beiden Toastern.',
   },
   sweep: {
     title: 'Sauber gefegt',

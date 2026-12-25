@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: a toaster with nothing on top pops its own slice of toast once. The slice is also a new light part in the library.
+- Kinetic: a winch no longer pulls a load after scissors cut its rope.
 - Kinetic 3D: animals work. The mouse, the cat and the pedestrian walk across the floor in any direction and turn to face their way. The monkey, its curtain, the lizard and the can opener work at any depth.
 - Kinetic 3D: scissors, needle, jack-in-the-box, delay box, wind-up toy and kettle work. Scissors cut a rope at any depth, sharp things pop balloons, and the whistling kettle blows steam the way its spout points.
 - Kinetic 3D: bellows and the hot-air balloon work. A load on the bellows blows a puff along its spout, a flame under the balloon lifts it, and any draught puts out a candle.
