@@ -3,6 +3,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { colorSetting, rangeSettings, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
 import { settingLabel } from './retouch-copy';
 import type { ToolSettingsPort, ToolSettingsState } from './tool-settings-types';
+import { uiText } from './ui-text';
 
 type Props = { port: ToolSettingsPort; store: StoreApi<ToolSettingsState> };
 
@@ -29,7 +30,7 @@ function ColorSetting({ port, store }: Props) {
   const value = useStore(store, (state) => String(state.color));
   return (
     <>
-      {colorSetting.label}
+      {uiText().panel.color}
       <input
         id="color"
         data-paint-react=""
