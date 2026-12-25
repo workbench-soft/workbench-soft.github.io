@@ -522,7 +522,7 @@ An independent review used the retouch tools on real skin at native size, a
 1600 x 2200 crop of the pinned Jemison portrait, and on the same photo at
 2482 x 3102. Baseline: main `0447c629`. Jira: WBS-34. Each task is one PR.
 
-- [ ] R03b: Spot Healing keeps skin texture. Depends on: none. Paths:
+- [x] R03b: Spot Healing keeps skin texture. Depends on: none. Paths:
       `src/paint/engine/spot-healing*.ts`,
       `scripts/paint-browser-spot-skin*.mjs`, `.github/workflows/paint-pictures.yml`.
       Cause: real pores differ by more than the donor limit of 100, so the
@@ -530,7 +530,8 @@ An independent review used the retouch tools on real skin at native size, a
       Acceptance: at the 8 places and 13 sizes of the review the fill keeps the
       fine texture of the skin around it, the mark is gone, no eye, lash or hair
       detail is copied, and the present spot checks pass. A check on main fails
-      on the old kernel. State: planned. Evidence: none.
+      on the old kernel. State: implemented. Evidence: "Skin texture after Spot
+      Healing" below.
 - [ ] R05e: Even end of a Dodge or Burn stroke. Depends on: none. Paths:
       `src/paint/engine/retouch-stroke*.ts`, `retouch-session.ts`.
       Acceptance: the end of a stroke is no stronger than its middle, and a
@@ -544,6 +545,48 @@ An independent review used the retouch tools on real skin at native size, a
       Acceptance: on the 2482 x 3102 portrait broad blotches drop more than the
       fine texture does, edges stay, and a dab stays inside the time measured
       under "Large canvas evidence". State: planned. Evidence: none.
+
+#### Skin texture after Spot Healing
+
+A close match still comes from a whole nearby patch. When no patch is close
+enough, the brush now lays a smooth fill for tone and adds the fine detail of
+nearby skin on top. The donor limit of 100 stays, since it keeps eyes, lashes
+and hair out.
+
+- **Donor** the patch whose fine detail is as strong and as even as the skin
+  around the spot, from `spot-healing-texture-donor.ts`.
+- **Only fine detail** each pixel minus its local mean, scaled to the skin
+  around the spot and capped at 2.5 times its strength.
+- **Structure stays out** around an eye the detail measures 15 levels or more,
+  against 2 to 8 for pores. Over 12 the fill stays smooth, as before.
+
+Fine texture is the mean step of a pixel from its 4 neighbors, in the middle of
+the spot, as a share of the same measure in a ring just outside the brush.
+
+| Measure, 7 or 8 places                    | Before      | Now         |
+| ----------------------------------------- | ----------- | ----------- |
+| Native size, 16 to 120 px, under 35% kept | 31 of 64    | 0 of 64     |
+| 2482 x 3102 photo, 12 to 48 px, under 35% | 23 of 35    | 0 of 35     |
+| Lowest share of the ring                  | 4%          | 66%         |
+| Forehead mark, contrast left, 60 px brush | 14%, flat   | 39%         |
+| One dab in Node, 24 px, 60 px and 120 px  | 2, 6, 19 ms | 2, 8, 27 ms |
+
+A 24 px tap on the 8 MP canvas takes 55 to 57 ms at p95 on Windows 11, against the
+111 ms recorded on the Cloud PC in December.
+
+The [check](../scripts/paint-browser-spot-skin.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml): 7 places at 16 and
+60 px in the compiled editor. The texture must be 50% to 180% of the ring.
+Healed skin measured 66% to 156% and a flat fill at most 34%, so 50% parts the
+two with room on both sides. With the old kernel the check fails at 7 of 14.
+Shared rooms take the pixels of the same kernel.
+
+- **Known limit** Healing Brush next to a dark edge, such as the jaw or the
+  lips, pulls that color into the healed skin. Use a smaller brush there.
+- **Known limit** Dodge at a high strength brings the red of skin to its limit
+  first, so the skin turns flat. Use about 15%.
+- **Known limit** a spot on an edge, such as the outline of a cheek, still
+  gets a soft fill across the edge.
 
 ### Portrait evidence (2026-12-23)
 
