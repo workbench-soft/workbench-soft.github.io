@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
+import { viewport } from './kinetic-ios-interruptions.ts';
+import type { IphonePage } from './kinetic-ios-page.ts';
+import { reachable } from './kinetic-ios-reachable.ts';
+
+/** The real keyboard over the parts search: no zoom, and the field and Close stay above it. */
+export async function partsSearch(page: IphonePage, name: string) {
+  const before = await viewport(page);
+  await page.tap('#toggle-library');
+  if (!(await page.device.read(reachable, '#parts-search'))) await page.tap('#expand-library');
+  await page.tap('#parts-search');
+  await delay(1500);
+  assert.ok(await page.device.keyboardShown(), 'The on-screen keyboard is open');
+  const open = await viewport(page);
+  await page.device.shot(name + '-keyboard');
+  console.log('IOS keyboard', name, { before, open });
+  assert.equal(open.scale, 1, 'Safari does not zoom into the search field');
+  assert.ok(open.height < before.height, 'The keyboard takes part of the screen');
+  for (const id of ['parts-search', 'close-library'])
+    assert.ok(await page.device.read(reachable, '#' + id), '#' + id + ' stays above the keyboard');
+  await page.device.type('ball');
+  await delay(500);
+  assert.equal(
+    await page.device.read(() => document.querySelector<HTMLInputElement>('#parts-search')?.value.toLowerCase()),
+    'ball',
+  );
+  await page.device.shot(name + '-search');
+  await page.device.type('\b'.repeat(4));
+  await page.tap('#close-library');
+  await delay(1200);
+  assert.deepEqual(await viewport(page), before, 'The page returns to its place, with no gap under the board');
+}
