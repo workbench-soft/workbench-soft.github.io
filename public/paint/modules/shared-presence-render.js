@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/shared-presence-render.ts. Do not edit directly.
+import { isRetouchKind } from './retouch-stroke.js';
 export function renderSharedPresence(context, width, height, view, peers) {
   context.clearRect(0, 0, width, height);
   if (![view.x, view.y, view.zoom].every(Number.isFinite) || view.zoom <= 0) return;
@@ -23,7 +24,8 @@ export function renderSharedPresence(context, width, height, view, peers) {
         y = view.y + first.y * view.zoom;
       const dx = (last.x - first.x) * view.zoom,
         dy = (last.y - first.y) * view.zoom;
-      context.strokeStyle = stroke.tool === 'eraser' ? peer.user.color : stroke.color;
+      const plain = stroke.tool === 'eraser' || isRetouchKind(stroke.tool);
+      context.strokeStyle = plain ? peer.user.color : stroke.color;
       context.globalAlpha = Math.max(0.2, stroke.opacity) * 0.6;
       context.lineWidth = Math.max(1, stroke.width * view.zoom);
       context.lineCap = context.lineJoin = 'round';
