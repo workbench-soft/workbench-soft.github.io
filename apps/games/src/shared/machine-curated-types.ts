@@ -18,6 +18,8 @@ export type CampaignMission = Omit<CuratedMetadata, 'hints'> & {
   hints: [string, string];
   id: number;
   version: 1;
+  /** The earlier mission this revision took over. Its completions, hints and records count here. */
+  replaces?: number;
   title: string;
   fingerprint: string;
   /** Player parts in the reference solution. The map awards its efficiency star at or below it. */

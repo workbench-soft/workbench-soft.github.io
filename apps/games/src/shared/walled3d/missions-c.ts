@@ -29,9 +29,9 @@ export const WALLED3D_C = [
       ],
       solution: [
         chuteThrough('solution-chute', [
-          [100, 200, 0],
-          [480, 270, 0],
-          [480, 350, -260],
+          [85, 210, 0],
+          [490, 285, -10],
+          [485, 380, -250],
         ]),
       ],
       note: WALLED3D_NOTE_09,

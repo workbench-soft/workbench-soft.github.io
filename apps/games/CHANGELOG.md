@@ -3,6 +3,12 @@
 ## Unreleased
 
 - Kinetic: a blast knocks a hole in the brick walls of a mission and takes down wooden ones. Stone, metal, dirt, doors and pipes stay whole.
+- Kinetic sound: heavy and small dominoes, seesaws, doors, balls, animals and other wooden, rubber, glass or soft parts no longer land with a metal clink.
+- Kinetic 3D missions show the number of each gate and the name of the part each niche takes, as the 2D ones do.
+- Kinetic 3D missions: a part dropped near a niche now snaps into it in depth and turn as well. Before, a wheel a little too far back was refused in Belt behind the wall.
+- Kinetic Tunnels & Niches in 3D: the last hint of eight missions gives a position that still wins when a part is 8 units or 5° off.
+- Kinetic campaign: 34 missions now check the exact part you placed, not only its kind. Your completions, stars, open workshops and old links still count.
+- Kinetic: the 3D missions Spiral descent, Fork in the depth and Two-plane gates open again as a new online workshop. Before, the server refused them.
 - Kinetic Competition: an attempt submitted after the build time has run out no longer counts.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
