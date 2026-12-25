@@ -4,6 +4,7 @@ import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import type { LiquifySessionPort } from '../editor/liquify-port';
 import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
+import { offerLiquify } from './liquify-opener';
 import { liquifyCopy } from './liquify-copy';
 import type { LiquifyPanel } from './LiquifyPanel';
 
@@ -18,6 +19,7 @@ export function LiquifyEntry() {
   const [loading, setLoading] = useState(false);
   const [reason, setReason] = useState('');
   const button = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLElement | null>(null);
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
@@ -28,8 +30,9 @@ export function LiquifyEntry() {
     };
   }, []);
 
-  async function open() {
+  async function open(from: HTMLElement) {
     if (!port || loading) return;
+    trigger.current = from;
     setReason('');
     setLoading(true);
     try {
@@ -47,9 +50,22 @@ export function LiquifyEntry() {
     }
   }
 
+  useEffect(() => offerLiquify((from) => void open(from)));
+  // The palette can sit far from this message on a phone.
+  useEffect(() => {
+    if (reason && trigger.current !== button.current)
+      button.current?.parentElement?.scrollIntoView({ block: 'nearest' });
+  }, [reason]);
+
   return (
     <section lang={paintLanguage()} aria-label={labels.title} className="liquify-entry">
-      <button id="liquify" ref={button} type="button" disabled={!port || loading} onClick={() => void open()}>
+      <button
+        id="liquify"
+        ref={button}
+        type="button"
+        disabled={!port || loading}
+        onClick={(event) => void open(event.currentTarget)}
+      >
         {labels.title}
       </button>
       {(loading || reason) && <p role="status">{loading ? labels.loading : reason}</p>}
@@ -58,7 +74,7 @@ export function LiquifyEntry() {
           session={opened.session}
           locale={locale}
           close={() => setOpened(undefined)}
-          restoreFocus={() => button.current?.focus({ preventScroll: true })}
+          restoreFocus={() => trigger.current?.focus({ preventScroll: true })}
         />
       )}
     </section>

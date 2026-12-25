@@ -50,7 +50,7 @@ Select a visible, unlocked raster layer in a local project. Open **Tilt Shift** 
 
 ## Liquify
 
-Select a visible, unlocked raster layer in a local project and open **Liquify** in the sidebar. Choose **Push**, **Pucker (shrink)**, **Bloat (enlarge)** or **Reconstruct (restore)**, set the brush size, strength and soft edge, then drag on the preview. **Show original** compares the result with the layer. **Apply** updates the layer as one undo step, and **Cancel** leaves it unchanged.
+Select a visible, unlocked raster layer in a local project and open **Liquify** in the Retouch group or in the sidebar. Choose **Push**, **Pucker (shrink)**, **Bloat (enlarge)** or **Reconstruct (restore)**, set the brush size, strength and soft edge, then drag on the preview. **Show original** compares the result with the layer. **Apply** updates the layer as one undo step, and **Cancel** leaves it unchanged.
 
 With the preview focused, the arrow keys move the brush and Shift moves it further. Space starts and ends a stroke, and Escape drops it. Plus, minus and zero zoom and fit the image. Liquify does not work in shared rooms yet.
 

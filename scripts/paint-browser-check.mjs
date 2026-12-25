@@ -28,6 +28,7 @@ import { verifyLiquifyEditorPort } from './paint-browser-liquify-port.mjs';
 import { verifyLiquifyPanel } from './paint-browser-liquify-panel.mjs';
 import { verifyLiquifyApplyGuards } from './paint-browser-liquify-apply-guards.mjs';
 import { verifyLiquifyEditorHistory } from './paint-browser-liquify-editor-history.mjs';
+import { verifyLiquifyPalette } from './paint-browser-liquify-palette.mjs';
 import { verifyRetouchPalette } from './paint-browser-retouch-palette.mjs';
 import { verifyRetouchSettings } from './paint-browser-retouch-settings.mjs';
 import { verifySmudge } from './paint-browser-smudge.mjs';
@@ -60,6 +61,7 @@ try {
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await verifyLiquifyPanel(browser, url, axe);
     await verifyRetouchPalette(browser, url, axe);
+    await verifyLiquifyPalette(browser, url);
     await verifyRetouchSettings(browser, url);
     await verifySmudge(browser, url);
     await verifySmudgeSelection(browser, url);

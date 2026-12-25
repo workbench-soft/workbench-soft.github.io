@@ -120,7 +120,9 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       It uses an injected port in place of a room service. `ui-text-rooms.test.ts`
       knows each message of the shared editor. The page now carries the language
       of the editor.
-- [ ] U04: Liquify opens from the Retouch group too (R06).
+- [x] U04: Liquify opens from the Retouch group too (R06). Evidence, 2026-12-25:
+      `verifyLiquifyPalette` opens it by click and by Enter, keeps the current
+      tool, returns the focus and shows the reason when a locked layer blocks it.
 - [ ] D01: the acceptance table, architecture, collaboration and correction docs
       match the code (P24.1).
 

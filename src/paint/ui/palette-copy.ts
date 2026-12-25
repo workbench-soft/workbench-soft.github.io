@@ -3,6 +3,7 @@ import { de, fr, ru } from './palette-copy-europe';
 import { es, nb } from './palette-copy-more';
 import { ja, ko, zh } from './palette-copy-asia';
 import { browserLocale, paintLanguage } from './paint-language';
+import { liquifyCopy } from './liquify-copy';
 import { retouchCopy, retouchText } from './retouch-copy';
 import type { RetouchTool } from './retouch-copy-en';
 
@@ -23,7 +24,11 @@ export function paletteCopy(locale = browserLocale()) {
 }
 
 /** The label and the hint of a palette tool. The retouch tools keep their own catalog. */
-export function toolText(id: PaletteTool | RetouchTool, locale = browserLocale()) {
+export function toolText(
+  id: PaletteTool | RetouchTool | 'liquify',
+  locale = browserLocale(),
+): readonly [string, string] {
+  if (id === 'liquify') return [liquifyCopy(locale).title, liquifyCopy(locale).title];
   return retouchText(id, locale) ?? paletteCopy(locale).tools[id as PaletteTool];
 }
 

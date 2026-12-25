@@ -42,7 +42,7 @@ Velg et synlig, ulåst rasterlag i et lokalt prosjekt. Åpne **Miniatyreffekt** 
 
 ## Flytendegjøring
 
-Velg et synlig, ulåst rasterlag i et lokalt prosjekt og åpne **Flytendegjøring** i sidepanelet. Velg **Skyv**, **Trekk sammen**, **Blås opp** eller **Gjenopprett**, still inn størrelse, styrke og myk kant, og dra på forhåndsvisningen. **Vis original** sammenligner resultatet med laget. **Bruk** endrer laget i ett steg som kan angres, og **Avbryt** lar det være uendret.
+Velg et synlig, ulåst rasterlag i et lokalt prosjekt og åpne **Flytendegjøring** i gruppen Retusjering eller i sidepanelet. Velg **Skyv**, **Trekk sammen**, **Blås opp** eller **Gjenopprett**, still inn størrelse, styrke og myk kant, og dra på forhåndsvisningen. **Vis original** sammenligner resultatet med laget. **Bruk** endrer laget i ett steg som kan angres, og **Avbryt** lar det være uendret.
 
 Når forhåndsvisningen har fokus, flytter piltastene penselen, med Shift lenger. Mellomrom starter og avslutter et strøk, og Escape forkaster det. Pluss, minus og null zoomer og tilpasser bildet. Flytendegjøring virker ikke i delte rom ennå.
 
