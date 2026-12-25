@@ -39,8 +39,12 @@ main {
   border-color: var(--gold);
   background: #413726;
 }
+/* A long word breaks with a hyphen, since each language sets its own width. */
 .tools button span {
   flex: 1;
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   text-align: left;
   font-size: 12px;
 }

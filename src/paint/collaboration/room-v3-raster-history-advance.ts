@@ -3,11 +3,12 @@ import { SharedRoomFailure } from './room-api';
 import type { CorrectionHistoryMode } from './room-v3-history-types';
 import { emptyRasterHistory, readRasterHistory } from './room-v3-raster-history-read';
 import {
-  currentRasterChain,
+  editableRasterChain,
   lastAuthorRaster,
   planRasterHistory,
   rasterHistoryIsCurrent,
 } from './room-v3-raster-history-plan';
+import { liveRasterHistory } from './room-v3-raster-history-live';
 import { sameRasterPatch, sameRasterPatchShape } from './room-v3-raster-history-patch';
 import {
   maxRasterHistoryBytes,
@@ -56,12 +57,13 @@ export function advanceRasterHistory(
     if (mode !== 'edit') throw new SharedRoomFailure('conflict');
     history = emptyRasterHistory(epoch, expectedRevision, lastAuthorRaster(basis, draft.memberId));
   }
+  history = liveRasterHistory(history, basis, draft.memberId);
   let chain = history.chains.find((value) => value.layerId === operation.layerId);
   if (mode === 'edit') {
     if (!before || !sameRasterPatchShape(before, operation.patch) || sameRasterPatch(before, operation.patch))
       throw new SharedRoomFailure('operation');
     clearRasterRedo(history);
-    if (!chain?.steps.length || !currentRasterChain(chain, basis, draft.memberId)) {
+    if (!chain?.steps.length || !editableRasterChain(chain, basis)) {
       history.chains = history.chains.filter((value) => value.layerId !== operation.layerId);
       chain = { layerId: operation.layerId, head: operation.id, cursor: 0, steps: [] };
       history.chains.push(chain);

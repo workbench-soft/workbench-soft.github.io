@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { PaintModalContent } from './PaintModalContent';
 import { correctionTargetCopy } from './color-correction-target-copy';
+import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
 import type { CorrectionOpenOptions, ColorCorrectionPanelSession } from './color-correction-panel-types';
 import { useColorCorrectionPanel } from './use-color-correction-panel';
@@ -9,6 +10,7 @@ import { useCorrectionSessionActions } from './use-correction-session-actions';
 import { CorrectionAutoControls, CorrectionPanelControls } from './CorrectionPanelControls';
 import { CorrectionAnalysisColumn } from './CorrectionAnalysisColumn';
 import { CorrectionStackActions } from './CorrectionStackActions';
+import { CorrectionPanelHeading } from './CorrectionPanelHeading';
 import { CorrectionPanelFooter } from './CorrectionPanelFooter';
 
 export function ColorCorrectionPanel({
@@ -37,6 +39,7 @@ export function ColorCorrectionPanel({
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
         <PaintModalContent
+          lang={paintLanguage(session.locale)}
           className="paint-modal-content"
           data-correction-target={session.targetKind ?? 'layer'}
           data-correction-mode={session.mode}
@@ -51,12 +54,7 @@ export function ColorCorrectionPanel({
           }}
           onPointerDownOutside={(event) => event.preventDefault()}
         >
-          <Dialog.Title>{copy.title}</Dialog.Title>
-          <Dialog.Description className="guide">{copy.description}</Dialog.Description>
-          <p className="guide">
-            {copy.target}: {composition ? labels.composition : session.target}
-            {session.targetKind === 'selection' ? ' · ' + copy.selectionTarget : ''}
-          </p>
+          <CorrectionPanelHeading {...{ copy, session, composition: composition ? labels.composition : undefined }} />
           {switching && <p role="status">{copy.loading}</p>}
           {switchError && <p role="alert">{switchError}</p>}
           <CorrectionStackActions

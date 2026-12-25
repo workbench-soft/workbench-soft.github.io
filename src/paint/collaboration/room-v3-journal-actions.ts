@@ -2,7 +2,7 @@ import type { IDBPDatabase } from 'idb';
 import { SharedRoomFailure } from './room-api';
 import type { RoomV3DraftIdentity } from './room-v3-draft';
 import { admitRoomV3Command, type RoomV3CommandDraft } from './room-v3-command-draft';
-import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
+import { historyStores, type CorrectionJournalSchema, type JournalEntry } from './room-v3-journal-types';
 import type { CorrectionHistoryMode } from './room-v3-history-types';
 import type { RasterHistoryPatch } from './room-v3-raster-history-types';
 import { advanceCombinedHistory } from './room-v3-combined-history-advance';
@@ -17,15 +17,16 @@ export function createCorrectionJournalActions(
   return {
     history: () => database.get('history', key),
     async histories() {
-      const tx = database.transaction(['history', 'rasterHistory'], 'readonly');
+      const tx = database.transaction(historyStores, 'readonly');
       const correction = await tx.objectStore('history').get(key);
       const raster = await tx.objectStore('rasterHistory').get(key);
+      const layers = await tx.objectStore('layerHistory').get(key);
       await tx.done;
-      return { correction, raster };
+      return { correction, raster, layers };
     },
     async enqueue(raw: RoomV3CommandDraft, mode?: CorrectionHistoryMode, rasterBefore?: RasterHistoryPatch) {
       const admission = admitRoomV3Command(raw, identity);
-      const tx = database.transaction(['pending', 'history', 'rasterHistory', 'generation', 'checkpoint'], 'readwrite');
+      const tx = database.transaction(['pending', 'generation', 'checkpoint', ...historyStores], 'readwrite');
       const pending = tx.objectStore('pending');
       try {
         const checkpoint = await tx.objectStore('checkpoint').get(key);
@@ -38,6 +39,7 @@ export function createCorrectionJournalActions(
         const history = {
           correction: await tx.objectStore('history').get(key),
           raster: await tx.objectStore('rasterHistory').get(key),
+          layers: await tx.objectStore('layerHistory').get(key),
         };
         advanceCombinedHistory(history, admission, mode, rasterBefore);
         const entry: JournalEntry = { key, draft: admission.value.draft };

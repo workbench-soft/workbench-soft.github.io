@@ -98,6 +98,25 @@ jobs:
         run: |
           printf 'Browser outcomes: standalone=%s published=%s offline=%s\n' "$STANDALONE" "$PUBLISHED" "$OFFLINE"
           test "$STANDALONE" = success && test "$PUBLISHED" = success && test "$OFFLINE" = success
+  correction-latency:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm paint:build
+      - name: Install the pinned browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Measure the correction preview for a layer, a selection and the composition
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+        run: mise x -- node scripts/paint-browser-correction-preview-benchmark.mjs
   firefox-recovery:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     uses: ./.github/workflows/paint-firefox-recovery.yml

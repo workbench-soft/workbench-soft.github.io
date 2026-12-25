@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { awaitEditorPort } from './paint-mount-lifecycle';
 import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import type { LiquifySessionPort } from '../editor/liquify-port';
+import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
 import { liquifyCopy } from './liquify-copy';
 import type { LiquifyPanel } from './LiquifyPanel';
@@ -47,7 +48,7 @@ export function LiquifyEntry() {
   }
 
   return (
-    <section aria-label={labels.title} className="liquify-entry">
+    <section lang={paintLanguage()} aria-label={labels.title} className="liquify-entry">
       <button id="liquify" ref={button} type="button" disabled={!port || loading} onClick={() => void open()}>
         {labels.title}
       </button>

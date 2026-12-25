@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { awaitEditorPort } from './paint-mount-lifecycle';
 import type { ColorCorrectionPanel } from './ColorCorrectionPanel';
 import { CorrectionTargetSelector } from './CorrectionTargetSelector';
+import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
 import type {
   CorrectionOpenOptions,
@@ -60,7 +61,7 @@ export function ColorCorrectionEntry() {
     requestAnimationFrame(() => button.current?.focus({ preventScroll: true }));
   }
   return (
-    <section aria-label={copy.title} style={{ display: 'grid', gap: 8, padding: '8px 0' }}>
+    <section lang={paintLanguage()} aria-label={copy.title} style={{ display: 'grid', gap: 8, padding: '8px 0' }}>
       <CorrectionTargetSelector
         locale={navigator.language}
         target={target}
