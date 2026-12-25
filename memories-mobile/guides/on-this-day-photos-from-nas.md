@@ -31,7 +31,7 @@ Folder names don't matter. The phone reads the first bytes of each file, where t
 
 Only those first bytes cross the network, and the index fills in the background. A library of hundreds of thousands of files indexes faster with the optional indexer on the NAS, which runs in a container.
 
-## What the Today tab shows
+## What the Memories tab shows
 
 1. A chip for each year with photos on this date. Abroad, the chip shows the country.
 2. The photos of the picked year, in runs by place: "Kyoto, Japan", then "Osaka, Japan".
