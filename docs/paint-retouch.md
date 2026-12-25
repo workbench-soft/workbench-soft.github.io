@@ -1,6 +1,6 @@
 # Paint P26 — Professional raster and portrait retouching
 
-Status: **open**. This is a required extension of P05, P07, P08 and P20–P24 in the [delivery register](paint-delivery-spec.md), not a claim of shipped functionality. Implement in the existing editor, with separately mergeable workstreams.
+Status: **open**, updated 2026-12-26. The retouch tools are in the published editor. Left: a review of portraits by an independent person, physical devices (R01b) and version 3 rooms in production. This is a required extension of P05, P07, P08 and P20–P24 in the [delivery register](paint-delivery-spec.md).
 
 ## Baseline and architecture
 
@@ -284,7 +284,8 @@ Smudge in shared rooms. These slices extend the R01 and R07 acceptance above.
 - [ ] R01b — Measure an 8 MP Smudge workload at a fixed brush size. Record
       per-move p95, maximum read and dirty area, and memory evidence. Label Cloud
       desktop results as such. Run physical desktop and mobile timing when the
-      reference hardware is available.
+      reference hardware is available. State: partial. The Cloud p95, read and
+      dirty areas and memory are recorded. Physical timing is open.
 - [x] R03a — Verify Spot Healing tap and short-stroke behavior through the
       local editor. Use a synthetic defect, preserve neighboring pixels and
       check byte-exact history. This slice has no dependency on shared Smudge.

@@ -10,7 +10,7 @@
   [delivery specification](../docs/paint-delivery-spec.md), package W04,
   [#1475](https://github.com/workbench-soft/workbench-soft.github.io/issues/1475).
 - **Current state** W04.1 to W04.7 are implemented.
-- **Next task** W04.8, on physical devices.
+- **Next task** W04.8, an iPhone and a PC without network. An Android phone passed.
 
 ## Scope and non-goals
 
@@ -115,10 +115,10 @@ Gaps reproduced or read in the code on the baseline:
 
 ## Continuation
 
-- Updated: 2026-12-24. Baseline: `1d5260aa`.
+- Updated: 2026-12-26. Baseline: `97f334a9`.
 - Active ownership: none.
 - Next: W04.8.
-- Blockers: W04.8 needs physical devices.
+- Blockers: W04.8 needs an iPhone and a person to turn the network of the PC off.
 - Decisions for the owner: whether Paint asks the browser for persistent
   storage for projects, as it does for models. Firefox shows a prompt for it.
 
