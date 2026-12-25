@@ -40,8 +40,9 @@ export async function peerMessage(
       const size = room.doc
         .getMap((room.record?.documentVersion ?? 1) >= 2 ? documentV2Roots.metadata : 'paint:metadata:v1')
         .get('header') as SharedHeader;
-      const presence = value.presence === null ? null : validatePaintPresence(value.presence, size);
-      if (value.presence !== null && !presence) fail(400, 'invalid-presence');
+      const sample = value.presence === null ? null : validatePaintPresence(value.presence, size);
+      if (value.presence !== null && !sample) fail(400, 'invalid-presence');
+      const presence = sample && member.role === 'viewer' ? { ...sample, stroke: null } : sample;
       const previous = presences.get(peer.id) ?? null;
       if (!previous && !presence) return;
       const terminal =

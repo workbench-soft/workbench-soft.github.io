@@ -1,5 +1,6 @@
 import type { EditorSharedPorts } from './shared-types';
-import { inpaint } from './state-inpaint.js';
+import { interruptInpaint } from './inpaint-dialog-lifecycle.js';
+import { finishSmart } from './smart-session.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
 import { shared } from './state-shared.js';
@@ -28,7 +29,9 @@ export function createSharedGuardPorts(): Pick<EditorSharedPorts, 'cancelRestric
       discardSharedOpacity();
       cancelNavigation();
       if (!shared.sharedDocumentEdits.committing) {
-        inpaint.aiRequest?.abort();
+        // The room must not stay busy after this call, or it can't show the peer edit.
+        interruptInpaint('The shared artwork changed. Repair again.');
+        if (input.smartPending) finishSmart('The shared artwork changed. Select an object again.');
         shared.sharedDocumentEdits.cancel();
       }
     },

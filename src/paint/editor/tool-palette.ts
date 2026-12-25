@@ -17,19 +17,16 @@ import { activeLayer } from './document-state.js';
 import { renderOverlay } from './selection-preview.js';
 import { prepareRetouchTool } from './drawing-retouch.js';
 import { sourceTool } from '../engine/gesture-start-routing.js';
+import { isDrawingKind } from './gesture-kind.js';
 import { canvasLabel, toolStatus } from '../../../public/paint/modules/tool-presentation.js';
 
 export function sampleSharedPresence(point: Point | null) {
   if (input.touches.size > 1) return shared.sharedPresence?.clear();
   const gesture = input.gesture;
+  const kind = gesture?.kind ?? '';
   shared.sharedPresence?.sample(point, {
     tool: input.tool,
-    drawing: Boolean(
-      input.gesture &&
-      ['brush', 'pencil', 'eraser', 'clone', 'inpaintBrush', 'rect', 'ellipse', 'line', 'arrow'].includes(
-        input.gesture.kind,
-      ),
-    ),
+    drawing: kind === 'inpaintBrush' || (isDrawingKind(kind) && !input.selections.has(kind)),
     width: gesture && 'width' in gesture ? gesture.width : value('size'),
     color: gesture && 'color' in gesture ? gesture.color : toolValue('color'),
     opacity: gesture && 'opacity' in gesture ? gesture.opacity : value('opacity') / 100,

@@ -71,10 +71,18 @@ Each step holds the old value, the new value and the identity of each field.
     bytes. Redo names the stored pixels again and uploads no file.
   - A result step is ready while no peer operation follows it on its layer. An
     own stroke under an applied result waits for that result.
+  - A peer change during an Inpaint preview or a Smart select ends it with a
+    message. A result made from old pixels is not saved.
+  - Upscale changes the canvas size, so it keeps its new generation.
 - **C06** the presence lists of the sender, the validator and the tools gain the
   retouch tools together. An older peer drops the whole sample, as it does today.
+  - The preview is a path in the author's color. It is not a render of the tool.
+  - The service removes the stroke of a viewer.
 - **C08** a script exports a room through the service API and restores it into a
   new room. The drill runs against the local Worker only.
+  - The folder keeps the exact document. The new room gets a flattened one,
+    since the service takes no history and no other author at the start.
+  - The tool compares what the service returns with the backup.
 
 ## Acceptance and verification
 

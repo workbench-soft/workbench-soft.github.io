@@ -1,6 +1,7 @@
 import { toolNames } from '../../../public/paint/modules/tool-presentation.js';
 import { maxPresencePoints, type PaintPresence, type PresencePoint, type PresenceSize } from './presence-types';
 
+import { isRetouchKind } from '../engine/retouch-stroke.js';
 import { presenceColorPattern, validatePresenceIdentity } from './presence-identity';
 export { validatePresenceIdentity } from './presence-identity';
 const strokeTools = new Set(['brush', 'pencil', 'eraser', 'clone', 'inpaint', 'rect', 'ellipse', 'line', 'arrow']);
@@ -60,7 +61,7 @@ export function validatePaintPresence(value: unknown, size: PresenceSize): Paint
         !Number.isSafeInteger(next.id) ||
         (next.id as number) < 0 ||
         typeof next.tool !== 'string' ||
-        !strokeTools.has(next.tool) ||
+        !(strokeTools.has(next.tool) || isRetouchKind(next.tool)) ||
         !number(next.width) ||
         next.width < 1 ||
         next.width > 200 ||

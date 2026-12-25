@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { drag } from './paint-browser-move.mjs';
+import { verifyPanelWidth } from './paint-browser-panel-width.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
@@ -88,4 +89,5 @@ export async function verifyEditorForms(browser, url, axe) {
   } finally {
     await page.close();
   }
+  await verifyPanelWidth(browser, url);
 }

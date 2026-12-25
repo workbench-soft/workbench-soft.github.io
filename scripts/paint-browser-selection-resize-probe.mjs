@@ -20,7 +20,7 @@ export function installResizeProbe(page) {
           if (!(event.target instanceof Element)) return;
           if (event.target.closest('#stage')) {
             if (type === 'dragstart') trace.nativeDrags++;
-            if (type === 'selectstart') trace.nativeSelections++;
+            if (type === 'selectstart' && !event.defaultPrevented) trace.nativeSelections++;
           }
           const entry = {
             type,
@@ -35,7 +35,8 @@ export function installResizeProbe(page) {
           trace.events.push(entry);
           if (trace.events.length > 16) trace.events.shift();
         },
-        { capture: true, passive: true },
+        // The editor cancels a text selection on its way up, so that event is read last.
+        { capture: type !== 'selectstart', passive: true },
       );
     }
   });
