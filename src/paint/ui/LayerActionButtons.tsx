@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Copy, Layers, Pencil, Plus, Trash2 } from 'lucide-r
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import type { LayerControlsPort, LayerControlsState } from './layer-controls-types';
+import { translate } from './translate';
 
 type Props = { port: LayerControlsPort; store: StoreApi<LayerControlsState> };
 
@@ -24,18 +25,20 @@ const actions = [
 type Action = (typeof actions)[number];
 
 function LayerButton({ action, enabled, run }: { action: Action; enabled: boolean; run?: () => void }) {
+  const label = translate(action.label).text;
+  const title = translate(action.title).text;
   return (
     <button
       id={action.id}
       type="button"
       data-paint-react={run ? '' : undefined}
-      title={action.title}
-      aria-label={action.label || action.title}
+      title={title}
+      aria-label={label || title}
       disabled={!enabled}
       onClick={run}
     >
       <action.icon size={16} aria-hidden="true" />
-      {action.label && <span>{action.label}</span>}
+      {label && <span>{label}</span>}
     </button>
   );
 }

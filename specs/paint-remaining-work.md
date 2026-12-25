@@ -62,8 +62,9 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
       [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
 - [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
-- [ ] Q03: local repair on licensed photographs, with exact pixels outside the
+- [x] Q03: local repair on licensed photographs, with exact pixels outside the
       mask and an error against the original (P08.3).
+      Evidence: [9 places in 4 photos](../docs/paint-texture-repair.md#photo-evidence).
 - [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
 - [ ] Q05: more photographs and drawings in the upscale quality check (P09.3).
@@ -102,9 +103,13 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
 
 Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 
-- [ ] U01: the property panel, tool guides and status messages in 9 languages
-      (P21). Depends on: A06.
-- [ ] U02: the New, Export, Inpaint, Upscale and Recent dialogs in 9 languages
+- [x] U01: the property panel, tool guides and status messages in 9 languages
+      (P21). Depends on: A06. Evidence, 2026-12-25: `src/paint/ui/text/`,
+      `ui-text.test.ts` knows each engine message, and `verifyPanelLanguage`
+      finds no English in the Russian and Japanese panel. The list of shortcuts
+      moves to U02.
+- [ ] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
+      the list of shortcuts in 9 languages
       (P21). Depends on: U01.
 - [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
 - [ ] U04: Liquify opens from the Retouch group too (R06).

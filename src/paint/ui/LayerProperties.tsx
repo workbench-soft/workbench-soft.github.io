@@ -4,6 +4,8 @@ import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import type { LayerControlsPort, LayerControlsState } from './layer-controls-types';
 import { layerBlends } from '../../../public/paint/modules/layer-commands.js';
+import { blendText } from './blend-text';
+import { uiText } from './ui-text';
 
 type Props = {
   port: LayerControlsPort;
@@ -36,10 +38,11 @@ type FieldProps = {
 
 export function LayerFields({ blend = 'source-over', opacity = 100, enabled = true, commands, slider }: FieldProps) {
   const owner = commands ? '' : undefined;
+  const { layer } = uiText();
   return (
     <>
       <label>
-        Blend
+        {layer.blend}
         <select
           id="layerBlend"
           disabled={!enabled}
@@ -50,13 +53,13 @@ export function LayerFields({ blend = 'source-over', opacity = 100, enabled = tr
         >
           {(commands?.blends ?? layerBlends).map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label}
+              {blendText(option.value)}
             </option>
           ))}
         </select>
       </label>
       <label>
-        Layer opacity <output id="layerOpacityValue">{opacity}%</output>
+        {layer.opacity} <output id="layerOpacityValue">{opacity}%</output>
         <input
           ref={slider}
           id="layerOpacity"

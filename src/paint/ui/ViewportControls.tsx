@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { resultCopy } from './result-copy';
 import { SpokenResult } from './SpokenResult';
-import { fill } from './status-text';
+import { fill } from './ui-text';
 import type { ViewportPort, ViewportState } from './viewport-types';
 import { viewportPresentation } from '../../../public/paint/modules/viewport-command-port.js';
 

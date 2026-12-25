@@ -7,6 +7,7 @@ import type {
   PropertyActionsState,
   PropertyButtonState,
 } from './property-actions-types';
+import { translate } from './translate';
 
 type Props = {
   id: PropertyActionId;
@@ -22,13 +23,13 @@ function PropertyButton({ id, state, run }: { id: string; state: PropertyButtonS
       id={id}
       type="button"
       data-paint-react={run ? '' : undefined}
-      title={state.title || undefined}
+      title={translate(state.title ?? '').text || undefined}
       hidden={state.hidden}
       disabled={state.disabled}
       aria-pressed={state.pressed}
       onClick={run}
     >
-      {state.label}
+      {translate(state.label).text}
     </button>
   );
 }
