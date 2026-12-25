@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic sound: heavy and small dominoes, seesaws, doors, balls, animals and other wooden, rubber, glass or soft parts no longer land with a metal clink.
 - Kinetic 3D missions show the number of each gate and the name of the part each niche takes, as the 2D ones do.
 - Kinetic 3D missions: a part dropped near a niche now snaps into it in depth and turn as well. Before, a wheel a little too far back was refused in Belt behind the wall.
 - Kinetic Tunnels & Niches in 3D: the last hint of eight missions gives a position that still wins when a part is 8 units or 5° off.
