@@ -6,7 +6,7 @@
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
 - Android app: the launcher and the start screen show the Workbench Games logo, also as a themed icon.
 - Android app: Back goes home from a room opened by a link, and closes the app from the home page.
-- Android app: with large text, the animals and the button pictures stay in place and the game names keep their words whole.
+- Android app: with large text, the animals and the button pictures stay in place, the language in the room header isn't cut and the game names keep their words whole.
 - Android app: a change of the text size keeps you in the room, and the status bar icons follow a change of the theme.
 - Android and iPhone apps: the ad banner no longer covers the chat field and Send at the end of the lobby.
 - Android and iPhone apps: after a start from a room link, the logo and Back leave the room. Before, each page opened that room again.

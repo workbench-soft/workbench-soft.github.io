@@ -55,6 +55,15 @@
     overflow-wrap: anywhere;
   }
 
+  /* With large text the language moves under the room code, so its name isn't cut. */
+  .header-tools {
+    flex-wrap: wrap;
+  }
+
+  .header-tools .lang-pick {
+    width: calc(96px * var(--text-scale, 1));
+  }
+
   .site-nav {
     font-size: 14px;
   }
