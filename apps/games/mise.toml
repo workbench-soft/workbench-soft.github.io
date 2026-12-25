@@ -11,6 +11,10 @@ description = "Lint, typecheck and test"
 run = "pnpm lint && pnpm typecheck && pnpm test"
 depends = ["design-check"]
 
+[tasks.a11y-coverage]
+description = "Check that every test which draws a state also audits it for accessibility"
+run = "pnpm a11y:coverage"
+
 [tasks.design-check]
 description = "Check the shared design snapshot and Kinetic CSS baseline"
 run = "mise -C ../.. run design-check"

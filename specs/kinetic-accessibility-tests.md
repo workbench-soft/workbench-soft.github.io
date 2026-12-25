@@ -86,5 +86,17 @@ The browser audit does not replace screen-reader checks on physical platforms. T
   part tile, page header, save status and Back button suites now hold one
   `describe`, setup and audit per state. Suites that only fire events or
   compute values run without jsdom, with their drawing modules mocked.
-- **Open** the gate still covers the component folder. It moves to the whole
-  `src` once the shared checker can follow Preact `h()` calls.
+- **Gate** covered only the component folder at this step.
+
+### 2026-12-26 Check every authored games suite in CI (WBS-40)
+
+- **Why** a new drawn state outside `src/components/kinetic` could still land
+  without an audit, and pushes to `main` did not run the gate.
+- **Changes** `a11y:coverage` reads `src`, `worker` and `scripts` with
+  `@workbench-soft/accessibility-checks` 0.2.16. It runs from the repo root, since
+  the app imports the shared design tokens.
+- **Catalogue imports** the sync test and the build name each catalogue folder
+  in a template import, so the checker can follow them. A catalogue in a new
+  folder fails with a message that names the file.
+- **CI** the Games workflow has an `accessibility` job on each push to `main`
+  that touches the app.

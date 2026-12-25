@@ -85,8 +85,8 @@ importers:
         specifier: 0.187.0
         version: 0.187.0
       '@workbench-soft/accessibility-checks':
-        specifier: file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz
-        version: file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz(supports-color@10.2.2)
+        specifier: file:vendor/workbench-soft-accessibility-checks-0.2.16.tgz
+        version: file:vendor/workbench-soft-accessibility-checks-0.2.16.tgz(supports-color@10.2.2)
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1534,9 +1534,6 @@ packages:
   '@types/estree-jsx@1.0.5':
     resolution: {integrity: sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg==}
 
-  '@types/estree@1.0.10':
-    resolution: {integrity: sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==}
-
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -1777,9 +1774,9 @@ packages:
       '@ionic/core':
         optional: true
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz':
-    resolution: {integrity: sha512-oA+b8yAp6ad6/1LMk9mnIy9SfDjzTARHLOS0EsdS7qQ0HIhmwRxTO4Ckn/HSGRwH8zMpe8PY1Ka9lxh11T3kxA==, tarball: file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz}
-    version: 0.2.1
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.16.tgz':
+    resolution: {integrity: sha512-lcuoLqp2KQtO7KCSAavJF0z/OKZlANbbg3LLaKszV475XsvyUrTo8hnqgmfpM4W/qakLufQC8IMtdYfiKPsaRA==, tarball: file:vendor/workbench-soft-accessibility-checks-0.2.16.tgz}
+    version: 0.2.16
     hasBin: true
 
   '@workbench-soft/drawing-core@file:vendor/workbench-soft-drawing-core-0.2.0.tgz':
@@ -4571,7 +4568,7 @@ snapshots:
 
   '@rollup/pluginutils@5.5.1':
     dependencies:
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       estree-walker: 2.0.2
       picomatch: 4.0.7
 
@@ -4640,8 +4637,6 @@ snapshots:
   '@types/estree-jsx@1.0.5':
     dependencies:
       '@types/estree': 1.0.11
-
-  '@types/estree@1.0.10': {}
 
   '@types/estree@1.0.11': {}
 
@@ -4834,7 +4829,7 @@ snapshots:
     optionalDependencies:
       '@capacitor/core': 8.6.3
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.1.tgz(supports-color@10.2.2)':
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.16.tgz(supports-color@10.2.2)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       eslint: 10.16.0(supports-color@10.2.2)
