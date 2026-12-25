@@ -42,6 +42,10 @@ export async function mobileResultCard(browser: Browser, origin: string) {
       );
       assert.deepEqual(covered, [], `The result card keeps its buttons in reach at ${width}×${height}`);
     }
+    await page.locator('#toggle-library').tap();
+    await page.locator(`.mission-part-choice[data-kind="${kind}"]`).tap();
+    await paint(page);
+    assert.equal(await page.locator('.run-outcome').count(), 0, 'Picking a part clears the board for its placement');
     console.log('KUX10 the result card keeps its buttons in reach on phones');
   } finally {
     await context.close();

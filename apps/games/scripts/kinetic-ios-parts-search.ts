@@ -35,7 +35,11 @@ export async function partsSearch(page: IphonePage, name: string) {
     'ball',
   );
   await page.device.shot(name + '-search');
-  await page.device.type('\b'.repeat(4));
+  await page.device.read(() => {
+    const search = document.querySelector<HTMLInputElement>('#parts-search')!;
+    search.value = '';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   await page.tap('#close-library');
   await delay(1200);
   assert.deepEqual(await viewport(page), before, 'The page returns to its place, with no gap under the board');
