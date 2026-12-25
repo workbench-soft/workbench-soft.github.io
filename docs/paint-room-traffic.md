@@ -10,7 +10,7 @@ live room service.
 - **Cursor rate** 8 people move at once, each with a 128-point stroke preview.
   That is the longest preview the editor sends. Each person sends 20 messages
   per second for 10 seconds.
-- **Flood** one client sends 1,000 messages as fast as 200 per second. The Worker
+- **Flood** one client sends 1,000 messages in about 8.5 seconds. The Worker
   relays a burst of 25, then 20 per second.
 - **Strokes** 2 people draw 60 strokes of 600×40 pixels, 10 per second together.
   Each pixel has its own color, so the stroke is the largest of its size.
