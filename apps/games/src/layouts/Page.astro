@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/look.css';
+import ShareMeta from '../components/ShareMeta.astro';
 import type { SiteLang } from '../shared/protocol.ts';
 import { ROUTES, GAMES, asset, type PageKey } from '../site/routes.ts';
 import { TEXT } from '../site/text.ts';
@@ -20,7 +21,6 @@ const site = Astro.site!;
 const routes = page in ROUTES ? ROUTES[page as PageKey] : null;
 const canonical = routes ? new URL(routes[lang], site).href : null;
 const other: SiteLang = lang === 'en' ? 'ru' : 'en';
-const image = new URL(asset('/og.png'), site).href;
 ---
 
 <!doctype html>
@@ -45,16 +45,7 @@ const image = new URL(asset('/og.png'), site).href;
     <link rel="apple-touch-icon" href={asset('/icon-192.png')} />
     <link rel="manifest" href={asset('/manifest.webmanifest')} />
     <meta name="theme-color" content="#5b3df5" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Workbench Games" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
-    {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="twitter:card" content="summary_large_image" />
+    <ShareMeta {lang} {title} {description} {canonical} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <script is:inline>
       // The visit counter loads once the page has loaded and painted. Its connection to a second host would otherwise delay the first paint on a slow network.
@@ -102,8 +93,8 @@ const image = new URL(asset('/og.png'), site).href;
       // Points a reader to the page in their own language. Search engines get the same page for every visitor.
       const hint = document.querySelector<HTMLElement>('[data-lang-hint]');
       if (hint && navigator.language.toLowerCase().startsWith(hint.dataset.langHint!)) hint.hidden = false;
-      import { followRoomLinks } from '../game/room-links.ts';
-      void followRoomLinks();
+      import { startAppShell } from '../game/app-shell.ts';
+      startAppShell();
     </script>
   </body>
 </html>
