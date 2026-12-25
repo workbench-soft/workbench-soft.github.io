@@ -81,7 +81,7 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       the property panel with moderate defaults. Zero strength leaves pixels
       unchanged. Decision: the retouch tools share one Strength value, as the
       drawing tools share Size; per-tool memory is not planned. Color and
-      Opacity are hidden for retouch tools. Strength starts at 50% and its
+      Opacity are hidden for retouch tools. Strength starts at 50% (15% for Dodge and Burn, R05f) and its
       label ships in nine languages. The startup bundle budget rose from
       90,000 to 90,100 gzip bytes for this control; main sat 17 bytes under
       the old limit. State: implemented. Evidence: `property-presentation`,
@@ -540,10 +540,13 @@ An independent review used the retouch tools on real skin at native size, a
       now adds only the share of a step that no dab covers yet. Evidence:
       `retouch-stroke-end.test.ts`. With a 16 px brush the end was up to 32%
       stronger than the middle in EV, and is now within 5%.
-- [ ] R05f: Gentle first strength for Dodge and Burn. Depends on: none. Paths:
-      `src/paint/editor/tool-settings.ts` and its callers. Acceptance: both
+- [x] R05f: Gentle first strength for Dodge and Burn. Depends on: none. Paths:
+      `src/paint/ui/first-strength.ts`, `PropertyPanel.tsx`. Acceptance: both
       tools start at about 15%, the other tools at 50%, and a value the person
-      set stays. State: planned. Evidence: none.
+      set stays. State: implemented. The tools still share one Strength. Until
+      the person moves it, Dodge and Burn offer 15% and the others 50%. The
+      offer sits in the panel, since the startup bundle has no room for it.
+      Evidence: `first-strength.test.ts`, `paint-browser-retouch-settings.mjs`.
 - [ ] R05g: Smoothing evens blotches and keeps pores. Depends on: none. Paths:
       `src/paint/engine/retouch-smoothing*.ts`, `retouch-session.ts`.
       Acceptance: on the 2482 x 3102 portrait broad blotches drop more than the
