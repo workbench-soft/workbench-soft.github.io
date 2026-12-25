@@ -57,17 +57,14 @@ are exact with and without it.
 
 ## Results on Linux
 
-One run on the GitHub `ubuntu-24.04` runner on 2026-12-25
-([trial run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51763943286)):
+The first main run on the GitHub `ubuntu-24.04` runner, 2026-12-25
+([run 51766677957](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51766677957)):
 
 | Browser            | Passed | Skipped | Failed |
 | ------------------ | -----: | ------: | -----: |
-| Firefox 135.0      |     96 |       5 |      0 |
-| Edge 159.0.4402.72 |    101 |       0 |      0 |
-| WebKit 18.4        |     94 |       5 |      1 |
-
-The WebKit failure was the color scope fixture above. It passes since the
-fixture draws in software.
+| Firefox 135.0      |     95 |       5 |      0 |
+| Edge 159.0.4402.72 |    100 |       0 |      0 |
+| WebKit 18.4        |     95 |       5 |      0 |
 
 ## Defects found this way
 

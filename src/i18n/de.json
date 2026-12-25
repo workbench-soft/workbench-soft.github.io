@@ -2138,6 +2138,10 @@
               "Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt. Die Auswahl für Ziel und Medientyp besteht aus getrennten, umrandeten Steuerelementen mit sichtbarem Abstand. Filme, Serien, Zeichentrick, Musik und Hörbücher erscheinen zuerst aufsteigend nach dem angezeigten Namen. Jede Bibliothek merkt sich ihre Sortierrichtung."
             ],
             [
+              "Liste filtern",
+              "Gib ein paar Wörter ein, um die geöffnete Liste einzugrenzen. Die Reihenfolge der Wörter ist egal, und nach dem Löschen gilt wieder die ursprüngliche Sortierung. Unter Android gibt es den Filter in der Startansicht, der Warteschlange und der Kapitelliste. „Alle Bibliotheken durchsuchen“ sucht mit denselben Wörtern in allen indexierten Medien. LG webOS, Windows und macOS zeigen den Filter über den Medienlisten, und die Suche in der ganzen Mediathek bleibt auf dem Startbildschirm."
+            ],
+            [
               "Spulen mit dem Headset",
               "Weiter und Zurück über Bluetooth oder das System wechseln bei Musik einmal pro Tastendruck den Titel und spulen in Hörbüchern und Filmen. Vor- und Rückspultasten spulen immer. Automatik springt beim Antippen 5 Sekunden und beschleunigt, wenn das Gerät langes Drücken meldet. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl."
             ],

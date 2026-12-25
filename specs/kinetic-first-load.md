@@ -11,7 +11,7 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Now** the menu takes 131.9 KB and the workshop 296.2 KB. Both are inside the 300 KB budget. The menu draws before the 85 KB mission download. LOAD5 is live on `744198fd`. Physical devices and screen readers remain unchecked.
+- **Now** the menu takes 140.9 KB and the workshop 291.5 KB. Both are inside the 300 KB budget. The menu draws before the 85 KB mission download. LOAD5 is live on `744198fd`. Physical devices and screen readers remain unchecked.
 - **Game mode panel** loads after a person joins a room, through
   `LateModePanel.tsx`. Projects on the device never need it.
 
@@ -153,6 +153,21 @@ Reuse the existing mission loader, menu navigation and status styles.
 Keep local project lookup independent of the mission request. Direct links to
 mission sections use the same gate. Web and native builds share this menu.
 The design snapshot is `90568fb263205b8de2da027e09df094c226bd4ab`.
+
+## LOAD6: Project panels and the local editor on demand
+
+On `743010d9` the workshop takes 298.2 KB, so the next feature would break the
+limit. Two parts that a room does not use at once leave the first load.
+
+- **Project panels** saved blueprints, local projects, progress files and
+  diagnostics sit in the inspector's Project section, which starts closed.
+  `project-panels-loader.ts` loads them after the first frame. A failed load
+  tries again on a later update. "Open saved blueprints" waits for them, or
+  says that they could not load.
+- **Local editor** `local-editor-loader.ts` loads it when a local project
+  opens. A mission that starts from a local project loads draft storage then.
+- **Error reports** still start with the editor, before any panel.
+- **Offline** the offline worker caches every built file, these included.
 
 ## Acceptance and verification
 

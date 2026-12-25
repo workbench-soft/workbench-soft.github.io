@@ -9,11 +9,12 @@ const run = promisify(execFile);
 const CHROME = 'com.android.chrome/com.google.android.apps.chrome.Main';
 const ROTATION = ['accelerometer_rotation', 'user_rotation'];
 
-export type AndroidDevice = Device & { back(): Promise<void> };
+export type AndroidDevice = Device & { back(): Promise<void>; front(): Promise<void> };
 
 /** Chrome on a connected Android phone. Touches, keys and app switches go through the system, not the page. */
 export async function openAndroid(serial: string, shots: string, program = 'adb'): Promise<AndroidDevice> {
-  const adb = async (...args: string[]) => (await run(program, ['-s', serial, ...args])).stdout.trim();
+  const adb = async (...args: string[]) =>
+    (await run(program, ['-s', serial, ...args], { maxBuffer: 2 ** 26 })).stdout.trim();
   const shell = (...args: string[]) => adb('shell', ...args);
   await shell('am', 'start', '-n', CHROME);
   await delay(1500);
@@ -41,6 +42,13 @@ export async function openAndroid(serial: string, shots: string, program = 'adb'
     async leaveAndReturn() {
       await shell('input', 'keyevent', 'KEYCODE_HOME');
       await delay(4000);
+      await shell('am', 'start', '-n', CHROME);
+      await delay(1500);
+    },
+    /** Bring Chrome back when something else is on the screen. A hidden page does not answer. */
+    async front() {
+      if ((await shell('dumpsys', 'window')).match(/mCurrentFocus=.*com\.android\.chrome/)) return;
+      console.log('ANDROID Chrome was not in front');
       await shell('am', 'start', '-n', CHROME);
       await delay(1500);
     },
