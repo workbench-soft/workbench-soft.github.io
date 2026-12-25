@@ -221,6 +221,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-sof
   It then starts the launcher with `--offline` twice. The project has to come
   back with the same pixels, layers and history each time.
 - **Editor** the functional browser checks run offline against the launcher.
+  They compare exact colors, so the graphics card doesn't draw the canvas there.
+  In Edge 159 the card rounds a half-transparent layer by 1 level on screen.
+  Saved layers stay exact, and the project checks above keep the card on.
 - **Safety** the adapters come back after the check, after a failure, and after
   30 minutes at the latest. It uses its own browser profiles.
 - **Result** `%LOCALAPPDATA%\paint-windows-check\evidence.json`. A run with

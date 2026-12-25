@@ -3,10 +3,8 @@ import { createRequire } from 'node:module';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { release } from 'node:os';
 import { join } from 'node:path';
-import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { reopenCheckpoint, saveCheckpoint } from './paint-browser-cold-restart-steps.mjs';
-import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
-import { createPaintAudit } from './paint-browser-quality-audit.mjs';
+import { verifyOfflineEditor } from './paint-windows-editor.mjs';
 import { startLauncher } from './paint-windows-launcher.mjs';
 import { switchNetwork } from './paint-windows-network.mjs';
 
@@ -16,7 +14,6 @@ const directory = process.env.PAINT_WINDOWS_EVIDENCE;
 assert.ok(workspace && directory, 'Set WBS_ROOT and PAINT_WINDOWS_EVIDENCE.');
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
-const axe = require.resolve('axe-core/axe.min.js');
 const channels = ['chrome', 'msedge'];
 const evidence = { passed: false, windows: release(), browsers: {}, steps: [] };
 const note = (step) => {
@@ -56,19 +53,6 @@ async function session(offline, exercise) {
   }
 }
 
-async function verifyEditor({ url, origin }) {
-  const { available } = await (await fetch(`${origin}/paint/ai/status`)).json();
-  assert.equal(available, false, 'private AI stays off without a network');
-  const browser = await chromium.launch({ channel: 'chrome' });
-  try {
-    const { page, errors } = await bootstrapPaintPage(browser, url);
-    await verifyPaintFunctionalChecks({ browser, url, page, axe, audit: await createPaintAudit(page, axe) });
-    assert.deepEqual(errors, [], 'no uncaught errors in the editor checks');
-  } finally {
-    await browser.close();
-  }
-}
-
 await mkdir(directory, { recursive: true });
 for (const channel of channels) await rm(join(directory, 'profile-' + channel), { recursive: true, force: true });
 const saved = {};
@@ -86,7 +70,7 @@ try {
         await inBrowser(channel, launcher.url, (page) => reopenCheckpoint(page, launcher.url, saved[channel]));
       note(`offline start ${round}, the project came back exact in Chrome and Edge`);
       if (round === 2) return;
-      await verifyEditor(launcher);
+      await verifyOfflineEditor(chromium, require.resolve('axe-core/axe.min.js'), launcher);
       // The second start reopens a project that was saved without a network.
       await save(launcher.url, 'windows-offline');
     });

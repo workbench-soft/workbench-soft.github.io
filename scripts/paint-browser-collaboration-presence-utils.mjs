@@ -6,12 +6,28 @@ export async function relayPresence(from, to) {
 }
 
 export async function hoverPresence(page, point) {
-  const box = await page.locator('#stage').boundingBox();
-  await page.mouse.move(box.x + (point.x * box.width) / 960, box.y + (point.y * box.height) / 600);
-  await page.waitForFunction((point) => {
-    const cursor = window.paintCollaboration.presence.local()?.cursor;
-    return cursor && Math.abs(cursor.x - point.x) < 2 && Math.abs(cursor.y - point.y) < 2;
-  }, point);
+  const end = Date.now() + 10_000;
+  // The stage can still move after a role change, so aim again until the cursor lands.
+  while (Date.now() < end) {
+    const box = await page.locator('#stage').boundingBox();
+    await page.mouse.move(box.x + (point.x * box.width) / 960, box.y + (point.y * box.height) / 600);
+    const landed = page.waitForFunction(
+      (point) => {
+        const cursor = window.paintCollaboration.presence.local()?.cursor;
+        return cursor && Math.abs(cursor.x - point.x) < 2 && Math.abs(cursor.y - point.y) < 2;
+      },
+      point,
+      { timeout: 1000 },
+    );
+    if (
+      await landed.then(
+        () => true,
+        () => false,
+      )
+    )
+      return;
+  }
+  throw new Error(`The cursor did not reach ${point.x}, ${point.y}.`);
 }
 
 export async function assertPresencePixel(page, point, color, exists = true) {
