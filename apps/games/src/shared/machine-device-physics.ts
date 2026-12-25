@@ -28,7 +28,7 @@ export function deviceUpdater(world: World, entries: Entry[], items: Body[], lin
     nailUpdater(world, entries),
     lightUpdater(world, entries, items),
     surpriseUpdater(world, entries, items),
-    airUpdater(world, entries, items),
+    airUpdater(realm, entries, items),
     animalUpdater(world, entries, items),
   ];
   return () => {

@@ -17,6 +17,7 @@ export function flowOn(
   emitter: SpatialEntry,
   axis: Vector,
   target: SpatialEntry,
+  mass = target.body.mass(),
 ): Vector | undefined {
   const origin = emitter.body.translation();
   const p = target.body.translation();
@@ -26,7 +27,7 @@ export function flowOn(
   const aside = Math.hypot(side.x, side.y, side.z);
   const v = target.body.linvel();
   const speed = v.x * axis.x + v.y * axis.y + v.z * axis.z;
-  const force = fieldForce(profile, target.model.kind, along, aside, 1, 0, { mass: target.body.mass(), speed });
+  const force = fieldForce(profile, target.model.kind, along, aside, 1, 0, { mass, speed });
   if (!force) return undefined;
   const k = aside > 0 ? force.y / aside : 0;
   return { x: force.x * axis.x + k * side.x, y: force.x * axis.y + k * side.y, z: force.x * axis.z + k * side.z };

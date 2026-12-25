@@ -1,3 +1,4 @@
+import { airFixture } from './spatial-air-fixture.ts';
 import { ballastFixture } from './spatial-ballast-fixture.ts';
 import { mechanismsFixture } from './spatial-mechanisms-fixture.ts';
 import { fireFixture } from './spatial-fire-fixture.ts';
@@ -50,5 +51,6 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-nails': fixtureHashes(nailsFixture),
     'fixture-fire': fixtureHashes(fireFixture),
     'fixture-launchers': fixtureHashes(launchersFixture),
+    'fixture-air': fixtureHashes(airFixture),
   };
 }

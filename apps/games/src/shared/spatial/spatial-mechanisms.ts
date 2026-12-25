@@ -1,4 +1,5 @@
 import type { World } from '@dimforge/rapier3d-deterministic-compat';
+import { airUpdater } from '../machine-air-physics.ts';
 import { fireUpdater } from '../machine-fire-physics.ts';
 import { launcherUpdater } from '../machine-launcher-physics.ts';
 import { hasSignal } from '../machine-signal-graph.ts';
@@ -32,7 +33,7 @@ export function spatialMechanisms(
   colliders: Map<number, Body>,
   links: Link[],
 ): () => void {
-  const realm = spatialRealm(world, colliders);
+  const realm = spatialRealm(world, entries, colliders);
   const updates = [
     latches(entries, items),
     spatialSlides(entries, items),
@@ -43,6 +44,7 @@ export function spatialMechanisms(
     spatialRunners(world, entries, items, colliders),
     fireUpdater(realm, entries, items),
     launcherUpdater(realm, entries, items, links, fireSpatialShot(realm, entries, items)),
+    airUpdater(realm, entries, items),
   ];
   return () => {
     for (const update of updates) update();
