@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint Smudge:** the trail is smooth. Before, a big brush left copies of what it had picked up, such as 4 pairs of eyes on a face.
 - **Paint Smart select, AI mode:** a click selects the whole object more often, such as a motorcycle and not only its tank.
 - **Draw in Paint from the keyboard:** on the canvas the arrows move a target, Enter clicks or starts and finishes a stroke, and Escape cancels it. Space with the arrows pans.
 - **Paint Smart select:** one click in Fast mode takes a whole line drawing, also when its strokes do not touch. A click in the middle of a thick letter or a button works too. Before, such a click could take part of the drawing or fail.
