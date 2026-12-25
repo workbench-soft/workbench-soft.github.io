@@ -2919,6 +2919,46 @@
     ]
   },
   {
+    "id": "stock-consensus",
+    "kind": "client",
+    "repo": "stock-consensus",
+    "hue": 205,
+    "code": "SCN",
+    "name": "Консенсус акций",
+    "tagline": "One daily answer per Moscow share: buy, hold or sell.",
+    "lede": "A Telegram bot for a private investor. Each weekday morning it counts broker calls and chart signals for 20 to 30 Russian shares and sends one short report to Telegram and email. The report is a summary of open data, not investment advice.",
+    "platforms": ["Telegram"],
+    "stack": ["Rust", "Cloudflare Workers", "D1", "Telegram Bot API"],
+    "links": [
+      {
+        "label": "@moex_consensus_bot",
+        "href": "https://t.me/moex_consensus_bot"
+      }
+    ],
+    "groups": [
+      {
+        "features": [
+          {
+            "name": "Daily report",
+            "text": "Each share gets an action for the day, the month and the year, with its strength, such as 13 of 14 analysts. The report arrives on weekdays at 09:30 Moscow time."
+          },
+          {
+            "name": "Own portfolio",
+            "text": "The list starts with 25 large Moscow shares. A message to the bot adds or removes a share, up to 40."
+          },
+          {
+            "name": "Report by email",
+            "text": "The same report also goes to an email address. The owner of the address confirms it once."
+          },
+          {
+            "name": "Invite links",
+            "text": "The bot is closed to strangers. The admin gets a link that lets in one person."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "app-updater",
     "kind": "internal",
     "repo": "app-updater",

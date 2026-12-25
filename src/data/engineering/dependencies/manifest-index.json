@@ -1434,6 +1434,22 @@
       ]
     },
     {
+      "id": "stock-consensus",
+      "packages": [
+        "@types/node",
+        "knip",
+        "oxfmt",
+        "oxlint",
+        "serde",
+        "serde_json",
+        "typescript",
+        "ureq",
+        "vitest",
+        "worker",
+        "wrangler"
+      ]
+    },
+    {
       "id": "app-updater",
       "packages": [
         "androidx.swiperefreshlayout:swiperefreshlayout",

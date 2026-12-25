@@ -71,6 +71,7 @@
     "docker": "이전 Memories 동기화 도구는 NAS 사진 저장소 옆 Docker에서 실행됐습니다. 컨테이너에 실행 환경과 의존성을 묶었습니다.",
     "service-worker": "Consdr는 Service Worker로 계산기를 캐시합니다. 브라우저가 네트워크 없이도 이전에 불러온 버전을 다시 엽니다.",
     "opendata": "МедПоиск는 Wikidata에서 지역과 역의 좌표를 받습니다. OpenStreetMap 기반 지도에서 주변 약국을 보여 줍니다.",
-    "smbj": "Foldwell은 smbj로 가정용 NAS의 파일을 나열하고 복사하고 스트림으로 읽습니다. 순수 Java로 SMB2와 SMB3를 다루므로 Android 앱에 네이티브 라이브러리가 필요 없습니다."
+    "smbj": "Foldwell은 smbj로 가정용 NAS의 파일을 나열하고 복사하고 스트림으로 읽습니다. 순수 Java로 SMB2와 SMB3를 다루므로 Android 앱에 네이티브 라이브러리가 필요 없습니다.",
+    "telegram-bot": "주식 컨센서스 봇은 Telegram Bot API로 명령을 받고 일일 보고서를 보냅니다. 독자는 새 앱이 필요 없고 메시지 전송도 무료입니다."
   }
 }

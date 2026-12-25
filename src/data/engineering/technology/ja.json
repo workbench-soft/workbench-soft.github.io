@@ -71,6 +71,7 @@
     "docker": "旧版の Memories 同期ツールは NAS の写真保管先で Docker を使っていました。コンテナに実行環境と依存関係をまとめていました。",
     "service-worker": "Consdr は Service Worker で計算機をキャッシュします。接続がなくても読み込んだ版を開き直せます。",
     "opendata": "МедПоиск は地域や駅の座標を Wikidata から取得します。OpenStreetMap に基づく地図で目印の近くにある薬局を表示します。",
-    "smbj": "Foldwell は smbj で家庭の NAS のファイルを一覧、コピー、ストリーム再生します。SMB2 と SMB3 を Java だけで扱うため、Android アプリにネイティブのライブラリは要りません。"
+    "smbj": "Foldwell は smbj で家庭の NAS のファイルを一覧、コピー、ストリーム再生します。SMB2 と SMB3 を Java だけで扱うため、Android アプリにネイティブのライブラリは要りません。",
+    "telegram-bot": "株式コンセンサスのボットは、Telegram Bot API でコマンドを受け取り、毎日のレポートを送ります。読者は新しいアプリが不要で、メッセージの配信も無料です。"
   }
 }

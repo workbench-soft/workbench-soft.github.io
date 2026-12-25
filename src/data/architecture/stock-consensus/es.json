@@ -1,0 +1,77 @@
+{
+  "summary": "Un Worker en Rust guarda los clientes y envía los informes. Un pequeño recolector lee las opiniones de los brókeres fuera de Cloudflare y las pasa al Worker.",
+  "parts": [
+    {
+      "name": "Rust",
+      "role": "contiene las reglas de voto, la lectura de las fuentes y el texto del informe, sin código de red."
+    },
+    {
+      "name": "Cloudflare Workers, D1",
+      "role": "responde en el bot, lee las valoraciones de los gráficos, guarda los clientes y envía el informe diario."
+    },
+    {
+      "name": "GitHub Actions",
+      "role": "ejecuta el recolector de opiniones, comprueba el Worker y lo despliega."
+    }
+  ],
+  "flow": [
+    "Antes del informe, el recolector guarda las últimas opiniones de los brókeres por acción.",
+    "A las 09:30, hora de Moscú, el Worker pide las valoraciones de los gráficos y los precios.",
+    "Las reglas cuentan un voto por señal o bróker y eligen la indicación con más votos.",
+    "El Worker envía el informe por Telegram y correo. Una segunda ejecución repite solo los envíos fallidos."
+  ],
+  "links": [
+    {
+      "to": "T-Bank",
+      "text": "La página pública de previsiones de cada acción, con las opiniones de los brókeres."
+    },
+    {
+      "to": "TradingView",
+      "text": "Precios, medias móviles, osciladores y valoración del índice, con unos 15 minutos de retraso."
+    },
+    {
+      "to": "Telegram Bot API",
+      "text": "Recibe las órdenes y entrega el informe."
+    }
+  ],
+  "design": {
+    "scale": [
+      "Unos pocos lectores invitados, con hasta 40 acciones cada uno.",
+      "Funciona gratis: un Worker, una base pequeña y ninguna fuente de pago."
+    ],
+    "data": [
+      "La base guarda los clientes, sus acciones, las últimas opiniones y los informes enviados.",
+      "Las opiniones de más de 180 días no votan."
+    ],
+    "interfaces": [
+      "Telegram pasa cada orden al Worker por webhook.",
+      "El recolector envía sus resultados a una dirección protegida del Worker."
+    ],
+    "reliability": [
+      "El recolector vuelve a leer una página incompleta hasta 6 veces y conserva las últimas opiniones.",
+      "Un registro de cada envío evita que el mismo informe llegue dos veces."
+    ],
+    "security": [
+      "Solo los chats invitados reciben datos, y cada enlace sirve una vez.",
+      "El webhook y la dirección del recolector comprueban un secreto cada uno."
+    ],
+    "performance": [
+      "Las opiniones se cargan antes, así que el informe solo espera las valoraciones de los gráficos.",
+      "Una sola petición lee las valoraciones de toda la cartera."
+    ],
+    "operations": [
+      "Las pruebas unitarias cubren los votos y la lectura. Las de extremo a extremo ejecutan el bot con servicios simulados.",
+      "Cada push a main inicia las comprobaciones y una publicación aparte."
+    ],
+    "tradeoffs": [
+      "Telegram y correo en lugar de WhatsApp, que exige una cuenta de empresa y cobra los mensajes.",
+      "Votos iguales en lugar de pesos, para que el lector pueda contarlos."
+    ]
+  },
+  "features": {
+    "Daily report": "Los votos del día y del mes salen de los gráficos y del índice. El año cuenta una opinión por bróker o, si no hay, el gráfico mensual. Un empate significa mantener, y el informe lo dice.",
+    "Own portfolio": "Las órdenes añaden y quitan valores en la base. El bot busca antes cada valor nuevo en la lista de la bolsa.",
+    "Report by email": "El Worker envía la carta con Cloudflare Email Routing, que solo acepta direcciones confirmadas.",
+    "Invite links": "El Worker guarda un código aleatorio por enlace y lo anula cuando una persona abre el bot."
+  }
+}

@@ -7,6 +7,7 @@ export const clientSites = [
   { name: 'Alina Photography', href: 'https://alina-photo.memories-demo-webdav.workers.dev' },
   { name: 'NeuroHop', href: 'https://neurohop.workbench-soft.com' },
   { name: 'МедПоиск', href: 'https://medpoisk.workbench-soft.com' },
+  { name: 'Консенсус акций', href: 'https://t.me/moex_consensus_bot' },
 ];
 
 /** Platforms a person installs or opens an app on. Tool hosts such as VS Code stay out of the count. */

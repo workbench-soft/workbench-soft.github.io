@@ -204,6 +204,13 @@
       "alternatives": ["Dexie", "Origin Private File System"],
       "project": "paint",
       "product": "Paint"
+    },
+    {
+      "id": "telegram-bot",
+      "name": "Telegram Bot API",
+      "alternatives": ["WhatsApp Business Platform", "Discord API"],
+      "project": "stock-consensus",
+      "product": "Консенсус акций"
     }
   ],
   "media": [
