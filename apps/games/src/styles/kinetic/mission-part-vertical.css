@@ -90,6 +90,8 @@
   gap: var(--wbs-spacing-xs);
 }
 .studio-layout[data-layout='compact'] .mission-part-rail:not(:has(#mission-part-detail)) .mission-part-choice svg {
-  width: var(--wbs-size-icon-large);
-  height: var(--wbs-size-icon-large);
+  /* Part drawings are 100 by 64: a square box shrinks them to a few pixels. */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 64;
 }

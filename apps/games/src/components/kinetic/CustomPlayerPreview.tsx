@@ -56,7 +56,7 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
           height={tolerance.y * 2}
           fill="none"
           stroke="currentColor"
-          strokeDasharray="4 3"
+          stroke-dasharray="4 3"
           vectorEffect="non-scaling-stroke"
         />
         <CustomGoalMarkers goals={challenge.level.goals} />

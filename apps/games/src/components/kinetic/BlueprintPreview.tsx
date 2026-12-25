@@ -32,7 +32,7 @@ export function BlueprintPreview({ backup }: Props) {
             x2={to.x}
             y2={to.y}
             stroke="currentColor"
-            strokeWidth="2"
+            stroke-width="2"
             vectorEffect="non-scaling-stroke"
           />
         ) : null;

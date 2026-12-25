@@ -15,7 +15,7 @@ export function CustomGoalMarkers({ goals }: { goals: readonly Goal[] }) {
               r="40"
               fill="none"
               stroke="currentColor"
-              strokeDasharray="2 4"
+              stroke-dasharray="2 4"
               vectorEffect="non-scaling-stroke"
             />
           );
@@ -29,7 +29,7 @@ export function CustomGoalMarkers({ goals }: { goals: readonly Goal[] }) {
             height={tolerance.y * 2}
             fill="none"
             stroke="currentColor"
-            strokeDasharray="4 3"
+            stroke-dasharray="4 3"
             vectorEffect="non-scaling-stroke"
           />
         );
