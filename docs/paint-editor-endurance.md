@@ -98,9 +98,13 @@ Three sessions on 2026-12-25 on the GitHub `ubuntu-24.04` runner with Chromium
 
 - **Growth** is the median of the last 5 rounds minus the median of rounds 4 to 8.
   The process memory jumps by about 65 MB between equal samples, up and down.
-- **Heap** the test page listed each draw during these runs, and that list counts
-  in the 0.9 MB. The check empties it now.
-- **Liquify** opens in 0.1 s or in about 2.6 s. The check doesn't tell why.
+- **Heap** it grows by about 3 KB per edit. The test page listed each draw during
+  these runs, and the check empties that list now. The growth stayed, so its cause
+  is open.
+- **Liquify** opens in 0.1 s or in 2 to 4 s. The check doesn't tell why.
+- **First main run** ([51769996362](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51769996362),
+  AMD EPYC 9V45, 4 cores) passed in 7.3 minutes: 983 MB at most, 2 MB of growth, a
+  heap that grew by 0.95 MB, and a frame time p95 of 1.6 ms in the last third.
 - **Open** a phone, a tablet, memory on the graphics card and a session of
   several hours.
 
