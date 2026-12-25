@@ -1,8 +1,11 @@
 // Generated from src/paint/engine/retouch-smoothing.ts. Do not edit directly.
 import { clamp, linearToSrgb8, srgbToLinear } from './color-correction-space.js';
+import { blotchCorrection, edgeCutoff, smoothingScale } from './retouch-smoothing-blotch.js';
 import { retouchFootprint } from './retouch-footprint.js';
-const edgeCutoff = 32;
-function smoothPixel(patch, source, x, y, amount) {
+export function smoothingHalo(size) {
+  return smoothingScale(size).halo;
+}
+function smoothPixel(patch, source, x, y, pass) {
   const { width, height, data } = patch;
   const i = (y * width + x) * 4;
   const sr = srgbToLinear[source[i]];
@@ -31,21 +34,24 @@ function smoothPixel(patch, source, x, y, amount) {
       blue += srgbToLinear[source[j + 2]] * weight;
     }
   }
-  const r = linearToSrgb8(sr + (red / total - sr) * amount);
-  const g = linearToSrgb8(sg + (green / total - sg) * amount);
-  const b = linearToSrgb8(sb + (blue / total - sb) * amount);
-  if (r === source[i] && g === source[i + 1] && b === source[i + 2]) return false;
+  const r = linearToSrgb8(sr + (red / total - sr) * pass.fine) + pass.shift[0] * pass.blotch;
+  const g = linearToSrgb8(sg + (green / total - sg) * pass.fine) + pass.shift[1] * pass.blotch;
+  const b = linearToSrgb8(sb + (blue / total - sb) * pass.fine) + pass.shift[2] * pass.blotch;
   data[i] = r;
   data[i + 1] = g;
   data[i + 2] = b;
-  return true;
+  return data[i] !== source[i] || data[i + 1] !== source[i + 1] || data[i + 2] !== source[i + 2];
 }
 export function applySmoothingDab(patch, dab, selection) {
-  const footprint = retouchFootprint(patch, dab, selection, 1);
+  const scale = smoothingScale(dab.size);
+  const footprint = retouchFootprint(patch, dab, selection, scale.halo);
   if (!footprint || !Number.isFinite(dab.strength) || dab.strength <= 0) return null;
   const strength = clamp(dab.strength, 0, 1);
   const { left, top, right, bottom } = footprint;
   const source = patch.data.slice();
+  const original = { width: patch.width, height: patch.height, data: source };
+  const correct = scale.blotch ? blotchCorrection(original, dab.size) : null;
+  const shift = new Float32Array(3);
   let minX = right,
     minY = bottom,
     maxX = -1,
@@ -56,7 +62,10 @@ export function applySmoothingDab(patch, dab, selection) {
       if (!source[pixel * 4 + 3]) continue;
       const selected = selection ? selection[pixel] / 255 : 1;
       const amount = selected * strength * footprint.weight(col, row);
-      if (!amount || !smoothPixel(patch, source, col, row, amount)) continue;
+      if (!amount) continue;
+      correct?.(col, row, shift);
+      const pass = { fine: amount * (1 - 0.75 * scale.blotch), blotch: amount * scale.blotch, shift };
+      if (!smoothPixel(patch, source, col, row, pass)) continue;
       minX = Math.min(minX, col);
       minY = Math.min(minY, row);
       maxX = Math.max(maxX, col);
