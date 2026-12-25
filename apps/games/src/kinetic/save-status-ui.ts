@@ -1,6 +1,7 @@
 import { h, render } from 'preact';
 import { SaveStatus } from '../components/kinetic/SaveStatus.tsx';
-import type { SaveStatus as Status } from './save-status.ts';
+import { saveStatusText, type SaveStatus as Status } from './save-status.ts';
+import { announceSaveStatus } from './save-status-announce.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { readQueued, readSaveStatus, rememberQueued, rememberSaveStatus } from './save-status-state.ts';
@@ -24,6 +25,7 @@ export function showSaveStatus(s: EditorState, status: Status, queued = 0) {
   if (readSaveStatus(s) === status && readQueued(s) === queued) return;
   rememberQueued(s, queued);
   render(h(SaveStatus, { status, queued }), el('save-status-panel'));
+  announceSaveStatus(saveStatusText(status, queued));
   rememberSaveStatus(s, status);
   updateHistory(s);
   updateSelectionActions(s);

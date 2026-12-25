@@ -27,6 +27,7 @@ export class Workbench extends Component {
         <div id="context-part-tools-panel"></div>
         <div id="group-context-menu-panel"></div>
         <div id="notice-panel"></div>
+        <div id="save-announcement-panel"></div>
       </section>
     );
   }

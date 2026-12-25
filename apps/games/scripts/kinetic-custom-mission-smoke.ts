@@ -46,6 +46,7 @@ async function author(page: Page, origin: string) {
   await dialog.getByRole('button', { name: 'Export player challenge file' }).click();
   await dialog.getByText(/^Reference did not solve/).waitFor();
   await dialog.getByLabel('Destination Y (px)').fill('270');
+  await dialog.getByLabel('Part the payload must touch').selectOption({ label: 'Platform' });
   await dialog.getByRole('button', { name: 'Validate reference locally' }).click();
   await dialog.getByText(/^Local reference solved/).waitFor();
   assert.deepEqual(await crowdedIn(dialog.locator('.custom-mission')), [], 'The author form is easy to tap');
@@ -62,6 +63,7 @@ async function solve(page: Page, origin: string, path: string) {
   await page.getByRole('heading', { name: TITLE }).waitFor();
   assert.equal(await page.getByText(HINT).count(), 0, 'The player does not see a hint the author did not share');
   assert.equal(await page.getByText('Locked starting parts').count(), 1);
+  await page.getByText('The payload must touch: Platform').waitFor();
   await page.getByLabel('Part X (px)').fill('1200');
   await page.getByLabel('Part Y (px)').fill('300');
   await page.getByRole('button', { name: 'Add part' }).click();
