@@ -1,11 +1,11 @@
 import type { ComponentChildren, RefObject } from 'preact';
-import { createPortal } from 'preact/compat';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
 import { restorePanelFocus } from '../../kinetic/panel-focus.ts';
 import { partName } from '../../kinetic/part-name.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { PartIcon } from './PartIcon.tsx';
+import { Portal } from './Portal.tsx';
 import { partsPanelCopy } from './parts-panel-copy.ts';
 
 type Props = {
@@ -88,5 +88,5 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     </section>
   );
   const host = typeof document === 'undefined' ? null : document.getElementById('part-about-overlay');
-  return host ? createPortal(content, host) : content;
+  return host ? <Portal host={host}>{content}</Portal> : content;
 }
