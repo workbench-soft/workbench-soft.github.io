@@ -157,5 +157,6 @@
   "campaign.-406.hints.2": "Règle une rampe sur X 207, Y 461, Z 137, lacet 40°, roulis 15°. Lance la machine.",
   "campaign.-466.hints.2": "Tracez une goulotte par X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Lancez la machine.",
   "campaign.-467.hints.2": "Tracez une goulotte par X 160, Y 170, Z -220 → X 590, Y 450, Z 120 et une par X 160, Y 260, Z 220 → X 590, Y 570, Z -120. Lancez la machine.",
-  "campaign.-468.hints.2": "Placez la roue à écureuil en X 380, Y 320, Z -200 et reliez-la au générateur. Lancez la machine."
+  "campaign.-468.hints.2": "Placez la roue à écureuil en X 380, Y 320, Z -200 et reliez-la au générateur. Lancez la machine.",
+  "campaign.-469.hints.2": "Placez la nitro en X 490, Y 300, Z -130. Lancez la machine."
 }

@@ -14,7 +14,7 @@ import { connectSpatialMechanism } from './spatial-joints.ts';
 import { connectSpatialLinks } from './spatial-links.ts';
 import { connectSpatialNails } from './spatial-nails.ts';
 import { spatialColliders } from './spatial-shape.ts';
-import { createSpatialTerrain, type SpatialDoor } from './spatial-terrain.ts';
+import { createSpatialTerrain, watchSpatialWalls, type SpatialDoor, type SpatialWalls } from './spatial-terrain.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
 
 export { writeBack, type SpatialEntry } from './spatial-body.ts';
@@ -31,6 +31,7 @@ export type SpatialSimulation = ReturnType<typeof spatialSolver> & {
   update: () => void;
   driveConveyors: () => void;
   doors: SpatialDoor[];
+  walls: SpatialWalls;
   /** Work after each step: sensors, A11 doors, gate and hazard events. */
   observe: () => void;
 };
@@ -57,13 +58,14 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
   });
   connectSpatialLinks(R, world, bodies, items, links);
   connectSpatialNails(R, world, entries);
-  const doors = createSpatialTerrain(R, world, items);
+  const { doors, walls } = createSpatialTerrain(R, world, items);
+  watchSpatialWalls(R, world, items, walls);
   startContactHistory(items);
   const update = spatialUpdater(world, entries, items, colliders, links);
   const observe = spatialTerrainObserver(world, entries, items, doors, colliders);
   const driveConveyors = spatialConveyorUpdater(world, entries, items);
   const solver = spatialSolver(world, entries, items, links);
-  return { world, entries, ...solver, colliders, links, update, driveConveyors, doors, observe };
+  return { world, entries, ...solver, colliders, links, update, driveConveyors, doors, walls, observe };
 }
 
 export function spatialSimulation(items: Body[], links: Link[] = []): SpatialSimulation {

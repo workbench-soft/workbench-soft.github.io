@@ -4,6 +4,7 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { paintDrawing } from './chute-overlay.ts';
+import { paintSpatialFire } from './fire-overlay.ts';
 import { cutawayEye, cutOpacity, CUT_FADE_MS, depthRange, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
 import { activeGhost } from './ghost.ts';
@@ -73,6 +74,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSpatialLinks(s, camera, parts, skip);
   paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
+  const smoking = paintSpatialFire(s, camera, skip, now, reducedMotion);
   paintSpatialGoals(s, camera);
   const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);
   paintDrawing(s, camera);
@@ -80,5 +82,5 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSelectionHandles(s, runtime, camera, selected, editable);
   updateSpatialContextTools(s, camera, solids, runtime.knob, runtime.moveHandles);
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
-  if (s.running || fading || refused || pulsing) s.invalidate();
+  if (s.running || fading || refused || pulsing || smoking) s.invalidate();
 }
