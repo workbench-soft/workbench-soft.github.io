@@ -12,7 +12,7 @@ export function openCanvasConnection(s: EditorState, rendered: CanvasConnectionM
   const current = canvasConnectionModel(s, readSaveStatus(s));
   if (!current.visible || rendered.sourceId !== current.sourceId || rendered.started !== current.started) return;
   if (current.reason) return updateFeedback('notice', current.reason);
-  setTool(s, 'link', null, current.started);
+  setTool(s, 'link', null, { resumeConnection: current.started });
   if (!current.started) connectPart(s, current.sourceId);
   else updateFeedback('notice', connectionCopy().chooseSecond + connectionTargetNotice(s));
   if (s.firstLink !== current.sourceId) return;
