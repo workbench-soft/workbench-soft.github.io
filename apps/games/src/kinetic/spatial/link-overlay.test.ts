@@ -9,12 +9,12 @@ const size = { width: 800, height: 600 };
 const part = (id: string, kind: Part['kind'], x: number, z: number): Part => ({ id, kind, x, y: 0, z, a: 0 });
 const parts = [part('anchor', 'ropeAnchor', 0, 0), part('ball', 'ball', 0, 100), part('plank', 'plank', 200, 0)];
 
-function paint(links: Partial<Link>[], hidden: string[] = [], phase = 'edit') {
+function paint(links: Partial<Link>[], hidden: string[] = [], phase = 'edit', more: Part[] = []) {
   const { g, fake } = graphics();
   const camera = makeCamera('top');
   aimCamera(camera, { ...size, view: 'top', target: [0, 0, 0], scale: 1, yaw: 0, pitch: 0 });
   const state = { g, ...size, phase, selected: '', signals: new Set(), design: { links } } as unknown as EditorState;
-  paintSpatialLinks(state, camera, parts, new Set(hidden));
+  paintSpatialLinks(state, camera, [...parts, ...more], new Set(hidden));
   return fake;
 }
 
@@ -34,6 +34,14 @@ describe('ropes, springs and wires in the 3D view', () => {
     const short = { id: 'r', from: 'anchor', to: 'plank', type: 'rope' as const, length: 120 };
     expect(paint([short]).setLineDash).toHaveBeenCalledWith([5, 4]);
     expect(paint([short], [], 'running').stroke).not.toHaveBeenCalled();
+  });
+
+  it('draws an air hose in the colour of its pressure', () => {
+    const tank = part('tank', 'airCompressor', -100, 0);
+    const hoses = (from: string) =>
+      paint([{ id: 'h', from, to: 'plank', type: 'hose', length: 100 }], [], 'edit', [tank]);
+    expect(hoses('tank').strokeStyle).toBe('#45c9e3');
+    expect(hoses('anchor').strokeStyle).toBe('#71899c');
   });
 
   it('leaves out other links and the links of parts the cut hides', () => {

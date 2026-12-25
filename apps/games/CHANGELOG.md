@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D: compressors, the air valve and both air pistons work. A hose runs through depth, pressure pushes a piston along its own rail at any angle, and a vented piston springs back.
 - Kinetic workshop: the game mode panel loads after you join a room, so the workshop opens with less to download.
 - Kinetic: the owner of a private workshop can delete it for everyone, after a confirmation. Results already on a player's device stay.
 - Kinetic 3D: the wall socket, power strip, desk lamp, toaster and vacuum cleaner work at any angle.
