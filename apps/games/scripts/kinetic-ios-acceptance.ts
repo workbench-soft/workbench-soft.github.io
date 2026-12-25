@@ -26,7 +26,10 @@ export async function iphoneAcceptance(device: Device, origin: string) {
     await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
   };
   await menu();
+  await device.shot('menu');
+  await device.rotate(true);
   await step('browser bars', () => browserBars(page));
+  await device.rotate(false);
   await step('launch', () => launchMission(page, false));
   for (const name of ['portrait', 'landscape']) {
     await device.rotate(name === 'landscape');

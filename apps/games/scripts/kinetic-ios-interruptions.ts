@@ -20,7 +20,7 @@ export const viewport = (page: IphonePage) =>
     };
   });
 
-/** A swipe on the menu hides the browser bars. The page grows and still takes touches in the right place. */
+/** On its side the menu is taller than the screen. A swipe there hides the browser bars. The page grows and still takes touches in the right place. */
 export async function browserBars(page: IphonePage) {
   const shown = await viewport(page);
   const x = shown.width / 2;
@@ -56,10 +56,20 @@ export async function mainControls(page: IphonePage) {
 export async function appSwitch(page: IphonePage, name: string, local: boolean) {
   await prepareRun(page);
   const before = await design(page);
+  await page.device.read(() => {
+    document.addEventListener(
+      'visibilitychange',
+      () => (document.documentElement.dataset.iosLeft = document.getElementById('mode')?.textContent ?? ''),
+      { once: true, capture: true },
+    );
+  });
   await page.tap('#play');
   await phaseIs(page, 'RUNNING');
-  await page.device.shot(name + '-running');
   await page.device.leaveAndReturn();
+  const left = await page.device.read(() => document.documentElement.dataset.iosLeft);
+  console.log('IOS app switch', name, { left });
+  assert.ok(left, 'Safari tells the page that it went to the background');
+  assert.notEqual(left, 'EDIT', 'The run was still going at the switch');
   if (local) {
     await phaseIs(page, 'PAUSED');
     await page.device.shot(name + '-returned');
