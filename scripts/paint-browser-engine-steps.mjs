@@ -60,3 +60,10 @@ export async function tapOrClick(page, x, y) {
   console.log('firefox clicks in place of a tap: its driver sends touch or mouse events, not both');
   await page.mouse.click(x, y);
 }
+
+// Firefox and WebKit cut a mouse position to whole pixels, see specs/paint-exact-raster.md.
+export function readsPartPixels(comparison) {
+  if (!['firefox', 'webkit'].includes(engine)) return true;
+  console.log(engine + ' skips the comparison of ' + comparison + ': it cuts a mouse position to whole pixels');
+  return false;
+}
