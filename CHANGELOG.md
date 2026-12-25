@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint Smart select, AI mode:** a click selects the whole object more often, such as a motorcycle and not only its tank.
 - **Paint Smart select:** one click in Fast mode takes a whole line drawing, also when its strokes do not touch. A click in the middle of a thick letter or a button works too. Before, such a click could take part of the drawing or fail.
 - **Paint color correction:** the preview follows a moving slider at 41 to 60 frames per second on a laptop. Before, it skipped most frames at times and flashed the uncorrected picture between them.
 - **Paint tools in 9 languages:** each tool and group in the palette follows the browser language, and a screen reader hears the right language.
