@@ -1,4 +1,4 @@
-import { CURATED_CAMPAIGN } from './machine-curated-campaign.ts';
+import { CURATED_CAMPAIGN, campaignId } from './machine-curated-campaign.ts';
 import type { CampaignMission, ChapterId } from './machine-curated-types.ts';
 import { fromList } from './machine-deferred-list.ts';
 
@@ -31,11 +31,11 @@ const byMission = fromList(
   () => new Map(CAMPAIGN_SERIES.flatMap((series) => series.missions.map((m) => [m.id, series] as const))),
 );
 
-export const campaignSeriesFor = (level: number) => byMission().get(level);
+export const campaignSeriesFor = (level: number) => byMission().get(campaignId(level));
 
 export function seriesNextMission(level: number) {
   const missions = campaignSeriesFor(level)?.missions;
-  const index = missions?.findIndex((mission) => mission.id === level) ?? -1;
+  const index = missions?.findIndex((mission) => mission.id === campaignId(level)) ?? -1;
   return index < 0 ? undefined : missions?.[index + 1]?.id;
 }
 
