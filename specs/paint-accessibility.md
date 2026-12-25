@@ -11,8 +11,8 @@ Work record for W11 and requirement P21 of the
   borders are too faint and forced colors hide the active tool.
 - **Outcome** the editor works from the keyboard, at 400% zoom and in phone
   portrait and landscape, checked by browser scripts.
-- **Current state** the audit and A01 to A06 are done.
-- **Next** A07.
+- **Current state** the audit and A01 to A07 are done.
+- **Next** A08.
 - **Stays open** screen readers, real touch and stylus, and the manual WCAG 2.2
   AA sign-off need a person and devices.
 
@@ -92,7 +92,7 @@ emulation. Each gap below was reproduced.
 - [x] A06: Palette in nine languages with `lang` marks on localized parts.
       Depends on: A05. A test compares the catalogs, and checks that each
       visible label is part of its accessible name.
-- [ ] A07: Keyboard on the canvas. Depends on: A05. Arrow keys move a visible
+- [x] A07: Keyboard on the canvas. Depends on: A05. Arrow keys move a visible
       target, Enter clicks or starts and ends a drag, Escape cancels. It goes
       through the same path as the pointer, so pixels and history match.
 - [ ] A08: Announce results of Undo, Redo, zoom, layer order and selection
@@ -152,3 +152,10 @@ emulation. Each gap below was reproduced.
   the localized retouch settings carry a `lang` mark. `verifyPaletteLanguage` passes
   in Chromium 134 for Russian, German, Japanese and a language Paint lacks. The
   rest of the page stays English until U01 to U03.
+- **A07, 2026-12-25** `src/paint/ui/install-canvas-keys.ts` sends the keys to the
+  editor as pointer events. `verifyCanvasKeys` passes in Chromium 134: a brush
+  stroke and a rectangle match the pixels of the same mouse path, each is one
+  undo step, and Escape drops the drag. The other drag tools start and cancel,
+  and Fill clicks once. Space with the arrows pans, as Move, Smart select and Hand
+  keep their own keys. The compiled editor only: the standalone page still pans
+  with the arrows.

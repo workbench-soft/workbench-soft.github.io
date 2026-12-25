@@ -31,7 +31,10 @@ export async function verifyViewportMotion(browser, url) {
         return Math.abs(new DOMMatrix(stage.style.transform).m41 - target) < 0.01;
       }, before + 80);
       await stage.focus();
+      // Arrows alone aim the drawing tools, so Space makes them pan.
+      await page.keyboard.down('Space');
       await page.keyboard.press('ArrowRight');
+      await page.keyboard.up('Space');
       await page.waitForFunction((target) => {
         return Math.abs(new DOMMatrix(document.querySelector('#stage').style.transform).m41 - target) < 0.01;
       }, before + 40);
