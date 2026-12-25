@@ -77,8 +77,9 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
       gets a measured fix. Evidence: 41 to 60 frames per second and a p95 of at
       most 54.2 ms on a laptop, in the
       [preview benchmark](../docs/paint-color-correction-panel.md#8-mp-interactive-preview-benchmark).
-- [ ] M02: shared traffic, awareness rate and replay time against the local
-      Worker, with budgets (P20.3).
+- [x] M02: shared traffic, awareness rate and replay time against the local
+      Worker, with budgets (P20.3). Evidence: 3 rooms of 8 people in
+      [Paint room traffic](../docs/paint-room-traffic.md).
 - [x] M03: memory budgets from measured main runs (P20.3). Evidence: 60 green runs
       set the limits in [Memory budgets](../docs/paint-editor-endurance.md#memory-budgets).
 - [ ] M04: startup of the published React editor (P20.1).
