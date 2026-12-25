@@ -1,4 +1,5 @@
 import { chooseRetouchTool, setRetouchBrush } from './paint-browser-retouch-raster.mjs';
+import { pushPhoto } from './paint-browser-soak-photo-liquify.mjs';
 import { size } from './paint-browser-soak-photo-source.mjs';
 
 // Skin of the portrait: cheeks, forehead, chin, neck, forearm and hands.
@@ -47,24 +48,6 @@ export async function loadRetouchTools(page) {
   await page.locator('#status', { hasText: 'Retouch tools ready.' }).waitFor();
 }
 
-async function push(page, round) {
-  const start = performance.now();
-  await page.locator('#liquifyTool').click();
-  const dialog = page.getByRole('dialog', { name: 'Liquify' });
-  const canvas = dialog.getByRole('application', { name: 'Image to reshape' }).locator('canvas').first();
-  // The canvas moves aside once the brush settings show.
-  await dialog.getByRole('slider', { name: 'Strength' }).waitFor();
-  const box = await canvas.boundingBox();
-  const [x, y] = [box.x + box.width * (0.42 + (round % 4) * 0.05), box.y + box.height * 0.36];
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + 8, y + 3, { steps: 6 });
-  await page.mouse.up();
-  await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
-  await dialog.waitFor({ state: 'detached' });
-  return performance.now() - start;
-}
-
 /** Each brush once and Liquify once. onEdit runs after every edit. */
 export async function retouchRound(page, round, onEdit) {
   const [x, y] = places[round % places.length];
@@ -82,7 +65,7 @@ export async function retouchRound(page, round, onEdit) {
     });
     await onEdit(entry.tool);
   }
-  const liquifyMs = await push(page, round);
+  const liquify = await pushPhoto(page, round);
   await onEdit('liquify');
-  return { timings, liquifyMs };
+  return { timings, liquify };
 }
