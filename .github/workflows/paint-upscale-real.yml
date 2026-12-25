@@ -12,6 +12,8 @@ on:
       - 'public/paint/upscale-worker.js'
       - 'scripts/build-paint-upscale-worker.mjs'
       - 'scripts/paint-browser-upscale-real*.mjs'
+      - 'scripts/paint-browser-picture-asset.mjs'
+      - 'scripts/paint-browser-auto-photography-fixtures.mjs'
       - 'scripts/paint-browser-upscale-resources-support.mjs'
       - 'scripts/paint-browser-soak-memory.mjs'
       - 'scripts/paint-browser-server.mjs'
@@ -31,6 +33,8 @@ on:
       - 'public/paint/upscale-worker.js'
       - 'scripts/build-paint-upscale-worker.mjs'
       - 'scripts/paint-browser-upscale-real*.mjs'
+      - 'scripts/paint-browser-picture-asset.mjs'
+      - 'scripts/paint-browser-auto-photography-fixtures.mjs'
       - 'scripts/paint-browser-upscale-resources-support.mjs'
       - 'scripts/paint-browser-soak-memory.mjs'
       - 'scripts/paint-browser-server.mjs'
@@ -47,7 +51,7 @@ jobs:
   inference:
     if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -65,17 +69,19 @@ jobs:
           "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
       - name: Build compiled React editor
         run: mise x -- pnpm paint:build
-      - name: Download public photo fixture
-        run: |
-          curl --fail --location --retry 2 --max-time 180 https://www.cis.upenn.edu/~jshi/ped_html/PennFudanPed.zip --output "$RUNNER_TEMP/PennFudanPed.zip"
-          unzip -q "$RUNNER_TEMP/PennFudanPed.zip" 'PennFudanPed/PNGImages/FudanPed00001.png' -d "$RUNNER_TEMP"
+      - name: Keep the pinned pictures between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/paint-pictures
+          key: paint-pictures-${{ hashFiles('scripts/paint-browser-auto-photography-fixtures.mjs', 'scripts/paint-browser-picture-*.mjs', 'scripts/paint-browser-upscale-real-pictures.mjs') }}
+          restore-keys: paint-pictures-
       - name: Exercise downloaded neural model and cached inference
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
           PAINT_BROWSER_ROOT: dist-paint
           PAINT_UPSCALE_MODEL: ${{ matrix.model }}
-          PAINT_UPSCALE_PHOTO: ${{ runner.temp }}/PennFudanPed/PNGImages/FudanPed00001.png
+          PAINT_PICTURES: ${{ runner.temp }}/paint-pictures
           PAINT_UPSCALE_EVIDENCE: ${{ runner.temp }}/paint-upscale-evidence
         run: mise x -- node scripts/paint-browser-upscale-real.mjs
       - name: Preserve actual outputs and measurements
