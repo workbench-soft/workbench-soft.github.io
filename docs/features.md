@@ -130,6 +130,13 @@ Reset orientation in the 3D view menu to reset rotation while retaining zoom and
 Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
 Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
 
+## Kinetic on a phone
+
+Pick a part from the narrow strip, see where it fits, and lift your finger to place it. Rotate and delete stay beside the selected part. To connect parts, press Connect parts, tap one, then a matching one. Goals fold away to free the board. The room and the local project keep the design when
+the phone turns or the app goes to the background.
+
+Spec: [Mobile editor](../specs/kinetic-studio/mobile-ux.md).
+
 ## Kinetic saved part groups
 
 Right-click selected parts to group or ungroup them. Use **Saved groups** to

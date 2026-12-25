@@ -94,6 +94,13 @@ freely. Planks stretch into seesaws of any length, and ropes tie to their ends.
 Guide: [Kinetic genre parts](kinetic-genre-parts.md).
 Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic on a phone
+
+Pick a part from the narrow strip, see where it fits, and lift your finger to place it. Rotate and delete stay beside the selected part. To connect parts, press Connect parts, tap one, then a matching one. Goals fold away to free the board. The room and the local project keep the design when
+the phone turns or the app goes to the background.
+
+Spec: [Mobile editor](../../../specs/kinetic-studio/mobile-ux.md).
+
 ## Kinetic saved part groups
 
 Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate: a drag left pushes the left edge away, a drag right the right edge. Twist two fingers to roll, or choose a rotation direction in the View menu.
