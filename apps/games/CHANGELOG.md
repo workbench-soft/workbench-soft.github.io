@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D: the cannon and the toy gun shoot in any direction. A flame or a signal fires the cannon, and a tug on its rope fires the gun.
 - Kinetic 3D: fire and explosives work. Candles, matches, fuses, flint, rockets, dynamite, powder kegs and nitro burn, fly and blast in depth, and brick panels and plank walls break. The new mission Through the brick needs a gap blown in a wall.
 - Kinetic 3D: ropes, springs and wires show between their parts. Before, only belts and gears did.
 - Kinetic 3D: nails, planks and loose wheels work. A nail pins the part it goes through, and the part turns about the nail in any direction.

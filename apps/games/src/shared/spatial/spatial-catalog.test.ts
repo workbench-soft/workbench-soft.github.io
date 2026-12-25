@@ -63,13 +63,14 @@ describe('spatial catalogue registry (S3D03)', () => {
   });
 
   it('keeps parts out while their own behaviour is missing in 3D', () => {
-    const inert = ['mouse', 'bellows', 'needle', 'wallSocket', 'cannon'] as const;
+    const inert = ['mouse', 'bellows', 'needle', 'wallSocket', 'scissors'] as const;
     for (const kind of inert) expect(spatialSupport(kind)).toEqual({ state: 'planned', reason: 'device' });
     for (const kind of [
       'nail',
       'plank',
       'candle',
       'brickPanel',
+      'cannon',
       'pipeBend',
       'basket',
       'goalBox',

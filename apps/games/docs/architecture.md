@@ -36,6 +36,10 @@ A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its c
 
 `machine-realm.ts` names the few things the W18 rules need from a physics world: position, speed, force, touch, impact and removal. `machine-planar-realm.ts` answers for Planck and `spatial-realm.ts` for Rapier, so both worlds run the same `machine-fire-physics.ts` and `machine-blast.ts`. Touch uses the same 0.02 m skin as Planck. A wall that a blast hits is rebuilt from the blocks that still stand. Like the other mechanisms, fire keeps its heat in the running world, and recovery replays the run. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
 
+## Kinetic spatial launchers
+
+Each launcher gets its projectile when the Rapier world is created, switched off and far above the workshop, so every updater already knows the body. The shot switches it on at the muzzle and adds it to the live parts. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
 ## Kinetic spatial nails
 
 `spatial-nails.ts` casts a ray along each nail’s own z axis when the world is created and joins the first loose part it meets with a Rapier revolute joint. The joint lives in the solver, so a snapshot carries it. Placement lets a nail stand inside a part, in the editor and on the server. [W18](../../../specs/kinetic-studio/16-genre-parity.md)

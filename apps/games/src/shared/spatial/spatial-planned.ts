@@ -11,7 +11,6 @@ export const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['ratchet', 'drive'],
   ['chainLink', 'drive'],
   ['toy', 'device'],
-  ['launcher', 'device'],
   ['surprise', 'device'],
   ['air', 'device'],
   ['animal', 'device'],

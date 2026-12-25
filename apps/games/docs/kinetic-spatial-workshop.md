@@ -46,6 +46,10 @@ Place a counterweighted lever from **Structure** and drop a load on its light ar
 
 Place a **Nail** inside a plank, a loose wheel or a gear without a motor. The nail holds the first part it goes through, and that part turns about the length of the nail. Turn the nail to swing the part into depth. A rope ties to the end of a plank or seesaw nearer the anchor.
 
+## Fire a cannon
+
+Turn the cannon to aim it into depth and set its speed and elevation in the inspector. A flame at its back or a high signal fires one ball, and the cannon kicks back. Hang a load on the rope of a toy gun: it fires a marble once the rope goes taut.
+
 ## Light a fuse
 
 A candle burns from the start. Flames pass by touch, so set a fuse against the wick and dynamite at the far end of the fuse. A match and a flint need a hard hit, and nitro goes off when it lands hard. A detonator wired to a charge sets it off at once. A blast pushes loose parts away in every direction and breaks brick and wood near it. A rocket flies the way its nose points.
