@@ -7,11 +7,23 @@ export async function relayPresence(from, to) {
 
 export async function hoverPresence(page, point) {
   const box = await page.locator('#stage').boundingBox();
-  await page.mouse.move(box.x + (point.x * box.width) / 960, box.y + (point.y * box.height) / 600);
-  await page.waitForFunction((point) => {
-    const cursor = window.paintCollaboration.presence.local()?.cursor;
-    return cursor && Math.abs(cursor.x - point.x) < 2 && Math.abs(cursor.y - point.y) < 2;
-  }, point);
+  const x = box.x + (point.x * box.width) / 960;
+  const y = box.y + (point.y * box.height) / 600;
+  const reached = () =>
+    page.waitForFunction(
+      (point) => {
+        const cursor = window.paintCollaboration.presence.local()?.cursor;
+        return cursor && Math.abs(cursor.x - point.x) < 2 && Math.abs(cursor.y - point.y) < 2;
+      },
+      point,
+      { timeout: 5000 },
+    );
+  await page.mouse.move(x, y);
+  // Firefox can drop a single move that follows a mouse release. A real mouse sends many.
+  await reached().catch(async () => {
+    await page.mouse.move(x + 1, y);
+    await reached();
+  });
 }
 
 export async function assertPresencePixel(page, point, color, exists = true) {

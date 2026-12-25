@@ -1,12 +1,14 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { initializeFocusParity } from './editor/focus-parity';
 
-const listeners = new Map<string, (event: unknown) => void>();
+const listeners = new Map<string, ((event: unknown) => void)[]>();
+const send = (type: string, event: unknown) => listeners.get(type)!.forEach((run) => run(event));
 const body = {};
 const page = {
   body,
   activeElement: body as unknown,
-  addEventListener: (type: string, run: (event: unknown) => void) => listeners.set(type, run),
+  addEventListener: (type: string, run: (event: unknown) => void) =>
+    listeners.set(type, [...(listeners.get(type) ?? []), run]),
 };
 
 class FakeElement {
@@ -23,33 +25,34 @@ beforeEach(() => {
   vi.stubGlobal('Element', FakeElement);
   vi.stubGlobal('HTMLElement', FakeElement);
   page.activeElement = body;
+  listeners.clear();
   initializeFocusParity(page as unknown as Document);
   return () => vi.unstubAllGlobals();
 });
 
-it('focuses a clicked button when the browser left the page without focus', () => {
+it('focuses a clicked button when the browser left the focus elsewhere', () => {
   const button = new FakeElement();
-  listeners.get('click')!({ target: button, detail: 1 });
+  send('click', { target: button, detail: 1 });
   expect(button.focus).toHaveBeenCalledWith({ preventScroll: true });
 });
 
-it('keeps the focus of a field, of a disabled button and of a click from code', () => {
+it('leaves the focus alone for a click from code, a disabled button and a canceled press', () => {
   const button = new FakeElement();
-  listeners.get('click')!({ target: button, detail: 0 });
+  send('click', { target: button, detail: 0 });
   button.disabled = true;
-  listeners.get('click')!({ target: button, detail: 1 });
+  send('click', { target: button, detail: 1 });
   button.disabled = false;
-  page.activeElement = new FakeElement();
-  listeners.get('click')!({ target: button, detail: 1 });
+  send('mousedown', { defaultPrevented: true });
+  send('click', { target: button, detail: 1 });
   expect(button.focus).not.toHaveBeenCalled();
 });
 
 it('scrolls a control into view only when its focus is visible', () => {
   const button = new FakeElement();
   button.visibleFocus = false;
-  listeners.get('focusin')!({ target: button });
+  send('focusin', { target: button });
   expect(button.scrollIntoView).not.toHaveBeenCalled();
   button.visibleFocus = true;
-  listeners.get('focusin')!({ target: button });
+  send('focusin', { target: button });
   expect(button.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
 });

@@ -50,20 +50,13 @@ export async function installUpscaleFixture(page) {
         return raster(result);
       },
       hold() {
-        upscale.result.getSnapshot().result.toBlob = (callback) => this.pending.push(callback);
+        const { result } = upscale.result.getSnapshot();
+        // Without a context the editor asks the browser's own PNG writer, which waits here.
+        result.getContext = () => null;
+        result.toBlob = (callback) => this.pending.push(callback);
       },
       release(index, success) {
         this.pending[index](success ? new Blob(['stale'], { type: 'image/png' }) : null);
-      },
-      async decode(bytes) {
-        const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
-        try {
-          const target = canvas(bitmap.width, bitmap.height);
-          target.getContext('2d').drawImage(bitmap, 0, 0);
-          return raster(target);
-        } finally {
-          bitmap.close();
-        }
       },
     };
     return {
