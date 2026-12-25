@@ -2783,6 +2783,28 @@
   },
   {
     "difficulty": "Apprentice",
+    "concepts": ["blast", "brick wall", "depth"],
+    "estimateMinutes": 4,
+    "twist": "A blast opens only the bricks near it, so the nitro has to fall in the lane of the ball.",
+    "alternatives": ["a higher or lower drop in the same lane"],
+    "forbidden": ["a drop beside the lane"],
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "chapter": 11,
+    "hints": [
+      "A blast knocks out only the bricks next to it. Nitro goes off when it lands hard.",
+      "Look from the top. Hang the nitro just before the wall, in line with the ball, and let it drop."
+    ],
+    "id": -470,
+    "version": 1,
+    "title": "Through the brick",
+    "fingerprint": "8b80b3663ab81d0214c22480bea1f1f90ee04e46eacc9b0d78a3f6a44705aab4",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
     "concepts": ["tunnel exit", "whole tray"],
     "estimateMinutes": 5,
     "perturbation": {

@@ -32,6 +32,10 @@ A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its c
 
 `spatial-mechanisms.ts` runs latches, cycling slides, air forces and strike marks once a tick, after signals and before the solver step. Their direction and trigger memory live in the running world, not in a snapshot. Recovery replays the run from its start. Winches share `winchSpool` with the planar world. Impacts and bumped motors read the contact impulses of the previous step. Tests turn each planar machine a quarter turn into depth and compare both engines. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic genre rules in two worlds
+
+`machine-realm.ts` names the few things the W18 rules need from a physics world: position, speed, force, touch, impact and removal. `machine-planar-realm.ts` answers for Planck and `spatial-realm.ts` for Rapier, so both worlds run the same `machine-fire-physics.ts` and `machine-blast.ts`. Touch uses the same 0.02 m skin as Planck. A wall that a blast hits is rebuilt from the blocks that still stand. Like the other mechanisms, fire keeps its heat in the running world, and recovery replays the run. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
 ## Kinetic spatial nails
 
 `spatial-nails.ts` casts a ray along each nail’s own z axis when the world is created and joins the first loose part it meets with a Rapier revolute joint. The joint lives in the solver, so a snapshot carries it. Placement lets a nail stand inside a part, in the editor and on the server. [W18](../../../specs/kinetic-studio/16-genre-parity.md)

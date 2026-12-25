@@ -157,5 +157,6 @@
   "campaign.-406.hints.2": "Coloca una rampa en X 207, Y 461, Z 142, guiñada 37°, alabeo 37°. Pon en marcha la máquina.",
   "campaign.-466.hints.2": "Traza un canal por X 85, Y 210, Z 0 → X 490, Y 285, Z -10 → X 485, Y 380, Z -250. Pon en marcha la máquina.",
   "campaign.-467.hints.2": "Traza un canal por X 160, Y 170, Z -220 → X 590, Y 450, Z 120 y otro por X 160, Y 260, Z 220 → X 590, Y 570, Z -120. Pon en marcha la máquina.",
-  "campaign.-468.hints.2": "Coloca la rueda de ardilla en X 380, Y 320, Z -200 y conéctala al generador. Pon en marcha la máquina."
+  "campaign.-468.hints.2": "Coloca la rueda de ardilla en X 380, Y 320, Z -200 y conéctala al generador. Pon en marcha la máquina.",
+  "campaign.-470.hints.2": "Coloca la nitro en X 490, Y 300, Z -130. Pon en marcha la máquina."
 }

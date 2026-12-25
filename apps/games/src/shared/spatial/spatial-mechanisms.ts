@@ -1,10 +1,12 @@
 import type { World } from '@dimforge/rapier3d-deterministic-compat';
+import { fireUpdater } from '../machine-fire-physics.ts';
 import { hasSignal } from '../machine-signal-graph.ts';
 import { PARTS, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { spatialAirForces } from './spatial-air-forces.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialImpacts } from './spatial-impacts.ts';
+import { spatialRealm } from './spatial-realm.ts';
 import { spatialRunners } from './spatial-runners.ts';
 import { spatialSlides } from './spatial-slides.ts';
 import { spatialStrikes } from './spatial-strikes.ts';
@@ -36,6 +38,7 @@ export function spatialMechanisms(
     spatialStrikes(world, entries, items, colliders),
     spatialImpacts(world, entries, items, colliders),
     spatialRunners(world, entries, items, colliders),
+    fireUpdater(spatialRealm(world, colliders), entries, items),
   ];
   return () => {
     for (const update of updates) update();

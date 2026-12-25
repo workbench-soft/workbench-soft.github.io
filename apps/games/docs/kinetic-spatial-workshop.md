@@ -46,6 +46,12 @@ Place a counterweighted lever from **Structure** and drop a load on its light ar
 
 Place a **Nail** inside a plank, a loose wheel or a gear without a motor. The nail holds the first part it goes through, and that part turns about the length of the nail. Turn the nail to swing the part into depth. A rope ties to the end of a plank or seesaw nearer the anchor.
 
+## Light a fuse
+
+A candle burns from the start. Flames pass by touch, so set a fuse against the wick and dynamite at the far end of the fuse. A match and a flint need a hard hit, and nitro goes off when it lands hard. A detonator wired to a charge sets it off at once. A blast pushes loose parts away in every direction and breaks brick and wood near it. A rocket flies the way its nose points.
+
+The mission **Through the brick** in chapter 11 asks for a gap in a brick wall. Only the bricks near the blast fall.
+
 ## Trigger and launch
 
 Wire a button or sensor to a trapdoor, latch, catapult or spring glove. A trapdoor and a latch hold until the first signal. A catapult and a glove follow their input. Cycling pushers and lifts need no wire. Turn any of them to act into depth. A balloon always rises, whatever its rotation. A rush pipe pushes loose parts along its arrow.

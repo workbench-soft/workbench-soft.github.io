@@ -157,5 +157,6 @@
   "campaign.-406.hints.2": "Setze eine Rampe auf X 207, Y 461, Z 142, Gieren 37°, Rollen 37°. Starte die Maschine.",
   "campaign.-466.hints.2": "Zeichne eine Rinne durch X 85, Y 210, Z 0 → X 490, Y 285, Z -10 → X 485, Y 380, Z -250. Starte die Maschine.",
   "campaign.-467.hints.2": "Zeichne eine Rinne durch X 160, Y 170, Z -220 → X 590, Y 450, Z 120 und eine durch X 160, Y 260, Z 220 → X 590, Y 570, Z -120. Starte die Maschine.",
-  "campaign.-468.hints.2": "Setze das Eichhörnchen-Laufrad auf X 380, Y 320, Z -200 und verbinde es mit dem Generator. Starte die Maschine."
+  "campaign.-468.hints.2": "Setze das Eichhörnchen-Laufrad auf X 380, Y 320, Z -200 und verbinde es mit dem Generator. Starte die Maschine.",
+  "campaign.-470.hints.2": "Setze das Nitro auf X 490, Y 300, Z -130. Starte die Maschine."
 }
