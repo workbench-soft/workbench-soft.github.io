@@ -195,6 +195,10 @@ charges its budget. A message passes in this order:
   24-hex id opens a room. Public rooms are public by design.
 - **Native identity** native and anonymous sockets count individually until
   secure native identity lands (PRG-S03).
+- **Build tools** on 2026-12-25 `pnpm audit` lists 2 high advisories, down
+  from 1 critical and 26 high; packages that ship to players have none. Both
+  are for `domutils` 3, which `@astrojs/preact` brings in to prerender our
+  own pages. The fix needs a new major of `css-select` upstream.
 - **Production gates** load, eviction and WAN measurements stay with W01 and
   PRG-S10; this file does not claim them.
 
