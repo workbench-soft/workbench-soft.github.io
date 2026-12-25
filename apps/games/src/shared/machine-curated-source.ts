@@ -12,7 +12,8 @@ import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
 import { WALLED_MISSIONS } from './walled/missions.ts';
 import { SPATIAL_MISSIONS } from './spatial-missions/missions.ts';
 import { WORKSHOP_MISSIONS } from './workshop/missions.ts';
-import { WALLED3D_LATE_MISSIONS, WALLED3D_MISSIONS } from './walled3d/missions.ts';
+import { WALLED3D_BLAST_MISSIONS, WALLED3D_LATE_MISSIONS, WALLED3D_MISSIONS } from './walled3d/missions.ts';
+import { campaignTitle, currentRevision } from './machine-curated-revisions.ts';
 import type { CampaignMission } from './machine-curated-types.ts';
 
 export const CURATED_SOURCES = [
@@ -30,7 +31,8 @@ export const CURATED_SOURCES = [
   ...WORKSHOP_MISSIONS,
   ...WALLED3D_MISSIONS,
   ...WALLED3D_LATE_MISSIONS,
-];
+  ...WALLED3D_BLAST_MISSIONS,
+].map(currentRevision);
 
 export async function publishedCampaign(): Promise<CampaignMission[]> {
   const entries = await Promise.all(
@@ -42,7 +44,8 @@ export async function publishedCampaign(): Promise<CampaignMission[]> {
         hints: [puzzle.metadata.hints[0], puzzle.metadata.hints[1]] as [string, string],
         id: authoredId(index),
         version: 1 as const,
-        title: puzzle.level.title,
+        ...(puzzle.replaces === undefined ? {} : { replaces: puzzle.replaces }),
+        title: campaignTitle(puzzle.level.title),
         fingerprint: await conceptFingerprint(puzzle.level),
         par: puzzle.solution.length,
       };
