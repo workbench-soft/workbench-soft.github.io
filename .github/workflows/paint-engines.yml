@@ -1,0 +1,48 @@
+name: Paint browser engines
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/paint/**'
+      - 'src/paint/**'
+      - 'src/pages/paint/**'
+      - 'src/lib/paint-*.ts'
+      - 'scripts/paint-browser-*.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'mise.toml'
+      - '.github/workflows/paint-engines.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  functional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit, msedge]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm paint:build
+      - name: Install the browser
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps "$ENGINE"
+      - name: Run each editor check in this browser
+        env:
+          PAINT_BROWSER_ENGINE: ${{ matrix.engine }}
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+        run: mise x -- node scripts/paint-browser-check.mjs

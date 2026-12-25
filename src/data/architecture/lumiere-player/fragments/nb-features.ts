@@ -73,6 +73,8 @@ const features: Arch['features'] = {
     'OpenActivity på Android tar imot hver video- og musikkfil og gir lesetillatelsen videre til spilleren. På datamaskinen registrerer installasjonsprogrammet typene, og siden henter filen én gang fra /luna/opened og spiller den fra mappen dens.',
   'Four home destinations and a content filter':
     'Hovedvisning og medietypefilter er uavhengige tilstander. Gjennomgang av enhetsmapper beholder treff og deres overordnede mapper; filteret gjelder også Spill alle og Tilfeldig avspilling. Velgerne for visning og medietype er separate, innrammede kontroller med 8 enheters avstand; fokus skilles fra valget. Filmer, serier, tegnefilmer, musikk og lydbøker sorteres først stigende etter navnet på skjermen. Hvert bibliotek husker sin egen sorteringsretning.',
+  'Filter this list':
+    'Android henter teksten fra listeadapteren, og den felles siden for webOS og datamaskin henter den fra raden. Begge beholder radene der teksten inneholder hvert ord du skriver, uavhengig av store og små bokstaver. Kontrollen går i korte bolker, så en lang liste fortsatt svarer. Når du velger et treff, kjøres handlingen til den opprinnelige raden. Søket i alle biblioteker er adskilt og leser den lokale indeksen.',
   'Headset seeking':
     'Neste og Forrige via Bluetooth eller systemet bytter sang én gang per trykk i musikk og spoler i lydbøker og filmer. Spol frem og tilbake spoler alltid. Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger».',
 };

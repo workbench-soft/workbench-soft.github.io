@@ -3,6 +3,7 @@ import { drag } from './paint-browser-move.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { textureFixture, compareTexture } from './paint-browser-inpaint-texture-fixture.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifyTextureRepair(browser, url, axe) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -48,7 +49,7 @@ export async function verifyTextureRepair(browser, url, axe) {
     assert.equal(result.pixels, 128 * 96);
     await page.locator('#undo').click();
     const undone = await resourceArtwork(page);
-    assert.equal(undone.png, before.png, 'Undo restores the damaged image exactly');
+    await assertSamePng(page, undone.png, before.png, 'Undo restores the damaged image exactly');
     assert.equal(undone.layers, before.layers);
     await page.locator('#redo').click();
     assert.equal((await compareTexture(page, reference)).different, 0, 'Redo restores the repair');

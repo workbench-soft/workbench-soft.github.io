@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { step } from './paint-browser-engine-steps.mjs';
 import { verifyTemporaryMouse } from './paint-browser-temporary-tools-mouse.mjs';
 import { verifyTemporaryTouch } from './paint-browser-temporary-tools-touch.mjs';
 import { verifyTemporaryCapture } from './paint-browser-temporary-tools-capture.mjs';
@@ -18,7 +19,7 @@ export async function verifyTemporaryTools(browser, url) {
     const original = await page.locator('#image').evaluate((canvas) => canvas.toDataURL());
     await verifyTemporaryFocus(page, original);
     await verifyTemporaryMouse(page, original);
-    await verifyTemporaryTouch(page, original);
+    await step(verifyTemporaryTouch, page, original);
     await verifyTemporaryCapture(page, original);
     await verifyCloneAnchor(page, original);
     assert.deepEqual(errors, [], 'Temporary-tool gestures report no uncaught errors');

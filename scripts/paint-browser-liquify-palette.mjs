@@ -10,7 +10,9 @@ export async function verifyLiquifyPalette(browser, url) {
     const entry = page.locator('.tools[data-paint-react] #liquifyTool');
     await entry.waitFor();
     await page.locator('#liquify:not(:disabled)').waitFor();
-    assert.equal(await entry.innerText(), await page.locator('#liquify').innerText(), 'Both entries share a name');
+    // WebKit ends the text of the sidebar entry with a line break.
+    const name = async (button) => (await button.innerText()).trim();
+    assert.equal(await name(entry), await name(page.locator('#liquify')), 'Both entries share a name');
     const active = page.locator('.tools [aria-pressed="true"]');
     const tool = await active.getAttribute('data-tool');
     for (const open of [() => entry.click(), () => entry.press('Enter')]) {

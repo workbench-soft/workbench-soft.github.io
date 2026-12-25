@@ -11,6 +11,8 @@ async function pasteImage(page) {
     const clipboardData = new DataTransfer();
     clipboardData.items.add(new File([png], 'Pasted image.png', { type: 'image/png' }));
     const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData });
+    // Firefox leaves the files out of an event made by a script. A real paste has them.
+    if (!event.clipboardData.files.length) Object.defineProperty(event, 'clipboardData', { value: clipboardData });
     document.activeElement.dispatchEvent(event);
     return event.defaultPrevented;
   });

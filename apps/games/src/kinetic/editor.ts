@@ -17,13 +17,14 @@ import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
 import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
 import { draftId, lastDraft, resumeLocalRoute } from './local-route.ts';
-import { startLocalEditor } from './local-editor.ts';
+import { openLocalEditor } from './local-editor-loader.ts';
 import { setupOffline } from './offline-client.ts';
 import { bindTutorial } from './tutorial-bootstrap.ts';
 import { consumeTutorialWelcome } from './tutorial-replay.ts';
 import { bindStarterHint } from './starter-hint.ts';
 import { bindMissionDataRefresh } from './mission-data-gate.ts';
 import { bindMainMenu } from './menu-return.ts';
+import { installClientTelemetry } from './client-telemetry.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -49,6 +50,7 @@ export function start() {
     if (state.frameRequest === null && !replayIsOpen(state))
       state.frameRequest = requestAnimationFrame((now) => draw(state, now));
   };
+  installClientTelemetry();
   showSaveStatus(state, 'loading');
   bindViewport(state);
   bindGridSnap(state);
@@ -62,7 +64,7 @@ export function start() {
   bindTutorial(state, firstVisit);
   bindMainMenu(state);
   void setupOffline();
-  if (local) void startLocalEditor(state, id);
+  if (local) void openLocalEditor(state, id);
   else {
     updateRecentProjects(state, false);
     updateAutosave(state);

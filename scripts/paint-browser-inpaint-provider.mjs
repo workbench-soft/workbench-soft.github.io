@@ -3,6 +3,7 @@ import { textureFixture } from './paint-browser-inpaint-texture-fixture.mjs';
 import { drag } from './paint-browser-move.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 async function routeLauncher(page, url) {
   const payloads = [];
@@ -75,7 +76,12 @@ export async function verifyPrivateInpaintRetry(browser, url, axe) {
     await page.locator('#aiDialog').waitFor({ state: 'hidden' });
     assert.notEqual((await resourceArtwork(page)).png, before.png);
     await page.locator('#undo').click();
-    assert.equal((await resourceArtwork(page)).png, before.png, 'Undo restores exactly the original artwork');
+    await assertSamePng(
+      page,
+      (await resourceArtwork(page)).png,
+      before.png,
+      'Undo restores exactly the original artwork',
+    );
     assert.deepEqual(errors, [], 'No uncaught browser errors');
   } finally {
     await page.close();

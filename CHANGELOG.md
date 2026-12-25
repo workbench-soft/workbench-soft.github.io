@@ -37,6 +37,7 @@
 - **Foldwell:** the simple file explorer has its app page with the download in 9 languages, a privacy policy for the stores, and smbj in the technology catalog.
 - **Songfactory accounts** the project tells that each musician posts from their own TikTok, YouTube and RUMEDIA account, in 9 languages.
 - **Songfactory reels** the Reel feature and its architecture note name the 2 kinds of video, a looping background and a full clip with a plot and lip sync, in 9 languages.
+- **Lumiere Player page:** the page describes Filter this list, which narrows an open list by the words you type. The text is in all 9 languages.
 - **Paint contrast:** field borders and the canvas focus ring are easier to see. In the high contrast mode of Windows, the active tool and the active layer stand out.
 - **Paint at 400% zoom and on phones:** the page scrolls when the window is too short, so the canvas and each control stay reachable. On phones the header takes two rows. Before, it took three, and at 400% zoom the canvas had no height.
 - **Paint saved projects:** a saved project reopens with the same colors in Chrome, Edge, Firefox and Safari. Before, translucent artwork changed color in Firefox and Safari. An edit made while the file is being written stays marked as unsaved. A few pixels of a rotated translucent layer can still change in Safari.

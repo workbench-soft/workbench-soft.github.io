@@ -2126,6 +2126,10 @@
               "Recientes / Continuar, Favoritos, Dispositivos y Biblioteca permanecen visibles. Filtra películas, series, dibujos, música o audiolibros independientemente del destino; Atrás desde una raíz vuelve a Recientes. Los selectores de destino y tipo de contenido son controles independientes con borde y espacio visible entre ellos. Películas, series, dibujos animados, música y audiolibros se ordenan de forma ascendente por el nombre mostrado. Cada biblioteca guarda su propio orden."
             ],
             [
+              "Filtrar esta lista",
+              "Escribe unas palabras para acotar la lista abierta. El orden de las palabras no importa, y al borrarlas vuelve el orden original. En Android, el filtro funciona en la lista de inicio, la cola y la lista de capítulos. «Buscar en todas las bibliotecas» usa las mismas palabras en todo el contenido indexado. LG webOS, Windows y macOS muestran el filtro encima de las listas, y la búsqueda global sigue en la pantalla de inicio."
+            ],
+            [
               "Desplazamiento con auriculares",
               "Siguiente y Anterior por Bluetooth o desde el sistema cambian de canción una vez por pulsación en música y desplazan la reproducción en audiolibros y películas. Avance rápido y Rebobinar siempre desplazan la reproducción. Auto desplaza 5 segundos por pulsación y acelera si el dispositivo detecta una pulsación larga. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones»."
             ],

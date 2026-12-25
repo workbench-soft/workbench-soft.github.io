@@ -1514,6 +1514,10 @@
             "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent. The destination and content-type selectors are separate outlined controls with visible space between them. Films, Series, Cartoons, Music and Audiobooks start in ascending order by the names on screen. Each library remembers its sort direction."
           },
           {
+            "name": "Filter this list",
+            "text": "Type a few words to narrow the list you are in. The words match in any order, and clearing them brings back the original order. On Android, the filter works in the home browser, the play queue and the chapter list. Search all libraries then reuses your words across your indexed media. LG webOS, Windows and macOS show the filter above media lists, and search across the library stays on the home screen."
+          },
+          {
             "name": "Headset seeking",
             "text": "Bluetooth and system Next/Previous switch songs once per press during music, and seek within the current audiobook or film. Explicit Fast Forward/Rewind always seek. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
           },

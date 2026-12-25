@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { storedPng } from './paint-browser-engine-steps.mjs';
+import { seedManyProjects, seedRecentProjects } from './paint-browser-recent-seed.mjs';
 
 export async function verifyRecentDialog(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -10,33 +12,7 @@ export async function verifyRecentDialog(browser, url) {
       assert.equal(await page.locator('[data-paint-dialog-root="recent"]').count(), 1);
       assert.equal(await page.locator('[data-paint-recent-body]').count(), 1);
     }
-    await page.evaluate(async () => {
-      const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
-        await import('/paint/modules/recovery-store.js');
-      const db = await openRecoveryDatabase();
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 32;
-        canvas.height = 24;
-        const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-        const project = {
-          format: 'workbench-paint',
-          version: 1,
-          width: 32,
-          height: 24,
-          active: 0,
-          layers: [{ name: 'Ink', visible: true, locked: false, opacity: 1, blend: 'source-over', png }],
-        };
-        await runRecoveryTransaction(db, 'readwrite', (store) =>
-          Promise.all([
-            writeRecoveryProject(store, { id: 'recent-a', name: 'First artwork', updated: 2, project }),
-            writeRecoveryProject(store, { id: 'recent-b', name: 'Second artwork', updated: 1, project }),
-          ]),
-        );
-      } finally {
-        db.close();
-      }
-    });
+    await page.evaluate(seedRecentProjects, storedPng);
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
     if (process.env.PAINT_BROWSER_DIST === '1') {
@@ -81,22 +57,7 @@ export async function verifyRecentDialog(browser, url) {
     await page.mouse.click(4, 4);
     await dialog.waitFor({ state: 'hidden' });
     await page.waitForFunction(() => document.getElementById('recentFiles') === document.activeElement);
-    await page.evaluate(async () => {
-      const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
-        await import('/paint/modules/recovery-store.js');
-      const db = await openRecoveryDatabase();
-      try {
-        await runRecoveryTransaction(db, 'readwrite', (store) =>
-          Promise.all(
-            Array.from({ length: 45 }, (_, i) =>
-              writeRecoveryProject(store, { id: 'test-' + i, name: 'Test ' + i, updated: Date.now() + i }),
-            ),
-          ),
-        );
-      } finally {
-        db.close();
-      }
-    });
+    await page.evaluate(seedManyProjects);
     await page.locator('#recentFiles').click();
     await dialog.getByRole('button', { name: 'Open Test 44' }).waitFor();
     assert.equal(await dialog.locator('li').count(), 40);
