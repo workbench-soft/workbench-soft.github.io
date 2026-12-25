@@ -51,7 +51,7 @@ of the band is worked out from the settings, apart from Paint's own code.
 - **Alpha** each pixel keeps its alpha.
 - **History** Cancel changes no byte and adds no step. Apply is one step, and
   Undo and Redo are exact.
-- **Refusals** a selection and a shared room each show their reason, and no
+- **Refusals** a selection and a version 2 room each show their reason, and no
   write goes to the room.
 
 Checked with Chromium 134 on Windows 11 on 2026-12-25. The 4 results look right
