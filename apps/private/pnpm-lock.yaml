@@ -25,8 +25,8 @@ importers:
         specifier: ^24.10.1
         version: 24.19.2
       '@workbench-soft/accessibility-checks':
-        specifier: file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz
-        version: file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz(supports-color@10.2.2)
+        specifier: file:vendor/workbench-soft-accessibility-checks-0.2.13.tgz
+        version: file:vendor/workbench-soft-accessibility-checks-0.2.13.tgz(supports-color@10.2.2)
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
@@ -998,9 +998,9 @@ packages:
   '@vitest/spy@5.1.1':
     resolution: {integrity: sha512-6K8C6alQG1/Yc8/ZI22iJS7JEsxPdVzqtqDq+/xM4Z0mGVykemMVjLhqMy/q6/IHYG3kKD8hKSwRen/ZdyI9vQ==}
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz':
-    resolution: {integrity: sha512-QzxuRJqcI/0kdeVxh/OkutNDcKzBfEa23gjMEVooY/rKnPoSGYSjJd+BEAyjDGmH2LByLatoYdisUlUb6Gm46Q==, tarball: file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz}
-    version: 0.2.11
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.13.tgz':
+    resolution: {integrity: sha512-mqC+jdhy666GWaXxumhvxSoRRVE0XY/ZUT4WTMoIdNRSBz0mqrWDTKKGp6iPSmRNSLav/rEXXTa3ch9zpRjB9Q==, tarball: file:vendor/workbench-soft-accessibility-checks-0.2.13.tgz}
+    version: 0.2.13
     hasBin: true
 
   abort-controller@3.0.0:
@@ -2502,7 +2502,7 @@ snapshots:
 
   '@vitest/spy@5.1.1': {}
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz(supports-color@10.2.2)':
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.2.13.tgz(supports-color@10.2.2)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       eslint: 10.16.0(supports-color@10.2.2)
