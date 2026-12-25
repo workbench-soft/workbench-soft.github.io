@@ -60,6 +60,8 @@ export async function handlePlayCommand(ctx: ModeContext, runtime: ModeRuntime, 
     return;
   }
   if (cmd.t === 'comp-attempt') {
+    // The build time may have run out with nobody's timer having said so yet.
+    await reconcileMode(ctx, runtime);
     const code = await queueAttempt(ctx, runtime, actor);
     if (code) modeNotice(ctx, ws, code);
     return;
