@@ -24,7 +24,7 @@ different hosts. The explicit history gate is deterministic. The
 This complements the existing input-to-composite and large-history tests.
 Forty-eight strokes are a bounded repeated-edit regression, not an hours-long
 physical-device test. Larger layered or transformed projects, physical-device maximum export,
-GPU memory, long sessions, and manual acceptance
+GPU memory, sessions of several hours, and manual acceptance
 remain required under P20/P22. No performance or release acceptance is claimed
 until the workflow actually runs and its measurements are reviewed.
 
@@ -59,6 +59,53 @@ Chromium 134.0.6998.35. Newer workloads have fewer runs.
   32 MB each time, and the growth limit reports it.
 - **Outside the limits** the first sample before each workload and memory on the
   graphics card. No limit applies on other machines.
+
+## Long retouch session on a real photo
+
+M06 opens a real portrait at 2,448 × 3,264 and edits it for 40 rounds in one
+page, without a reload. The photo is the public domain NASA portrait
+[jsc2014e037863](https://images.nasa.gov/details/jsc2014e037863), pinned by its
+SHA-256. A round uses Spot Healing, Healing, Smoothing, Clone, Dodge, Burn and
+Smudge once each on the face, neck, arm and hands, then 1 Liquify push. That is
+320 edits with autosave on.
+
+- **Each edit** changes the photo.
+- **Each round** takes the last 3 edits back and again. The SHA-256 of all
+  7,990,272 pixels matches each time.
+- **At the end** the PNG has the exact pixels of the canvas. The project reopens
+  after a reload with the exact picture and its 3 Undo steps.
+
+Three sessions on 2026-12-25 on the GitHub `ubuntu-24.04` runner with Chromium
+134 ([run 51767377804](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51767377804)),
+960 edits in all. Each session took 10.6 to 10.9 minutes.
+
+| Measured per session                  | Session 1 | Session 2 | Session 3 |                    Limit |
+| ------------------------------------- | --------: | --------: | --------: | -----------------------: |
+| Highest process memory                |    952 MB |    981 MB |  1,012 MB |                 1,170 MB |
+| Growth of process memory              |      3 MB |    -61 MB |    -63 MB |                   130 MB |
+| Highest JavaScript heap               |   8.21 MB |   8.21 MB |   8.21 MB |                    10 MB |
+| Growth of the heap                    |   0.91 MB |   0.86 MB |   0.88 MB |                   1.5 MB |
+| Growth of page elements and listeners |         0 |         0 |         0 |                       60 |
+| Frame time p95, first third (n=962)   |    2.1 ms |    1.8 ms |    2.1 ms |                          |
+| Frame time p95, last third (n=962)    |    1.9 ms |    1.8 ms |    2.0 ms | 50 ms, 2 times the first |
+
+| Time of one action, n=40 per session          |          Median |               p95 |
+| --------------------------------------------- | --------------: | ----------------: |
+| Press of a brush, slowest tool (Spot Healing) | 33.6 to 34.4 ms |   41.0 to 45.1 ms |
+| Release of a brush, slowest tool (Smoothing)  |   2.3 to 2.4 ms |     3.2 to 3.7 ms |
+| Liquify Apply                                 |   847 to 880 ms |     891 to 906 ms |
+| Liquify opens                                 |  96 to 2,642 ms | 2,486 to 2,728 ms |
+
+- **Growth** is the median of the last 5 rounds minus the median of rounds 4 to 8.
+  The process memory jumps by about 65 MB between equal samples, up and down.
+- **Heap** the test page listed each draw during these runs, and that list counts
+  in the 0.9 MB. The check empties it now.
+- **Liquify** opens in 0.1 s or in about 2.6 s. The check doesn't tell why.
+- **Open** a phone, a tablet, memory on the graphics card and a session of
+  several hours.
+
+Run it with `scripts/paint-browser-soak-photo.mjs`. `PAINT_PHOTO_ROUNDS` sets
+the number of rounds.
 
 ## Maximum ordinary PNG export
 

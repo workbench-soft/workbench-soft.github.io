@@ -72,3 +72,27 @@ export async function restoreUserData() {
   await done(indexedDB.deleteDatabase('phone-test-copy'));
   return counts.join(', ');
 }
+
+/** Start as a new player. Only after saveUserData, which keeps the person's own progress. */
+export async function clearUserData() {
+  for (const { name } of await indexedDB.databases()) {
+    if (!name?.startsWith('kinetic')) continue;
+    const opening = indexedDB.open(name);
+    await new Promise((resolve, reject) => {
+      opening.addEventListener('success', resolve);
+      opening.addEventListener('error', () => reject(opening.error));
+    });
+    const db = opening.result;
+    const stores = [...db.objectStoreNames];
+    if (stores.length) {
+      const writing = db.transaction(stores, 'readwrite');
+      for (const store of stores) writing.objectStore(store).clear();
+      await new Promise((resolve, reject) => {
+        writing.addEventListener('complete', resolve);
+        writing.addEventListener('abort', () => reject(writing.error));
+      });
+    }
+    db.close();
+  }
+  localStorage.clear();
+}
