@@ -7,6 +7,20 @@ import { closePanels, openPanel, panelExpanded, visibleControl } from './kinetic
 import { mobileBoardTarget, moveAfterRun, resetMobileView } from './kinetic-mobile-ux-pointer.ts';
 import { narrowConnectorRail } from './kinetic-narrow-connector-rail.ts';
 
+/** The pause message leaves the notice and the run controls readable. */
+async function pauseMessageClear(page: Page) {
+  const box = async (selector: string) =>
+    (await page.locator(selector).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 };
+  const message = await box('.run-outcome-paused');
+  assert.ok(message.width, 'The pause message is shown');
+  for (const selector of ['#notice', '#transport-panel']) {
+    const other = await box(selector);
+    const apart = other.y + other.height <= message.y || other.y >= message.y + message.height;
+    const beside = other.x + other.width <= message.x || other.x >= message.x + message.width;
+    assert.ok(!other.width || apart || beside, selector + ' is not under the pause message');
+  }
+}
+
 export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: boolean) {
   const tap = async (x: number, y: number) => (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
   await page.locator('button[data-kind="relay"]').click();
@@ -68,6 +82,7 @@ export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: b
       assert.equal(await page.locator(action).isVisible(), true);
     }
     await historySaved(page);
+    if (phase === 'PAUSED') await pauseMessageClear(page);
   }
   assert.deepEqual(historyState(watch).design, baseline, 'Run, Pause and Edit retain the saved blueprint');
 
