@@ -1,5 +1,6 @@
 import type { RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
 import { PPM } from '../machine-physics-bodies.ts';
+import { spatialRopeOffset } from '../machine-rope-ends.ts';
 import { validRopePose, ropeEndpoints } from '../machine-rope-rules.ts';
 import { springProfile, springRestLength, validSpringEndpoints } from '../machine-spring-rules.ts';
 import { weldOccupied, weldPair, weldSpacing } from '../machine-weld-rules.ts';
@@ -29,7 +30,8 @@ const rope: Joiner = (R, world, { a, b, bodyA, bodyB }, link) => {
   if (!validRopePose(a, b, link.length)) return false;
   const { winch } = PARTS[ropeEndpoints(a, b)![0].kind];
   const length = winch ? winchMaximum(link.length, winch) : link.length;
-  world.createImpulseJoint(R.JointData.rope(length / PPM, ORIGIN, ORIGIN), bodyA, bodyB, true);
+  const [endA, endB] = [spatialRopeOffset(a, b), spatialRopeOffset(b, a)].map((x) => ({ x: x / PPM, y: 0, z: 0 }));
+  world.createImpulseJoint(R.JointData.rope(length / PPM, endA!, endB!), bodyA, bodyB, true);
   return true;
 };
 

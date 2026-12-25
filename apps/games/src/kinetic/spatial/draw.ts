@@ -16,6 +16,7 @@ import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
 import { partSolid } from './solids.ts';
 import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
+import { paintSpatialLinks } from './link-overlay.ts';
 import { paintSpatialTransmissions } from './transmission-overlay.ts';
 
 /** One frame of a spatial mission: the 3D scene with its cues, then the corner triad and height knob. */
@@ -69,6 +70,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const skip = new Set([...cut, ...hidden]);
   s.scene.render(parts, view, s.running, now, { camera, skip });
   paintSpatialTransmissions(s, camera, parts, skip);
+  paintSpatialLinks(s, camera, parts, skip);
   paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
   paintSpatialGoals(s, camera);

@@ -1,4 +1,4 @@
-import type { Part } from './machine.ts';
+import { PARTS, type Part } from './machine.ts';
 import { shapedSpec } from './machine-part-shape.ts';
 import { quatFromAngle, type Quat } from './machine-space.ts';
 import type { TerrainPiece } from './machine-terrain-types.ts';
@@ -32,8 +32,9 @@ const solidOf = (part: Part): OverlapSolid => {
   return { ...partBox(part), mesh, ball: sphere };
 };
 
-/** True when two parts stand inside each other; the open channel of a drawn chute stays free. */
-export const partsOverlap = (a: Part, b: Part) => solidsOverlap(solidOf(a), solidOf(b), TOUCH);
+/** True when two parts stand inside each other. A drawn chute keeps its channel free, and a nail goes into a part. */
+export const partsOverlap = (a: Part, b: Part) =>
+  !PARTS[a.kind].nail && !PARTS[b.kind].nail && solidsOverlap(solidOf(a), solidOf(b), TOUCH);
 
 /** A rigidly translated group may retain internal contacts, but cannot overlap stationary bodies. */
 export function spatialGroupClear(parts: readonly Part[], moved: ReadonlyMap<string, Part>): boolean {
