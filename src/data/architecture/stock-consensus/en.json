@@ -17,13 +17,21 @@
   "flow": [
     "The collector saves the latest broker calls for each share before the report.",
     "At 09:30 Moscow time the Worker asks for the chart ratings and the prices.",
-    "The rules count one vote per signal or broker and pick the action with the most votes.",
-    "The Worker sends the report to Telegram and email, and a second run repeats only failed sends."
+    "Each source gets a score from its votes. The rules weigh the scores of the sources and the horizons into one total.",
+    "The Worker sends the report to Telegram and email. An hourly run repeats only failed sends."
   ],
   "links": [
     {
       "to": "AZRI",
       "text": "Public ideas of about 30 Russian investment houses, with the target, the date and the horizon of each."
+    },
+    {
+      "to": "Invest-idei",
+      "text": "Open idea pages of investment houses, with the target and the date. Private traders are left out."
+    },
+    {
+      "to": "T-Bank",
+      "text": "12 month calls of about 14 brokers. This source weighs a little less."
     },
     {
       "to": "TradingView",
@@ -65,11 +73,11 @@
     ],
     "tradeoffs": [
       "Telegram and email over WhatsApp, since WhatsApp needs a business account and charges for messages.",
-      "Equal votes over weighted ones, so the reader can check the count by hand."
+      "A weighted total over a plain count, with each source shown below it so the reader can compare them."
     ]
   },
   "features": {
-    "Daily report": "The day counts chart ratings and the index. The month adds ideas of up to 3 months, and the year counts one longer idea per house. A target near the price means hold, and so does a tie.",
+    "Daily report": "The week counts chart ratings and the index. The month adds ideas of up to 3 months. Half a year takes one longer idea per house from each source. The total weighs the week at 20%, the month at 40% and half a year at 40%.",
     "Own portfolio": "Commands add and remove tickers in the database. The bot checks each new ticker against the exchange list first.",
     "Report by email": "The Worker sends the letter through Cloudflare Email Routing, which accepts only confirmed addresses.",
     "Invite links": "The Worker stores a random code for each link and marks the code as used when a person opens the bot."
