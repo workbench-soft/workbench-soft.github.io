@@ -12,6 +12,7 @@ on:
       - 'scripts/paint-browser-auto-photography-fixtures.mjs'
       - 'scripts/paint-browser-picture-*.mjs'
       - 'scripts/paint-browser-healing-portrait*.mjs'
+      - 'scripts/paint-browser-pen-*.mjs'
       - 'scripts/paint-browser-portrait-*.mjs'
       - 'scripts/paint-browser-spot-portrait*.mjs'
       - 'scripts/paint-browser-retouch-raster.mjs'
@@ -69,6 +70,9 @@ jobs:
       - name: Liquify and Smudge on portraits
         if: ${{ !cancelled() }}
         run: mise x -- node scripts/paint-browser-portrait-reshape.mjs
+      - name: Pen input on the retouch tools
+        if: ${{ !cancelled() }}
+        run: mise x -- node scripts/paint-browser-pen-retouch.mjs
       - name: Keep the pictures of a failed run
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

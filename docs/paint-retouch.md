@@ -477,6 +477,22 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       Chromium 134, and runs with the endurance check. The numbers are under
       "Large canvas evidence" below.
 
+### Pen input (2026-12-25)
+
+The [check](../scripts/paint-browser-pen-retouch.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml). It sends pen
+events through Chromium's input path over the smile line of the Collins
+portrait, with Smudge, Spot healing, Healing, Clone, Smoothing, Dodge, Burn and
+the Liquify dialog.
+
+- **Pressure** pen pressure changes the width of Brush, Pencil and Eraser only.
+  A retouch stroke at 0.1, at 1 and at a changing pressure gives the same bytes
+  as a mouse stroke over the same points.
+- **History** each pen stroke is one step, with exact Undo and Redo.
+- **Cancel** a stroke the system cancels leaves every byte and adds no step.
+- **Source** a pen tap sets the source of Healing and Clone.
+- **Not covered** a physical pen, tilt and palm rejection.
+
 ### Liquify and Smudge on portraits (2026-12-25)
 
 The [check](../scripts/paint-browser-portrait-reshape.mjs) runs on main in the
