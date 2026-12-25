@@ -51,8 +51,23 @@ Edge is built on Chromium and runs each step.
   a small one in software. The fixture keeps each canvas in software, and the
   scopes are then exact in every browser.
 
-Edge and Chromium run without the graphics card. With it, a translucent pixel
-can differ by 1 or 2 levels.
+Edge and Chromium run without the graphics card. On a PC with one, Edge 159
+rounds a 50% layer on screen by 1 level (76 against 77) after Undo. Saved layers
+are exact with and without it.
+
+## Results on Linux
+
+One run on the GitHub `ubuntu-24.04` runner on 2026-12-25
+([trial run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51763943286)):
+
+| Browser            | Passed | Skipped | Failed |
+| ------------------ | -----: | ------: | -----: |
+| Firefox 135.0      |     96 |       5 |      0 |
+| Edge 159.0.4402.72 |    101 |       0 |      0 |
+| WebKit 18.4        |     94 |       5 |      1 |
+
+The WebKit failure was the color scope fixture above. It passes since the
+fixture draws in software.
 
 ## Defects found this way
 

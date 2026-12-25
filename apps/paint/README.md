@@ -104,8 +104,24 @@ The Worker has no workers.dev or preview URL. Its custom domain, Durable Object 
 
 Use Cloudflare Worker error/request metrics and Durable Object storage usage for operational monitoring. Investigate fixed error codes `storage-unavailable`, `asset-integrity`, `document-quota`, `receipt-quota-export-required` and rate-limit responses; do not enable request-body/header logging for diagnosis.
 
-For backup, retain an authorized owner export of the full Yjs state and every pinned immutable asset with its hash/dimensions. SQLite-backed Durable Objects also provide point-in-time recovery. Restore to a separate room first, upload and verify all assets, initialize the exported document, and compare pixels/metadata before retiring the old room. Never restore only SQLite metadata while omitting private assets. A checkpoint folds a log; it is not an independent backup. See [Cloudflare SQLite storage and PITR](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and [R2 private bucket access](https://developers.cloudflare.com/r2/buckets/public-buckets/).
+### Back up and restore a room
 
-The current backup procedure is explicit: fetch authorized `/state`, preserve the exact encoded Yjs state, enumerate the validated layer asset hashes, download each through the authorized asset endpoint, verify bytes/dimensions/SHA-256, and store the complete bundle outside this service. To restore, reserve a new room with new owner credentials, upload every verified asset, initialize the preserved document, then compare both metadata and rendered pixels from a fresh client. Membership capabilities and invitations are intentionally not restored. There is no scheduled off-service archive or automated PITR-plus-R2 restore job in this version; those must not be inferred from log checkpoints or the local restart tests.
+`scripts/room-backup.mjs` saves one room to a folder and restores it into a new room. It needs Node and the installed packages, and it uses only the public service API. Run it in `apps/paint`:
+
+```sh
+node scripts/room-backup.mjs backup --room <id> --folder <new folder>
+node scripts/room-backup.mjs verify --folder <backup>
+node scripts/room-backup.mjs restore --folder <backup> --key-file <new file>
+```
+
+- **Key** put the key of any room member in `PAINT_ROOM_TOKEN` for a backup. The tool doesn't print it or save it. Don't put it on the command line.
+- **Folder** `room.json` holds the full document with its history, and `assets/` holds each picture and mask. Every file is checked against its SHA-256 name.
+- **Restore** the tool reserves a new room, uploads, initializes, reads the room back and compares size, layers, pixels and corrections. The old room stays as it is.
+- **Key file** it holds the new owner key and an editor link that works for 7 days. Both are secrets.
+- **What changes** a version 2 or 3 room starts without its edit history and deleted layers, and the new owner becomes the author. A version 1 room keeps its strokes. Members and invitations don't come back.
+- **Version 3** a service with the version 3 gate closed refuses the restore. The backup stays readable.
+- **Other service** `--service` takes a loopback address for a drill, with `--editor` for an origin that it allows.
+
+The drill runs in `test/room-backup.test.mjs` for each room version, and in the authenticated browser suite, which opens the restored room in the editor. Both use the local Worker only. No schedule makes backups. SQLite-backed Durable Objects also have point-in-time recovery, but it doesn't cover the private pictures in R2, so don't restore SQLite alone. A checkpoint folds a log and is not a backup. See [Cloudflare SQLite storage and PITR](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and [R2 private bucket access](https://developers.cloudflare.com/r2/buckets/public-buckets/).
 
 Rollback the Worker code to a checked compatible release without deleting the namespace, changing the v1 migration, clearing R2, or downgrading stored schema. Disable new sharing in the client if the service is unhealthy; leave local projects usable and preserve pending shared copies. Verify actual authenticated multi-user editing, all-client closure, service restart, private assets and a fresh client against the deployed release before declaring end-to-end collaboration complete.

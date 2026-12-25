@@ -7,4 +7,6 @@ export default {
   pan: 'Dra for å panorere. Dra med midtknappen for å rotere 3D-visningen.',
   select:
     'Dra for å flytte eller velge med ramme. Shift-klikk legger til deler. Dra med midtknappen for å rotere 3D-visningen.',
+  panTouch: 'Dra for å flytte visningen. Zoom med to fingre.',
+  selectTouch: 'Dra en del for å flytte den. Zoom med to fingre.',
 } satisfies typeof en;

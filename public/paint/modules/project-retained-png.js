@@ -31,7 +31,7 @@ export async function drawProjectPng(png, width, height, createCanvas, retained)
     await image.decode();
     if (image.naturalWidth !== width || image.naturalHeight !== height) throw Error('Incorrect layer size.');
     const canvas = acquire();
-    canvas.getContext('2d').drawImage(image, 0, 0);
+    canvas.getContext('2d', { willReadFrequently: true }).drawImage(image, 0, 0);
     if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
     return canvas;
   } finally {

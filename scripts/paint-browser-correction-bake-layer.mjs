@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifyLayerCorrectionBake(browser, url, axe) {
   const f = await openStackFixture(browser, url, axe);
@@ -31,7 +32,7 @@ export async function verifyLayerCorrectionBake(browser, url, axe) {
     assert.deepEqual(await f.pixel(120, 30), adjusted);
     const undo = await f.save();
     assert.deepEqual(undo.layers[0].colorCorrection, before.layers[0].colorCorrection);
-    assert.equal(undo.layers[0].png, before.layers[0].png);
+    await assertSamePng(f.page, undo.layers[0].png, before.layers[0].png);
     await f.page.locator('#redo').click();
     assert.deepEqual(await f.save(), baked);
     await f.load(baked);

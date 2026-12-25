@@ -4,6 +4,7 @@ import { engine } from './paint-browser-engine-steps.mjs';
 import { drag } from './paint-browser-move.mjs';
 import { verifyPanelWidth } from './paint-browser-panel-width.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 export async function verifyEditorForms(browser, url, axe) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
@@ -75,7 +76,7 @@ export async function verifyEditorForms(browser, url, axe) {
     assert.deepEqual(reopened.text, transformed.text);
     // WebKit stores color above alpha in a smoothed layer, see specs/paint-exact-raster.md.
     if (engine === 'webkit') console.log('webkit skips the pixels of a transformed text layer after reopening');
-    else assert.equal(reopened.png, transformed.png);
+    else await assertSamePng(page, reopened.png, transformed.png);
     await page.locator('#editText').click();
     await text.getByRole('textbox', { name: 'Text', exact: true }).fill('Third');
     await text.getByRole('button', { name: 'Apply text' }).click();
@@ -86,7 +87,7 @@ export async function verifyEditorForms(browser, url, axe) {
     await page.locator('#undo').click();
     const undone = JSON.parse((await save()).toString()).layers.at(-1);
     assert.deepEqual(undone.text, reopened.text);
-    assert.equal(undone.png, reopened.png);
+    await assertSamePng(page, undone.png, reopened.png);
     console.log('Editable text preserves styling and transform across project reload, editing and undo');
   } finally {
     await page.close();
