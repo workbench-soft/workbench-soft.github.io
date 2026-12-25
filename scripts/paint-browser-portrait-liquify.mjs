@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict';
+import { openLiquifyDialog } from './paint-browser-portrait-liquify-dialog.mjs';
 import { readRaster } from './paint-browser-retouch-raster.mjs';
 
 const fields = { size: 'Brush size', strength: 'Strength', feather: 'Soft edge' };
 
 /** Pushes once in the Liquify dialog and applies. Returns the new pixels and those after Undo. */
 export async function pushFace(page, brush, { from, to }) {
-  await page.locator('#liquify').click();
-  const dialog = page.getByRole('dialog', { name: 'Liquify' });
-  const canvas = dialog.getByRole('application', { name: 'Image to reshape' }).locator('canvas').first();
-  await canvas.waitFor();
+  const { dialog, canvas } = await openLiquifyDialog(page);
   for (const [key, label] of Object.entries(fields))
     await dialog.getByRole('slider', { name: label }).fill(String(brush[key]));
   const box = await canvas.boundingBox();
