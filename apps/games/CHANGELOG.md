@@ -7,6 +7,7 @@
 - Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.
 - Kinetic on phones: after a failed run, Fix the design, Retry and Show hint stay in reach, also with the phone on its side.
 - Kinetic on phones: the board fills the screen again after you search for a part and close the panel. Before, an empty band stayed under it.
+- Kinetic: a player who joins a room on a mission no longer loses the connection 15 seconds later.
 - Kinetic game modes: the turn and build timers count down, a message says when your turn comes or a round starts and ends, and Run is off with the reason while a mode forbids it.
 - Kinetic Competition: you see the result of each attempt, and the plan of a machine that a rival shared. After the round every plan is open.
 - Kinetic game modes: New round lets the host pick the next mission, and the panel is easier to read on phones.
