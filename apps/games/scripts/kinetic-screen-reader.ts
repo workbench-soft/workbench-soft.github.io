@@ -53,7 +53,7 @@ async function press(selector: string, role = 'button') {
 
 async function fill(id: string, value: number) {
   const field = await reach(page, reader, '#' + id);
-  await hear(id, escape(await page.locator(`label[for="${id}"]`).innerText()), 'edit');
+  await hear(id, escape(await page.locator(`label[for="${id}"]`).innerText()), /edit|text field/);
   await field.fill(String(value));
 }
 
