@@ -24,6 +24,7 @@ import { mobileUxSmoke } from './kinetic-mobile-ux-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { drawnChuteSmoke } from './kinetic-drawn-chute-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
+import { customMissionSmoke } from './kinetic-custom-mission-smoke.ts';
 import { modePanelSmoke } from './kinetic-mode-panel-smoke.ts';
 
 type Shard = (browser: Browser, origin: string) => Promise<void>;
@@ -33,7 +34,10 @@ type Shard = (browser: Browser, origin: string) => Promise<void>;
 export const smokeShards: Record<string, Shard> = {
   collaboration: collaborationShard,
   'mobile-ux': mobileUxSmoke,
-  journeys: modePanelSmoke,
+  async journeys(browser, origin) {
+    await modePanelSmoke(browser, origin);
+    await customMissionSmoke(browser, origin);
+  },
   async editor(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {
       await traceReplaySmoke(a);

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic custom missions: the author and player forms have full-size buttons with a clear gap on a phone.
 - Kinetic game modes: the mode panel is easy to read and tap on a phone, the time left counts down, and the keyboard stays in the panel after each action. The message line says when a round starts or ends and when it is your turn, also with the inspector closed.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
