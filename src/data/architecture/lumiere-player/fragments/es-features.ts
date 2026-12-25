@@ -3,6 +3,12 @@ import type { Arch } from '../../types';
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'Las carpetas USB se abren con el sistema de archivos de Android, y libVLC recorre las carpetas SMB. La lista de NAS se queda en el dispositivo, fuera de la copia de Android. La actualización del árbol guarda una copia independiente de los identificadores de las carpetas abiertas y el foco en las preferencias (Android) o el almacenamiento local (webOS y escritorio). Solo restaura esas ramas e ignora las solicitudes automáticas obsoletas. Si el destino no aparece en el árbol en caché, se actualiza la lista una vez. La pantalla Música de iPhone crea una fila temporal a partir de la cola activa sin modificar la biblioteca.',
+  'Compact lists':
+    'Solo existen las filas cercanas a la pantalla, en Android con ListView y en la página con una lista virtual. El cambio da a esas filas su nueva altura en su sitio, así que ninguna imagen se carga de nuevo. La fila con el foco, o la primera visible, conserva su lugar.',
+  Queue:
+    'El botón de inicio pulsa el de la barra de música, así que la cola se abre de una sola forma. La lista dibuja solo las filas cercanas a la pantalla, probada con 100.000 canciones. Al cerrarla, el foco vuelve al botón pulsado.',
+  'Play next and Add to queue':
+    'Cada canción añadida lleva una marca y su propia identidad, así que la misma canción puede estar dos veces en la cola. La siguiente va al final del grupo marcado, tras la actual. El modo aleatorio mueve solo las canciones sin marca. El elemento del reproductor no cambia, así que la reproducción no se reinicia.',
   'List item context menus':
     'Android y la página compartida de webOS/escritorio crean las acciones a partir de la identidad de la fila seleccionada, no del elemento que se está reproduciendo. La reproducción, las propiedades y las acciones compatibles de copiar, cola y favoritos permanecen vinculadas a esa fila. Solo la versión de escritorio usa el servicio nativo para mostrar el archivo seleccionado en el Explorador o Finder.',
   Resume:

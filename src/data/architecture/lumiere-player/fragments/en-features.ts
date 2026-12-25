@@ -3,6 +3,12 @@ import type { Arch } from '../../types';
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'USB folders open through the Android file system, and libVLC browses the SMB shares. The saved NAS list stays on the device, out of Android backup. The reversible tree update stores a separate snapshot of expanded folder IDs and focus in device preferences (Android) or local storage (webOS and desktop). It restores only those branches and guards pending playback-driven reveals. If the target is absent from a cached tree, its listing is refreshed once. The iPhone Music screen derives a temporary Playing row from the active queue without changing the library.',
+  'Compact lists':
+    'Only the rows near the screen exist, on Android through ListView and on the page through a virtual list. A switch gives those rows their new height in place, so no picture loads again. The focused row, or the first one in view, keeps its place on the screen.',
+  Queue:
+    'The home button presses the queue button of the music bar, so the queue has one way to open. The list draws only rows near the screen, tested with 100,000 songs. Closing it returns the focus to the button that was pressed.',
+  'Play next and Add to queue':
+    'Each queued song carries a mark and its own identity, so the same song can sit in the queue twice. The next queued song goes to the end of the marked run after the current one. Shuffle moves only songs without a mark. The player item stays, so playback does not restart.',
   'List item context menus':
     'Android and the shared webOS/desktop page build actions from the selected row identity, not the active player item. Playback, properties and supported copy, queue and favorite actions stay tied to that row. Only desktop uses the native service to reveal the selected file in Explorer or Finder.',
   Resume:
