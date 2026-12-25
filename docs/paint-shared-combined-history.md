@@ -13,6 +13,7 @@ correction, raster and layer histories. The layer history sits in its
 own store since database version six. It holds up to 32 steps, each
 with the old value, the new value and the Yjs identity of the field.
 A peer write of that field, even with the same value, blocks the step.
+Undo of an added layer also waits when a peer has painted on it.
 Each raster inverse is a fresh
 authenticated append with guarded epoch, revision and operation
 identity. The controller checks exact current pixels before applying

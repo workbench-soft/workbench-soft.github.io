@@ -1,6 +1,7 @@
 import type { ShareSource, ShareSourceObject } from '../collaboration/share-source-types';
 import type { LayerText } from '../collaboration/document-v2-types';
 import type { BlendMode } from '../collaboration/layer-metadata';
+import type { LayerColorCorrection } from './color-correction-layer';
 import type { createRasterTransformCache } from './raster-transform-source';
 
 export type ShareableLayer = {
@@ -16,6 +17,7 @@ export type ShareableLayer = {
   objectLayer?: boolean;
   objectSourceKey?: string;
   objectOrigin?: string;
+  colorCorrection?: LayerColorCorrection;
 };
 export type SharedSourceState = { width: number; height: number; layers: readonly ShareableLayer[] };
 export type SharedSourceCache = Pick<ReturnType<typeof createRasterTransformCache<HTMLCanvasElement>>, 'record'>;
