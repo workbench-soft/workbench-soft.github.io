@@ -2,6 +2,7 @@ import { bodies, type Blueprint } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { bindLevelTerrain } from './machine-terrain-physics.ts';
 import { bindWorldConditions } from './machine-world-conditions.ts';
+import { contacted } from './machine-contacts.ts';
 import { evaluateLevelGoals } from './machine-objectives.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import type { Level } from './machine-level-types.ts';
@@ -25,7 +26,7 @@ export async function solveCustomLevel(
   bindWorldConditions(live, level);
   for (let tick = 0; tick <= limit; tick++) {
     signal?.throwIfAborted();
-    if (evaluateLevelGoals(level, live)) return tick;
+    if (evaluateLevelGoals(level, live, (id, kind) => contacted(live, id, kind))) return tick;
     if (tick === limit) break;
     step(live, design.links);
     if ((tick + 1) % 60 === 0) await new Promise<void>((resolve) => setTimeout(resolve, 0));

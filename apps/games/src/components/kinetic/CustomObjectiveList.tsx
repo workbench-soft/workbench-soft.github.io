@@ -7,10 +7,15 @@ type Props = { parts: readonly Part[]; goals: readonly Goal[] };
 
 // Lists objectives after the primary delivery so every reader sees the full win condition.
 export function CustomObjectiveList({ parts, goals }: Props) {
-  if (goals.length < 2) return null;
+  const must = goals[0]?.via;
   const copy = objectiveCopy();
+  const rule = typeof must === 'string' && (
+    <p lang={copy.lang}>{copy.format('mustLine', { part: partName(must, copy.lang) })}</p>
+  );
+  if (goals.length < 2) return rule || null;
   return (
     <div lang={copy.lang}>
+      {rule}
       <p>{copy.format('also')}</p>
       <ul>
         {goals.slice(1).map((goal) => {
