@@ -35,7 +35,7 @@ after an interrupted request, in the authenticated local Worker test.
 - [x] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
-      Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #PRNUM.
+      Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
 - [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
 - [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
