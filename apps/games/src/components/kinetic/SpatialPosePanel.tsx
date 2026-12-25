@@ -77,7 +77,7 @@ export function SpatialPosePanel(props: Props) {
           </label>
         ))}
       </form>
-      <output id="spatial-pose-save-status" aria-live="polite">
+      <output id="spatial-pose-save-status" aria-live="off">
         {saveBlocked}
       </output>
       <p role="alert">{status}</p>

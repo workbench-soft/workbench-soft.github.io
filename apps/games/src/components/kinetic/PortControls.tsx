@@ -53,7 +53,7 @@ export function PortControls({ model, onPort, onTarget, onSnap }: Props) {
       <output id="connection-preview" aria-live="polite">
         {model.preview}
       </output>
-      <output id="connection-reason" hidden={!model.reason}>
+      <output id="connection-reason" aria-live="off" hidden={!model.reason}>
         {model.reason}
       </output>
       <div hidden={!model.snapRelevant}>

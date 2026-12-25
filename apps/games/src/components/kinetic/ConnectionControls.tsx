@@ -55,30 +55,30 @@ export function DisconnectAction({ model, onAction }: Props) {
   );
 }
 
+/** A plain value: it changes with every edit, so it does not announce itself. */
+const Count = ({ id, label, value }: { id: string; label: string; value: string }) => (
+  <div class="field">
+    {label}{' '}
+    <output id={id} aria-live="off">
+      {value}
+    </output>
+  </div>
+);
+
 export function ConnectionMetrics({ model }: { model: ConnectionModel }) {
   const t = connectionControlsCopy();
   return (
     <>
-      <div class="field">
-        {t.wires} <output id="wire-count">{model.wires}</output>
-      </div>
+      <Count id="wire-count" label={t.wires} value={model.wires} />
       {model.outputs ? (
         <div class="field">
           {t.output} <output>{model.outputs}</output>
         </div>
       ) : null}
-      <div class="field">
-        {t.drives} <output id="transmission-count">{model.drives}</output>
-      </div>
-      <div class="field">
-        {t.ropes} <output id="rope-count">{model.ropes}</output>
-      </div>
-      <div class="field">
-        {t.hoses} <output id="hose-count">{model.hoses}</output>
-      </div>
-      <div class="field">
-        {t.welds} <output id="weld-count">{model.welds}</output>
-      </div>
+      <Count id="transmission-count" label={t.drives} value={model.drives} />
+      <Count id="rope-count" label={t.ropes} value={model.ropes} />
+      <Count id="hose-count" label={t.hoses} value={model.hoses} />
+      <Count id="weld-count" label={t.welds} value={model.welds} />
       <output id="overlap-warning" hidden={!model.overlapCount}>
         {countText(t.lang, model.overlapCount, t.overlap)}
       </output>

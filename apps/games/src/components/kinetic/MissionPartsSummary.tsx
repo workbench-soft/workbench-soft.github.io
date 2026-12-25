@@ -29,7 +29,7 @@ export function MissionPartsSummary({ rows, filter, scope, onReset }: Props) {
 
 export function MissionEditReason({ reason }: { reason: string }) {
   return (
-    <output id="library-edit-reason" class="mission-parts-reason" lang="en" hidden={!reason}>
+    <output id="library-edit-reason" aria-live="off" class="mission-parts-reason" lang="en" hidden={!reason}>
       {reason}
     </output>
   );

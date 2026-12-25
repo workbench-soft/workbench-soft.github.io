@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic with a screen reader: placing or moving a part no longer sets off a stream of counters and saving notes. You hear the result, and each new state of the machine once.
 - Kinetic: in the 3D workshop, Fit all, zoom, Reset view and the compass now work. Before, they moved only the hidden flat view. A 3D view turned with two fingers is remembered.
 - Kinetic: the message of a paused run no longer covers the hint and Reset mission.
 - Kinetic on a phone on its side: newer, wider phones now get the phone layout too. The start, the goal, a new part and its quick actions stay in view.

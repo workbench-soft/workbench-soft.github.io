@@ -2,6 +2,7 @@ import type { TransportAction, transportModel } from '../../kinetic/transport-mo
 import type { runControlModel } from '../../kinetic/run-control-model.ts';
 import type { RunSpeed } from '../../shared/machine-run-control-command.ts';
 import { compactLibrary } from '../../kinetic/library-presentation.ts';
+import { PhaseAnnouncement } from './PhaseAnnouncement.tsx';
 import { RunOptions } from './RunOptions.tsx';
 import { workbenchControlsCopy } from './workbench-controls-copy.ts';
 
@@ -24,12 +25,14 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
     <>
       <output
         id="mode"
+        aria-live="off"
         class="transport-mode"
         title={model.blockedReason}
         aria-label={run.pending ? t.savingAction : label}
       >
         {run.pending ? t.saving : model.label}
       </output>
+      <PhaseAnnouncement label={model.label} />
       <div class="transport-main" aria-busy={run.pending}>
         <button
           id="reset"

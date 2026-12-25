@@ -35,7 +35,10 @@ export function PartBudget({ used, budget }: { used: number; budget: number }) {
   const t = progressPanelCopy();
   return (
     <div class="field" lang={t.lang}>
-      {t.parts} <output id="count">{used + ' / ' + budget}</output>
+      {t.parts}{' '}
+      <output id="count" aria-live="off">
+        {used + ' / ' + budget}
+      </output>
     </div>
   );
 }
