@@ -148,8 +148,11 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 ## Needs a person
 
 - **W02, W01** Windows acceptance with a real disconnect, then the standalone
-  page can go.
-- **W05** 2 paid Gemini requests on the fixed pictures.
+  page can go. `scripts/person-steps/paint-windows-offline.ps1` does it with
+  one admin prompt. The [checklist](../docs/paint-react-cutover.md#physical-windows-acceptance)
+  names what it covers.
+- **W05** 2 paid Gemini requests on a made-up picture, through
+  `scripts/person-steps/paint-gemini-real.ps1`.
 - **W09** 2 physical devices on staging, then the owner's choice to turn V3 on.
 - **W03, W04, W08, W10, W11, W12** real phones, Safari, stylus, screen reader and
   Windows high contrast.
