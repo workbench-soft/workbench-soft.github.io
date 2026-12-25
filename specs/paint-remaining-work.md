@@ -45,7 +45,8 @@ after an interrupted request, in the authenticated local Worker test.
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
       Evidence: `scripts/paint-browser-v3-service-smart.mjs`, #2864. Upscale:
       `scripts/paint-browser-v3-resize.mjs`.
-- [ ] C06: peers see a live preview of a retouch stroke (P14.2).
+- [x] C06: peers see a live preview of a retouch stroke (P14.2).
+      Evidence: `scripts/paint-browser-v3-service-preview.mjs`, #PRNUM.
 - [x] C07: Undo of an own stroke survives a peer stroke on another part of the
       same layer (P17.2). An overlap still refuses.
       Evidence: `scripts/paint-browser-v3-service-disjoint.mjs`, #2842.

@@ -8,11 +8,13 @@ import { versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyV3ServiceDisjoint } from './paint-browser-v3-service-disjoint.mjs';
 import { verifyV3ServiceLayers } from './paint-browser-v3-service-layers.mjs';
 import { verifyV3ServiceLifecycle } from './paint-browser-v3-service-lifecycle.mjs';
+import { verifyV3ServicePreview } from './paint-browser-v3-service-preview.mjs';
 import { verifyV3ServiceSmart } from './paint-browser-v3-service-smart.mjs';
 import { verifyV3ServiceText } from './paint-browser-v3-service-text.mjs';
 import { verifyV3ServiceTransform } from './paint-browser-v3-service-transform.mjs';
 
 const steps = {
+  preview: verifyV3ServicePreview,
   smart: verifyV3ServiceSmart,
   layers: verifyV3ServiceLayers,
   lifecycle: verifyV3ServiceLifecycle,
