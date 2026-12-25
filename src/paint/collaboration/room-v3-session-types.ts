@@ -29,6 +29,8 @@ export type V3SessionOptions = Omit<RoomHttpOptions, 'signal' | 'documentVersion
   changed?: (status: V3SessionStatus) => void;
   websocket?: (url: string, protocols: string[]) => RoomSocket;
   scheduler?: RoomScheduler;
+  /** Says when the network is back. A browser uses its window. */
+  events?: Pick<EventTarget, 'addEventListener' | 'removeEventListener'>;
   journalName?: string;
   assetDatabase?: string;
   uuid?: () => string;

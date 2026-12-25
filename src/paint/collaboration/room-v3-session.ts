@@ -5,11 +5,13 @@ import { createV3SessionCommands } from './room-v3-session-commands';
 import { createV3SessionRuntime } from './room-v3-session-runtime';
 import { createV3SessionTransport } from './room-v3-session-transport';
 import { createV3SessionConnect } from './room-v3-session-connect';
+import { createV3SessionReceive } from './room-v3-session-receive';
+import { createV3SessionRetry } from './room-v3-session-retry';
 import { createV3CheckpointCommands } from './room-v3-session-checkpoint';
 import { createV3SessionResize } from './room-v3-session-resize';
 import type { SharedReplacementCheckpoint } from './shared-room-replacement';
 import type { ShareSource } from './share-source-types';
-import type { V3SessionOptions, V3RestoreInput } from './room-v3-session-types';
+import type { V3SessionOptions, V3SessionStatus, V3RestoreInput } from './room-v3-session-types';
 
 export async function openRoomV3Session(options: V3SessionOptions) {
   const owner = new AbortController();
@@ -24,21 +26,17 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const generationOptions = { ports, state, signal: owner.signal, uuid, enabled: options.enableCheckpoints };
   const generation = createV3CheckpointCommands({ ...generationOptions, enableRestores: options.enableRestores });
   const resize = createV3SessionResize(generationOptions);
-  const runtime = createV3SessionRuntime(options, ports, state, owner, () => transport.disconnect());
+  const changed = (status: V3SessionStatus) => {
+    options.changed?.(status);
+    retry.changed(status);
+  };
+  const runtime = createV3SessionRuntime({ ...options, changed }, ports, state, owner, () => transport.disconnect());
   const transport = createV3SessionTransport(
     options,
     ports,
     state,
     assertActive,
-    (message, guard) =>
-      runtime.queue(async () => {
-        guard();
-        if (message.type === 'state') await state.state(message);
-        else if (message.type === 'update') await state.update(message);
-        else throw new SharedRoomFailure('operation');
-        guard();
-        await runtime.flags();
-      }),
+    createV3SessionReceive(state, () => runtime),
     runtime.fail,
   );
   const connection = createV3SessionConnect({
@@ -47,6 +45,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     beforeConnect: () => generation.reconcile(options.epoch),
     reconcile: commands.reconcile,
   });
+  const retry = createV3SessionRetry(options, runtime.snapshot, connection.connect);
   const replaceGeneration = (task: typeof generation.checkpoint) =>
     runtime.action(async () => {
       const receipt = await task();
@@ -84,6 +83,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       if (closing) return closing;
       owner.abort();
       runtime.setPhase('closed');
+      retry.dispose();
       transport.disconnect();
       transport.dispose();
       state.dispose();
