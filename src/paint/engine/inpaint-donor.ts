@@ -1,6 +1,13 @@
+import { measureHole, ringVariance, sampleRing } from './inpaint-donor-area.js';
 import { findDonor } from './inpaint-donor-search.js';
+import { createTrendCheck } from './inpaint-donor-trend.js';
 import { seamRadius, matchInpaintSeam } from './inpaint-seam.js';
 
+/**
+ * Fills the hole with an intact patch of the same picture. The patch has to match the ring
+ * around the hole and the smooth guess inside it. Without a good match it returns null, so
+ * the smooth repair runs instead of a copy of an unrelated object.
+ */
 export function textureRepair(
   w: number,
   h: number,
@@ -10,74 +17,23 @@ export function textureRepair(
   values: Float32Array,
   blend: string,
 ) {
-  // Search for an intact translated patch whose surrounding colors match the hole.
-  // Reject poor matches instead of copying unrelated objects into the selection.
-  const bounds = { left: w, top: h, right: -1, bottom: -1 };
-  const stride = w + 1;
-  const integral = new Uint32Array(stride * (h + 1));
-  for (let y = 0; y < h; y++) {
-    let row = 0;
-    for (let x = 0; x < w; x++) {
-      if (!known[y * w + x]) {
-        row++;
-        bounds.left = Math.min(bounds.left, x);
-        bounds.top = Math.min(bounds.top, y);
-        bounds.right = Math.max(bounds.right, x);
-        bounds.bottom = Math.max(bounds.bottom, y);
-      }
-      integral[(y + 1) * stride + x + 1] = integral[y * stride + x + 1] + row;
+  const { bounds, missing } = measureHole(w, h, known);
+  const { outer, samples } = sampleRing(w, h, known, bounds);
+  if (samples.length < 4) return null;
+  const variance = ringVariance(values, samples);
+  const trendError = createTrendCheck(w, h, known, values, bounds);
+  const { best, bestScore } = findDonor({ w, h, known, values, bounds, samples, variance, missing, trendError });
+  // A rough surface matches less closely than a calm one, so its own variance is allowed.
+  if (!best || bestScore > Math.max(625, variance)) return null;
+  const donor = new Uint8ClampedArray(rgba);
+  for (let y = outer.top; y <= outer.bottom; y++)
+    for (let x = outer.left; x <= outer.right; x++) {
+      const xx = x + best.dx;
+      const yy = y + best.dy;
+      if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
+      const q = (yy * w + xx) * 4;
+      donor.set(rgba.subarray(q, q + 4), (y * w + x) * 4);
     }
-  }
-  const bw = bounds.right - bounds.left + 1;
-  const bh = bounds.bottom - bounds.top + 1;
-  const ring = Math.max(2, Math.min(8, Math.ceil(Math.min(bw, bh) / 4)));
-  const samples: [number, number][] = [];
-  const left = Math.max(0, bounds.left - ring);
-  const top = Math.max(0, bounds.top - ring);
-  const right = Math.min(w - 1, bounds.right + ring);
-  const bottom = Math.min(h - 1, bounds.bottom + ring);
-  const step = Math.max(1, Math.ceil((right - left + bottom - top) / 96));
-  for (let y = top; y <= bottom; y += step)
-    for (let x = left; x <= right; x += step) {
-      if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) continue;
-      if (known[y * w + x]) samples.push([x, y]);
-    }
-  const sampleStep = Math.max(1, Math.ceil(samples.length / 256));
-  const offsets: number[] = [];
-  for (let k = 1; k <= 12; k++) offsets.push(k);
-  for (let k = 16; k <= Math.max(w, h); k = Math.ceil(k * 1.35)) offsets.push(k);
-  const candidates = new Set<string>();
-  for (const distance of offsets)
-    for (const dy of [-distance, 0, distance])
-      for (const dx of [-distance, 0, distance]) {
-        if (dx || dy) candidates.add(dx + ',' + dy);
-      }
-  const { best, bestScore } = findDonor({
-    w,
-    h,
-    known,
-    values,
-    bounds,
-    bw,
-    bh,
-    stride,
-    integral,
-    samples,
-    sampleStep,
-    candidates,
-  });
-  if (best && bestScore <= 625) {
-    const donor = new Uint8ClampedArray(rgba);
-    for (let y = top; y <= bottom; y++)
-      for (let x = left; x <= right; x++) {
-        const xx = x + best.dx,
-          yy = y + best.dy;
-        if (xx < 0 || yy < 0 || xx >= w || yy >= h || !known[yy * w + xx]) continue;
-        const q = (yy * w + xx) * 4;
-        donor.set(rgba.subarray(q, q + 4), (y * w + x) * 4);
-      }
-    const radius = seamRadius(Math.min(bw, bh), blend);
-    return matchInpaintSeam(w, h, rgba, donor, coverage, radius);
-  }
-  return null;
+  const shortSide = Math.min(bounds.right - bounds.left, bounds.bottom - bounds.top) + 1;
+  return matchInpaintSeam(w, h, rgba, donor, coverage, seamRadius(shortSide, blend));
 }
