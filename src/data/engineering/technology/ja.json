@@ -30,6 +30,7 @@
     "onnx": "Shuttrix は ONNX Runtime で Portrait と Mini 向けの深度モデルを実行します。ぼかし用マスクはスマートフォン上で計算します。",
     "whisper": "Farnear は Whisper で文字起こしし、MediaPipe で映像の背景を切り分けます。どちらのモデルも端末上で通話データを処理します。",
     "sherpa": "Lumiere Player は sherpa-onnx で Hey Lumi を検出します。端末内で短い呼びかけを認識してから音声コマンドの処理を始めます。",
+    "gigaam": "KeepPad は人についてのロシア語のメモを、スマホ上の GigaAM v3 で書き取ります。モデルは聞こえた音をそのまま書くので、子どもの作った言葉に向いています。",
     "exiftool": "Media Organizer はファイルを整理する前に撮影日時やカメラ、GPS を読み取ります。ExifTool は多くの写真と動画の形式に同じ手順で対応します。",
     "audio": "Guitar Upscale はブラウザーで MIDI 楽器を鳴らし、残響と遅延を加えます。smplr が音源を提供し、Web Audio が再生をミックスします。",
     "notation": "Guitar Upscale は alphaTab で楽譜を表示します。ピアノロールと指板の操作画面は Konva で描画します。",
