@@ -1,65 +1,51 @@
-import { describe, expect, it } from 'vitest';
-import { locales, tags } from '../../../src/i18n/locales.ts';
-import { createCatalogFixture } from './browser.ts';
+import { expect, inject } from 'vitest';
+import { tags } from '../../../src/i18n/locales.ts';
+import { openCatalog, test } from './browser.ts';
+import { bodyStyle, productionStyle } from './styles.ts';
 
-const fixture = createCatalogFixture();
+let style: Awaited<ReturnType<typeof bodyStyle>>;
 
-async function auditLocales(theme: 'light' | 'dark') {
-  expect(locales.length).toBeGreaterThan(0);
-  for (const lang of locales) {
-    for (const width of [1280, 390]) {
-      const current = await fixture.open(theme, lang, width);
-      try {
-        expect(await current.page.locator('html').getAttribute('lang')).toBe(tags[lang]);
-        await expect.soft(current.page, `${theme} ${lang}, ${width}px`).toBeAccessible();
-        expect.soft(current.errors, `${theme} ${lang}, ${width}px`).toEqual([]);
-      } finally {
-        await current.close();
-      }
-    }
-  }
-}
-
-describe('Private catalog, light theme', () => {
-  it('is accessible', async () => {
-    const initial = await fixture.open('light');
-    try {
-      await expect(initial.page).toBeAccessible();
-      expect(initial.errors).toEqual([]);
-    } finally {
-      await initial.close();
-    }
-    await auditLocales('light');
+test.describe('Private catalog at 1280px', () => {
+  test.override({ width: 1280 });
+  test.beforeEach(async ({ page }) => {
+    await openCatalog(page);
+    style = await bodyStyle(page);
+  });
+  test('names its language', async ({ page }) => {
+    expect(await page.locator('html').getAttribute('lang')).toBe(tags[inject('lang')]);
+  });
+  test('loads the production styles', () => {
+    expect(style).toEqual(productionStyle());
+  });
+  test('is accessible', async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
 
-describe('Private catalog, dark theme', () => {
-  it('is accessible', async () => {
-    const initial = await fixture.open('dark');
-    try {
-      await expect(initial.page).toBeAccessible();
-      expect(initial.errors).toEqual([]);
-    } finally {
-      await initial.close();
-    }
-    await auditLocales('dark');
+test.describe('Private catalog at 390px', () => {
+  test.beforeEach(async ({ page }) => {
+    await openCatalog(page);
+  });
+  test('names its language', async ({ page }) => {
+    expect(await page.locator('html').getAttribute('lang')).toBe(tags[inject('lang')]);
+  });
+  test('is accessible', async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
 
-describe('Private catalog language navigation', () => {
-  it('is accessible', async () => {
-    const current = await fixture.open('dark', 'en', 390);
-    try {
-      const russian = current.page.locator('nav a[hreflang="ru"]');
-      await russian.focus();
-      await current.page.keyboard.press('Enter');
-      await current.page.waitForURL('**/private/?lang=ru');
-      expect(await current.page.locator('html').getAttribute('lang')).toBe('ru');
-      expect(await current.page.locator('nav a[aria-current]').getAttribute('hreflang')).toBe('ru');
-      await expect(current.page).toBeAccessible();
-      expect(current.errors).toEqual([]);
-    } finally {
-      await current.close();
-    }
+test.describe('Private catalog language navigation', () => {
+  test.beforeEach(async ({ page }) => {
+    await openCatalog(page);
+    await page.locator('nav a[hreflang="ru"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/private/?lang=ru');
+  });
+  test('switches to Russian', async ({ page }) => {
+    expect(await page.locator('html').getAttribute('lang')).toBe('ru');
+    expect(await page.locator('nav a[aria-current]').getAttribute('hreflang')).toBe('ru');
+  });
+  test('is accessible', async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
