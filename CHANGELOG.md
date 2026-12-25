@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint shared rooms, version 3 test:** a room connects again by itself after the network was away. Before, it waited for a press on Reconnect.
 - **Dodge and Burn in Paint start gently:** Strength starts at 15%, so the first stroke looks natural on skin. A strength you set stays.
 - **Dodge and Burn in Paint end evenly:** the end of a stroke is no longer stronger than the rest.
 - **Spot healing in Paint keeps the pores:** a tap on real skin leaves its fine texture. Before, larger spots turned into a smooth, blurry disc.

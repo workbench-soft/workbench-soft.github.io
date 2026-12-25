@@ -54,6 +54,16 @@ after an interrupted request, in the authenticated local Worker test.
       (P12.3).
       Evidence: `apps/paint/test/room-backup.test.mjs`,
       `scripts/paint-browser-v3-service-backup.mjs`, #2877.
+- [x] C09: a version 3 room connects again by itself after an outage, as version 2
+      does (P18.1). Found with a real phone. The waits go from 1 to 30 s, and a
+      network report of the browser connects at once.
+      Evidence: `room-v3-session-retry.test.ts`.
+- [ ] C10: draw on in a version 3 room without connection (P18.1). Version 2 keeps
+      a queue of strokes. Version 3 keeps 1 unsent change and then refuses each
+      tool until the room is connected. Depends on: C09. Acceptance: 3 strokes
+      without connection, a killed tab and a peer stroke end in equal pixels, and
+      a stroke that is under way when the network drops stays. State: planned.
+      It has to land before version 3 rooms open in production.
 
 ## Quality evidence
 
