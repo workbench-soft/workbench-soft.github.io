@@ -1,24 +1,12 @@
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
 import { isTransmission, transmissionType, validSpacing } from '../machine-transmission-rules.ts';
-import { PLANNED, type PlannedReason } from './spatial-planned.ts';
-import { PARTS, type Blueprint, type Kind } from '../machine.ts';
+import type { Blueprint } from '../machine.ts';
 
 /** Depth of a flat part in the W08 model; a sphere is as deep as it is wide. */
 export const SLAB_DEPTH = 15;
 export type SpatialShape = 'ball' | 'cylinder' | 'box' | 'compound';
-export type SpatialSupport = { state: 'ready' } | { state: 'planned'; reason: PlannedReason };
-export type SpatialIssue = { part: string; reason: PlannedReason } | { link: string; reason: 'link' };
-
-// A treadmill only matters under a running toy, and toys stay planar.
-const activeDevice = ({ runner }: PartSpec) => runner?.mode === 'treadmill';
-
-export function spatialSupport(kind: Kind): SpatialSupport {
-  const spec = PARTS[kind];
-  const planned = PLANNED.find(([key]) => spec[key] !== undefined && spec[key] !== false);
-  if (planned) return { state: 'planned', reason: planned[1] };
-  return activeDevice(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
-}
+export type SpatialIssue = { link: string; reason: 'link' };
 
 export function spatialShape(spec: PartSpec): SpatialShape {
   if (spec.sphere) return 'ball';
@@ -29,12 +17,8 @@ export function spatialShape(spec: PartSpec): SpatialShape {
 
 export const spatialDepth = (spec: PartSpec) => (spec.mesh ? 2 * spec.mesh.half[2] : spec.sphere ? spec.w : SLAB_DEPTH);
 
-/** The first part or link of a design that the spatial world can't simulate yet, in ID order. */
+/** The first drive of a design whose parts don't mesh in depth. Every part kind has spatial physics. */
 export function spatialDesignIssue(design: Blueprint): SpatialIssue | undefined {
-  for (const part of design.parts.toSorted((a, b) => (a.id < b.id ? -1 : 1))) {
-    const support = spatialSupport(part.kind);
-    if (support.state === 'planned') return { part: part.id, reason: support.reason };
-  }
   const parts = new Map(design.parts.map((part) => [part.id, part]));
   const link = design.links.find((item) => {
     if (!isTransmission(item)) return false;

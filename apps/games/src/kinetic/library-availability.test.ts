@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PARTS } from '../shared/machine.ts';
 import type { Space } from '../shared/machine-space.ts';
-import { spatialSupport } from '../shared/spatial/spatial-catalog.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import { authoredId } from '../shared/machine-authored-public.ts';
 import { defaultLibraryFilter, libraryMatches, libraryOrder, libraryRows } from './library-model.ts';
@@ -21,11 +20,9 @@ describe('Mission availability discovery', () => {
     expect(ball.available).toBe(0);
   });
 
-  it('leaves parts without 3D physics out of the spatial library only', () => {
+  it('offers every part in the spatial library', () => {
     const spatial = kindsIn('spatial');
-    expect(spatial.has('ball')).toBe(true);
-    expect(spatial.has('longPendulum')).toBe(true);
-    expect([...spatial].filter((kind) => spatialSupport(kind).state !== 'ready')).toEqual([]);
+    expect(spatial.size).toBe(Object.keys(PARTS).length);
     // A drawn chute runs through depth, so only the 3D library offers it.
     expect(spatial.has('drawnChute')).toBe(true);
     expect(kindsIn().has('drawnChute')).toBe(false);

@@ -1,7 +1,7 @@
 import type { ImpulseJoint, RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
 import { PPM } from '../machine-physics-scale.ts';
 import { distance, segmentDistance, type Realm } from '../machine-realm.ts';
-import type { Body } from '../machine.ts';
+import { PARTS, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { add, rotate } from './spatial-pose.ts';
 
@@ -37,11 +37,11 @@ export function spatialTugs(
   return found;
 }
 
-/** Whether any joint holds the body: a link, an axle or a rail. */
-export function jointed(world: World, body: RigidBody) {
-  let held = false;
-  world.impulseJoints.forEachJointHandleAttachedToRigidBody(body.handle, () => (held = true));
-  return held;
+/** Whether any joint holds the body: a link, an axle, a rail or the wheels of a toy. Balance alone holds no jumper. */
+export function jointed(world: World, { model, body }: SpatialEntry) {
+  let joints = PARTS[model.kind].toy?.mode === 'jump' ? -1 : 0;
+  world.impulseJoints.forEachJointHandleAttachedToRigidBody(body.handle, () => joints++);
+  return joints > 0;
 }
 
 /** Removes the ropes within `reach` px of a part, or those tied to it, and returns the parts they held. */

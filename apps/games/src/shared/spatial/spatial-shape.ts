@@ -7,12 +7,12 @@ import type { Kind } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { spatialDepth } from './spatial-catalog.ts';
 import { strokeCollider } from './stroke-collider.ts';
+import { layAlongDepth } from './spatial-lay.ts';
+import { toyWheels } from './spatial-toy-wheels.ts';
 import { IDENTITY } from './spatial-pose.ts';
 
 // The planar world counts a contact once its normal impulse passes 0.01 N s per 1/60 s step.
 export const CONTACT_FORCE = 0.6;
-// Rapier cylinders stand on their y axis; a quarter turn about x lays them along z, the depth axis.
-const ALONG_Z = { x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 };
 
 // Planar density is per square metre; this per-volume factor keeps each part as heavy as on the plane,
 // so catalogue torques, springs and field strengths keep their tuning.
@@ -29,7 +29,9 @@ function outline(R: RapierApi, spec: PartSpec): ColliderDesc[] {
   const half = spatialDepth(spec) / (2 * PPM);
   if (proxy.shape === 'circle') {
     const radius = proxy.radius / PPM;
-    return [spec.sphere ? R.ColliderDesc.ball(radius) : R.ColliderDesc.cylinder(half, radius).setRotation(ALONG_Z)];
+    return [
+      spec.sphere ? R.ColliderDesc.ball(radius) : R.ColliderDesc.cylinder(half, radius).setRotation(layAlongDepth),
+    ];
   }
   if (proxy.shape === 'box') return [R.ColliderDesc.cuboid(proxy.width / (2 * PPM), proxy.height / (2 * PPM), half)];
   return proxy.boxes.map(({ x, y, w, h, angle }) =>
@@ -57,7 +59,7 @@ function setMass(desc: ColliderDesc, spec: PartSpec, density: number) {
 /** Colliders for one part, shaped by its own length and mirror, with its catalogue material. */
 export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): ColliderDesc[] {
   const { density, friction, restitution } = checkedMaterial(kind, spec);
-  return outline(R, spec).map((desc) =>
+  const parts = outline(R, spec).map((desc) =>
     setMass(desc, spec, density)
       .setFriction(spec.belt === undefined ? friction : 0)
       .setFrictionCombineRule(spec.belt === undefined ? R.CoefficientCombineRule.Average : R.CoefficientCombineRule.Min)
@@ -71,4 +73,5 @@ export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): Coll
       .setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS)
       .setContactForceEventThreshold(CONTACT_FORCE),
   );
+  return [...parts, ...toyWheels(R, spec)];
 }

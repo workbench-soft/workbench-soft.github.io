@@ -45,6 +45,7 @@ export function paintSpatialTransmissions(s: EditorState, camera: Camera, parts:
   const links = s.design.links.filter(({ type }) => type === 'belt' || type === 'gear' || type === 'rack');
   if (!links.length) return;
   const poses = new Map(parts.map((part) => [part.id, part]));
+  const placed = (id: string) => s.design.parts.find((part) => part.id === id);
   const { g, width, height } = s;
   g.save();
   g.lineWidth = tokens.border.focus;
@@ -54,7 +55,9 @@ export function paintSpatialTransmissions(s: EditorState, camera: Camera, parts:
     if (!a || !b || hidden.has(from) || hidden.has(to)) continue;
     const start = center(a);
     const end = center(b);
-    const valid = validSpacing(a, b, 'spatial');
+    // A running rack moves along its rail, so its placed pose tells whether it meshes.
+    const [first, second] = s.running && type === 'rack' ? [placed(from) ?? a, placed(to) ?? b] : [a, b];
+    const valid = validSpacing(first, second, 'spatial');
     g.strokeStyle = valid
       ? id === s.selectedLink
         ? tokens.color.dark.accent
@@ -66,9 +69,9 @@ export function paintSpatialTransmissions(s: EditorState, camera: Camera, parts:
         ? beltStrands(a, b, start, end)
         : [(type === 'rack' && toothLine(a, b)) || ([start, end] as const)];
     g.beginPath();
-    for (const [first, second] of segments) {
-      const p = toScreen(camera, first.toArray(), width, height);
-      const q = toScreen(camera, second.toArray(), width, height);
+    for (const [head, tail] of segments) {
+      const p = toScreen(camera, head.toArray(), width, height);
+      const q = toScreen(camera, tail.toArray(), width, height);
       if (!p.visible || !q.visible) continue;
       g.moveTo(p.x, p.y);
       g.lineTo(q.x, q.y);
