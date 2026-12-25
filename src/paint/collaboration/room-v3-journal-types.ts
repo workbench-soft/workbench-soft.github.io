@@ -6,6 +6,7 @@ import type { RoomV3CommandDraft } from './room-v3-command-draft';
 import type { CorrectionHistory, CorrectionHistoryMode } from './room-v3-history-types';
 import type { RasterHistory, RasterHistoryPatch } from './room-v3-raster-history-types';
 import type { LayerHistory } from './room-v3-layer-history-types';
+import type { QueuedStroke } from './room-v3-queue-types';
 
 export type JournalEntry = {
   key: string;
@@ -29,4 +30,8 @@ export interface CorrectionJournalSchema extends DBSchema {
   rasterHistory: { key: string; value: RasterHistory };
   layerHistory: { key: string; value: LayerHistory };
   checkpoint: { key: string; value: RoomV3State };
+  /** Strokes that wait behind `pending`, oldest first. */
+  queue: { key: [string, number]; value: QueuedStroke };
+  /** The confirmed document under the queued strokes, once per revision. */
+  queueBase: { key: [string, number]; value: string };
 }

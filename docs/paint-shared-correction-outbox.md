@@ -37,6 +37,16 @@ are not live editor or multi-device acceptance tests. Production v3
 reservations remain disabled until those integration and generation gates,
 including author-local history, are completed.
 
+## Stroke queue
+
+Database version 7 keeps finished strokes behind the one pending request. Each
+entry holds the operation ID, the new pixels and the pixels under them. The
+confirmed document under the strokes is stored once per revision. The queue
+stops at 500 strokes or 64 MB, and a full disk is reported as a storage error.
+The cached copy shows and exports the queue. A new generation refuses to start
+while strokes wait. The design is in the
+[remaining work](../specs/paint-remaining-work.md#design-of-c10).
+
 ## Verification checkpoint
 
 [Branch CI 47784319105](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47784319105)
