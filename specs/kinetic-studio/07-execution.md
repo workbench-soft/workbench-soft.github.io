@@ -124,7 +124,9 @@ N08 (соревнование). Все четыре режима входят в
       Правила четырёх режимов проверены на локальном Worker. В рабочих
       комнатах 2, 4 и 12 игроков переподключаются во время прогона, пауза
       сохраняется ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51611537271), `06878dff`).
-      **Осталось:** полная партия в каждом режиме в браузере.
+      Полные партии 2, 4 и 12 браузеров прошли в каждом режиме на локальном
+      Worker с его перезапуском ([запись](09-multiplayer-modes.md)).
+      **Осталось:** партии с людьми и проверка режимов в рабочей версии.
 - [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
