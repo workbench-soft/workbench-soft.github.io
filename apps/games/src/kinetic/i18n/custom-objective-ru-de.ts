@@ -3,6 +3,9 @@ import type { ObjectiveLangText } from '../custom-objective-copy.ts';
 /** Russian and German text for `custom-objective-copy.ts`. */
 export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
   ru: {
+    must: 'Деталь, которой должен коснуться груз',
+    mustNone: 'Любой путь',
+    mustLine: 'Груз должен коснуться детали: {part}',
     legend: 'Дополнительные цели',
     help: 'До трёх. Деталь каждой цели становится закреплённой стартовой деталью. Все цели должны выполниться одновременно.',
     add: 'Добавить цель',
@@ -18,6 +21,7 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
     deliverLine: 'Доставить {part} в ({x}, {y})',
     toppleLine: 'Опрокинуть {part} в ({x}, {y})',
     errors: {
+      required: 'Деталь, которой должен коснуться груз, должна быть в запасе игрока.',
       part: 'Выберите для каждой цели другую незакреплённую стартовую деталь.',
       payload: 'Для доставки выберите незакреплённый груз.',
       destination: 'Укажите место в пределах мастерской.',
@@ -35,6 +39,9 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
     },
   },
   de: {
+    must: 'Teil, das die Fracht berühren muss',
+    mustNone: 'Beliebiger Weg',
+    mustLine: 'Die Fracht muss berühren: {part}',
     legend: 'Weitere Ziele',
     help: 'Bis zu drei. Das Teil jedes Ziels wird ein fixiertes Startteil. Alle Ziele müssen gleichzeitig erfüllt sein.',
     add: 'Ziel hinzufügen',
@@ -50,6 +57,7 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
     deliverLine: '{part} nach ({x}, {y}) liefern',
     toppleLine: '{part} bei ({x}, {y}) umwerfen',
     errors: {
+      required: 'Das Teil, das die Fracht berühren muss, muss im Vorrat der Spieler sein.',
       part: 'Wähle für jedes Ziel ein anderes loses Startteil.',
       payload: 'Wähle für jede Lieferung eine lose Fracht.',
       destination: 'Gib einen Zielpunkt innerhalb der Werkstatt an.',

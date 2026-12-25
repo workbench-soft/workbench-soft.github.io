@@ -1,5 +1,7 @@
 import { LIMIT } from './machine.ts';
+import type { Goal } from './machine-level-types.ts';
 import { decodePlayerGoals } from './machine-custom-goals.ts';
+import { requirePart } from './machine-custom-required-part.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
@@ -46,9 +48,11 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     if (!Number.isInteger(index) || index <= previous || index >= total || part.id !== 'challenge-' + index) invalid();
     previous = index;
   }
+  const inventory = decodeCustomInventory(level.inventory, budget);
   let goals;
   try {
-    goals = decodePlayerGoals(level.goals, initial.parts);
+    const [first, ...extras] = decodePlayerGoals(level.goals, initial.parts);
+    goals = [requirePart(first!, (level.goals as Goal[])[0]!.via, inventory), ...extras];
   } catch {
     invalid();
   }
@@ -72,7 +76,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
       parts: initial.parts.map(copyPart),
       goals,
       budget,
-      inventory: decodeCustomInventory(level.inventory, budget),
+      inventory,
       ...connections,
     },
     ...reveal,

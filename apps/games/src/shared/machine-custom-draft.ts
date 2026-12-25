@@ -1,4 +1,4 @@
-import { PARTS, WORLD, type Blueprint } from './machine.ts';
+import { PARTS, WORLD, type Blueprint, type Kind } from './machine.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { hasMechanicalSettings } from './machine-part-settings.ts';
@@ -12,6 +12,7 @@ import { draftFields, type AuthoredFields, type DraftFields } from './machine-cu
 export { draftFieldsFrom } from './machine-custom-draft-fields.ts';
 import { customExtraGoalIds, customExtraGoals, deliverGoal, type CustomExtraGoal } from './machine-custom-goals.ts';
 import { objectiveError } from './machine-custom-goals.ts';
+import { requirePart } from './machine-custom-required-part.ts';
 import { customError } from './machine-custom-error.ts';
 
 export type CustomDraftOptions = DraftFields & {
@@ -19,6 +20,7 @@ export type CustomDraftOptions = DraftFields & {
   stock?: CustomStock;
   connections?: CustomConnections;
   extraGoals?: readonly CustomExtraGoal[];
+  requiredKind?: Kind;
   sourceRevisionId?: string;
   maxTicks?: number;
   title: string;
@@ -79,7 +81,7 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
       hint: customMissionText(options.hint, 200, false),
       parts: initial,
       goals: [
-        deliverGoal(ids.get(target.id) ?? '', options.x, options.y),
+        requirePart(deliverGoal(ids.get(target.id) ?? '', options.x, options.y), options.requiredKind, stock.inventory),
         ...customExtraGoals(design, ids, options.extraGoals),
       ],
       inventory: stock.inventory,
