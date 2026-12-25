@@ -32,10 +32,12 @@ export function compassMount(s: EditorState) {
   return indicator.mount;
 }
 
-export function updateOrbitIndicator(s: EditorState) {
+/** The 3D workshop has its own camera and passes that instead. */
+export function updateOrbitIndicator(s: EditorState, view: Pick<EditorState, 'orbit' | 'yaw' | 'pitch' | 'roll'> = s) {
   const i = indicators.get(s);
-  if (!i?.widget || (i.orbit === s.orbit && i.yaw === s.yaw && i.pitch === s.pitch && i.roll === s.roll)) return;
-  const pose = compassPose(orbitBasis(s.orbit ? s : { yaw: 0, pitch: 0 }), i.heading);
+  if (!i?.widget || (i.orbit === view.orbit && i.yaw === view.yaw && i.pitch === view.pitch && i.roll === view.roll))
+    return;
+  const pose = compassPose(orbitBasis(view.orbit ? view : { yaw: 0, pitch: 0 }), i.heading);
   i.widget.update(pose);
-  Object.assign(i, { orbit: s.orbit, yaw: s.yaw, pitch: s.pitch, roll: s.roll, heading: pose.heading });
+  Object.assign(i, { orbit: view.orbit, yaw: view.yaw, pitch: view.pitch, roll: view.roll, heading: pose.heading });
 }
