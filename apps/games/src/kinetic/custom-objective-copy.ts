@@ -5,6 +5,9 @@ import { objectiveZhJa } from './i18n/custom-objective-zh-ja.ts';
 import { objectiveKoNb } from './i18n/custom-objective-ko-nb.ts';
 
 const en = {
+  must: 'Part the payload must touch',
+  mustNone: 'Any path',
+  mustLine: 'The payload must touch: {part}',
   legend: 'Additional objectives',
   help: 'Up to three. Each objective part becomes a locked starting part. All objectives must be met at the same moment.',
   add: 'Add objective',
@@ -20,6 +23,7 @@ const en = {
   deliverLine: 'Deliver {part} to ({x}, {y})',
   toppleLine: 'Knock over {part} at ({x}, {y})',
   errors: {
+    required: 'The part the payload must touch has to be in the player stock.',
     part: 'Choose a different loose starting part for each objective.',
     payload: 'Choose a loose payload for each delivery objective.',
     destination: 'Enter a destination within the workshop bounds.',
