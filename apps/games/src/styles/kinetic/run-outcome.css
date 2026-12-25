@@ -21,7 +21,7 @@
   color: #f5f8fb;
 }
 .run-outcome {
-  padding: 14px 16px;
+  padding: 14px 16px var(--wbs-spacing-xs, 4px);
   border: 1px solid #ffdc9b;
   box-shadow: 0 14px 35px #0007;
 }
@@ -35,7 +35,12 @@
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+/* A long reason scrolls. The buttons stay in view. */
 .run-outcome-actions {
+  position: sticky;
+  bottom: 0;
+  padding-block: var(--wbs-spacing-sm, 8px);
+  background: inherit;
   display: flex;
   flex-wrap: wrap;
   gap: var(--wbs-layout-control-gap);
