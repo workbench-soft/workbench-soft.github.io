@@ -16,7 +16,9 @@ export function selectMode(state: ModeState, cmd: Select, level: number): ModeSt
     phase: cmd.mode === 'free' ? 'playing' : 'lobby',
     level,
     seed: 'level:' + level,
-    players: state.players.map((p) => ({ ...p, ready: false })),
+    // Free cooperation has no roster and no host, so anyone may choose the next mode.
+    players: cmd.mode === 'free' ? [] : state.players.map((p) => ({ ...p, ready: false })),
+    host: cmd.mode === 'free' ? undefined : state.host,
     turnSettings: { turnSeconds: cmd.turnSeconds, runPolicy: cmd.runPolicy },
     competitionSettings: { buildSeconds: cmd.buildSeconds },
     roles: undefined,
