@@ -33,9 +33,7 @@ describe('Workbench notice interaction', () => {
     );
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => height);
     vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => contentHeight);
-    await act(() => {
-      render(<WorkbenchNotice notice="Gesture cancelled." />, document.body);
-    });
+    render(<WorkbenchNotice notice="Gesture cancelled." />, document.body);
     scrollable = [output().dataset.scrollable];
     tabIndex = output().tabIndex;
     height = 20;

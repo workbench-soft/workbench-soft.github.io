@@ -77,3 +77,14 @@ The browser audit does not replace screen-reader checks on physical platforms. T
   before `a11y:focused`.
 - **Limit** a pass still doesn't establish full WCAG 2.2 AA conformance or
   replace NVDA, VoiceOver and TalkBack checks.
+
+### 2026-12-26 Audit rendered interactions outside the component folder (WBS-40)
+
+- **Why** the gate reads only `src/components/kinetic`, while about 20 suites
+  in `src/kinetic` also draw real interface.
+- **Changes** the run result, hint, tutorial, soundtrack, startup, placement,
+  part tile, page header, save status and Back button suites now hold one
+  `describe`, setup and audit per state. Suites that only fire events or
+  compute values run without jsdom, with their drawing modules mocked.
+- **Open** the gate still covers the component folder. It moves to the whole
+  `src` once the shared checker can follow Preact `h()` calls.

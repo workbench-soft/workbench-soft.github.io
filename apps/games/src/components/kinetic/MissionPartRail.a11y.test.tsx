@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import { MissionPartRail } from './MissionPartRail.tsx';
-import { AboutDetail } from './part-about-lazy.ts';
 import type { Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 
@@ -20,12 +19,16 @@ const rows: LibraryRow[] = [
 ];
 const show = () =>
   render(<MissionPartRail rows={rows} selected={null} canEdit onSelect={onSelect} reason="" />, document.body);
-// The details load on demand, so each press also waits for them.
-const press = (selector: string) =>
-  act(async () => {
-    document.querySelector<HTMLButtonElement>(selector)!.click();
-    await AboutDetail.load();
-  });
+// The first load compiles the file, so it can take longer than the default second.
+const loadTime = { timeout: 8_000 };
+const press = (selector: string) => act(() => document.querySelector<HTMLButtonElement>(selector)!.click());
+// The details load on demand.
+async function openDetails() {
+  await press('.mission-part-about');
+  await vi.waitFor(() => {
+    if (!document.querySelector('#part-purpose-ball')) throw new Error('The part details did not load');
+  }, loadTime);
+}
 
 afterEach(() => {
   render(null, document.body);
@@ -52,7 +55,7 @@ describe('Mobile mission part rail', () => {
 describe('Mobile mission part details', () => {
   beforeEach(async () => {
     show();
-    await press('.mission-part-about');
+    await openDetails();
   });
 
   it('explains the part without selecting it', () => {
@@ -69,7 +72,7 @@ describe('Mobile mission part details', () => {
 describe('Mobile mission part choice', () => {
   beforeEach(async () => {
     show();
-    await press('.mission-part-about');
+    await openDetails();
     await press('[data-kind="ball"]');
   });
 

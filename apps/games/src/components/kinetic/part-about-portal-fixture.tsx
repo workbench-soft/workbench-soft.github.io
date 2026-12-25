@@ -1,17 +1,19 @@
 import { vi } from 'vitest';
 import { act } from 'preact/test-utils';
-import { AboutWindow } from './part-about-lazy.ts';
 import { PartLibraryInfo } from './PartLibraryInfo.tsx';
 
 export const windowListener = vi.fn<(event: KeyboardEvent) => void>();
 export const documentListener = vi.fn<(event: KeyboardEvent) => void>();
 export const opener = () => document.querySelector<HTMLButtonElement>('.part-about-trigger')!;
+// The first load compiles the file, so it can take longer than the default second.
+const loadTime = { timeout: 8_000 };
 /** Presses About and waits for its window, which loads on demand. */
-export const openAbout = () =>
-  act(async () => {
-    opener().click();
-    await AboutWindow.load();
-  });
+export async function openAbout() {
+  await act(() => opener().click());
+  await vi.waitFor(() => {
+    if (!document.querySelector('.part-about-panel')) throw new Error('The About window did not open');
+  }, loadTime);
+}
 export const inert = () =>
   !!document.querySelector('h2')?.hasAttribute('inert') &&
   !!document.querySelector('.panel-body')?.hasAttribute('inert');

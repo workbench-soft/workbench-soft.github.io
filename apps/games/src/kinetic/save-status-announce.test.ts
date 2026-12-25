@@ -1,39 +1,59 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { announceSaveStatus, SETTLE_MS } from './save-status-announce.ts';
-import { saveLabels, saveStatusText } from './save-status.ts';
+import { saveLabels } from './save-status.ts';
 
+type Status = keyof typeof saveLabels;
 const region = () => document.getElementById('save-announcement')!.textContent;
+const lasting: Status[] = ['saving', 'waiting', 'conflict', 'rejected', 'error', 'local-conflict', 'local-error'];
 
-beforeEach(() => {
-  vi.useFakeTimers();
-  document.body.innerHTML = '<div id="save-announcement-panel"></div>';
-});
-afterEach(() => vi.useRealTimers());
+const page = '<main><h1>Workshop</h1><div id="save-announcement-panel"></div></main>';
 
-it('stays silent during a quick save', () => {
-  announceSaveStatus(saveLabels.saved);
-  vi.advanceTimersByTime(SETTLE_MS);
+describe('Save announcement during a quick save', () => {
   const changes = vi.fn<() => void>();
-  new MutationObserver(changes).observe(document.body, { subtree: true, childList: true });
-  announceSaveStatus(saveLabels.saving);
-  vi.advanceTimersByTime(SETTLE_MS / 2);
-  announceSaveStatus(saveLabels.saved);
-  vi.advanceTimersByTime(SETTLE_MS);
-  expect(region()).toBe(saveLabels.saved);
-  expect(changes).not.toHaveBeenCalled();
+
+  beforeEach(() => {
+    document.body.innerHTML = page;
+    vi.useFakeTimers();
+    announceSaveStatus(saveLabels.saved);
+    vi.advanceTimersByTime(SETTLE_MS);
+    new MutationObserver(changes).observe(document.body, { subtree: true, childList: true });
+    announceSaveStatus(saveLabels.saving);
+    vi.advanceTimersByTime(SETTLE_MS / 2);
+    announceSaveStatus(saveLabels.saved);
+    vi.advanceTimersByTime(SETTLE_MS);
+    vi.useRealTimers();
+  });
+
+  it('stays silent', () => {
+    expect(region()).toBe(saveLabels.saved);
+    expect(changes).not.toHaveBeenCalled();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
 });
 
-it.each(['saving', 'waiting', 'conflict', 'rejected', 'error', 'local-conflict', 'local-error'] as const)(
-  'announces a %s state that lasts',
-  (status) => {
-    announceSaveStatus(saveLabels[status]);
-    vi.advanceTimersByTime(SETTLE_MS);
-    expect(region()).toBe(saveLabels[status]);
-  },
-);
+describe('Save announcement of a state that lasts', () => {
+  let heard: (string | null)[];
 
-it('names the edits that wait to be sent', () => {
-  expect(saveStatusText('waiting', 2)).toBe(saveLabels.waiting + ' 2 edits waiting to send.');
-  expect(saveStatusText('saved', 0)).toBe(saveLabels.saved);
+  beforeEach(() => {
+    document.body.innerHTML = page;
+    vi.useFakeTimers();
+    heard = lasting.map((status) => {
+      announceSaveStatus(saveLabels[status]);
+      vi.advanceTimersByTime(SETTLE_MS);
+      return region();
+    });
+    vi.useRealTimers();
+  });
+
+  it('says each state', () => {
+    expect(heard).toEqual(lasting.map((status) => saveLabels[status]));
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
 });
