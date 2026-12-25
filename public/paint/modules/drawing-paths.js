@@ -31,6 +31,11 @@ export function shape(c, t, a, b, g, w, h, shapePoints) {
   c.lineWidth = g.width;
   c.lineCap = 'round';
   c.lineJoin = 'round';
+  if (t === 'ellipse' && !g.filled) {
+    selectionPath(c, 'ellipseSelect', a, b, []);
+    c.stroke();
+    return;
+  }
   const kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
   if (kind !== 'rectangle' && kind !== 'circle' && kind !== 'line' && kind !== 'arrow') return;
   const normalize = (p) => ({ x: p.x / w, y: p.y / h });

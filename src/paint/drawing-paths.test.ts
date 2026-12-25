@@ -57,6 +57,16 @@ describe('typed drawing paths', () => {
     expect(mock.fill).toHaveBeenCalledOnce();
     expect(mock.stroke).not.toHaveBeenCalled();
   });
+
+  // Many short lines leave pale spots inside the outline.
+  it('draws the outline of an ellipse as one curve', () => {
+    const { mock, ctx } = context();
+    const settings = { color: '#000', width: 6, filled: false };
+    shape(ctx, 'ellipse', { x: 100, y: 25 }, { x: 15, y: 75 }, settings, 120, 100, vi.fn());
+    expect(mock.ellipse).toHaveBeenCalledWith(57.5, 50, 42.5, 25, 0, 0, Math.PI * 2);
+    expect(mock.lineTo).not.toHaveBeenCalled();
+    expect(mock.stroke).toHaveBeenCalledOnce();
+  });
 });
 
 it.each(['clone-stamp', 'drawing-paths'])('keeps %s runtime synchronized with TypeScript', (name) => {
