@@ -7,12 +7,12 @@ Work list for the open requirements of the
 ## One-pager
 
 - **Problem** 12 of 13 delivery packages and 7 of 8 retouch packages are open.
-  Their documents mix work that code can close with work that needs a person.
+  Their documents mixed work that code can close with work that needs a person.
 - **Outcome** each item below is merged with evidence. What is left then needs a
   device, an account, a payment or an independent reviewer.
-- **Current state** audited on 2026-12-25 at main `eb45f833`. Paint browser,
-  service, endurance and production checks were green.
-- **Next** the first unchecked item of each group. The groups run in parallel.
+- **Current state** each item below is merged as of 2026-12-25. The audit
+  started at main `eb45f833`.
+- **Next** the list under [Needs a person](#needs-a-person).
 
 ## Scope and non-goals
 
@@ -149,6 +149,8 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 
 - **W02, W01** Windows acceptance with a real disconnect, then the standalone
   page can go.
+- **W06** SeedVR2 and a separate graphics card, see
+  [not measured](../docs/paint-upscale-real.md#not-measured).
 - **W05** 2 paid Gemini requests on the fixed pictures.
 - **W09** 2 physical devices on staging, then the owner's choice to turn V3 on.
 - **W03, W04, W08, W10, W11, W12** real phones, Safari, stylus, screen reader and
@@ -157,6 +159,9 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 
 ## Continuation
 
-- Updated: 2026-12-25. Baseline: `eb45f833`.
-- Active ownership: the `paint-*` claims on the feature queue.
+- Updated: 2026-12-25. Baseline: `6113d357`.
+- Active ownership: none.
+- Next: the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+  standalone page.
+- Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
