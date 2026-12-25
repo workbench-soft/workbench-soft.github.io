@@ -1,4 +1,5 @@
 import type { RoomRole } from '../src/shared/machine-participant.ts';
+import { hostWake } from '../src/shared/machine-mode-turns.ts';
 import type { ModeState } from '../src/shared/machine-mode-types.ts';
 import type { Peer } from './machine-peer-access.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
@@ -43,12 +44,14 @@ export function connectedIds(ctx: ModeContext): Set<string> {
   return ids;
 }
 
-// The room owner hosts whenever connected; otherwise the recorded host stays,
-// or the earliest player takes over so a round never lacks a host.
+// The room owner hosts whenever connected; otherwise the recorded host stays through a short
+// absence, or the earliest player takes over so a round never lacks a host.
 export function resolveHost(ctx: ModeContext, state: ModeState): string | undefined {
   for (const ws of ctx.peers.sockets()) if (accessRole(ws) === 'owner') return ctx.peers.actorId(ws);
   const connected = connectedIds(ctx);
-  if (state.host && connected.has(state.host)) return state.host;
+  const due = hostWake(state);
+  const held = state.mode !== 'free' && (due === undefined || nowOf(ctx) < due);
+  if (state.host && (held || connected.has(state.host))) return state.host;
   return state.players.find((p) => connected.has(p.participantId))?.participantId ?? state.host;
 }
 

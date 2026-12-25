@@ -1,4 +1,10 @@
-import { AWAY_GRACE_MS, type TurnEnd, type TurnSettings, type TurnState } from './machine-mode-types.ts';
+import {
+  AWAY_GRACE_MS,
+  type ModeState,
+  type TurnEnd,
+  type TurnSettings,
+  type TurnState,
+} from './machine-mode-types.ts';
 
 function deadline(settings: TurnSettings, now: number) {
   return settings.turnSeconds > 0 ? now + settings.turnSeconds * 1000 : undefined;
@@ -43,6 +49,12 @@ export function turnWake(turn: TurnState, awayAt?: number): number | undefined {
   const away = awayAt === undefined ? undefined : Math.max(awayAt, turn.startedAt) + AWAY_GRACE_MS;
   if (turn.deadline === undefined) return away;
   return away === undefined ? turn.deadline : Math.min(away, turn.deadline);
+}
+
+/** When an absent host's place passes on. A reload or a server restart takes far less. */
+export function hostWake(state: Pick<ModeState, 'host' | 'players'>): number | undefined {
+  const awayAt = state.players.find((p) => p.participantId === state.host)?.awayAt;
+  return awayAt === undefined ? undefined : awayAt + AWAY_GRACE_MS;
 }
 
 export function joinTurnOrder(turn: TurnState, participantId: string): TurnState {
