@@ -11,7 +11,7 @@ const loadTime = { timeout: 8_000 };
 export async function openAbout() {
   await act(() => opener().click());
   await vi.waitFor(() => {
-    if (!document.querySelector('.part-about-panel')) throw new Error('The About window did not open');
+    if (!document.querySelector('.part-about-panel')) throw new Error('no .part-about-panel after the click');
   }, loadTime);
 }
 export const inert = () =>
