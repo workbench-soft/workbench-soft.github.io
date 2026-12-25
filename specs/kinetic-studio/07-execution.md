@@ -124,13 +124,17 @@ N08 (соревнование). Все четыре режима входят в
       Правила четырёх режимов проверены на локальном Worker. В рабочих
       комнатах 2, 4 и 12 игроков переподключаются во время прогона, пауза
       сохраняется ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51611537271), `06878dff`).
-      **Осталось:** полная партия в каждом режиме с людьми.
+      **Осталось:** полная партия в каждом режиме в браузере и сохранённая
+      правка после переподключения в пошаговом режиме ([#2758](https://github.com/workbench-soft/workbench-soft.github.io/pull/2758)).
 - [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
       Повторное открытие пустой комнаты и пауза проверены в рабочей версии
       2026-12-24. Десять минут локальной нагрузки прошли без ошибок
-      ([результат](12-operations.md)). **Осталось:** нагрузка в рабочей версии.
+      ([результат](12-operations.md)). Настоящий локальный Worker дважды
+      аварийно остановлен с 2, 4 и 12 игроками: правки целы, прогон
+      откатился на 2 с из допустимых 5 ([#2760](https://github.com/workbench-soft/workbench-soft.github.io/pull/2760)).
+      **Осталось:** нагрузка и перенос комнаты в рабочей версии.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
@@ -138,7 +142,9 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
       stress tests, observability and rollback runbook, production
       deployment and smoke with exact release SHA.
-      Локальная репетиция отката пройдена 2026-12-24.
+      Локальная репетиция отката пройдена 2026-12-24. Проверки, публикация
+      и сценарии рабочей версии прошли на `0fcef9fd` 2026-12-25
+      ([запись](mobile-ux-follow-up.md#kux10--приёмка-выпуска-0fcef9fd)).
       **Осталось:** откат в рабочей версии и запросы к журналам,
       для них нужен доступ к аккаунту Cloudflare.
 - [ ] No open P0/P1 blocking issue. P2 features explicitly documented
