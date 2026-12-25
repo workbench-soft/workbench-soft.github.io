@@ -1,4 +1,5 @@
 import type { DirtyRegion } from '../engine/dirty-region';
+import type { LayerColorCorrection } from '../engine/color-correction-layer';
 import type { SharedLayer } from './layer-metadata';
 import type { LayerObject, OriginalRaster } from './document-v2-types';
 import type { DocumentV2Snapshot } from './document-v2-read';
@@ -10,7 +11,12 @@ export type DocumentV2ObjectInput = Omit<LayerObject, 'originalRaster'> & {
 };
 export type DocumentV2Edit = {
   orders?: { id: string; order: number }[];
-  add?: (Omit<SharedLayer, 'asset'> & { pixels: Uint8ClampedArray; object: DocumentV2ObjectInput | null })[];
+  add?: (Omit<SharedLayer, 'asset'> & {
+    pixels: Uint8ClampedArray;
+    object: DocumentV2ObjectInput | null;
+    /** V3 rooms only. V2 staging refuses it. */
+    correction?: LayerColorCorrection;
+  })[];
   remove?: string[];
   results?: {
     layerId: string;

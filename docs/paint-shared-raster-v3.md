@@ -18,7 +18,11 @@ remain unchanged.
 
 A third commit is the [layer edit](../specs/paint-shared-v3-layers.md).
 It changes the name, opacity, blend, visibility or lock of one layer,
-or the layer order. The Worker refuses it when it also touches the
+or the layer order. It can also add one layer, delete layers or bring
+them back. A merge is one added layer and 2 deleted ones in the same
+commit. A deleted layer stays in the document as a tombstone, so Undo
+restores the same layer. A new layer can carry its own correction. The
+Worker refuses a layer edit when it also touches the
 header, a raster operation or a correction. A locked layer keeps its
 name, opacity and blend until it is unlocked. Import, text, transform
 and AI results are still refused.

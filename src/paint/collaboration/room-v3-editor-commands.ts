@@ -3,6 +3,7 @@ import type { RoomV3Session } from './room-v3-session';
 import { sharedRasterTools } from './tool-access';
 import { createV3RasterEditorCommands } from './room-v3-editor-raster';
 import { createV3LayerEditorCommands } from './room-v3-editor-layers';
+import { createV3DocumentEditorCommands } from './room-v3-editor-document';
 import type { DocumentV2Layer } from './document-v2-types';
 
 const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
@@ -18,6 +19,7 @@ export function createV3EditorCommands(options: {
   resize?: true;
   rasterTarget?: (layerId: string, revision: number) => boolean;
   layers?: () => readonly DocumentV2Layer[];
+  restore?: () => Promise<void>;
 }): SharedEditorCommands {
   function capture() {
     const status = options.session().status();
@@ -33,7 +35,7 @@ export function createV3EditorCommands(options: {
     return { epoch: options.epoch, revision: status.revision };
   }
   const raster = options.rasterTarget ? createV3RasterEditorCommands(options, options.rasterTarget) : undefined;
-  const { layers } = options;
+  const { layers, restore } = options;
   const move = (direction: 'undo' | 'redo') => {
     if (!capture()) return;
     const session = options.session();
@@ -64,6 +66,9 @@ export function createV3EditorCommands(options: {
     flush: () => {},
     ...(raster ? { raster } : {}),
     ...(layers ? { layers: createV3LayerEditorCommands({ ...options, layers }) } : {}),
+    ...(layers && restore
+      ? { document: createV3DocumentEditorCommands({ ...options, capture, layers, restore }) }
+      : {}),
     correction: {
       capture,
       edit(input) {

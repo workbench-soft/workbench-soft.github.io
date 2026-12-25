@@ -3,7 +3,7 @@ import { limits } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
 import { decodeRoomBytes, encodeRoomBytes } from './room-bytes';
 import { documentV2Roots } from './document-v2-types';
-import { requireLayerWriter, type LayerFieldEdit } from './document-v3-layer-transition';
+import { requireLayerWriter, type LayerFieldEdit } from './document-v3-layer-fields';
 import { admitRoomV3LayerDraft, type RoomV3LayerDraft } from './room-v3-layer-draft';
 import { readRoomV3State, type RoomV3State } from './room-v3-state';
 import { roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
@@ -29,15 +29,22 @@ function requireAdmitted(draft: RoomV3LayerDraft, identity: RoomV3DraftIdentity)
   }
 }
 
-// Build the exact delta against the admitted document. Admission runs before
-// the draft is saved, so an unsafe edit can't occupy the outbox.
-export function prepareRoomV3Layer(options: {
+type PrepareOptions<Input> = {
   identity: RoomV3DraftIdentity;
   state: RoomV3State;
-  input: V3LayerInput;
+  input: Input;
   id: string;
   assertCurrent: () => void;
-}): RoomV3LayerDraft {
+};
+export const prepareRoomV3Layer = (options: PrepareOptions<V3LayerInput>) =>
+  buildRoomV3LayerDraft(options, (doc) => applyLayerFields(doc, options.input.fields));
+
+// Build the exact delta against the admitted document. Admission runs before
+// the draft is saved, so an unsafe edit can't occupy the outbox.
+export function buildRoomV3LayerDraft(
+  options: PrepareOptions<Omit<V3LayerInput, 'fields'>>,
+  apply: (doc: Y.Doc) => void,
+): RoomV3LayerDraft {
   const { identity, input, assertCurrent, id } = options;
   assertCurrent();
   roomV3DraftKey(identity);
@@ -47,7 +54,7 @@ export function prepareRoomV3Layer(options: {
   try {
     Y.applyUpdate(doc, decodeRoomBytes(state.update, limits.documentBytes));
     const vector = Y.encodeStateVector(doc);
-    doc.transact(() => applyLayerFields(doc, input.fields));
+    doc.transact(() => apply(doc));
     const update = Y.encodeStateAsUpdate(doc, vector);
     if (update.length > limits.updateBytes) throw new SharedRoomFailure('limit');
     const { origin, room, memberId } = identity;

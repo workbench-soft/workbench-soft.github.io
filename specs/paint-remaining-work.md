@@ -34,8 +34,8 @@ after an interrupted request, in the authenticated local Worker test.
 
 - [x] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
-- [ ] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
-      Depends on: C01.
+- [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
+      Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
 - [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
 - [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
@@ -52,8 +52,12 @@ after an interrupted request, in the authenticated local Worker test.
 Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 `paint-upscale-real.yml` and their docs.
 
-- [ ] Q01: the Smart select photo check runs on main and covers more pictures,
+- [x] Q01: the Smart select photo check runs on main and covers more pictures,
       drawings with separate parts included (P06.1, P06.3).
+      Evidence: [12 photos and 10 drawings](../docs/paint-smart-select-quality.md)
+      on main. 2 misses of Fast and AI mode fixed in
+      [#2831](https://github.com/workbench-soft/workbench-soft.github.io/pull/2831) and
+      [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
 - [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
 - [ ] Q03: local repair on licensed photographs, with exact pixels outside the
