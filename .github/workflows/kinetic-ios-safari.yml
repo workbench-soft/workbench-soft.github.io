@@ -42,6 +42,8 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl list devices booted
+          # The first start of an app is slow, so the app for the switch test starts here.
+          xcrun simctl launch "$udid" com.apple.Preferences
           echo "SIM_UDID=$udid" >> "$GITHUB_ENV"
       - name: Install Appium
         run: |
