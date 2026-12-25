@@ -26,3 +26,9 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Strict types, security tests, Worker build and runtime tests
         run: mise run check
+      # The checker comes with the site at the repo root, so this app needs no copy of it.
+      - name: Check that each drawn state has an accessibility test
+        working-directory: .
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm exec wbs-a11y check dom apps/runner-enrollment/tests

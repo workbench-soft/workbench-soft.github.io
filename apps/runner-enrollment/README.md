@@ -42,6 +42,8 @@ The test suite uses Node's test runner and deterministic GitHub mocks. It verifi
 membership rejection, OAuth state and browser binding, one-use credential
 delivery, concurrent replay, expiry, rate limits, group access, and confirmation.
 Wrangler bundles the production Worker separately. Secrets are absent from all checks.
+CI also checks `tests` from the repo root with `wbs-a11y`: a test that draws a page
+must audit it for accessibility.
 
 ## API contract
 
