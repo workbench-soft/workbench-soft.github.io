@@ -3,7 +3,7 @@ import type { Goal } from './machine-level-types.ts';
 import { isMissionRecord } from './machine-custom-canonical.ts';
 
 export const CUSTOM_EXTRA_GOAL_LIMIT = 3;
-type RuleError = 'part' | 'payload' | 'destination' | 'kind' | 'upright' | 'limit';
+type RuleError = 'required' | 'part' | 'payload' | 'destination' | 'kind' | 'upright' | 'limit';
 type DraftError = 'missing' | 'invalid' | 'reveal' | 'hint' | 'solution' | 'lineage';
 export type ObjectiveError = RuleError | DraftError | 'connection' | 'connectionBudget';
 // Errors carry a stable code; the UI shows it through the objective copy catalogue.
@@ -71,8 +71,9 @@ export function extraGoalsFromLevel(goals: readonly unknown[]): CustomExtraGoal[
 
 // Strict public projection and decoding for player files and server replays.
 export function playerGoal(goal: Goal): Goal {
-  const { id, kind, x, y } = goal;
-  return kind === 'deliver' ? deliverGoal(id, x, y) : { id, kind, x, y };
+  const { id, kind, x, y, via } = goal;
+  if (kind !== 'deliver') return { id, kind, x, y };
+  return { ...deliverGoal(id, x, y), ...(via === undefined ? {} : { via }) };
 }
 
 export function decodePlayerGoals(value: unknown, parts: readonly Part[]): Goal[] {

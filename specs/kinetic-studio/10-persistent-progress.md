@@ -158,6 +158,8 @@ deletion authorization, profile deletion and recovery behavior; room deletion
 must not silently delete independent earned personal completions.
 Keep accessible save/recovery announcements, keyboard/touch parity, screen
 reader status and no permanent blocking spinner.
+A status that lasts one second is announced from a region outside the inspector,
+so a closed panel does not silence it. A quick normal save stays silent.
 
 ## 6. PRG05 — Acceptance matrix (P0)
 

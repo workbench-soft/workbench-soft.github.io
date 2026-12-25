@@ -3,6 +3,9 @@ import type { ObjectiveLangText } from '../custom-objective-copy.ts';
 /** Chinese and Japanese text for `custom-objective-copy.ts`. */
 export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
   zh: {
+    must: '货物必须碰到的零件',
+    mustNone: '任意路线',
+    mustLine: '货物必须碰到：{part}',
     legend: '附加目标',
     help: '最多三个。每个目标的零件会成为锁定的初始零件。所有目标必须在同一时刻达成。',
     add: '添加目标',
@@ -18,6 +21,7 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
     deliverLine: '把 {part} 送到 ({x}, {y})',
     toppleLine: '推倒位于 ({x}, {y}) 的 {part}',
     errors: {
+      required: '货物必须碰到的零件要在玩家的库存中。',
       part: '请为每个目标选择不同的未固定初始零件。',
       payload: '请为每个运送目标选择未固定的货物。',
       destination: '请输入工作台范围内的终点。',
@@ -35,6 +39,9 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
     },
   },
   ja: {
+    must: '荷物が触れる必要のあるパーツ',
+    mustNone: 'どの経路でもよい',
+    mustLine: '荷物が触れる必要のあるパーツ：{part}',
     legend: '追加の目標',
     help: '3 つまで。各目標の部品は固定されたスタート部品になります。すべての目標を同時に達成する必要があります。',
     add: '目標を追加',
@@ -50,6 +57,7 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
     deliverLine: '{part} を ({x}, {y}) に届ける',
     toppleLine: '({x}, {y}) の {part} を倒す',
     errors: {
+      required: '荷物が触れる必要のあるパーツは、プレイヤーの在庫に入れてください。',
       part: '目標ごとに別の固定されていないスタート部品を選んでください。',
       payload: '配達の目標には固定されていない荷物を選んでください。',
       destination: '作業台の範囲内の行き先を入力してください。',
