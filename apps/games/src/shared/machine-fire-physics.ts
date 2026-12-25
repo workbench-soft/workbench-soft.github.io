@@ -1,40 +1,39 @@
-import type { World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
-import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { PPM } from './machine-physics-scale.ts';
 import { hasSignal } from './machine-signal-graph.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 import { flammable, type FireProfile } from './machine-fire-profile.ts';
 import { burnOut, fireMark, ignite, isBurning, litAt } from './machine-fire-state.ts';
-import { touching, trackStrikes } from './machine-fire-strikes.ts';
 import { blast } from './machine-blast.ts';
+import { distance, type Realm, type Thing } from './machine-realm.ts';
 
 /** Ticks a flame must touch a fire part before that part lights. */
 export const IGNITE_TICKS = 12;
-const profileOf = (entry: Entry) => PARTS[entry.model.kind].fire as FireProfile;
+const profileOf = (entry: Thing) => PARTS[entry.model.kind].fire as FireProfile;
 
 // G01: candles, matches, fuses, flint, rockets and charges. Fire spreads
 // only by touch, never through the air; every choice runs in entry order.
-export function fireUpdater(world: World, entries: Entry[], items: Body[]) {
+export function fireUpdater<E extends Thing>(realm: Realm<E>, entries: readonly E[], items: Body[]) {
   const fire = entries.filter(({ model }) => PARTS[model.kind].fire);
   if (!fire.length) return () => {};
-  const strikes = trackStrikes(world, fire);
+  const strikes = realm.strikes(fire);
   const heat = new Map<string, number>();
   let tick = 0;
-  const light = (entry: Entry, by?: Entry) => {
+  const light = (entry: E, by?: E) => {
     if (!flammable(profileOf(entry)) || !ignite(items, entry.model.id, tick)) return;
     if (by) recordPhysicsEvent(items, 'contact', by.model.id, entry.model.id);
-    entry.body.setAwake(true);
+    realm.wake(entry);
   };
-  const explode = (entry: Entry) => {
+  const explode = (entry: E) => {
     const profile = profileOf(entry);
     if (profile.role !== 'charge' || fireMark(items, entry.model.id) === 'broken') return;
-    for (const reached of blast(items, entries, entry, profile.radius, profile.impulse, tick)) {
+    for (const reached of blast(realm, items, entries, entry, profile.radius, profile.impulse, tick)) {
       if (fire.includes(reached)) light(reached, entry);
     }
   };
-  const lightTouching = (source: Entry, delay: number) => {
+  const lightTouching = (source: E, delay: number) => {
     for (const target of fire) {
-      if (target === source || fireMark(items, target.model.id) || !touching(source.body, target.body)) continue;
+      if (target === source || fireMark(items, target.model.id) || !realm.touching(source, target)) continue;
       const key = source.model.id + '>' + target.model.id;
       const ticks = (heat.get(key) ?? 0) + 1;
       heat.set(key, ticks);
@@ -61,8 +60,9 @@ export function fireUpdater(world: World, entries: Entry[], items: Body[]) {
         continue;
       }
       if (profile.role === 'rocket' && age < profile.burnTicks) {
-        const axis = entry.body.getWorldVector({ x: 0, y: -1 });
-        entry.body.applyForceToCenter({ x: axis.x * profile.thrust, y: axis.y * profile.thrust }, true);
+        const nose = realm.axis(entry, { x: 0, y: -1, z: 0 });
+        const push = profile.thrust;
+        realm.force(entry, { x: nose.x * push, y: nose.y * push, z: nose.z * push });
       }
       const spent =
         (profile.role === 'match' || profile.role === 'fuse' || profile.role === 'rocket') && age >= profile.burnTicks;
@@ -75,11 +75,9 @@ export function fireUpdater(world: World, entries: Entry[], items: Body[]) {
     }
   };
 
-  function spark(flint: Entry, radius: number) {
-    const centre = flint.body.getWorldCenter();
-    for (const target of fire) {
-      const point = target.body.getWorldCenter();
-      if (target !== flint && Math.hypot(point.x - centre.x, point.y - centre.y) * PPM <= radius) light(target, flint);
-    }
+  function spark(flint: E, radius: number) {
+    const centre = realm.centre(flint);
+    for (const target of fire)
+      if (target !== flint && distance(realm.centre(target), centre) * PPM <= radius) light(target, flint);
   }
 }

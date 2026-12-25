@@ -3,7 +3,10 @@ import { shapedSpec } from '../shared/machine-part-shape.ts';
 
 /** One ring that grows and fades around a part the person just placed or connected. */
 export type Pulse = { x: number; y: number; z: number; r: number; at: number };
-export type PulseProjection = (pulse: Pulse, radius: number) => { x: number; y: number; r: number } | null;
+export type PulseProjection = (
+  pulse: Pick<Pulse, 'x' | 'y' | 'z'>,
+  radius: number,
+) => { x: number; y: number; r: number } | null;
 type Memory = { level: number; parts: Set<string>; links: Set<string>; pulses: Pulse[] };
 
 export const PULSE_MS = 180;

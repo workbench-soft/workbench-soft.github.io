@@ -8,7 +8,7 @@ import { rotate } from './spatial-pose.ts';
 import { touches } from './spatial-touch.ts';
 
 // A broken part turns to falling shards: its walls stop colliding.
-function shatter({ model, body }: SpatialEntry, items: Body[]) {
+export function shatter({ model, body }: SpatialEntry, items: Body[]) {
   markState(items, model.id, 'broken');
   for (let i = 0; i < body.numColliders(); i++) body.collider(i).setSensor(true);
   if (body.isFixed()) body.setBodyType(rapier().RigidBodyType.Dynamic, true);

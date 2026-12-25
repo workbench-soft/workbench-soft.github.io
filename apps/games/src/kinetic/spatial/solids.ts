@@ -24,6 +24,7 @@ export function partSolid(part: Part): Solid {
     q: part.q ?? quatFromAngle(part.a),
     mesh: spec.mesh,
     ball: spec.sphere,
+    nail: spec.nail,
   };
 }
 

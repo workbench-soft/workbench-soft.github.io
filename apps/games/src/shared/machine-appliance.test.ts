@@ -53,6 +53,21 @@ describe('G08 household electrics', () => {
     expect(peak).toBeLessThan(150);
   });
 
+  it('pops its own slice once when nothing sits on top', () => {
+    const parts = [on(at('socket', 'wallSocket', 100)), at('toaster', 'toaster', 300)];
+    const items = bodies({ parts, links: [wire('socket', 'toaster')] });
+    const heights: number[] = [];
+    for (let tick = 0; tick < 240; tick++) {
+      step(items, [wire('socket', 'toaster')]);
+      const slice = items.find(({ id }) => id === 'toaster-toast');
+      if (slice) heights.push(slice.y);
+    }
+    expect(heights).toHaveLength(181);
+    expect(Math.min(...heights)).toBeLessThan(160);
+    expect(items).toHaveLength(3);
+    expect(run([...parts, at('cork', 'cork', 300, 262)], [wire('socket', 'toaster')], 90)).toHaveLength(3);
+  });
+
   it('pulls a cork ball toward a powered vacuum cleaner', () => {
     const parts = [
       on(at('socket', 'wallSocket', 40, 360)),

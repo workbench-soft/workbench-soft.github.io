@@ -5,6 +5,8 @@ import { runnerUpdater } from './machine-runner-physics.ts';
 import { applianceUpdater } from './machine-appliance-physics.ts';
 import { propUpdater } from './machine-prop-physics.ts';
 import { launcherUpdater } from './machine-launcher-physics.ts';
+import { fireShot } from './machine-launcher-shots.ts';
+import { planarRealm } from './machine-planar-realm.ts';
 import { strikeUpdater } from './machine-strike-physics.ts';
 import { nailUpdater } from './machine-nail-physics.ts';
 import { lightUpdater } from './machine-light-physics.ts';
@@ -16,17 +18,18 @@ import { animalUpdater } from './machine-animal-physics.ts';
 // before the world step. Append a family's updater at the end: the order
 // is part of deterministic replay.
 export function deviceUpdater(world: World, entries: Entry[], items: Body[], links: Link[]) {
+  const realm = planarRealm(world, entries, items);
   const updates = [
     runnerUpdater(world, entries, items),
-    applianceUpdater(world, entries, items),
+    applianceUpdater(realm, entries, items),
     propUpdater(world, entries, items),
-    launcherUpdater(world, entries, items, links),
+    launcherUpdater(realm, entries, items, links, (entry) => fireShot(world, entry, items, entries)),
     strikeUpdater(entries, items),
     nailUpdater(world, entries),
     lightUpdater(world, entries, items),
-    surpriseUpdater(world, entries, items),
-    airUpdater(world, entries, items),
-    animalUpdater(world, entries, items),
+    surpriseUpdater(realm, entries, items),
+    airUpdater(realm, entries, items),
+    animalUpdater(realm, entries, items),
   ];
   return () => {
     for (const update of updates) update();

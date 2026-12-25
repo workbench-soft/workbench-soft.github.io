@@ -3,6 +3,7 @@ export default {
   powerStrip: 'Power strip',
   deskLamp: 'Desk lamp',
   toaster: 'Toaster',
+  toastSlice: 'Slice of toast',
   vacuumCleaner: 'Vacuum cleaner',
   kitchenMixer: 'Kitchen mixer',
   electricMotor: 'Electric motor',
@@ -11,7 +12,9 @@ export default {
     powerStrip: 'Passes power from any input wire to every appliance wired to it.',
     deskLamp:
       'Shines from its shade while it has power and its switch is on. A rope jerked taut on its cord flips the switch. Light sensors see the beam.',
-    toaster: 'Pops whatever sits on top straight up after 1 second of power.',
+    toaster:
+      'Pops whatever sits on top straight up after 1 second of power. With nothing on top, it pops its own slice of toast once.',
+    toastSlice: 'A light slice. A toaster pops one of its own.',
     vacuumCleaner: 'Pulls light loose objects toward its nozzle while it has power.',
     kitchenMixer: 'Spins its shaft fast but weakly while it has power. Belt it to a pulley.',
     electricMotor: 'Turns its belt slowly with a strong pull while it has power.',
@@ -20,6 +23,11 @@ export default {
     title: 'Toast pop',
     description: 'Get the brick onto the high shelf. The steel ball will hit the socket on its way down.',
     hint: 'Set the toaster under the brick and wire the socket to it.',
+  },
+  slices: {
+    title: 'Toast for two',
+    description: 'Get both slices of toast into the basket.',
+    hint: 'An empty toaster pops its own slice. Tilt it toward the basket and wire the socket to both toasters.',
   },
   sweep: {
     title: 'Clean sweep',

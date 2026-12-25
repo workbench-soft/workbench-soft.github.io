@@ -1,10 +1,9 @@
 import type { Vec2Value } from 'planck';
 import { PARTS, type Body } from './machine.ts';
-import { PPM, type Entry } from './machine-physics-bodies.ts';
+import type { Entry } from './machine-physics-bodies.ts';
 import { fieldForce, fieldProfile } from './machine-field-force.ts';
 import { isPowered } from './machine-signals.ts';
-import { isBurning } from './machine-fire-state.ts';
-import { heatsFrom, type AirJet } from './machine-air-profile.ts';
+import type { AirJet } from './machine-air-profile.ts';
 
 export type Air = NonNullable<ReturnType<typeof fieldProfile>>;
 export type Blow = { origin: Vec2Value; ux: number; uy: number; air: Air; scale: number };
@@ -45,15 +44,4 @@ export function fanBlows(entries: Entry[], items: Body[]): () => Blow[] {
     }
     return blows;
   };
-}
-
-/** Whether a burning fire part sits under `entry`, within `reach` px and its width. */
-export function flameBelow(fire: Entry[], items: Body[], entry: Entry, reach: number): boolean {
-  const p = entry.body.getPosition();
-  const half = PARTS[entry.model.kind].w / 2;
-  return fire.some((flame) => {
-    if (flame === entry || !isBurning(items, flame.model.id)) return false;
-    const q = flame.body.getPosition();
-    return heatsFrom(p.x * PPM, p.y * PPM, half, q.x * PPM, q.y * PPM, reach);
-  });
 }

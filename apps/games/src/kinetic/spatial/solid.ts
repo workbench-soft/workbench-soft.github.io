@@ -5,7 +5,16 @@ import type { OverlapSolid } from '../../shared/spatial/drawn-overlap.ts';
 import type { Quat, Vec3 } from './types.ts';
 
 /** A part or a mission wall as an oriented box in the physics frame; S3D03 supplies the half sizes. */
-export type Solid = { id: string; center: Vec3; half: Vec3; q: Quat; wall?: boolean; mesh?: DrawnMesh; ball?: boolean };
+export type Solid = {
+  id: string;
+  center: Vec3;
+  half: Vec3;
+  q: Quat;
+  wall?: boolean;
+  mesh?: DrawnMesh;
+  ball?: boolean;
+  nail?: boolean;
+};
 
 function rotation(q: Quat) {
   return new Matrix3().setFromMatrix4(new Matrix4().makeRotationFromQuaternion(new Quaternion(...q)));

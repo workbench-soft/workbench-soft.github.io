@@ -63,10 +63,11 @@ describe('spatial catalogue registry (S3D03)', () => {
   });
 
   it('keeps parts out while their own behaviour is missing in 3D', () => {
-    const inert = ['candle', 'mouse', 'bellows', 'nail', 'needle', 'wallSocket', 'brickPanel'] as const;
+    const inert = ['drumTreadmill', 'toyRoadster'] as const;
     for (const kind of inert) expect(spatialSupport(kind)).toEqual({ state: 'planned', reason: 'device' });
-    for (const kind of ['pipeBend', 'basket', 'goalBox', 'vase', 'beltFan'] as const)
-      expect(spatialSupport(kind)).toEqual({ state: 'ready' });
+    const working =
+      'nail plank candle brickPanel cannon toaster wallSocket bellows mouse curtain kettle scissors pipeBend basket goalBox vase beltFan';
+    for (const kind of working.split(' ') as Kind[]) expect(spatialSupport(kind)).toEqual({ state: 'ready' });
   });
 
   it('names the first planned part or link of a design', () => {

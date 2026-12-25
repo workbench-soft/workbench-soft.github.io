@@ -11,6 +11,8 @@ export function graphics() {
     rotate: vi.fn<CanvasRenderingContext2D['rotate']>(),
     beginPath: vi.fn<CanvasRenderingContext2D['beginPath']>(),
     moveTo: vi.fn<CanvasRenderingContext2D['moveTo']>(),
+    quadraticCurveTo: vi.fn<CanvasRenderingContext2D['quadraticCurveTo']>(),
+    setLineDash: vi.fn<CanvasRenderingContext2D['setLineDash']>(),
     lineTo: vi.fn<CanvasRenderingContext2D['lineTo']>(),
     roundRect: vi.fn<CanvasRenderingContext2D['roundRect']>(),
     ellipse: vi.fn<CanvasRenderingContext2D['ellipse']>(),

@@ -5,6 +5,7 @@ import { adoptSpatialWorld, spatialSimulation, writeBack } from './spatial-world
 import { spatialSolver } from './spatial-one-way.ts';
 import { spatialConveyorUpdater } from './spatial-conveyors.ts';
 import { spatialUpdater } from './spatial-updater.ts';
+import { watchSpatialWalls } from './spatial-terrain.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
 import { sha256Hex } from '../sha256-hex.ts';
 import { packSpatialSnapshot, unpackSpatialSnapshot } from './spatial-snapshot-format.ts';
@@ -43,6 +44,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   restoreSignalExtras(items, extras);
   restoreSpatialTimerClock(items, clock);
   restoreSpatialStatefulRun(items, memory);
+  watchSpatialWalls(R, world, items, previous.walls);
   adoptSpatialWorld(items, {
     world,
     entries,
@@ -52,6 +54,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
     update: spatialUpdater(world, entries, items, previous.colliders, previous.links),
     driveConveyors: spatialConveyorUpdater(world, entries, items),
     doors: previous.doors,
+    walls: previous.walls,
     observe: spatialTerrainObserver(world, entries, items, previous.doors, previous.colliders),
   });
   for (const entry of entries) writeBack(entry);

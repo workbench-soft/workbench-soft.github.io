@@ -18,6 +18,8 @@ export function refusal(candidate: Solid, others: Iterable<Solid>, space: Space)
     if (other.id === candidate.id || !box.intersectsOBB(orientedBox(other))) continue;
     // The box is only the outline of a drawn chute, whose channel stays open.
     if ((candidate.mesh || other.mesh) && !solidsOverlap(overlapSolid(candidate), overlapSolid(other), TOUCH)) continue;
+    // A nail goes into the part it holds.
+    if (!other.wall && (candidate.nail || other.nail)) continue;
     if (other.wall) return { reason: 'wall', id: other.id };
     part ??= { reason: 'part', id: other.id };
   }

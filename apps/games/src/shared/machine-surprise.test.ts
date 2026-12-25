@@ -43,6 +43,19 @@ describe('W18 G11 toys and surprise mechanisms', () => {
     expect(Math.abs(find(items, 'idler').a)).toBeGreaterThan(0.5);
   });
 
+  it('stops a winch from pulling a load whose rope is cut', () => {
+    const parts = [
+      at('winch', 'lightWinch', 400, 100),
+      at('crate', 'crate', 400, 400),
+      at('scissors', 'scissors', 400, 200),
+      at('switch', 'manualSwitch', 250, 100, { switchOn: true }),
+      at('floor', 'longBeam', 400, 430),
+    ];
+    const rope = link('winch', 'crate', 'rope', 300);
+    expect(find(run(parts, 60, [rope]), 'crate').y).toBeLessThan(390);
+    expect(find(run(parts, 60, [rope, link('switch', 'scissors', 'wire')]), 'crate').y).toBeGreaterThan(395);
+  });
+
   it('springs the jack-in-the-box after half a belt turn and breaks the vase', () => {
     const parts = [
       floor,

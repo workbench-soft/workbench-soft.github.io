@@ -2,7 +2,7 @@ import type { FireMark } from '../shared/machine-fire-state.ts';
 import { PARTS } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 
-export type Puff = { x: number; y: number; r: number; at: number };
+export type Puff = { x: number; y: number; z?: number; r: number; at: number };
 type RunMarks = { marks: Map<string, FireMark>; lit: Map<string, number>; puffs: Puff[]; air: Set<string> };
 
 const runs = new WeakMap<EditorState, RunMarks>();
@@ -27,7 +27,7 @@ export function applyRunMarks(s: EditorState, marks: readonly (readonly [string,
     if (part && before.get(id) !== 'broken') {
       const spec = PARTS[part.kind];
       const r = spec.fire?.role === 'charge' ? spec.fire.radius / 3 : Math.max(spec.w, spec.h) / 2;
-      run.puffs.push({ x: part.x, y: part.y, r, at: now });
+      run.puffs.push({ x: part.x, y: part.y, z: part.z, r, at: now });
     }
     s.current.delete(id);
     s.targets.delete(id);

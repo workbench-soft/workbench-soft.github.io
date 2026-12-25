@@ -32,6 +32,26 @@ A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its c
 
 `spatial-mechanisms.ts` runs latches, cycling slides, air forces and strike marks once a tick, after signals and before the solver step. Their direction and trigger memory live in the running world, not in a snapshot. Recovery replays the run from its start. Winches share `winchSpool` with the planar world. Impacts and bumped motors read the contact impulses of the previous step. Tests turn each planar machine a quarter turn into depth and compare both engines. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic genre rules in two worlds
+
+`machine-realm.ts` names the few things the W18 rules need from a physics world: position, speed, force, touch, impact and removal. `machine-planar-realm.ts` answers for Planck and `spatial-realm.ts` for Rapier, so both worlds run the same `machine-fire-physics.ts` and `machine-blast.ts`. Touch uses the same 0.02 m skin as Planck. A wall that a blast hits is rebuilt from the blocks that still stand. Like the other mechanisms, fire keeps its heat in the running world, and recovery replays the run. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
+## Kinetic spatial launchers
+
+Each launcher gets its projectile when the Rapier world is created, switched off and far above the workshop, so every updater already knows the body. The shot switches it on at the muzzle and adds it to the live parts. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
+## Kinetic animals in two worlds
+
+An animal decides on a unit step along the ground. Planck keeps it on the sheet; Rapier lets it point into depth and turns the upright body to face it. Sight in Rapier asks each fixed collider in turn, because the world’s own ray cast knows no bodies before the first step. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
+## Kinetic spatial ropes
+
+Rapier reports a rope and a spring as the same generic joint, so `spatial-ropes.ts` keeps the handles of the rope joints of each run. Scissors and popped balloons remove those joints. A winch stops pulling once its rope is cut. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
+## Kinetic spatial nails
+
+`spatial-nails.ts` casts a ray along each nail’s own z axis when the world is created and joins the first loose part it meets with a Rapier revolute joint. The joint lives in the solver, so a snapshot carries it. Placement lets a nail stand inside a part, in the editor and on the server. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
 ## Kinetic spatial rocker sensors
 
 Spatial rocker sensors use a cuboid collider with the catalogue’s shifted centre of mass. The signal phase measures signed hinge rotation relative to the fixed Rapier mount. Snapshot recovery rebinds that hinge and restores the active signal flags before the next tick. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)

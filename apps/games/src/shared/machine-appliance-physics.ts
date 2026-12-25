@@ -1,89 +1,85 @@
-import type { World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
-import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { PPM } from './machine-physics-scale.ts';
 import type { ApplianceProfile } from './machine-appliance-profile.ts';
 import { isPowered } from './machine-signals.ts';
-import { fieldForce } from './machine-field-force.ts';
-import { fieldTargets } from './machine-field-targets.ts';
 import { lampCord } from './machine-appliance-lamp.ts';
+import type { Realm, Thing, Vec } from './machine-realm.ts';
+import { toastId } from './machine-shot-id.ts';
 
 type Update = () => void;
 type Mode<M> = Extract<ApplianceProfile, { mode: M }>;
 const COOLDOWN = 20;
+const scale = ({ x, y, z }: Vec, k: number): Vec => ({ x: x * k, y: y * k, z: z * k });
+const dot = (a: Vec, b: Vec) => a.x * b.x + a.y * b.y + a.z * b.z;
 
 // A loose body that arrives faster than `push` flips the rocker of the socket.
 // The live part keeps the state, like a player's flip of a manual switch.
-function socket(world: World, entry: Entry, profile: Mode<'socket'>): Update {
+function socket<E extends Thing>(realm: Realm<E>, entry: E, profile: Mode<'socket'>): Update {
   let tick = 0;
   let last = -COOLDOWN;
-  world.on('begin-contact', (contact) => {
-    const a = contact.getFixtureA().getBody();
-    const b = contact.getFixtureB().getBody();
-    if (a !== entry.body && b !== entry.body) return;
-    const other = a === entry.body ? b : a;
-    if (!other.isDynamic() || tick - last < COOLDOWN) return;
-    const v = other.getLinearVelocity();
-    if (Math.hypot(v.x, v.y) < profile.push) return;
+  const presses = realm.onPress(entry, profile.push, () => {
+    if (tick - last < COOLDOWN) return;
     entry.model.switchOn = !entry.model.switchOn;
     last = tick;
   });
-  return () => void tick++;
+  return () => {
+    presses();
+    tick++;
+  };
 }
 
 // After `delay` powered ticks the toaster pops each loose body on its top, once per power-up.
-function toaster(entry: Entry, items: Body[], profile: Mode<'toaster'>): Update {
+// With nothing on top it pops the slice it holds, once per run.
+function toaster<E extends Thing>(realm: Realm<E>, entries: readonly E[], entry: E, items: Body[]): Update {
+  const { delay, impulse } = PARTS[entry.model.kind].appliance as Mode<'toaster'>;
   let powered = 0;
+  let loaded = true;
   return () => {
     powered = isPowered(items, entry.model) ? powered + 1 : 0;
-    if (powered !== profile.delay) return;
-    const ux = Math.sin(entry.model.a);
-    const uy = -Math.cos(entry.model.a);
-    const centre = entry.body.getPosition();
-    for (let edge = entry.body.getContactList(); edge; edge = edge.next ?? null) {
-      const other = edge.other;
-      if (!other || !edge.contact.isTouching() || !other.isDynamic() || other.getJointList()) continue;
-      const p = other.getPosition();
-      if ((p.x - centre.x) * ux + (p.y - centre.y) * uy <= 0) continue;
-      const m = other.getMass();
-      other.applyLinearImpulse({ x: ux * profile.impulse * m, y: uy * profile.impulse * m }, p, true);
-    }
+    if (powered !== delay) return;
+    const up = realm.axis(entry, { x: 0, y: -1, z: 0 });
+    const centre = realm.at(entry);
+    const above = (other: E) => dot(realm.at(other), up) > dot(centre, up);
+    const load = entries.filter(
+      (other) => realm.loose(other) && !realm.jointed(other) && realm.leans(entry, other) && above(other),
+    );
+    for (const other of load) realm.impulse(other, scale(up, impulse * realm.mass(other)));
+    if (load.length || !loaded) return;
+    loaded = false;
+    const gap = (PARTS[entry.model.kind].h + PARTS.toastSlice.h) / 2 + 1;
+    realm.spawn(entry, toastId(entry.model.id), 'toastSlice', scale(up, gap), scale(up, impulse));
   };
 }
 
 // The vacuum pulls loose bodies in its cone to the nozzle tip and slows them there.
-function vacuum(world: World, entries: Entry[], entry: Entry, items: Body[], profile: Mode<'vacuum'>) {
+function vacuum<E extends Thing>(realm: Realm<E>, entries: readonly E[], entry: E, items: Body[]): Update {
+  const profile = PARTS[entry.model.kind].appliance as Mode<'vacuum'>;
   const air = { kind: 'fan' as const, range: profile.range, strength: profile.strength, cone: profile.cone };
-  const targets = fieldTargets(world, entries);
-  const ux = Math.cos(entry.model.a);
-  const uy = Math.sin(entry.model.a);
+  const targets = entries.filter(realm.loose);
+  const nozzle = PARTS[entry.model.kind].w / 2 / PPM;
   return () => {
     if (!isPowered(items, entry.model)) return;
-    const centre = entry.body.getPosition();
-    const reach = PARTS[entry.model.kind].w / 2 / PPM;
-    const origin = { x: centre.x + ux * reach, y: centre.y + uy * reach };
-    for (const target of targets(origin, profile.range)) {
-      if (target.body.getJointList()) continue;
-      const p = target.body.getPosition();
-      const v = target.body.getLinearVelocity();
-      const speed = -(v.x * ux + v.y * uy);
-      const force = fieldForce(air, target.model.kind, p.x - origin.x, p.y - origin.y, ux, uy, {
-        mass: target.body.getMass(),
-        speed,
-      });
-      if (!force) continue;
-      const drag = 2 * target.body.getMass();
-      target.body.applyForceToCenter({ x: -force.x - drag * v.x, y: -force.y - drag * v.y }, true);
+    const ahead = realm.axis(entry, { x: 1, y: 0, z: 0 });
+    const at = realm.at(entry);
+    const origin = { x: at.x + ahead.x * nozzle, y: at.y + ahead.y * nozzle, z: at.z + ahead.z * nozzle };
+    for (const target of targets) {
+      if (realm.jointed(target)) continue;
+      const v = realm.velocity(target);
+      const pull = realm.flow(air, origin, ahead, target, -dot(v, ahead));
+      if (!pull) continue;
+      const drag = 2 * realm.mass(target);
+      realm.force(target, { x: -pull.x - drag * v.x, y: -pull.y - drag * v.y, z: -pull.z - drag * v.z });
     }
   };
 }
 
-export function applianceUpdater(world: World, entries: Entry[], items: Body[]): Update {
+export function applianceUpdater<E extends Thing>(realm: Realm<E>, entries: readonly E[], items: Body[]): Update {
   const updates = entries.flatMap((entry): Update[] => {
-    const profile = PARTS[entry.model.kind].appliance;
-    if (profile?.mode === 'socket') return [socket(world, entry, profile)];
-    if (profile?.mode === 'toaster') return [toaster(entry, items, profile)];
-    if (profile?.mode === 'vacuum') return [vacuum(world, entries, entry, items, profile)];
-    if (profile?.mode === 'lamp') return [lampCord(entry, items, profile)];
+    const profile: ApplianceProfile | undefined = PARTS[entry.model.kind].appliance;
+    if (profile?.mode === 'socket') return [socket(realm, entry, profile)];
+    if (profile?.mode === 'toaster') return [toaster(realm, entries, entry, items)];
+    if (profile?.mode === 'vacuum') return [vacuum(realm, entries, entry, items)];
+    if (profile?.mode === 'lamp') return [lampCord(realm, entry, items, profile)];
     return [];
   });
   return () => {
