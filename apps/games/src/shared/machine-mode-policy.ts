@@ -20,6 +20,8 @@ export function authorizeAction(
   turnId?: unknown,
 ): ModeNoticeCode | undefined {
   if (state.mode === 'free') return;
+  // The lobby is where the host picks the mission of the coming round.
+  if (state.phase === 'lobby' && action.kind === 'mission' && canControlRound(state, actor)) return;
   if (state.mode === 'competition') return state.phase === 'playing' ? 'competition-locked' : 'phase';
   if (state.phase !== 'playing') return 'phase';
   if (!isPlayer(state, actor)) return 'not-player';
