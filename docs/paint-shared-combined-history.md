@@ -9,11 +9,15 @@ transactions share one reservation and commit both history stores
 atomically after the canonical receipt checkpoint.
 
 Undo and redo select the eligible most recent revision across
-correction and raster chains. Each raster inverse is a fresh
+correction, raster and layer histories. The layer history sits in its
+own store since database version six. It holds up to 32 steps, each
+with the old value, the new value and the Yjs identity of the field.
+A peer write of that field, even with the same value, blocks the step.
+Each raster inverse is a fresh
 authenticated append with guarded epoch, revision and operation
 identity. The controller checks exact current pixels before applying
 an inverse and preserves other pixels and editable correction
-recipes. A new normal edit clears redo across both domains; a no-op
+recipes. A new normal edit clears redo across the three domains; a no-op
 raster edit does not consume a history slot.
 
 The retained raster history is bounded to 32 steps and eight million

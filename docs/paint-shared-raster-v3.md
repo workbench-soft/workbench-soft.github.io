@@ -13,10 +13,15 @@ additionally verifies existing Yjs layer, metadata and operation
 identities. An ordinary V3 commit must either be a guarded correction
 or append exactly one new raster patch without rewriting old
 operations or layer structure. Viewers and protected targets cannot
-write; repeated exact requests return their durable receipt. Other
-structural, result and history transactions remain intentionally
-gated pending their explicit V3 admission contracts. V1/V2 remain
-unchanged.
+write; repeated exact requests return their durable receipt. V1/V2
+remain unchanged.
+
+A third commit is the [layer edit](../specs/paint-shared-v3-layers.md).
+It changes the name, opacity, blend, visibility or lock of one layer,
+or the layer order. The Worker refuses it when it also touches the
+header, a raster operation or a correction. A locked layer keeps its
+name, opacity and blend until it is unlocked. Import, text, transform
+and AI results are still refused.
 
 Tests exercise real Yjs patch preparation and correction preservation,
 stale and viewer rejection, protected layers, and actual Worker
