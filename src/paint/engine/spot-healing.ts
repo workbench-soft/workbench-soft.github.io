@@ -1,6 +1,7 @@
 import { localInpaint } from './inpaint.js';
 import { uniformRepair } from './inpaint-uniform.js';
 import { spotHealingDonor } from './spot-healing-donor.js';
+import { addSkinTexture } from './spot-healing-texture.js';
 import type { DirtyRegion } from './dirty-region.js';
 import { retouchFootprint, type RetouchBrush, type RetouchPatch, type RetouchSelection } from './retouch-footprint.js';
 
@@ -41,7 +42,7 @@ export function applySpotHealingDab(patch: RetouchPatch, dab: Dab, selection?: R
     uniformRepair(data, coverage) ??
     spotHealingDonor(patch, coverage, box) ??
     // A rejected local donor should not be reconsidered by a looser texture search.
-    localInpaint(width, height, data, coverage);
+    addSkinTexture(patch, coverage, box, localInpaint(width, height, data, coverage));
   let minX = right,
     minY = bottom,
     maxX = -1,
