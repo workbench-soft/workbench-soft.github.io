@@ -2,10 +2,12 @@ import type { EditorState } from './state.ts';
 import type { ModeState } from '../shared/machine-mode-types.ts';
 import type { ModeCommand } from '../shared/machine-mode-command.ts';
 import { isModeNoticeCode } from '../shared/machine-mode-notice.ts';
+import { authorizeAction } from '../shared/machine-mode-policy.ts';
 import { hostWake, turnWake } from '../shared/machine-mode-turns.ts';
 import type { Blueprint } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { modeCopy } from './mode-copy.ts';
+import { modeNews } from './mode-view-model.ts';
 
 export type ModeView = {
   state: ModeState;
@@ -22,6 +24,13 @@ const listeners = new Set<(s: EditorState) => void>();
 
 export const modeView = (s: EditorState) => views.get(s);
 export const onModeView = (listener: (s: EditorState) => void) => listeners.add(listener);
+
+/** Why the game mode keeps this player from running the machine now, if it does. */
+export function modeRunBlock(s: EditorState): string | undefined {
+  const view = views.get(s);
+  const code = view && authorizeAction(view.state, view.you, { kind: 'run' });
+  return code && modeCopy()[code === 'competition-locked' ? 'runLocked' : code];
+}
 
 export function sendMode(s: EditorState, cmd: ModeCommand) {
   if (s.socket?.readyState === WebSocket.OPEN) s.socket.send(JSON.stringify(cmd));
@@ -62,6 +71,8 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     worlds: msg.worlds as ModeView['worlds'],
     skew: Date.now() - msg.now,
   };
+  const news = modeNews(current, view, modeCopy());
+  if (news) updateFeedback('notice', news);
   views.set(s, view);
   scheduleWake(s, view);
   for (const listener of listeners) listener(s);
