@@ -13,6 +13,7 @@ export default {
   seedItem: 'Generator V2 · Seed {n}',
   secureBrowser: 'Private Räume brauchen einen sicheren Browser.',
   notAuthorized: 'Raummitgliedschaft nicht erlaubt.',
+  roomDeleted: 'Der Besitzer hat diesen Raum gelöscht.',
   limit: 'Limit für Raummitglieder erreicht.',
   unavailable: 'Raummitgliedschaft nicht verfügbar.',
 } satisfies typeof en;

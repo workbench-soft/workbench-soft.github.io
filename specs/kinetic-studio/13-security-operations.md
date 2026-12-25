@@ -139,6 +139,12 @@ charges its budget. A message passes in this order:
 - **Machine rooms** kept while their link is shared; a room has no automatic
   expiry, so a returning group keeps its work. Default chosen in W14; a
   deletion would itself spend write quota.
+- **Room deletion** (PRG04, owner decision 2026-12-25) only the owner of a
+  private room deletes it, after a confirmation. The room's storage goes,
+  everyone is disconnected, and one marker answers 410 so the link can't
+  start the room again. A public room has no owner and can't be deleted.
+  Results on a player's device stay; a result the player has not collected
+  yet is lost, and the confirmation says so.
 - **Profiles** removed on 2026-12-12; wrangler migration `v4` deleted the
   `MachineProfile` class with every profile, session and community record.
 - **Local projects** 64 projects in IndexedDB on the device.
