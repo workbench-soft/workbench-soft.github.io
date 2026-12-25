@@ -1,4 +1,5 @@
-import type { ModeCommand, ModeNoticeCode } from '../src/shared/machine-mode-command.ts';
+import type { ModeCommand } from '../src/shared/machine-mode-command.ts';
+import type { ModeNoticeCode } from '../src/shared/machine-mode-notice.ts';
 import { claimRole, requestRole, setRoles } from '../src/shared/machine-mode-roles.ts';
 import { nextTurn } from '../src/shared/machine-mode-turns.ts';
 import { designHash } from '../src/shared/machine-mode-registry.ts';

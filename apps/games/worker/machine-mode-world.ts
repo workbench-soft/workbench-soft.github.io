@@ -9,7 +9,7 @@ import { modeNotice, worldSnapshot } from './machine-mode-publish.ts';
 import { appendWorldReceipt } from './machine-mode-world-receipts.ts';
 
 function reject(ctx: ModeContext, ws: WebSocket, commandId: string | undefined, rev: number, code: string) {
-  if (commandId) ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid' }, ws);
+  if (commandId) ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid', code }, ws);
   modeNotice(ctx, ws, code);
 }
 
