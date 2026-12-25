@@ -29,7 +29,7 @@ export function createCorrectionCheckpoints(
       const state = readRoomV3State(raw, { ...identity, epoch: raw.epoch, revision: 0 });
       // Presence is ephemeral and does not belong in the recovery checkpoint.
       const snapshot = { ...state, participants: [] };
-      const tx = database.transaction(['checkpoint', 'generation', 'pending', ...historyStores], 'readwrite');
+      const tx = database.transaction(['checkpoint', 'generation', 'pending', 'queue', ...historyStores], 'readwrite');
       const store = tx.objectStore('checkpoint');
       try {
         const previous = await store.get(key);

@@ -62,7 +62,7 @@ export async function attachV3Recovery(
         connection: 'offline',
         providerSynced: false,
         localReady: true,
-        pendingOperations: Number(recovered.pending),
+        pendingOperations: recovered.pending,
         durable: false,
         error: recovered.rejectedId ? 'rejected-copy' : 'connection',
       },

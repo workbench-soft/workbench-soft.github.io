@@ -5,6 +5,7 @@ import { SharedRoomFailure } from './room-api';
 import { admitV3Checkpoint, requireCheckpointReceipt, type V3CheckpointReceipt } from './room-v3-checkpoint-draft';
 import { readRoomV3State } from './room-v3-state';
 import { requireV3GenerationRejection } from './room-v3-generation-rejection';
+import { queueRange } from './room-v3-queue-types';
 import { createGenerationRejectionActions } from './room-v3-generation-rejection-journal';
 
 export function createGenerationJournal(
@@ -28,10 +29,14 @@ export function createGenerationJournal(
     },
     async enqueueGeneration(raw: unknown) {
       const { draft } = admitV3Checkpoint(raw, identity);
-      const tx = database.transaction(['generation', 'pending', 'checkpoint'], 'readwrite');
+      const tx = database.transaction(['generation', 'pending', 'checkpoint', 'queue'], 'readwrite');
       const generation = tx.objectStore('generation');
       try {
-        if ((await generation.get(key)) || (await tx.objectStore('pending').get(key)))
+        if (
+          (await generation.get(key)) ||
+          (await tx.objectStore('pending').get(key)) ||
+          (await tx.objectStore('queue').count(queueRange(key)))
+        )
           throw new SharedRoomFailure('conflict');
         const saved = readRoomV3State(await tx.objectStore('checkpoint').get(key), {
           ...identity,
