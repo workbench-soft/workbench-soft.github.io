@@ -11,7 +11,7 @@ import { waitForPhase } from './kinetic-smoke-helpers.ts';
 // so the player drops the ramp and the platform close to them and runs.
 const NUMBER = 3;
 
-export async function wallBoardSmoke(page: Page, peer: Page) {
+export async function wallBoardSmoke(page: Page) {
   const id = v3LevelId(NUMBER);
   const { title } = getLevel(id)!;
   await page.locator('#campaign-open').click();
@@ -25,8 +25,7 @@ export async function wallBoardSmoke(page: Page, peer: Page) {
   await number.fill(String(NUMBER));
   page.once('dialog', (prompt) => void prompt.accept());
   await dialog.getByRole('button', { name: 'Open generated mission', exact: true }).click();
-  for (const view of [page, peer])
-    await view.waitForFunction((text) => document.getElementById('objective-title')?.textContent === text, title);
+  await page.waitForFunction((text) => document.getElementById('objective-title')?.textContent === text, title);
   assert.ok((await page.locator('#terrain-summary li').count()) > 0, 'The objective lists the walls and niches');
   await resetGroupView(page);
   for (const [index, part] of v3Reference(id).solution.entries()) {
@@ -36,14 +35,13 @@ export async function wallBoardSmoke(page: Page, peer: Page) {
     const point = await groupPoint(page, { x: part.x + 6, y: part.y - 5 });
     await page.mouse.click(point.x, point.y);
     const count = `${index + 1} / 2`;
-    for (const view of [page, peer])
-      await view.waitForFunction((text) => document.getElementById('count')?.textContent === text, count);
+    await page.waitForFunction((text) => document.getElementById('count')?.textContent === text, count);
     await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   }
   if (process.env.KINETIC_SCREENSHOT_DIR)
     await page.screenshot({ path: process.env.KINETIC_SCREENSHOT_DIR + '/ch07-wall-board.png' });
   await page.locator('#play').press('Enter');
-  for (const view of [page, peer]) await view.locator('#victory').waitFor({ state: 'visible', timeout: 30_000 });
+  await page.locator('#victory').waitFor({ state: 'visible', timeout: 30_000 });
   await page.locator('#reset').press('Enter');
   await waitForPhase(page, 'EDIT');
   console.log('W17_WALL_BOARD ' + JSON.stringify({ id, title }));

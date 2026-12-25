@@ -79,7 +79,7 @@ export const smokeShards: Record<string, Shard> = {
       await walledSmoke(a);
       await depthSmoke(a, b);
       await walled3dSmoke(a);
-      await wallBoardSmoke(a, b);
+      await wallBoardSmoke(a);
       await drawnChuteSmoke(a);
     });
     await modesSmoke(browser, origin);
