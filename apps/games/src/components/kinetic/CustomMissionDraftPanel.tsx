@@ -9,6 +9,7 @@ import { CustomMissionConnectionBudget } from './CustomMissionConnectionBudget.t
 import { CustomMissionBuildArea } from './CustomMissionBuildArea.tsx';
 import { CustomMissionTimeLimit } from './CustomMissionTimeLimit.tsx';
 import { CustomMissionObjectives } from './CustomMissionObjectives.tsx';
+import { CustomMissionRequiredPart } from './CustomMissionRequiredPart.tsx';
 import { CustomMissionReveal } from './CustomMissionReveal.tsx';
 import { lineageCopy } from '../../kinetic/custom-lineage-copy.ts';
 import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
@@ -47,6 +48,11 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           target={options.targetId}
           goals={options.extraGoals ?? []}
           onChange={(extraGoals) => update({ ...options, extraGoals })}
+        />
+        <CustomMissionRequiredPart
+          design={design}
+          options={options}
+          onChange={(requiredKind) => update({ ...options, requiredKind })}
         />
         <CustomMissionReveal reveal={options.reveal} onChange={(reveal) => update({ ...options, reveal })} />
         <CustomMissionTimeLimit maxTicks={options.maxTicks} onChange={(maxTicks) => update({ ...options, maxTicks })} />
