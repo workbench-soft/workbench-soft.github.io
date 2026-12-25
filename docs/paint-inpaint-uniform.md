@@ -80,7 +80,14 @@ improve both defect and selected-region mean absolute RGBA error, preserve
 every exterior RGBA pixel, and support exact Undo/Redo. No artwork from the
 normal browser profile is used.
 
-On the authorized Windows workstation, start Paint normally with the existing
+One script starts Paint with the runner, asks before the 2 paid requests and
+runs the check:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-gemini-real.ps1"
+```
+
+By hand, on the authorized Windows workstation, start Paint normally with the existing
 vault-backed runner configuration. With the repository's Playwright tools
 available through `PAINT_BROWSER_TOOLS`, run in PowerShell from the site repo:
 

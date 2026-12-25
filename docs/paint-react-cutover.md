@@ -210,6 +210,25 @@ physical assistive-technology verification remain separate.
 
 ## Physical Windows acceptance
 
+One script does this check on a Windows PC, in the installed Chrome and Edge:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-windows-offline.ps1"
+```
+
+- **Online** it starts the Paint launcher, opens a layered project and saves it.
+- **Offline** it disables the network adapters and confirms that no site answers.
+  It then starts the launcher with `--offline` twice. The project has to come
+  back with the same pixels, layers and history each time.
+- **Editor** the functional browser checks run offline against the launcher.
+- **Safety** the adapters come back after the check, after a failure, and after
+  30 minutes at the latest. It uses its own browser profiles.
+- **Result** `%LOCALAPPDATA%\paint-windows-check\evidence.json`. A run with
+  `PAINT_WINDOWS_KEEP_NETWORK=1` is a dry run and doesn't count as passed.
+
+The steps below do the same by hand and add what the script leaves out:
+cached model inference, native file windows and the published build.
+
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
 
 ```powershell
