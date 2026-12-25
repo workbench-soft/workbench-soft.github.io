@@ -6,12 +6,12 @@ import { createV3LayerEditorCommands } from './room-v3-editor-layers';
 import { createV3DocumentEditorCommands } from './room-v3-editor-document';
 import type { DocumentV2Layer } from './document-v2-types';
 
-const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
+const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand', 'smart']);
 // Retouch tools whose strokes passed the shared v3 acceptance. V1 and V2 rooms keep refusing them.
 const retouchTools = new Set(['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn', 'clone']);
 
 // These tools publish complete pixels through the document command.
-const resultTools = new Set(['text', 'transform']);
+const resultTools = new Set(['text', 'transform', 'inpaint']);
 
 export function createV3EditorCommands(options: {
   session: () => RoomV3Session;
