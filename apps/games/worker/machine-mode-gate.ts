@@ -36,7 +36,7 @@ function reject(ctx: ModeContext, ws: WebSocket, msg: Message, code: string) {
   if (commandId && msg.t === SNAPSHOT_COMMAND)
     ctx.peers.send({ t: 'room-snapshot-result', commandId, op: msg.op, ok: false, reason: 'forbidden' }, ws);
   else if (commandId && msg.t === EDIT_COMMAND)
-    ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid' }, ws);
+    ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid', code }, ws);
   else if (commandId)
     ctx.peers.send(
       { t: 'run-reject', commandId, rev, controlRev: ctx.session.controls.revision, reason: 'unavailable' },

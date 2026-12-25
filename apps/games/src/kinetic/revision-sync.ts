@@ -3,6 +3,7 @@ import { HISTORY_CAPABILITY } from '../shared/machine-history-command.ts';
 import { FRAGMENT_CAPABILITY } from '../shared/machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY } from '../shared/machine-group-actions.ts';
 import { ARRANGE_CAPABILITY } from '../shared/machine-arrange-command.ts';
+import { isModeNoticeCode } from '../shared/machine-mode-notice.ts';
 import { isPlacementCode } from './terrain-reason.ts';
 
 export type SnapshotRevision = { rev: number; editProtocol: number; editCapabilities?: readonly string[] };
@@ -64,7 +65,7 @@ export function parseEditResult(value: unknown): EditAck | EditReject | undefine
   if (result.t === 'edit-reject') {
     const { reason } = result;
     if (reason === 'conflict' || reason === 'invalid' || reason === 'id-reused') {
-      const code = isPlacementCode(result.code) ? { code: result.code } : {};
+      const code = isPlacementCode(result.code) || isModeNoticeCode(result.code) ? { code: result.code } : {};
       return { t: result.t, commandId, rev, reason, ...code };
     }
   }
