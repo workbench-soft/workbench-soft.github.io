@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.
 - Kinetic on phones with a notch: buttons, panels and dialogs stay clear of the status bar, the camera cutout and the home indicator in portrait and landscape.
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
 - Android app: the launcher and the start screen show the Workbench Games logo, also as a themed icon.
