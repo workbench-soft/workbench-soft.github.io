@@ -4,6 +4,42 @@ Use two physical devices with separate browser profiles on the same approved
 private network. Use synthetic artwork and an isolated checkout at the
 candidate SHA. The public editor and Worker stay outside this run.
 
+## Run the check with a PC and an Android phone
+
+One command starts an empty room service and the test editor on the PC. The
+phone reaches both over the USB cable, so no traffic leaves the 2 devices.
+
+Unlock the phone, leave it alone for 5 minutes and run in PowerShell:
+
+```powershell
+$env:PUBLIC_PAINT_STAGING_EDITOR_ORIGIN = 'https://localhost:8443'
+$env:PUBLIC_PAINT_STAGING_SERVICE_ORIGIN = 'https://localhost:9443'
+$env:PUBLIC_PAINT_ENABLE_V3 = 'true'
+$env:PUBLIC_PAINT_CREATE_V3_ROOMS = 'true'
+$env:PUBLIC_PAINT_ENABLE_V3_GENERATIONS = 'true'
+$env:PUBLIC_PAINT_RELEASE = git rev-parse HEAD
+mise x -- pnpm exec astro build --config astro.paint.config.mjs --outDir dist/paint-stage
+$env:PAINT_BROWSER_DIST = '1'
+$env:PAINT_BROWSER_ROOT = 'dist/paint-stage'
+$env:PAINT_BROWSER_TOOLS = '<folder with playwright and axe-core>'
+mise x -- node scripts/paint-two-device-check.mjs
+```
+
+- **Compared** the pixels on both devices after each step, with a digest.
+- **Outage** the proxy on the PC cuts the connection of the phone only. Both
+  people draw meanwhile, and the phone takes back a stroke. No one taps Reconnect.
+- **Lost stroke** the proxy drops 1 request of the phone. The PC draws on, the
+  tab on the phone is killed, and both strokes are in the picture afterwards.
+  The reopened tab waits up to 5 seconds for the room of the killed one.
+- **Versions** the PC saves a checkpoint, and the phone restores it.
+- **Service** it restarts, and a viewer sees the same picture without editing.
+- **Certificate** the test tab ignores the test certificate of the PC. The
+  settings of the phone stay as they are.
+- **Without a phone** `PAINT_TWO_DEVICE_STAND_IN=1` uses a second browser of the
+  PC in its place. It checks the script, and doesn't count as a second device.
+
+The sections below describe the same check by hand on any 2 devices.
+
 ## Prepare the isolated pair
 
 Use an approved HTTPS proxy and a name and certificate both devices already
@@ -76,8 +112,9 @@ all fail admission.
    that only the original author can undo each command.
 3. Interrupt one writer's connection before a completed change is confirmed.
    Reopen the saved project, retry it and verify the peer's final artwork.
-   Repeat with the other device advancing the same room first. Verify the
-   rejected draft stays exportable and current artwork keeps the peer edit.
+   Repeat with the other device drawing elsewhere on the layer first. Verify
+   that both strokes stay. Repeat with a peer stroke on the same pixels. Verify
+   the rejected draft stays exportable and current artwork keeps the peer edit.
 4. Checkpoint, resize through Upscale and restore the retained version.
    Compare dimensions, native project layer identities, correction recipes
    and decoded RGBA pixels with the matching confirmed version.

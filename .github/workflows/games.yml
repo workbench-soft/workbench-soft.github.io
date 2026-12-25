@@ -59,6 +59,8 @@ jobs:
       - run: |
           mise x -- pnpm install --frozen-lockfile
           mise run lint
+      # The edge has no page today. A later test that draws one must audit it.
+      - run: mise x -- pnpm exec wbs-a11y check dom apps/edge/src
 
   check:
     needs: affected

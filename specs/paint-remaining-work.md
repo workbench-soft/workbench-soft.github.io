@@ -83,6 +83,12 @@ after an interrupted request, in the authenticated local Worker test.
         Evidence: `room-v3-session-offline-history.test.ts` and the Undo part of
         `scripts/paint-browser-v3-offline-queue.mjs`.
 
+- [x] C11: a reopened tab gets its room back while the browser still frees the lock
+      of the closed or crashed tab. It waits up to 5 s, then says that another tab has
+      the room. Depends on: none. Paths: `src/paint/collaboration/room-lock.ts`.
+      Tests: `room-lock-wait.test.ts`. Found by the two-device check: 1 of 4 runs that
+      got as far as the killed tab opened a local project.
+
 ### Design of C10
 
 Baseline: main `eb98be43`. The journal holds 1 `pending` entry with the exact
@@ -252,8 +258,10 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
   `scripts/person-steps/paint-gemini-real.ps1`.
 - **W06** SeedVR2 and a separate graphics card, see
   [not measured](../docs/paint-upscale-real.md#not-measured).
-- **W09** the owner's choice to turn version 3 rooms on, after the
-  check with 2 devices.
+- **W09** an unlocked Android phone on USB for 5 minutes, for the
+  [two-device check](../docs/paint-v3-physical-staging.md#run-the-check-with-a-pc-and-an-android-phone).
+  It passes with a second browser of the PC. On the phone only its first step has
+  passed so far. Then the owner chooses whether to turn version 3 rooms on.
 - **W13** the owner's yes to a full production smoke, which writes test rooms to
   the live service.
 - **W04** the owner's choice whether Paint asks the browser to keep projects.
@@ -266,9 +274,10 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 ## Continuation
 
-- Updated: 2026-12-26. Baseline: `eb98be43`.
+- Updated: 2026-12-26. Baseline: `c89c32bf`.
 - Active ownership: none.
-- Next: the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+- Next: the two-device check on the phone, and the owner runs the 2 scripts in
+  `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
