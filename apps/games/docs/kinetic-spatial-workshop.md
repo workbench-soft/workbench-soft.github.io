@@ -46,6 +46,10 @@ Place a counterweighted lever from **Structure** and drop a load on its light ar
 
 Place a **Nail** inside a plank, a loose wheel or a gear without a motor. The nail holds the first part it goes through, and that part turns about the length of the nail. Turn the nail to swing the part into depth. A rope ties to the end of a plank or seesaw nearer the anchor.
 
+## Plug in the household
+
+Wire a wall socket to an appliance, or through a power strip to several. A moving object that hits the socket flips it. The toaster throws what sits on it, or its own slice, the way its top points. The vacuum cleaner pulls light objects to its nozzle. A jerk on a rope tied to the desk lamp flips its switch.
+
 ## Let the animals out
 
 Build a floor from beams side by side. A mouse runs to toy cheese it can see and away from a cat, and a cat runs after a mouse or to open food, across the floor and into depth. Fixed parts block their view. A pedestrian walks the way it faces and turns back at a wall. A monkey pedals its belt while it sees a banana. A tug on its rope opens a curtain for good. A lizard flicks a slow object in front of it up and forward.

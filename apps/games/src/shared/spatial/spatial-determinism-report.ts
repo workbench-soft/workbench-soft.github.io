@@ -1,4 +1,5 @@
 import { animalsFixture } from './spatial-animals-fixture.ts';
+import { householdFixture } from './spatial-household-fixture.ts';
 import { airFixture } from './spatial-air-fixture.ts';
 import { ballastFixture } from './spatial-ballast-fixture.ts';
 import { mechanismsFixture } from './spatial-mechanisms-fixture.ts';
@@ -56,5 +57,6 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-air': fixtureHashes(airFixture),
     'fixture-surprise': fixtureHashes(surpriseFixture),
     'fixture-animals': fixtureHashes(animalsFixture),
+    'fixture-household': fixtureHashes(householdFixture),
   };
 }

@@ -1,5 +1,6 @@
 import type { World } from '@dimforge/rapier3d-deterministic-compat';
 import { animalUpdater } from '../machine-animal-physics.ts';
+import { applianceUpdater } from '../machine-appliance-physics.ts';
 import { airUpdater } from '../machine-air-physics.ts';
 import { fireUpdater } from '../machine-fire-physics.ts';
 import { launcherUpdater } from '../machine-launcher-physics.ts';
@@ -46,6 +47,7 @@ export function spatialMechanisms(
     spatialRunners(world, entries, items, colliders),
     fireUpdater(realm, entries, items),
     launcherUpdater(realm, entries, items, links, fireSpatialShot(realm, entries, items)),
+    applianceUpdater(realm, entries, items),
     surpriseUpdater(realm, entries, items),
     airUpdater(realm, entries, items),
     animalUpdater(realm, entries, items),

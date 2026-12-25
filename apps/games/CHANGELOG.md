@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D: the wall socket, power strip, desk lamp, toaster and vacuum cleaner work at any angle.
 - Kinetic: a toaster with nothing on top pops its own slice of toast once. The slice is also a new light part in the library.
 - Kinetic: a winch no longer pulls a load after scissors cut its rope.
 - Kinetic 3D: animals work. The mouse, the cat and the pedestrian walk across the floor in any direction and turn to face their way. The monkey, its curtain, the lizard and the can opener work at any depth.
