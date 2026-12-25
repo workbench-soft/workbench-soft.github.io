@@ -5,8 +5,9 @@ import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { historySaved } from './kinetic-history-support.ts';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
+import { HOSTILE, shownAsText } from './kinetic-script-text-smoke.ts';
 
-const TITLE = 'Catch the ball';
+const TITLE = 'Catch ' + HOSTILE;
 const HINT = 'Put the beam under the ball.';
 
 async function placeAt(page: Page, kind: string, x: number, y: number) {
@@ -60,7 +61,7 @@ async function solve(page: Page, origin: string, path: string) {
   await page.locator('[data-menu-mode="challenges"]').click();
   await page.locator('summary', { hasText: 'Your workshops' }).click();
   await page.getByLabel('Open player challenge or saved attempt').setInputFiles(path);
-  await page.getByRole('heading', { name: TITLE }).waitFor();
+  await shownAsText(page, page.getByRole('heading', { name: TITLE }));
   assert.equal(await page.getByText(HINT).count(), 0, 'The player does not see a hint the author did not share');
   assert.equal(await page.getByText('Locked starting parts').count(), 1);
   await page.getByText('The payload must touch: Platform').waitFor();
@@ -85,7 +86,7 @@ export async function customMissionSmoke(browser: Browser, origin: string) {
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   try {
     const file = await author(await desktop.newPage(), origin);
-    assert.equal(file.name, 'Catch_the_ball.player-mission.json');
+    assert.match(file.name, /^Catch_[\w]+\.player-mission\.json$/, 'The title makes a safe file name');
     await solve(await phone.newPage(), origin, file.path);
     console.log('P04 author, export, import and solve');
   } finally {

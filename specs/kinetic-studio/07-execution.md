@@ -96,7 +96,8 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] P01–P07: весь основной игровой цикл, sandbox, share, tutorial,
       progression, custom levels, parity; пользователь не попадает
       в тупик и не теряет чертёж.
-      **Осталось:** прохождение новым игроком (P01).
+      Тест P01 с новым игроком снят владельцем 2026-12-25.
+      **Осталось:** проверка на Android-телефоне.
 - [x] M01–M06: >=200 полезных вариантов и >=60 behavior families,
       physical effect, 2D/3D representation, validation, tests, docs;
       нет декоративного механизма, выдаваемого за функциональный.
@@ -106,7 +107,8 @@ N08 (соревнование). Все четыре режима входят в
 - [ ] C01–C05: >=100 authored missions, каждая с уникальной идеей
       или meaningful combination; V2 generator, bounded validation,
       stable seeds, regression corpus, legacy compatibility.
-      159 миссий в кампании. **Осталось:** плейтесты C02 с людьми.
+      159 миссий в кампании. Плейтесты C02 сняты владельцем 2026-12-25.
+      **Осталось:** CH07, фрагменты генератора со стенами.
 - [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
       complete visual/audio feedback, reduced motion, low-quality fallback.
       **Осталось:** телефон, ручное сравнение графики и
@@ -116,8 +118,8 @@ N08 (соревнование). Все четыре режима входят в
       Масштаб 100, 200 и 400%, контраст, forced colors и работа
       с клавиатуры пройдены 2026-12-24 на рабочей версии `f8cb3bd9`
       ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51621584982)).
-      **Осталось:** NVDA, VoiceOver, TalkBack и вычитка переводов
-      носителями.
+      Вычитка переводов носителями снята владельцем 2026-12-25.
+      **Осталось:** NVDA, VoiceOver, TalkBack.
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.

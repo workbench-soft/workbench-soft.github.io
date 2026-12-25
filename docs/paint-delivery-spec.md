@@ -13,7 +13,8 @@ owns the integrated evidence and release decision.
 
 Reviewed baseline on 2026-12-16: main `a29c3333b631e544b9004b44028dc851feae06e0`.
 W07 is closed with retained photographic evidence. W01–W06 and W08–W13 remain
-open, as do R01–R08. The historical checkpoints below retain the scope of the
+open, as do R01–R08. The open work is listed in
+[remaining work](../specs/paint-remaining-work.md). The historical checkpoints below retain the scope of the
 runs they cite. Use these continuation points for the current queue.
 
 - **W01 / P01–P04:** Continue from the React shell and typed command evidence.
