@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { ToolPaletteContent, ToolPaletteButton } from './ToolPaletteContent';
+import { openLiquify } from './liquify-opener';
 import type { ToolItem } from './tool-palette-items';
 import type { ToolPalettePort, ToolPaletteState } from './tool-palette-types';
 
@@ -15,9 +16,11 @@ const ToolButton = memo(function ToolButton({ item, port, store }: Props & { ite
       item={item}
       active={active}
       sampling={sampling}
-      run={(focusCanvas) =>
-        item.id === 'upscale' ? port.commands.upscale() : port.commands.activate(item.id, focusCanvas)
-      }
+      run={(focusCanvas, button) => {
+        if (item.id === 'upscale') port.commands.upscale();
+        else if (item.id === 'liquify') openLiquify(button);
+        else port.commands.activate(item.id, focusCanvas);
+      }}
     />
   );
 });

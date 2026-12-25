@@ -1,7 +1,7 @@
 import { sampleUpscaleAlpha } from './upscale-alpha.js';
 import type { UpscaleTileGeometry, UpscaleTilePrediction } from './upscale-tile-types.js';
 
-function validatePrediction(prediction: UpscaleTilePrediction, width: number, height: number) {
+export function validatePrediction(prediction: UpscaleTilePrediction, width: number, height: number) {
   if (!prediction || typeof prediction !== 'object') throw new Error('Unexpected neural model output dimensions.');
   const { dims, data } = prediction;
   if (

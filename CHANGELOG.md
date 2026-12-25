@@ -2,9 +2,14 @@
 
 ## Unreleased
 
+- **Paint Upscale of transparent pictures:** the outline of a logo, a cutout or a line drawing without a background comes out sharp. Before, only the colors got sharper and the outline stayed blurry.
 - **Paint AI upscale in Firefox and Safari:** Save PNG keeps the exact colors of see-through pixels. Before, they could change by 2 levels.
+- **Paint drags in Safari:** a stroke or a selection that leaves the canvas no longer selects the text of the panels.
 - **Paint keyboard focus in Safari and Firefox:** after a click on a button, a closed dialog gives the focus back to that button in Safari. In Firefox, Tab scrolls to a control that shows only its edge.
 - **Paint speaks your language in the side panel:** the settings, tool guides, layer controls and status messages follow the browser in 9 languages. A visitor loads only their own language.
+- **The Paint guides name the buttons as you see them:** the 8 translated guides used English names for controls that the editor now translates.
+- **Liquify is in the Retouch group:** the tool palette of Paint opens it next to Smudge, and the entry in the sidebar stays.
+- **Shared Paint projects speak your language:** sharing, joining, invitations, members, versions and the room status follow the browser in 9 languages.
 - **Paint dialogs speak your language too:** New, Export, Inpaint, Upscale, Recent and the list of shortcuts follow the browser, and so do the header and the status bar.
 - **Memories:** the page and the guides use the new tab names, Memories, Months and Trips. They describe Share in the photo view, the frame on the last opened photo and the slider for the time on the phone. The privacy policy says when the phone copy goes.
 - **Paint says what a command did:** Undo, Redo and the selection commands show their result in the status bar, and a screen reader also hears the zoom and the new place of a layer. In 9 languages.

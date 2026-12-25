@@ -3,8 +3,10 @@ import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/s
 import { sharedExpiry } from '../collaboration/shared-room-input';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { Button } from '@workbench-soft/web-ui/button';
+import { translate } from './translate';
+import { fill, uiText } from './ui-text';
 
-const reasons = { resize: 'Before resize', checkpoint: 'Before checkpoint', restore: 'Before restore' };
+const reasons = { resize: 'beforeResize', checkpoint: 'beforeCheckpoint', restore: 'beforeRestore' } as const;
 type Props = {
   items: readonly SharedGeneration[];
   version?: Pick<SharedGenerations, 'epoch' | 'revision'>;
@@ -14,6 +16,7 @@ type Props = {
   act: (operation: () => Promise<void>, close: boolean) => Promise<void>;
 };
 export function SharedGenerationRows({ items, version, port, state, busy, act }: Props) {
+  const { versions } = uiText();
   const editable = state.role === 'owner' || state.role === 'editor';
   const v3 = state.documentVersion === 3;
   return (
@@ -32,13 +35,9 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
         const key = v3 ? [item.epoch, item.revision, version?.epoch, version?.revision].join(':') : item.epoch;
         return (
           <li key={key}>
-            <h3>
-              Version {item.epoch}: {reasons[item.reason]}
-            </h3>
-            <p>
-              {item.width} × {item.height} pixels; {item.layers} {item.layers === 1 ? 'layer' : 'layers'}.
-            </p>
-            <p className="guide">Server recovery copy expires {sharedExpiry(item.expiresAt)}.</p>
+            <h3>{fill(versions[reasons[item.reason]], item.epoch)}</h3>
+            <p>{fill(versions.size, item.width, item.height, item.layers)}</p>
+            <p className="guide">{fill(versions.expires, translate(sharedExpiry(item.expiresAt)).text)}</p>
             <div className="shared-project-actions">
               {port.recoverGeneration && (
                 <Button
@@ -55,14 +54,14 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
                     )
                   }
                 >
-                  Open previous version for export
+                  {versions.open}
                 </Button>
               )}
               {editable && port.restoreGeneration && (
                 <SharedRevokeButton
-                  label="Restore this version"
-                  confirm="Replace shared artwork"
-                  warning="Restoring replaces the current shared artwork and clears shared undo history. Other participants must reopen the new version. Export any pending changes first."
+                  label={versions.restore}
+                  confirm={versions.restoreConfirm}
+                  warning={versions.restoreHelp}
                   disabled={disabled}
                   run={() =>
                     act(
@@ -77,9 +76,9 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
               )}
               {state.role === 'owner' && port.retireGeneration && (
                 <SharedRevokeButton
-                  label="Delete server recovery copy"
-                  confirm="Permanently delete this server copy"
-                  warning="This permanently deletes this previous version from the service. Export it first. Current artwork and local recovery copies remain available."
+                  label={versions.delete}
+                  confirm={versions.deleteConfirm}
+                  warning={versions.deleteHelp}
                   disabled={busy || (v3 && disabled)}
                   run={() =>
                     act(

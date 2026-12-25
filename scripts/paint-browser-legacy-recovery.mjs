@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { storedPng } from './paint-browser-engine-steps.mjs';
 import { drag, pixel } from './paint-browser-move.mjs';
 import { projectAdmissionFixture } from './paint-browser-project-admission-fixture.mjs';
 import { readAdmissionPixels } from './paint-browser-project-admission-state.mjs';
@@ -8,28 +9,31 @@ const saved = (page) =>
   page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
 
 async function seedLegacyDraft(page, project) {
-  await page.evaluate(async (project) => {
-    for (const layer of project.layers) {
-      layer.png = await (await fetch(layer.png)).blob();
-      if (layer.originalRaster) layer.originalRaster.png = await (await fetch(layer.originalRaster.png)).blob();
-    }
-    const db = await new Promise((resolve, reject) => {
-      const request = indexedDB.open('workbench-paint-recovery', 1);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-    try {
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction('drafts', 'readwrite');
-        tx.oncomplete = resolve;
-        tx.onabort = tx.onerror = () => reject(tx.error);
-        // Native v1 record: no separate Recent metadata, baseline or history.
-        tx.objectStore('drafts').put({ id: 'legacy-native-v1', updated: 1, project });
+  await page.evaluate(
+    async ([project, read]) => {
+      for (const layer of project.layers) {
+        layer.png = await (await fetch(layer.png))[read]();
+        if (layer.originalRaster) layer.originalRaster.png = await (await fetch(layer.originalRaster.png))[read]();
+      }
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('workbench-paint-recovery', 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
       });
-    } finally {
-      db.close();
-    }
-  }, project);
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('drafts', 'readwrite');
+          tx.oncomplete = resolve;
+          tx.onabort = tx.onerror = () => reject(tx.error);
+          // Native v1 record: no separate Recent metadata, baseline or history.
+          tx.objectStore('drafts').put({ id: 'legacy-native-v1', updated: 1, project });
+        });
+      } finally {
+        db.close();
+      }
+    },
+    [project, storedPng],
+  );
 }
 
 export async function verifyLegacyRecovery(browser, url) {

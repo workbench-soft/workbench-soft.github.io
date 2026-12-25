@@ -8,7 +8,7 @@ describe('Paint tool palette', () => {
   it('has a unique entry for every existing tool and its shortcut', () => {
     const ids = toolGroups.flatMap((group) => group.items.map((item) => item.id));
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.filter((id) => id !== 'upscale').sort()).toEqual(Object.keys(toolNames).sort());
+    expect(ids.filter((id) => !['upscale', 'liquify'].includes(id)).sort()).toEqual(Object.keys(toolNames).sort());
     expect(toolShortcut('brush')).toBe('B');
     expect(toolShortcut('inpaint')).toBe('I');
     expect(toolShortcut('rect')).toBeUndefined();

@@ -5,6 +5,7 @@ import { SharedIdentityFields } from './SharedIdentityFields';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function JoinProjectForm({
   port,
@@ -25,6 +26,7 @@ export function JoinProjectForm({
     const result = await action.run(() => port.join(invitation.trim(), user));
     if (result) close();
   }
+  const { room } = uiText();
   return (
     <form
       onSubmit={(event) => {
@@ -34,7 +36,7 @@ export function JoinProjectForm({
       aria-busy={pending}
     >
       <label>
-        Invitation link
+        {room.link}
         <textarea
           value={invitation}
           onChange={(event) => setInvitation(event.currentTarget.value)}
@@ -44,22 +46,19 @@ export function JoinProjectForm({
           maxLength={2048}
           required
           disabled={pending}
-          placeholder="Paste the Paint invitation link"
+          placeholder={room.linkHint}
         />
       </label>
-      <p className="guide">
-        Invitations work once and grant the role chosen by the owner. Only invitations for the configured Paint service
-        are accepted. Joining keeps your local project ready for your return.
-      </p>
+      <p className="guide">{room.joinGuide}</p>
       <SharedIdentityFields value={identity} change={setIdentity} disabled={pending} />
       <SharedRoomActionError error={action.error} />
-      {busy && <p role="status">Joining shared project…</p>}
+      {busy && <p role="status">{room.joining}</p>}
       <div className="dialog-actions">
         <Button variant="secondary" type="button" disabled={pending} onClick={close}>
-          Cancel
+          {room.cancel}
         </Button>
         <Button variant="primary" type="submit" disabled={pending || !user || !invitation.trim()}>
-          Join project
+          {room.joinProject}
         </Button>
       </div>
     </form>

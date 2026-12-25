@@ -69,7 +69,7 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
 - [x] Q05: more photographs and drawings in the upscale quality check (P09.3).
-      Evidence: [6 photo crops and 4 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
+      Evidence: [6 photo crops and 5 drawings](../docs/paint-upscale-real.md#photos-and-drawings-with-a-true-original-2026-12-25), 3 models.
 - [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
       Evidence: [2 portraits](../docs/paint-retouch.md#liquify-and-smudge-on-portraits-2026-12-25).
@@ -114,10 +114,20 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       the list of shortcuts in 9 languages (P21). Depends on: U01. Evidence,
       2026-12-25: `verifyDialogLanguage` opens each of them in Russian and
       Japanese at 1280 and 390 px. It fails when the texts do not load.
-- [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
-- [ ] U04: Liquify opens from the Retouch group too (R06).
-- [ ] D01: the acceptance table, architecture, collaboration and correction docs
-      match the code (P24.1).
+- [x] U03: the shared room interface in 9 languages (P21). Depends on: U01.
+      Evidence, 2026-12-25: `verifyRoomLanguage` opens the sharing buttons, the
+      5 dialogs and the room status in Russian and Japanese at 1280 and 390 px.
+      It uses an injected port in place of a room service. `ui-text-rooms.test.ts`
+      knows each message of the shared editor. The page now carries the language
+      of the editor.
+- [x] U04: Liquify opens from the Retouch group too (R06). Evidence, 2026-12-25:
+      `verifyLiquifyPalette` opens it by click and by Enter, keeps the current
+      tool, returns the focus and shows the reason when a locked layer blocks it.
+- [x] D01: the acceptance table, architecture, collaboration and correction docs
+      match the code (P24.1). Evidence, 2026-12-25: rows P05, P06, P07, P10, P21
+      and P26 of the [acceptance table](../docs/paint-final-acceptance.md) name
+      the current checks. The guides name each control as the editor does, and
+      `guide-names.test.ts` keeps them equal.
 
 ## Needs a person
 

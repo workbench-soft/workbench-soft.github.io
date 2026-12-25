@@ -23,6 +23,7 @@ const openmoji = 'https://raw.githubusercontent.com/hfg-gmuend/openmoji/15.0.0/'
 const drawings = [
   ['line-horse', 'black/svg/1F40E', '813975e013676824ab5ea3646e4b3d1eecaebe5743078c1b2ec198df28515020', paper],
   ['line-bee', 'black/svg/1F41D', 'fa1cebee3aa0e88731d824ff60e1721d8ee05fda5915dc5e3e29f0ec6dedbda4', paper],
+  ['line-owl-transparent', 'black/svg/1F989', 'b281eb165317fddc63becfdb2a19ca56975ba6b0a5696f537f2540b4ed90ea52'],
   ['color-butterfly', 'color/svg/1F98B', '47b4971766ec7d4d913142eac844bb33c526b72839209c8acb531483a2f4072d'],
   ['color-owl', 'color/svg/1F989', '9237423e6c8d37e6ba2a02b779183d6a8ebdd212bc8cd4e5c8bc0a7de989ab51'],
 ];
@@ -55,7 +56,7 @@ export async function runUpscalePictures(page, { model, directory, pictures }) {
     const width = output.width / 4;
     const height = output.height / 4;
     const options = { model, scale: 4, photo, name, directory, width, height };
-    const { neural, interpolation, durationMs, provider } = await runRealUpscaleCase(page, options);
+    const { neural, interpolation, alphaError, durationMs, provider } = await runRealUpscaleCase(page, options);
     const read = async (kind) =>
       'data:image/png;base64,' + (await readFile(join(directory, `${name}-${kind}.png`))).toString('base64');
     const images = { reference: await read('reference'), neural: await read('neural') };
@@ -70,6 +71,7 @@ export async function runUpscalePictures(page, { model, directory, pictures }) {
       name,
       durationMs,
       provider,
+      alphaError,
       neural: { psnr: neural.psnr, ...compared.neural },
       interpolation: { psnr: interpolation.psnr, ...compared.interpolation },
     });

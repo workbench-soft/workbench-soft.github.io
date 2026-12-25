@@ -9,10 +9,11 @@ import { installRecentDialog } from './mount-recent-dialog';
 import { installInpaintDialog } from './mount-inpaint-dialog';
 import { installKeepFocus } from './keep-focus';
 import { initializeFocusParity } from '../editor/focus-parity';
+import { initializeNativeSelection } from '../editor/native-selection';
 import { installCanvasKeys } from './install-canvas-keys';
 import { installSharedRooms } from '../collaboration/install-shared-rooms';
 import { installShellText } from './shell-text';
-import { loadUiText } from './ui-text';
+import { loadUiText, uiLanguage } from './ui-text';
 
 const installed = new WeakSet<Document>();
 
@@ -26,6 +27,7 @@ export function installPaintEditor() {
 
 // Each part draws once, so the texts have to be there first.
 function installParts() {
+  document.documentElement.lang = uiLanguage();
   installShellText(document, window);
   installInpaintDialog();
   installRecentDialog();
@@ -38,5 +40,6 @@ function installParts() {
   installViewportControls();
   installKeepFocus(document);
   initializeFocusParity(document);
+  initializeNativeSelection(document.getElementById('viewport')!);
   installCanvasKeys(document);
 }

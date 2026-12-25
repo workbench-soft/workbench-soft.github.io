@@ -104,8 +104,9 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       source pick and axe on the palette and options at each size. It passes
       on the built editor. The nine Paint guides have a Retouch section after Draw and retouch, with the palette names from the Retouch catalogs. Size and Feather keep their English panel names there, as the panel shows them. Evidence: [#2589](https://github.com/workbench-soft/workbench-soft.github.io/pull/2589) and this PR.
 
-Liquify stays in the sidebar, where it opens its own preview. The existing
-palette labels are English only; localizing them is outside R06.
+Liquify opens its own preview from the Retouch group and from the sidebar, since
+2026-12-25 (U04 of [the remaining work](../specs/paint-remaining-work.md)). The
+palette labels were English only at that time; A06 localized them.
 
 ## R07 — Shared raster, history and persistence
 
@@ -596,7 +597,7 @@ acceptance gates pass.
   with pointer, pen, touch and keyboard strokes, the four modes, size, strength,
   soft edge, comparison, zoom, Cancel and Apply in nine languages. Evidence is in
   the [inspector plan](paint-liquify-dirty-bounds.md#r024--r06-user-facing-inspector-plan).
-  A palette shortcut waits for the retouch palette PR.
+  The Retouch group opens the same preview.
 - R02.5 / R07 / R08 — Legacy rooms show the local-project requirement.
   In the negotiated v3 editor, R02.6 publishes one guarded sparse raster
   operation through the existing journal. Browser fixtures verify exact

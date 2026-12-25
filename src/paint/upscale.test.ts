@@ -54,7 +54,7 @@ describe('Paint AI upscale', () => {
     expect(progress.at(-1)).toEqual([6, 6]);
   });
 
-  it('extends transparent colors without changing alpha and interpolates alpha separately', async () => {
+  it('extends transparent colors without changing alpha and enlarges alpha with the model', async () => {
     const rgba = new Uint8ClampedArray([100, 150, 200, 255, 0, 0, 0, 0]);
     expect(extendTransparentRgb(rgba, 2, 1)).toBe(false);
     expect(Array.from(rgba)).toEqual([100, 150, 200, 255, 100, 150, 200, 0]);
@@ -63,8 +63,8 @@ describe('Paint AI upscale', () => {
     const result = await upscaleTiles(rgba, 2, 1, 4, 2, 1, nearest4x, () => {});
     expect(Array.from(result.pixels.slice(0, 4))).toEqual([100, 150, 200, 255]);
     expect(Array.from(result.pixels.slice(28, 32))).toEqual([100, 150, 200, 0]);
-    expect(result.pixels[15]).toBeGreaterThan(0);
-    expect(result.pixels[15]).toBeLessThan(255);
+    expect(result.pixels[15]).toBe(255);
+    expect(result.pixels[19]).toBe(0);
   });
 
   it('rejects a model with incompatible output rather than silently resizing', async () => {
