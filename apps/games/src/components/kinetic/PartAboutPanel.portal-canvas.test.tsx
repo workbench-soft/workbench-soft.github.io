@@ -7,6 +7,7 @@ import {
   free,
   inert,
   listen,
+  openAbout,
   opener,
   partsPage,
   stopListening,
@@ -27,7 +28,7 @@ describe('Escape in part details with canvas focus', () => {
   beforeEach(async () => {
     render(partsPage, document.body);
     opener().focus();
-    await act(() => opener().click());
+    await openAbout();
     listen();
     whileOpen = inert();
     focusedLabel = document.activeElement?.getAttribute('aria-label');

@@ -31,7 +31,6 @@ import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
 import { armPlacement } from './placement-draft.ts';
 import { updateArrangement } from './arrange-ui.ts';
-import { updateInspection } from './inspection-ui.ts';
 import { updateReplayControls } from './replay-ui.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 import { clearContextTools } from './context-tool-ui.ts';
@@ -56,7 +55,6 @@ export function inspector(s: EditorState) {
   updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
-  updateInspection(s);
   updateReplayControls(s);
   updatePartSettings(s);
   updatePartBudget(s);

@@ -5,7 +5,7 @@ import type { EditorState } from './state.ts';
 import { runClient } from './run-control-state.ts';
 import { updateRunAvailability } from './run-control-availability.ts';
 import { updateArrangement } from './arrange-ui.ts';
-import { updateInspection } from './inspection-ui.ts';
+import { projectPanels } from './project-panels-loader.ts';
 import { updateReplayControls } from './replay-ui.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 
@@ -24,7 +24,7 @@ vi.mock('./precise-edit.ts', () => ({ updatePreciseEdit: vi.fn<() => void>() }))
 vi.mock('./part-settings-ui.ts', () => ({ updatePartSettings: vi.fn<() => void>() }));
 vi.mock('./connection-ui.ts', () => ({ updateConnectionControls: vi.fn<() => void>() }));
 vi.mock('./arrange-ui.ts', () => ({ updateArrangement: vi.fn<() => void>() }));
-vi.mock('./inspection-ui.ts', () => ({ updateInspection: vi.fn<() => void>() }));
+vi.mock('./project-panels-loader.ts', () => ({ projectPanels: { update: vi.fn<() => void>() } }));
 vi.mock('./replay-ui.ts', () => ({ updateReplayControls: vi.fn<() => void>() }));
 
 const picker = () => (vi.mocked(render).mock.calls.at(-1)![0] as VNode<ComponentProps<typeof ConnectionPicker>>).props;
@@ -47,7 +47,7 @@ it('refreshes the selected connection and its reason when a simulation receipt b
   runClient(s).status = 'idle';
   updateRunAvailability(s);
   expect(updateArrangement).toHaveBeenCalledWith(s);
-  expect(updateInspection).toHaveBeenCalledWith(s);
+  expect(projectPanels.update).toHaveBeenCalledWith(s);
   expect(updateReplayControls).toHaveBeenCalledWith(s);
   const available = picker();
   expect(available).toMatchObject({ enabled: true, selected: 'link', reason: '' });

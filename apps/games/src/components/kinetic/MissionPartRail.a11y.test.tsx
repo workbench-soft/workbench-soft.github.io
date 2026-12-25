@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import { MissionPartRail } from './MissionPartRail.tsx';
+import { AboutDetail } from './part-about-lazy.ts';
 import type { Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 
@@ -19,7 +20,12 @@ const rows: LibraryRow[] = [
 ];
 const show = () =>
   render(<MissionPartRail rows={rows} selected={null} canEdit onSelect={onSelect} reason="" />, document.body);
-const press = (selector: string) => act(() => document.querySelector<HTMLButtonElement>(selector)!.click());
+// The details load on demand, so each press also waits for them.
+const press = (selector: string) =>
+  act(async () => {
+    document.querySelector<HTMLButtonElement>(selector)!.click();
+    await AboutDetail.load();
+  });
 
 afterEach(() => {
   render(null, document.body);

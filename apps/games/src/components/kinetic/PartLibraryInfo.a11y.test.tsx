@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import { PartLibraryInfo } from './PartLibraryInfo.tsx';
+import { openAbout } from './part-about-portal-fixture.tsx';
 
 const library = (
   <aside id="library-panel">
@@ -34,7 +35,7 @@ describe('Part library information when closed', () => {
 describe('Part library information when open', () => {
   beforeEach(async () => {
     render(library, document.body);
-    await act(() => document.querySelector<HTMLButtonElement>('.part-about-trigger')!.click());
+    await openAbout();
   });
 
   it('opens on its own surface and takes focus', () => {
@@ -54,7 +55,7 @@ describe('Part library information after Escape', () => {
 
   beforeEach(async () => {
     render(library, document.body);
-    await act(() => document.querySelector<HTMLButtonElement>('.part-about-trigger')!.click());
+    await openAbout();
     await act(() => {
       document.dispatchEvent(escape);
     });
