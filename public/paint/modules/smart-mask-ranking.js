@@ -16,7 +16,7 @@ export function bestObjectMask(data, scores, w, h, x, y) {
   for (let i = 0; i < size; i++) if (data[highest * size + i]) highestArea++;
   let bestArea = highestArea;
   for (let c = 0; c < scores.length; c++) {
-    if (c === highest || !Number.isFinite(scores[c]) || scores[highest] - scores[c] > 0.025) continue;
+    if (c === highest || !Number.isFinite(scores[c]) || scores[highest] - scores[c] > 0.2) continue;
     if (!data[c * size + point]) continue;
     let area = 0;
     let overlap = 0;

@@ -5,6 +5,7 @@ import type { RoomV3State } from './room-v3-state';
 import type { RoomV3CommandDraft } from './room-v3-command-draft';
 import type { CorrectionHistory, CorrectionHistoryMode } from './room-v3-history-types';
 import type { RasterHistory, RasterHistoryPatch } from './room-v3-raster-history-types';
+import type { LayerHistory } from './room-v3-layer-history-types';
 
 export type JournalEntry = {
   key: string;
@@ -19,10 +20,13 @@ export type GenerationJournalEntry = {
   receipt?: V3CheckpointReceipt;
   rejected?: V3GenerationRejection;
 };
+/** Undo stores of one author. A new generation or a leave clears them together. */
+export const historyStores = ['history', 'rasterHistory', 'layerHistory'] as const;
 export interface CorrectionJournalSchema extends DBSchema {
   pending: { key: string; value: JournalEntry };
   generation: { key: string; value: GenerationJournalEntry };
   history: { key: string; value: CorrectionHistory };
   rasterHistory: { key: string; value: RasterHistory };
+  layerHistory: { key: string; value: LayerHistory };
   checkpoint: { key: string; value: RoomV3State };
 }

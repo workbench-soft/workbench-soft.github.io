@@ -4,12 +4,12 @@ import { limits } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
 import { decodeRoomBytes, encodeRoomBytes } from './room-bytes';
 import { readDocumentV3 } from './document-v3-read';
-import type { CorrectionJournalSchema } from './room-v3-journal-types';
+import { historyStores, type CorrectionJournalSchema } from './room-v3-journal-types';
 import type { RoomV3DraftIdentity } from './room-v3-draft';
 import type { RoomV3State } from './room-v3-state';
 import { admitV3Checkpoint, requireCheckpointReceipt } from './room-v3-checkpoint-draft';
 
-type Stores = ['checkpoint', 'generation', 'pending', 'history', 'rasterHistory'];
+type Stores = ['checkpoint', 'generation', 'pending', ...typeof historyStores];
 export async function requireGenerationHandoff(
   tx: IDBPTransaction<CorrectionJournalSchema, Stores, 'readwrite'>,
   key: string,
@@ -37,8 +37,7 @@ export async function requireGenerationHandoff(
         throw new SharedRoomFailure('conflict');
       await tx.objectStore('generation').delete(key);
     }
-    await tx.objectStore('history').delete(key);
-    await tx.objectStore('rasterHistory').delete(key);
+    for (const name of historyStores) await tx.objectStore(name).delete(key);
   } finally {
     doc.destroy();
   }

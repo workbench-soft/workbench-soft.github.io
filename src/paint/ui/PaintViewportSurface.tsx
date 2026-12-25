@@ -26,11 +26,13 @@ export function PaintViewportSurface() {
           <div className="resize-handle" data-transform-rotate="" />
         </div>
         <div id="smartCursor" aria-hidden="true" hidden />
+        <div id="keyTarget" aria-hidden="true" hidden />
         <div className="clone-indicators" aria-hidden="true">
           <div id="cloneCursor" className="clone-indicator" hidden />
           <div id="cloneAnchor" className="clone-indicator" hidden />
         </div>
       </div>
+      <span id="keyTargetStatus" role="status" />
       <div id="axisCursor" className="clone-indicator" aria-hidden="true" hidden />
       <div id="imageImportFeedback">
         <span id="imageImportMessage" role="status" />

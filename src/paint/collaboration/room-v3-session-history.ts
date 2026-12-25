@@ -1,21 +1,13 @@
 import { SharedRoomFailure } from './room-api';
 import { prepareRoomV3Raster, type V3RasterInput } from './room-v3-prepare-raster';
+import { createV3LayerSession, type V3EditSession } from './room-v3-session-layers';
 import { prepareRoomV3HistoryCorrection } from './room-v3-history-command';
 import { captureRasterHistoryPatch, sameRasterPatch } from './room-v3-raster-history-patch';
 import { planCombinedHistory } from './room-v3-combined-history-plan';
-import type { V3SessionState } from './room-v3-session-state';
-import type { V3SessionResources } from './room-v3-session-resources';
+
 import type { RoomV3State } from './room-v3-state';
 
-export function createV3HistoryCommands(options: {
-  ports: V3SessionResources;
-  state: V3SessionState;
-  signal: AbortSignal;
-  uuid: () => string;
-  guard: (epoch: number, revision: number) => void;
-  writable: () => Promise<RoomV3State>;
-  retry: () => Promise<boolean>;
-}) {
+export function createV3HistoryCommands(options: V3EditSession & { writable: () => Promise<RoomV3State> }) {
   const { ports, state, signal, uuid, guard, writable, retry } = options;
   const { journal, identity, cache } = ports;
   const pixels = (layerId: string) => {
@@ -33,11 +25,13 @@ export function createV3HistoryCommands(options: {
       assertCurrent: () => guard(input.epoch, input.revision),
     });
   }
+  const edits = createV3LayerSession(options);
   return {
+    ...edits,
     async raster(input: V3RasterInput) {
       // Persist the exact gesture against the admitted base before any HTTP
       // refresh. A lost connection must not discard a completed stroke.
-      if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+      await edits.requireFree();
       const current = state.current().state;
       const draft = prepare(current, input);
       const before = captureRasterHistoryPatch(pixels(input.layerId), input.patch);
@@ -62,6 +56,9 @@ export function createV3HistoryCommands(options: {
           patch: plan.patch,
         });
         await journal.enqueue(draft, direction);
+      } else if (selected.kind === 'layer') {
+        const { epoch, revision } = current;
+        await journal.enqueue(edits.prepareLayer(current, { epoch, revision, fields: selected.plan.edits }), direction);
       } else {
         const prepared = await prepareRoomV3HistoryCorrection({
           identity,

@@ -8,6 +8,7 @@ const commands: ViewportPort['commands'] = {
   zoomIn: vi.fn(),
   zoomOut: vi.fn(),
   actualSize: vi.fn(),
+  pan: vi.fn(),
   fit: vi.fn(),
   toggleWheelMode: vi.fn(),
 };
