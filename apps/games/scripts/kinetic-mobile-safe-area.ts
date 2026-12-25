@@ -65,6 +65,15 @@ export async function mobileSafeArea(browser: Browser, origin: string) {
           }),
           `The search and Close stay visible above the keyboard at ${width}px`,
         );
+      await page.setViewportSize({ width, height });
+      await page.locator('#close-library').click();
+      await paint(page);
+      const [area, board] = await Promise.all(
+        ['#editor-layout', '#board'].map((selector) => page.locator(selector).boundingBox()),
+      );
+      assert.ok(area && board);
+      const gap = area.y + area.height - board.y - board.height;
+      assert.ok(gap <= insets.bottom + 1, `The board fills the screen after the parts search closes at ${width}px`);
     } finally {
       await context.close();
     }
