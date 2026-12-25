@@ -8,7 +8,8 @@ import { verifyRoomRecovery } from './paint-browser-room-recovery.mjs';
 import { verifyRoomStatus } from './paint-browser-room-status.mjs';
 import { verifyHistoricalRoomStatus } from './paint-browser-room-status-historical.mjs';
 
-export async function verifyRoomControls(browser) {
+// The page holds the sharing controls alone, with an injected port in place of a room service.
+export async function openRoomControls(browser, options) {
   const require = createRequire(import.meta.url);
   const astro = createRequire(require.resolve('astro/package.json'));
   const vite = createRequire(astro.resolve('vite/package.json'));
@@ -22,17 +23,23 @@ export async function verifyRoomControls(browser) {
     write: false,
   });
   const tools = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await browser.newPage(options);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.setDefaultTimeout(10000);
+  await page.setContent(
+    '<!doctype html><html lang="en"><head><title>Paint sharing UI test</title></head><body data-wbs-theme="paint-dark"><header></header><main><button id="stage">Artwork canvas</button></main></body></html>',
+  );
+  await addPaintStyles(page, build);
+  await page.addScriptTag({ content: result.outputFiles[0].text });
+  await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
+  await page.locator('header a').first().waitFor();
+  return { page, errors };
+}
+
+export async function verifyRoomControls(browser) {
+  const { page, errors } = await openRoomControls(browser, { viewport: { width: 1280, height: 900 } });
   try {
-    await page.setContent(
-      '<!doctype html><html lang="en"><head><title>Paint sharing UI test</title></head><body data-wbs-theme="paint-dark"><header></header><main><button id="stage">Artwork canvas</button></main></body></html>',
-    );
-    await addPaintStyles(page, build);
-    await page.addScriptTag({ content: result.outputFiles[0].text });
-    await page.addScriptTag({ path: tools.resolve('axe-core/axe.min.js') });
     await page.getByRole('link', { name: 'Workbench Soft home' }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Share', exact: true }).count(), 0);
     await page.evaluate(() => window.paintRoomControls.attach());
