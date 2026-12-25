@@ -50,11 +50,16 @@ jobs:
         env:
           SCREEN_READER: ${{ matrix.reader }}
         run: mise x -- node scripts/kinetic-screen-reader.ts
-      - name: Wire two parts and set a depth in 3D by keyboard
+      - name: Wire two parts by keyboard
         if: ${{ !cancelled() }}
         env:
           SCREEN_READER: ${{ matrix.reader }}
-        run: mise x -- node scripts/kinetic-screen-reader-parts.ts
+        run: mise x -- node scripts/kinetic-screen-reader-wire.ts
+      - name: Set a depth in the 3D workshop by keyboard
+        if: ${{ !cancelled() }}
+        env:
+          SCREEN_READER: ${{ matrix.reader }}
+        run: mise x -- node scripts/kinetic-screen-reader-depth.ts
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
