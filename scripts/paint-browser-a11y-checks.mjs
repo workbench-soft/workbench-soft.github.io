@@ -1,5 +1,8 @@
 import { verifyCanvasRing, verifyFieldContrast } from './paint-browser-a11y-contrast.mjs';
+import { verifyDialogFocus, verifyKeptFocus } from './paint-browser-a11y-focus.mjs';
 import { verifyForcedColors } from './paint-browser-a11y-forced-colors.mjs';
+import { verifyPaletteLanguage } from './paint-browser-a11y-language.mjs';
+import { verifyNames } from './paint-browser-a11y-names.mjs';
 import { verifyReflow } from './paint-browser-a11y-reflow.mjs';
 import { verifyTouchTargets } from './paint-browser-a11y-touch.mjs';
 
@@ -10,4 +13,11 @@ export async function verifyPaintAccessibility(browser, url) {
   await verifyCanvasRing(browser, url);
   await verifyForcedColors(browser, url);
   await verifyTouchTargets(browser, url);
+  await verifyNames(browser, url);
+  // The React editor owns the dialogs and the buttons.
+  if (process.env.PAINT_BROWSER_DIST === '1') {
+    await verifyPaletteLanguage(browser, url);
+    await verifyDialogFocus(browser, url);
+    await verifyKeptFocus(browser, url);
+  }
 }

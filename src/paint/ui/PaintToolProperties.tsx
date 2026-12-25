@@ -6,7 +6,8 @@ import { PaintRangeField } from './PaintRangeField';
 import { PaintSmartControls } from './PaintSmartControls';
 import { PaintTextOptions } from './PaintTextOptions';
 import { PaintInpaintOptions } from './PaintInpaintOptions';
-import { paletteLocale, retouchCopy, settingLabel } from './retouch-copy';
+import { paintLanguage } from './paint-language';
+import { retouchCopy, settingLabel, settingLanguage } from './retouch-copy';
 
 export function PaintToolProperties({ controls }: { controls?: PropertyPanelControls }) {
   return (
@@ -33,8 +34,8 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       <PaintRangeField id="brushFeather" controls={controls} />
       <PaintRangeField id="feather" hidden controls={controls} />
       <PaintRangeField id="strength" hidden controls={controls} />
-      <label id="retouchToneOption" hidden={controls?.hidden.retouchToneOption ?? true}>
-        {retouchCopy(paletteLocale()).range}
+      <label id="retouchToneOption" lang={paintLanguage()} hidden={controls?.hidden.retouchToneOption ?? true}>
+        {retouchCopy().range}
         {controls?.advanced('retouchTone') ?? <InitialAdvancedSetting id="retouchTone" />}
       </label>
       <PaintRangeField id="tolerance" hidden controls={controls} />
@@ -44,7 +45,12 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       {controls?.action('centerMoveLayer') ?? <InitialPropertyAction id="centerMoveLayer" />}
       <PaintSmartControls controls={controls} />
       {toggleSettings.map((setting) => (
-        <label key={setting.id} id={setting.id + 'Option'} hidden={controls?.hidden[setting.id + 'Option'] ?? true}>
+        <label
+          key={setting.id}
+          id={setting.id + 'Option'}
+          lang={settingLanguage(setting.id)}
+          hidden={controls?.hidden[setting.id + 'Option'] ?? true}
+        >
           {controls?.tool(setting.id) ?? (
             <>
               <input id={setting.id} type="checkbox" defaultChecked={setting.initial} />

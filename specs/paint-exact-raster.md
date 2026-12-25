@@ -10,7 +10,7 @@ Issue: [#1474](https://github.com/workbench-soft/workbench-soft.github.io/issues
 - **Fix** draw each layer the same way in a small update and in a full redraw. Save project pixels with the exact PNG writer that autosave already uses.
 - **How** a test edits translucent layers through the compiled editor in 3 engines and compares every channel with no tolerance.
 - **Risks** a saved project is written after a short wait, so an edit during the wait must stay marked as unsaved.
-- **Next** calculated pixels for the pencil, shapes and Clone stamp.
+- **Next** the acceptance on physical devices under W11 and W13.
 
 ## Scope and non-goals
 
@@ -70,7 +70,11 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - **Exact input** the known pixels reach the editor as a PNG in Paint's own layout. A PNG from `toDataURL` rounded them twice in Firefox and WebKit.
 - **Whole pointer positions** Firefox and WebKit cut a pointer position to whole pixels. The strokes move in 5 steps, so each point is whole. In 8 steps the line was up to 1 px off.
 - **Sensitivity** in each engine, the painted pixels break the limits when the formulas get a stroke opacity 3 points off, a Feather of 7 or 9 px in place of 8, no selection mask, or a layer opacity of 64% in place of 60%. A few single modes stay inside, such as Soft light at 64%, but the run as a whole fails.
-- **Not covered** the pencil, shapes and Clone stamp only have the Undo and Redo comparison.
+- **Pencil and Clone stamp** they stay within the same 3 levels, and measure 2.5 at most. The pencil is 3 px wide at most. The Clone stamp copies the original pixels, so a stroke over its own source does not copy a copy.
+- **Shapes** a browser smooths the edge of a shape its own way, so the check has 2 rules. A pixel away from an edge stays within 3 levels. A pixel on the edge may be off by 25% of what the shape changes there, and the whole edge by 5% on average.
+- **Why the edge is wider** Chromium 134 and Firefox 135 are up to 20% off on one pixel and up to 3.6% on average. WebKit 18.4 gives the numbers of Chromium on Linux, and on Windows it is 4.1% and 1.3% off. A plain canvas in the same browser shows such errors too, so the cause is the browser.
+- **Wrong results** each run compares the same painted pixels with a wrong opacity, offset, width, feather or shape size, and each must break a limit. An opacity 3 points off gives 6.8 levels or more. A shape 1 px off is wrong by 50% or more on an edge pixel. The 2 px arrow leaves out the opacity, since its pen covers no pixel block whole.
+- **WebKit on Windows** Hue at 60% is 17 levels off there, on main too. CI runs WebKit on Linux, where the blend modes pass. Safari on a Mac has not been measured.
 
 ## Acceptance and verification
 
@@ -89,15 +93,34 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: implemented, main checks pending. Evidence: the check passes with zero tolerance in Firefox 135 and WebKit 18.4 in a [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) on 2026-12-24. No step needed a probe.
 - [x] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: the limits are measured in each engine, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: implemented, main checks pending. Evidence: the same [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) passes in Chromium 134, Firefox 135 and WebKit 18.4 with the Chromium limits. Only the input allowance of Firefox is wider, see "Calculated pixels".
 - [x] X08: the soft edge of a selection has the same width in each browser. Depends on: none. Paths: `src/paint/engine/mask-feather.ts`. Acceptance: the blur that Paint uses without canvas filters follows a Gaussian of the chosen Feather, as canvas `blur()` does. State: implemented, main checks pending. Evidence: `mask-feather-spread.test.ts` fails before the change and passes after it for a Feather of 2 to 32 px. In the pinned WebKit 18.4, the largest error of Clear in a soft selection fell from 9.7 to 2.9 levels in a [measuring run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51567495249). Found while measuring X07.
+- [x] X09: the pencil, the shapes and the Clone stamp match calculated pixels in 3 engines. Depends on: X04, X07. Paths: `scripts/paint-browser-exact-*.mjs`. State: implemented, main checks pending. Evidence: the check passes in Chromium 134, Firefox 135 and WebKit 18.4 on Linux in a [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51741948017) on 2026-12-25, without the ellipse outline. With it, the check fails before X10 and passes after it on Windows in Chromium and Firefox. WebKit on Windows passes with the blend modes left out, see "Calculated pixels". Acceptance:
+  - X09a: the pencil at 2 sizes, 1 of them above its 3 px cap, matches a round stroke of that width.
+  - X09b: the line, the arrow, and the filled and outlined rectangle and ellipse match the share of each pixel that their geometry covers.
+  - X09c: the Clone stamp matches the original pixels at the sampled offset, with a transparent area past the edge of the layer and with a stroke that crosses its own source.
+  - X09d: each run also compares the painted pixels with a wrong opacity, offset, width or shape size, and fails unless each one breaks the limit.
+  - X09e: the limits are measured in Chromium, Firefox and WebKit, with the reason for each one wider than the limit of the other tools.
+- [x] X10: the outline of an ellipse has no pale spots. Depends on: none. Paths: `src/paint/engine/drawing-paths.ts`. Acceptance: each pixel that lies whole inside the line has the full color in 3 engines. State: implemented, main checks pending. Evidence: a new case of `drawing-paths.test.ts` fails before the change and passes after it. On the compiled build, the largest error inside a 6 px outline at 50% opacity fell from 19.4 to 1.7 levels in Chromium 134. Firefox 135 is 2.3 levels off and WebKit 18.4 on Windows 1.4. Found while measuring X09.
 
 ## Continuation
 
-- Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `6c289f6e`.
+- Updated: 2026-12-25. Baseline: `workbench-soft.github.io` at `eb45f833`.
 - Active ownership: none.
-- Next: calculated pixels for the pencil, shapes and Clone stamp.
+- Next: confirm X09 and X10 on main. Physical devices stay open under W11 and W13.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-25 X09
+
+- The pencil, 7 shapes and 2 Clone stamp strokes are compared with calculated pixels in 3 engines. The check found the pale spots of X10.
+
+### 2026-12-25 X09 plan
+
+- The pencil, shapes and Clone stamp get the calculated comparison that the brush, eraser and fill have. The browser draws a shape with its own edge smoothing, so its expected edge is the exact area a shape covers in a pixel. The check stays in the raster step of the cold restart jobs.
+
+### 2026-12-25 X10
+
+- Paint drew the outline of an ellipse as 256 short lines. Chromium and Firefox leave pale spots where some of those lines meet. On 340 random ellipses in Chromium, 148 had spots, and the palest pixel kept 65% of the color. The browser's own ellipse had none, so the outline uses it. A filled ellipse has no such spots and stays as it was.
 
 ### 2026-12-24 X06 and X07
 

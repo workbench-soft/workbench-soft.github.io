@@ -1,10 +1,12 @@
 import type { FocusEvent } from 'react';
 
-export function revealSharedDialogFocus(event: FocusEvent<HTMLDivElement>) {
+export function revealDialogFocus(event: FocusEvent<HTMLDivElement>) {
   const dialog = event.currentTarget;
   const control = event.target;
   const ElementClass = dialog.ownerDocument.defaultView?.HTMLElement;
   if (!ElementClass || !(control instanceof ElementClass) || control === dialog || !dialog.contains(control)) return;
+  // A press on the photo divider focuses it too, and must not move the photo.
+  if (!control.matches(':focus-visible')) return;
   const bounds = control.getBoundingClientRect();
   const viewport = dialog.getBoundingClientRect();
   const top = viewport.top + dialog.clientTop + 6;
