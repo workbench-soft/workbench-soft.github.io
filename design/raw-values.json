@@ -95,7 +95,7 @@
     "src/components/ContactFab.astro": 4,
     "src/components/ContactForm.astro": 1,
     "src/components/EngineeringStats.astro": 3,
-    "src/components/Hero.astro": 4,
+    "src/components/Hero.astro": 2,
     "src/components/Marquee.astro": 2,
     "src/components/NavAppearance.astro": 2,
     "src/components/Palette.astro": 4,

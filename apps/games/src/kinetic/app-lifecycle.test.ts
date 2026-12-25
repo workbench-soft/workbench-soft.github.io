@@ -1,9 +1,17 @@
-// @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { onAppBackground, onAppForeground } from './app-lifecycle.ts';
 
+// Only events matter here, so the page is two event targets instead of a DOM.
 let visibility: DocumentVisibilityState = 'visible';
-Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility });
+const page = new EventTarget();
+const view = new EventTarget();
+vi.stubGlobal('document', {
+  addEventListener: page.addEventListener.bind(page),
+  get visibilityState() {
+    return visibility;
+  },
+});
+vi.stubGlobal('window', { addEventListener: view.addEventListener.bind(view) });
 const releases: (() => void)[] = [];
 afterEach(() => releases.splice(0).forEach((release) => release()));
 
@@ -18,10 +26,10 @@ describe('Kinetic app lifecycle signals', () => {
   it('maps hidden, pagehide, freeze and native pause to background', () => {
     const { background, foreground } = subscribe();
     visibility = 'hidden';
-    document.dispatchEvent(new Event('visibilitychange'));
-    window.dispatchEvent(new Event('pagehide'));
-    document.dispatchEvent(new Event('freeze'));
-    document.dispatchEvent(new Event('pause'));
+    page.dispatchEvent(new Event('visibilitychange'));
+    view.dispatchEvent(new Event('pagehide'));
+    page.dispatchEvent(new Event('freeze'));
+    page.dispatchEvent(new Event('pause'));
     expect(background).toHaveBeenCalledTimes(4);
     expect(foreground).not.toHaveBeenCalled();
   });
@@ -29,9 +37,9 @@ describe('Kinetic app lifecycle signals', () => {
   it('maps visible, pageshow and native resume to foreground', () => {
     const { background, foreground } = subscribe();
     visibility = 'visible';
-    document.dispatchEvent(new Event('visibilitychange'));
-    window.dispatchEvent(new Event('pageshow'));
-    document.dispatchEvent(new Event('resume'));
+    page.dispatchEvent(new Event('visibilitychange'));
+    view.dispatchEvent(new Event('pageshow'));
+    page.dispatchEvent(new Event('resume'));
     expect(foreground).toHaveBeenCalledTimes(3);
     expect(background).not.toHaveBeenCalled();
   });
@@ -41,11 +49,11 @@ describe('Kinetic app lifecycle signals', () => {
       throw Error('storage closed');
     });
     const { background } = subscribe();
-    document.dispatchEvent(new Event('pause'));
+    page.dispatchEvent(new Event('pause'));
     expect(background).toHaveBeenCalledTimes(1);
     failing();
     releases.splice(0).forEach((release) => release());
-    document.dispatchEvent(new Event('pause'));
+    page.dispatchEvent(new Event('pause'));
     expect(background).toHaveBeenCalledTimes(1);
   });
 });

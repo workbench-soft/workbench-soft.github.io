@@ -15,6 +15,14 @@
     "react/jsx-key": "off",
     "react/immutability": "off",
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css", "**/main.tsx"] }],
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          { "name": "preact/compat", "message": "It turns onChange of text fields into onInput. Use Portal.tsx." }
+        ]
+      }
+    ],
     "eslint/no-await-in-loop": "off",
     "eslint/no-underscore-dangle": "off",
     "oxc/no-map-spread": "off"

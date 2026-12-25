@@ -25,8 +25,15 @@ description = "Serve the built dist/ folder"
 run = "pnpm astro preview"
 
 [tasks.lint]
-description = "Lint the home page, the workflows and the hook, and check the format of the whole repo"
-run = ["markdownlint-cli2", "actionlint", "shellcheck .githooks/pre-push", "pnpm lint", "pnpm format:check"]
+description = "Lint the home page, the workflows and the hook, and check the accessibility tests and the format"
+run = [
+  "markdownlint-cli2",
+  "actionlint",
+  "shellcheck .githooks/pre-push",
+  "pnpm lint",
+  "pnpm a11y:check",
+  "pnpm format:check",
+]
 depends = ["design-check"]
 
 [tasks.design-check]

@@ -40,6 +40,12 @@ jobs:
           working_directory: apps/runner-enrollment
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise run check
+      # The checker comes with the site at the repo root, so this app needs no copy of it.
+      - name: Check that each drawn state has an accessibility test
+        working-directory: .
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm exec wbs-a11y check dom apps/runner-enrollment/tests
 
   deploy:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '')

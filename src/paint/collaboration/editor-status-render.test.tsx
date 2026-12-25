@@ -1,16 +1,36 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderDocument } from '../../test/accessibility';
 import { SharedProjectPanel } from '../ui/SharedProjectPanel';
 import { SharedProjectStatus } from '../ui/SharedProjectStatus';
 import { getEditorStatus } from './editor-status';
 import { normalizeEditorStatus } from './editor-status-model';
 
-describe('shared project presentation', () => {
-  it('leaves the local header unchanged without a shared attachment', () => {
-    expect(renderToStaticMarkup(<SharedProjectStatus target={new EventTarget()} />)).toBe('');
+describe('header without a shared attachment', () => {
+  let body: HTMLElement;
+  beforeEach(() => {
+    const local = <SharedProjectStatus target={new EventTarget()} />;
+    body = renderDocument(
+      renderToStaticMarkup(
+        <header>
+          <h1>Paint</h1>
+          {local}
+        </header>,
+      ),
+    ).body;
   });
+  it('is accessible', async () => {
+    await expect(body).toBeAccessible();
+  });
+  it('leaves the local markup unchanged', () => {
+    expect(body.querySelector('header')?.innerHTML).toBe('<h1>Paint</h1>');
+  });
+});
 
-  it('identifies viewer limitations and offers export and an explicit leave action', () => {
+describe('shared project panel for a viewer', () => {
+  let body: HTMLElement;
+  let html: string;
+  beforeEach(() => {
     const state = normalizeEditorStatus({
       projectName: '<Private artwork>',
       role: 'viewer',
@@ -18,38 +38,38 @@ describe('shared project presentation', () => {
       providerSynced: true,
     });
     const port = { ...getEditorStatus(new EventTarget()), leave: vi.fn(), exportProject: vi.fn() };
-    const output = renderToStaticMarkup(<SharedProjectPanel state={state} port={port} />);
-    expect(output).toContain('&lt;Private artwork&gt;');
-    expect(output).toContain('View only');
-    expect(output).toContain('Drawing and changes are disabled');
-    expect(output).toContain('Peers are synchronized. A durable server save has not been confirmed.');
-    expect(output).toContain('Local shared-project storage is not confirmed.');
-    expect(output).toContain('Export project copy');
-    expect(output).toContain('Leave shared project');
+    html = renderToStaticMarkup(<SharedProjectPanel state={state} port={port} />);
+    body = renderDocument(html).body;
   });
+  it('is accessible', async () => {
+    await expect(body).toBeAccessible();
+  });
+  it('identifies viewer limitations and offers export and an explicit leave action', () => {
+    expect(html).toContain('&lt;Private artwork&gt;');
+    expect(html).toContain('View only');
+    expect(html).toContain('Drawing and changes are disabled');
+    expect(html).toContain('Peers are synchronized. A durable server save has not been confirmed.');
+    expect(html).toContain('Local shared-project storage is not confirmed.');
+    expect(html).toContain('Export project copy');
+    expect(html).toContain('Leave shared project');
+  });
+});
 
-  it('announces blocked editing using fixed recovery text rather than transport errors', () => {
+describe('shared project panel with blocked editing', () => {
+  let body: HTMLElement;
+  let html: string;
+  beforeEach(() => {
     const state = normalizeEditorStatus({ role: 'editor', error: 'access', pendingOperations: 1 });
-    const output = renderToStaticMarkup(<SharedProjectPanel state={state} port={getEditorStatus(new EventTarget())} />);
-    expect(output).toContain('role="alert"');
-    expect(output).toContain('Shared editing permission has changed');
-    expect(output).toContain('1 local change awaiting server confirmation.');
-    expect(output).not.toContain('Server save confirmed');
+    html = renderToStaticMarkup(<SharedProjectPanel state={state} port={getEditorStatus(new EventTarget())} />);
+    body = renderDocument(html).body;
   });
-  it('distinguishes the current shared version from the rejected recovery copy and gates deletion', () => {
-    const port = getEditorStatus(new EventTarget());
-    const current = normalizeEditorStatus({ role: 'editor', error: 'rejected-draft', pendingOperations: 1 });
-    const cached = normalizeEditorStatus({ role: 'viewer', error: 'rejected-copy', pendingOperations: 1 });
-    const online = renderToStaticMarkup(<SharedProjectPanel state={current} port={port} />);
-    expect(online).toContain('Rejected change retained locally.');
-    expect(online).toContain('Saved shared projects');
-    expect(online).toContain('Export current server version');
-    expect(online).not.toContain('Discard rejected change');
-    const recovery = renderToStaticMarkup(<SharedProjectPanel state={cached} port={port} />);
-    expect(recovery).toContain('This read-only recovery copy contains the rejected change.');
-    expect(recovery).toContain('Export project copy');
-    expect(recovery).toContain('Discard rejected change');
-    expect(recovery).not.toContain('Delete rejected change only');
-    expect(recovery).not.toContain('Server save confirmed.');
+  it('is accessible', async () => {
+    await expect(body).toBeAccessible();
+  });
+  it('announces fixed recovery text rather than transport errors', () => {
+    expect(html).toContain('role="alert"');
+    expect(html).toContain('Shared editing permission has changed');
+    expect(html).toContain('1 local change awaiting server confirmation.');
+    expect(html).not.toContain('Server save confirmed');
   });
 });

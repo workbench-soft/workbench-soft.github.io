@@ -17,13 +17,21 @@
   "flow": [
     "Der Sammler speichert vor dem Bericht die neuesten Brokerurteile je Aktie.",
     "Um 09:30 Uhr Moskauer Zeit fragt der Worker Chartbewertungen und Kurse ab.",
-    "Die Regeln zählen eine Stimme je Signal oder Broker und wählen die Empfehlung mit den meisten Stimmen.",
-    "Der Worker schickt den Bericht per Telegram und E-Mail. Ein zweiter Lauf wiederholt nur fehlgeschlagene Sendungen."
+    "Jede Quelle erhält eine Note aus ihren Stimmen. Die Regeln gewichten Quellen und Zeiträume zu einer Gesamtnote.",
+    "Der Worker schickt den Bericht per Telegram und E-Mail. Ein stündlicher Lauf wiederholt nur fehlgeschlagene Sendungen."
   ],
   "links": [
     {
       "to": "AZRI",
       "text": "Öffentliche Ideen von etwa 30 russischen Investmenthäusern, jeweils mit Kursziel, Datum und Laufzeit."
+    },
+    {
+      "to": "Invest-idei",
+      "text": "Offene Ideenseiten von Investmenthäusern mit Kursziel und Datum. Private Trader zählen nicht mit."
+    },
+    {
+      "to": "T-Bank",
+      "text": "Urteile von etwa 14 Brokern auf 12 Monate. Diese Quelle wiegt etwas weniger."
     },
     {
       "to": "TradingView",
@@ -65,11 +73,11 @@
     ],
     "tradeoffs": [
       "Telegram und E-Mail statt WhatsApp, denn WhatsApp verlangt ein Geschäftskonto und Geld für Nachrichten.",
-      "Gleiche Stimmen statt Gewichte, damit Leser selbst nachzählen können."
+      "Eine gewichtete Gesamtnote statt einer einfachen Zählung. Darunter steht jede Quelle, damit Leser vergleichen können."
     ]
   },
   "features": {
-    "Daily report": "Den Tag bestimmen Chartbewertungen und Index. Zum Monat kommen Ideen bis 3 Monate hinzu, das Jahr zählt eine längere Idee je Haus. Ein Ziel nahe am Kurs heißt halten, ein Gleichstand auch.",
+    "Daily report": "Die Woche zählt Chartbewertungen und Index. Zum Monat kommen Ideen bis 3 Monate hinzu. Das Halbjahr nimmt aus jeder Quelle eine längere Idee je Haus. In der Gesamtnote wiegt die Woche 20 %, der Monat 40 % und das Halbjahr 40 %.",
     "Own portfolio": "Befehle fügen Ticker in der Datenbank hinzu oder entfernen sie. Neue Ticker prüft der Bot zuerst an der Börsenliste.",
     "Report by email": "Der Worker verschickt den Brief über Cloudflare Email Routing. Der Dienst nimmt nur bestätigte Adressen an.",
     "Invite links": "Der Worker speichert je Link einen Zufallscode und entwertet ihn, sobald jemand den Bot öffnet."

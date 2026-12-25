@@ -70,7 +70,10 @@ export function inspector(s: EditorState) {
   s.invalidate();
 }
 
-export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, resumeConnection = false) {
+type ToolOptions = { resumeConnection?: boolean; quiet?: boolean };
+
+/** `quiet` gives no tip about the tool: at Run it would talk over the news that the machine is running. */
+export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, options: ToolOptions = {}) {
   cancelPointers(s);
   s.tool = next;
   const discarded = armPlacement(s, kind);
@@ -79,9 +82,9 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, re
   // Remove the previous selection's controls before the new tool can receive input.
   if (next !== 'select' || kind) clearContextTools(s);
   updateToolCursor(s);
-  if (next !== 'link' || !resumeConnection) s.firstLink = '';
+  if (next !== 'link' || !options.resumeConnection) s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
-  updateFeedback('notice', toolHint(!!discarded, kind, next));
+  if (!options.quiet || discarded) updateFeedback('notice', toolHint(!!discarded, kind, next));
   inspector(s);
 }

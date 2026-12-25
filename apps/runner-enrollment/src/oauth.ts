@@ -29,7 +29,7 @@ export async function exchange(env: Env, code: string, verifier: string) {
     redirect: 'manual',
   });
   if (!response.ok) fail(503, 'GitHub sign-in is unavailable. Run the installer again.');
-  const result = await response.json<{ access_token?: unknown; error?: unknown }>();
+  const result = (await response.json()) as { access_token?: unknown; error?: unknown };
   if (result.error || typeof result.access_token !== 'string' || !result.access_token) {
     fail(
       403,

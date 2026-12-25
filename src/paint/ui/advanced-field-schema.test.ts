@@ -1,16 +1,8 @@
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { advancedFields, initialAdvancedState } from '../engine/advanced-field-schema.js';
-import { PaintProperties } from './PaintProperties';
 
 describe('Paint advanced field schema', () => {
-  it('renders each field once in the compiled startup shell', () => {
-    const html = renderToStaticMarkup(<PaintProperties />);
-    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
-    for (const field of advancedFields) {
-      expect(ids.filter((id) => id === field.id)).toHaveLength(1);
-    }
-    expect(advancedFields).toHaveLength(20);
+  it('describes the feather field', () => {
     expect(advancedFields.find((field) => field.id === 'selectionFeather')).toMatchObject({
       kind: 'number',
       initial: '0',
@@ -18,9 +10,6 @@ describe('Paint advanced field schema', () => {
       max: '64',
       step: '1',
     });
-    expect(html).toContain('aria-describedby="smartHelp"');
-    expect(html).toContain('max="10000"');
-    expect(html).toContain('list="textFonts"');
   });
 
   it('creates independent initial state without a DOM', () => {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: Run no longer shows a tip about moving parts just as the machine starts, so a screen reader gets to say that it is running.
+- Kinetic 3D: you can type whole numbers into the position and rotation fields again. The field used to take the first digit and close. It also keeps the focus, so you can press the arrow keys several times.
 - Kinetic: after you apply an exact position, the confirmation stays on screen and VoiceOver reads it. Before, it vanished at once.
 - Kinetic: while a part is being saved, the place button gives one reason, that the project is saving. It no longer mentions a simulation to recover.
 - Kinetic with a screen reader: placing or moving a part no longer sets off a stream of counters and saving notes. You hear the result, and each new state of the machine once.
@@ -273,6 +275,8 @@
 - Kinetic Studio adds swing doors, counterweighted levers, pendulums, a flywheel and a ratchet pulley, with practice missions.
 
 - Kinetic Studio adds 31 mechanical parts and matching practice missions, including hollow rings, shaped guides, a one-way shelf and spring bumpers.
+
+- **Kinetic interaction audits:** each state of the run result, mission hint, tutorial, soundtrack panel, startup screen, placement panel, part tile, context actions, 3D board and native Back button now has its own accessibility test.
 
 - **Kinetic replay accessibility:** localize saved replay controls, download and storage feedback, and timestamps in Russian.
 

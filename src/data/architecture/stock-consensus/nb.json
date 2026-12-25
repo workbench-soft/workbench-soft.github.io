@@ -17,13 +17,21 @@
   "flow": [
     "Innsamleren lagrer de nyeste meglersynene for hver aksje før rapporten.",
     "Kl. 09:30 Moskva-tid henter Workeren grafvurderinger og kurser.",
-    "Reglene teller én stemme per signal eller megler og velger rådet med flest stemmer.",
-    "Workeren sender rapporten til Telegram og e-post. En ny kjøring gjentar bare mislykkede sendinger."
+    "Hver kilde får en score ut fra stemmene sine. Reglene vekter kildene og horisontene til én total.",
+    "Workeren sender rapporten til Telegram og e-post. En kjøring hver time gjentar bare mislykkede sendinger."
   ],
   "links": [
     {
       "to": "AZRI",
       "text": "Åpne ideer fra rundt 30 russiske investeringshus, med kursmål, dato og horisont for hver."
+    },
+    {
+      "to": "Invest-idei",
+      "text": "Åpne idésider fra investeringshus, med kursmål og dato. Private tradere telles ikke med."
+    },
+    {
+      "to": "T-Bank",
+      "text": "Syn på 12 måneder fra rundt 14 meglere. Denne kilden veier litt mindre."
     },
     {
       "to": "TradingView",
@@ -65,11 +73,11 @@
     ],
     "tradeoffs": [
       "Telegram og e-post fremfor WhatsApp, som krever en bedriftskonto og tar betalt for meldinger.",
-      "Like stemmer fremfor vekter, så leseren kan telle selv."
+      "En vektet total fremfor en enkel opptelling. Hver kilde står under, så leseren kan sammenligne."
     ]
   },
   "features": {
-    "Daily report": "Dagen teller grafvurderinger og indeksen. Måneden legger til ideer på opptil 3 måneder, og året teller én lengre idé per hus. Et mål nær kursen betyr hold, og det gjør også likt antall.",
+    "Daily report": "Uken teller grafvurderinger og indeksen. Måneden legger til ideer på opptil 3 måneder. Halvåret tar én lengre idé per hus fra hver kilde. I totalen veier uken 20 %, måneden 40 % og halvåret 40 %.",
     "Own portfolio": "Kommandoer legger til og fjerner aksjer i databasen. Boten sjekker først hver ny aksje mot børslisten.",
     "Report by email": "Workeren sender brevet gjennom Cloudflare Email Routing, som bare godtar bekreftede adresser.",
     "Invite links": "Workeren lagrer en tilfeldig kode per lenke og gjør den ugyldig når noen åpner boten."

@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { Ray, Vector3 } from 'three';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Part } from '../../shared/machine.ts';
@@ -12,6 +11,7 @@ import { pickPart, updateGhost } from './pick.ts';
 import { spatialSession } from './session.ts';
 
 vi.mock('../feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
+vi.mock('../inspector.ts', () => ({ inspector: vi.fn<() => void>() }));
 vi.mock('../placement-ui.ts', () => ({ updatePlacement: vi.fn<() => void>() }));
 
 function drawState(parts: Part[] = []) {

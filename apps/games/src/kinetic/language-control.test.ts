@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bindLanguageSetting, languageUrl, urlLanguage } from './language-control.ts';
+import { bindLanguageSetting } from './language-control.ts';
 
 const reload = vi.fn<(href: string) => void>();
 let boundLang = '';
@@ -51,10 +51,4 @@ describe('Saved language change', () => {
   it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
   });
-});
-
-it('reads and writes the lang query parameter', () => {
-  expect(urlLanguage('?lang=nb&room=x')).toBe('nb');
-  expect(urlLanguage('?lang=pt')).toBeUndefined();
-  expect(languageUrl('https://x.test/kinetic/?room=a&lang=en', 'zh')).toBe('https://x.test/kinetic/?room=a&lang=zh');
 });

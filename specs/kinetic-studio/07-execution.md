@@ -93,29 +93,39 @@ N08 (соревнование). Все четыре режима входят в
 
 ## R04 — Глобальные критерии готовности (release gate)
 
-- [ ] P01–P07: весь основной игровой цикл, sandbox, share, tutorial,
-      progression, custom levels, parity; пользователь не попадает
+- [x] P01–P06: весь основной игровой цикл, sandbox, share, tutorial,
+      progression, custom levels; пользователь не попадает
       в тупик и не теряет чертёж.
       Тест P01 с новым игроком снят владельцем 2026-12-25.
       Первая миссия пройдена касаниями на Pixel 11 Pro XL 2026-12-25.
-      **Осталось:** ссылки на комнату открываются в браузере, а не в приложении.
+      Трофеи приняты как достижения P05 ([#2820](https://github.com/workbench-soft/workbench-soft.github.io/pull/2820)).
+      Кампания, проекты, личные миссии и четыре режима проверены
+      в рабочей версии ([W02, W05, W09, W12](08-status.md#что-остаётся)).
+- [ ] P07: parity и продуктовая интеграция.
+      **Осталось:** ссылка на комнату Kinetic открывает браузер, а не
+      приложение (нужен код), уход и возврат в приложении Games на телефоне.
 - [x] M01–M06: >=200 полезных вариантов и >=60 behavior families,
       physical effect, 2D/3D representation, validation, tests, docs;
       нет декоративного механизма, выдаваемого за функциональный.
       **Проверено 2026-12-24:** 307 деталей, 142 семейства
       ([аудит](catalogue-audit.md)). В 3D работают 247 видов, причины для
       остальных записаны в [разделе 14](14-spatial-3d.md).
-- [ ] C01–C05: >=100 authored missions, каждая с уникальной идеей
+- [x] C01–C05: >=100 authored missions, каждая с уникальной идеей
       или meaningful combination; V2 generator, bounded validation,
       stable seeds, regression corpus, legacy compatibility.
       159 миссий в кампании. Плейтесты C02 сняты владельцем 2026-12-25.
-      **Осталось:** CH07, генератор V3 со стенами и нишами.
-- [ ] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
+      Генератор V2 проверен: W05 и W06 VERIFIED, #383 и #384 закрыты.
+- [ ] CH07: генератор V3 со стенами и нишами ([раздел 15](15-walled-challenges.md)).
+      Отложен владельцем 2026-12-25, кода в main нет.
+- [x] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
       complete visual/audio feedback, reduced motion, low-quality fallback.
       Касания и 240 деталей проверены на Pixel 11 Pro XL 2026-12-25.
       Сравнение графики и прослушивание звука людьми сняты владельцем.
-      **Осталось:** клавиатура на лежащем телефоне и два пальца в 3D.
-- [ ] A01: автоматизированные проверки и ручной WCAG checklist,
+      Каждый режим игры проверен клавиатурой, axe и на двух размерах телефона
+      ([#2769](https://github.com/workbench-soft/workbench-soft.github.io/pull/2769)).
+- [ ] U01–U04/V01–V03-VERIFY: клавиатура на лежащем телефоне, два пальца
+      в 3D на телефоне, iPhone.
+- [x] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
       Масштаб 100, 200 и 400%, контраст, forced colors и работа
       с клавиатуры пройдены 2026-12-24 на рабочей версии `f8cb3bd9`
@@ -125,8 +135,8 @@ N08 (соревнование). Все четыре режима входят в
       первая миссия от меню до победы без указателя, каждое имя, роль, поле
       и итог озвучены ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51798050691)).
       Проверку повторяет `kinetic-screen-reader.yml`.
-      **Осталось:** VoiceOver, TalkBack.
-- [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
+- [ ] A01-VERIFY: VoiceOver на macOS и iOS, TalkBack на Android.
+- [x] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
       Правила четырёх режимов проверены на локальном Worker. В рабочих
@@ -137,8 +147,11 @@ N08 (соревнование). Все четыре режима входят в
       Партии с людьми сняты владельцем 2026-12-25.
       Все четыре режима и личная миссия пройдены в рабочей версии `acb7ced4`
       тремя браузерами ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)).
-      **Осталось:** откат и журналы в рабочей версии (S02, нужен Cloudflare).
-- [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
+- [ ] N01–N08/S01–S02-VERIFY: откат и журналы в рабочей версии (S02, нужен
+      доступ к Cloudflare). Две уязвимости high в `domutils` из зависимостей
+      разработки ждут новой версии `@astrojs/preact`; к игрокам этот код
+      не попадает.
+- [x] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
       Повторное открытие пустой комнаты и пауза проверены в рабочей версии
@@ -146,20 +159,28 @@ N08 (соревнование). Все четыре режима входят в
       ([результат](12-operations.md)). Настоящий локальный Worker дважды
       аварийно остановлен с 2, 4 и 12 игроками: правки целы, прогон
       откатился на 2 с из допустимых 5 ([#2760](https://github.com/workbench-soft/workbench-soft.github.io/pull/2760)).
-      **Осталось:** нагрузка и перенос комнаты в рабочей версии.
-- [ ] E01–E04: maintainable architecture, <=100-line target,
+      Сохранение раз в 30 секунд после получаса прогонов в день владелец
+      принял 2026-12-25.
+- [ ] PRG01–PRG05-VERIFY: нагрузка и перенос комнаты во время прогона
+      в рабочей версии, время записи и память Worker при 12 игроках,
+      возврат после перезагрузки телефона, диктор.
+- [x] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
       Pixel 11 Pro XL: 59–60 FPS на 240 деталях, меню готово за 1,2 с на 4G.
-      **Осталось:** слабый телефон, запуск мастерской на 4G и шаг физики.
+      Лимит строк держит `apps/games/src/kinetic/architecture.test.ts`.
+- [ ] E01–E04-VERIFY: слабый Android, iPhone, запуск мастерской на 4G
+      и шаг физики на телефоне.
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
       stress tests, observability and rollback runbook, production
       deployment and smoke with exact release SHA.
       Локальная репетиция отката пройдена 2026-12-24. Проверки, публикация
       и сценарии рабочей версии прошли на `0fcef9fd` 2026-12-25
       ([запись](mobile-ux-follow-up.md#kux10--приёмка-выпуска-0fcef9fd)).
-      **Осталось:** откат в рабочей версии и запросы к журналам,
-      для них нужен доступ к аккаунту Cloudflare.
+      **Осталось:** измерение branch coverage для цели 90% (кода нет),
+      оповещения об ошибках игроков, dashboard и срок хранения журналов,
+      откат в рабочей версии. Для журналов и отката нужен доступ к аккаунту
+      Cloudflare.
 - [ ] No open P0/P1 blocking issue. P2 features explicitly documented
       as post-release, not misrepresented as finished.
       **Осталось:** открыты приёмочные P0/P1 из пунктов выше.

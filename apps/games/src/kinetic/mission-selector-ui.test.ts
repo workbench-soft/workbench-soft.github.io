@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { updateMissionSelector } from './mission-selector-ui.ts';
 import type { EditorState } from './state.ts';
 
@@ -8,17 +8,44 @@ vi.mock('./mission-level-text.ts', () => ({
   missionTitle: (level: number) => (level === -1 ? undefined : 'Level 1'),
 }));
 vi.mock('./tutorial-browser-storage.ts', () => ({ readTutorialProgress: () => undefined }));
-vi.mock('./dom.ts', () => ({ el: () => document.getElementById('mission-selector')! }));
 
-afterEach(() => render(null, document.body));
+const page = '<main><div id="mission-selector"></div></main>';
+const header = (selector: string) => document.querySelector('#mission-selector ' + selector);
+const editor = (level: number) =>
+  ({ level, room: 'example', design: { parts: [], links: [] } }) as unknown as EditorState;
 
-describe('Editor mission header', () => {
-  it.each([-1, 0])('shows the current level %s without an in-editor mission picker', (level) => {
-    document.body.innerHTML = '<div id="mission-selector"></div>';
-    const state = { level, room: 'example', design: { parts: [], links: [] } } as unknown as EditorState;
-    updateMissionSelector(state);
-    expect(document.querySelector('#mission-selector #level')).toBeNull();
-    expect(document.querySelector('#current-mission')).not.toBeNull();
-    expect(document.querySelector('#mission-selector .space-badge')).not.toBeNull();
+afterEach(() => render(null, document.getElementById('mission-selector')!));
+
+describe('Editor header of a free workshop', () => {
+  beforeEach(() => {
+    document.body.innerHTML = page;
+    updateMissionSelector(editor(-1));
+  });
+
+  it('shows the workshop without an in-editor mission picker', () => {
+    expect(header('#level')).toBeNull();
+    expect(header('#current-mission')).not.toBeNull();
+    expect(header('.space-badge')).not.toBeNull();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Editor header of a mission', () => {
+  beforeEach(() => {
+    document.body.innerHTML = page;
+    updateMissionSelector(editor(0));
+  });
+
+  it('shows the current level without an in-editor mission picker', () => {
+    expect(header('#level')).toBeNull();
+    expect(header('#current-mission')?.textContent).toBe('Level 1');
+    expect(header('.space-badge')).not.toBeNull();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

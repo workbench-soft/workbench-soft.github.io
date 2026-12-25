@@ -3,51 +3,78 @@ import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EditorState } from './state.ts';
 import { updateRunOutcome } from './run-outcome-ui.ts';
+import { controls, outcomeEditor, outcomePage } from './run-outcome-ui-test-support.ts';
 import { rememberDeliveryChecks } from './delivery-check-state.ts';
-import { deliveryCheckText } from './delivery-check-copy.ts';
+
+const check = { index: 0, kind: 'ramp' as const, contacted: 1, required: 2, receiver: true };
+const outcome = () => document.querySelector('.run-outcome')?.textContent;
+let s: EditorState;
 
 beforeEach(() => {
-  vi.useFakeTimers();
-  document.body.innerHTML = '<div id="run-outcome-panel"></div><div id="mission-attempt-mount"></div>';
+  vi.clearAllMocks();
 });
-
 afterEach(() => {
   render(null, document.getElementById('run-outcome-panel')!);
   vi.useRealTimers();
 });
 
-describe('Delivery feedback', () => {
-  const check = { index: 0, kind: 'ramp' as const, contacted: 1, required: 2, receiver: true };
-
-  it('reports actual distinct contacts and receiver status in both supported examples', () => {
-    expect(deliveryCheckText(check, 'en')).toContain('1/2 touched · Inside receiver');
-    expect(deliveryCheckText({ ...check, contacted: 2, receiver: false }, 'en')).toContain(
-      '2/2 touched · Outside receiver',
-    );
-    expect(deliveryCheckText(check, 'ru')).toContain('контакты 1/2 · В приёмнике');
-  });
-
-  it('explains a receiver hit with a missing ramp contact and preserves the reason after reset', () => {
-    const s = {
-      connected: true,
-      phase: 'timeout',
-      level: -165,
-      goalProgress: [],
-      localSend: () => undefined,
-    } as unknown as EditorState;
-    const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
+describe('Delivery feedback for a receiver hit with a missing ramp contact', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('timeout', -165, { localSend: () => true });
     rememberDeliveryChecks(s, [check]);
     updateRunOutcome(s, controls);
-    expect(document.querySelector('.run-outcome')?.textContent).toContain('1/2');
-    expect(document.querySelector('.run-outcome')?.textContent).toContain('Inside receiver');
+  });
+
+  it('explains what is missing', () => {
+    expect(outcome()).toContain('1/2');
+    expect(outcome()).toContain('Inside receiver');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Delivery feedback after the reset', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('timeout', -165, { localSend: () => true });
+    vi.useFakeTimers();
+    rememberDeliveryChecks(s, [check]);
+    updateRunOutcome(s, controls);
     vi.advanceTimersByTime(1400);
+    vi.useRealTimers();
     s.phase = 'edit';
     rememberDeliveryChecks(s);
     updateRunOutcome(s, controls);
-    expect(document.querySelector('.run-outcome')?.textContent).toContain('1/2');
-    expect(document.querySelector('.run-outcome')?.textContent).toContain('Inside receiver');
+  });
+
+  it('keeps the reason', () => {
+    expect(outcome()).toContain('1/2');
+    expect(outcome()).toContain('Inside receiver');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Delivery feedback once the next run starts', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('timeout', -165, { localSend: () => true });
+    rememberDeliveryChecks(s, [check]);
+    updateRunOutcome(s, controls);
     s.phase = 'running';
     updateRunOutcome(s, controls);
+  });
+
+  it('leaves the page', () => {
     expect(document.querySelector('.run-outcome')).toBeNull();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

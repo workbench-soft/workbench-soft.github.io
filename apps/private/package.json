@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.a11y.json",
     "test": "pnpm a11y:coverage && vitest run --dir src",
     "lint": "oxlint --deny-warnings",
-    "a11y:coverage": "cd ../.. && wbs-a11y check dom apps/private/src/ui apps/private/src/i18n && wbs-a11y check browser apps/private/a11y",
+    "a11y:coverage": "cd ../.. && wbs-a11y check dom apps/private/src && wbs-a11y check browser apps/private/a11y",
     "a11y:browser": "vitest run --config vitest.a11y.config.ts"
   },
   "dependencies": {
@@ -18,7 +18,7 @@
     "@cloudflare/workers-types": "^5.20261114.1",
     "@types/jsdom": "30.0.0",
     "@types/node": "^24.10.1",
-    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.13.tgz",
     "axe-core": "4.14.1",
     "jsdom": "31.0.1",
     "oxlint": "^1.93.0",

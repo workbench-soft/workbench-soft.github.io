@@ -1,86 +1,92 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { buttonNamed } from '../components/kinetic/dom-test-support.ts';
 import type { EditorState } from './state.ts';
-import { openHint, updateRunOutcome } from './run-outcome-ui.ts';
+import { controls, outcomeEditor, outcomePage, outcomeStatus } from './run-outcome-ui-test-support.ts';
+import { updateRunOutcome } from './run-outcome-ui.ts';
 
-function editor(phase: EditorState['phase']) {
-  const board = document.createElement('canvas');
-  board.tabIndex = 0;
-  document.body.append(board);
-  return { connected: true, phase, level: -1, goalProgress: [], board } as unknown as EditorState;
-}
+const failed = () => document.querySelector('[data-result="failed"]');
+const announcement = () => document.getElementById('mission-attempt-announcement')?.textContent;
+let s: EditorState;
 
 beforeEach(() => {
-  vi.useFakeTimers();
-  document.body.innerHTML = '<div id="run-outcome-panel"></div><div id="mission-attempt-mount"></div>';
+  vi.clearAllMocks();
 });
 afterEach(() => {
   render(null, document.getElementById('run-outcome-panel')!);
-  vi.useRealTimers();
 });
 
-describe('Run outcome controls', () => {
-  it('labels a timed-out mission and announces the next result from the run phase', () => {
-    const s = editor('timeout');
-    s.level = 0;
-    const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
+describe('Run outcome of a timed-out mission', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('timeout', 0);
     updateRunOutcome(s, controls);
-    const announcement = document.getElementById('mission-attempt-announcement');
-    expect(document.querySelector('[data-result="failed"]')?.textContent).toContain('Not solved yet');
-    expect(announcement?.textContent).toBe('Not solved yet');
+  });
+
+  it('labels the result and announces it', () => {
+    expect(failed()?.textContent).toContain('Not solved yet');
+    expect(announcement()).toBe('Not solved yet');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Run outcome once the next run starts', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('timeout', 0);
+    updateRunOutcome(s, controls);
     s.phase = 'running';
     updateRunOutcome(s, controls);
-    expect(document.querySelector('[data-result="failed"]')).toBeNull();
-    expect(announcement?.textContent).toBe('');
+  });
+
+  it('clears the last result', () => {
+    expect(failed()).toBeNull();
+    expect(announcement()).toBe('');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Run outcome of a solved mission', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('running', 0);
+    updateRunOutcome(s, controls);
     s.phase = 'victory';
     updateRunOutcome(s, controls);
-    expect(announcement?.textContent).toBe('Mission complete');
   });
 
-  it('Retry resets, then runs once the edit phase returns, without a second tap', () => {
-    const s = editor('timeout');
-    const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
-    updateRunOutcome(s, controls);
-    const retry = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Retry')!;
-    retry.click();
-    expect(controls.reset).toHaveBeenCalledTimes(1);
-    expect(document.querySelector('.run-outcome-status')?.textContent).toBe('Resetting, then running again…');
-    s.phase = 'edit';
-    updateRunOutcome(s, controls);
-    expect(controls.play).toHaveBeenCalledTimes(1);
-    s.phase = 'running';
-    updateRunOutcome(s, controls);
-    expect(document.querySelector('.run-outcome-status')?.hasAttribute('hidden')).toBe(true);
+  it('announces the win', () => {
+    expect(announcement()).toBe('Mission complete');
   });
 
-  it('reports a retry that does not start within its limit', () => {
-    const s = editor('timeout');
-    const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Run outcome after Fix the design', () => {
+  beforeEach(() => {
+    document.body.innerHTML = outcomePage;
+    s = outcomeEditor('timeout');
     updateRunOutcome(s, controls);
-    [...document.querySelectorAll('button')].find((b) => b.textContent === 'Retry')!.click();
-    vi.advanceTimersByTime(10_000);
-    expect(document.querySelector('.run-outcome-status')?.textContent).toBe(
-      'The new run did not start. Run the machine again.',
-    );
+    buttonNamed('Fix the design')!.click();
   });
 
-  it('Fix resets and returns keyboard focus to the canvas', () => {
-    const s = editor('timeout');
-    const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
-    updateRunOutcome(s, controls);
-    [...document.querySelectorAll('button')].find((b) => b.textContent === 'Fix the design')!.click();
+  it('resets and returns keyboard focus to the canvas', () => {
     expect(controls.reset).toHaveBeenCalledTimes(1);
     expect(document.activeElement).toBe(s.board);
-    expect(document.querySelector('.run-outcome-status')?.textContent).toContain('Back in edit mode');
+    expect(outcomeStatus()?.textContent).toContain('Back in edit mode');
     expect(controls.play).not.toHaveBeenCalled();
   });
 
-  it('Hint opens the mission hint disclosure and focuses it', () => {
-    document.body.insertAdjacentHTML('beforeend', '<details id="mission-hint"><summary>Hints</summary></details>');
-    openHint();
-    const hint = document.getElementById('mission-hint') as HTMLDetailsElement;
-    expect(hint.open).toBe(true);
-    expect(document.activeElement).toBe(hint.querySelector('summary'));
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

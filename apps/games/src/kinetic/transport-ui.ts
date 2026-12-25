@@ -34,7 +34,7 @@ export function simulationAction(s: EditorState, action: TransportAction) {
   if (!modelFor(s)[action]) return;
   if (action === 'play') {
     cancelPointers(s, workbenchNoticeCopy().moveBeforeMode);
-    setTool(s, 'select');
+    setTool(s, 'select', null, { quiet: true });
   }
   s.send({ t: action });
 }
