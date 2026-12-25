@@ -25,6 +25,7 @@ import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { modesSmoke } from './kinetic-modes-smoke.ts';
 import { drawnChuteSmoke } from './kinetic-drawn-chute-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
+import { roomDeleteSmoke } from './kinetic-room-delete-smoke.ts';
 import { saveAnnounceSmoke } from './kinetic-save-announce-smoke.ts';
 import { customMissionSmoke } from './kinetic-custom-mission-smoke.ts';
 import { modePanelSmoke } from './kinetic-mode-panel-smoke.ts';
@@ -40,6 +41,7 @@ export const smokeShards: Record<string, Shard> = {
     await modePanelSmoke(browser, origin);
     await customMissionSmoke(browser, origin);
     await saveAnnounceSmoke(browser, origin);
+    await roomDeleteSmoke(browser, origin);
   },
   async editor(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {

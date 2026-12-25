@@ -1,10 +1,11 @@
 import { useState } from 'preact/hooks';
 import { createInvitation, revokeInvitations } from '../../kinetic/private-room-api.ts';
 import { roomLink } from '../../kinetic/room-address.ts';
-import { RoomRoster } from './RoomRoster.tsx';
-import { RoomPendingInvitations } from './RoomPendingInvitations.tsx';
+import { lazyContent } from './lazy-content.tsx';
 import { tutorialInvitationCreated } from '../../kinetic/tutorial-bridge.ts';
 import { roomPanelCopy } from './room-panel-copy.ts';
+
+const RoomPeople = lazyContent(async () => (await import('./RoomPeople.tsx')).RoomPeople);
 
 export function RoomInvitations({ room }: { room: string }) {
   const t = roomPanelCopy();
@@ -93,8 +94,7 @@ export function RoomInvitations({ room }: { room: string }) {
         </button>
       )}
       <output>{status}</output>
-      <RoomPendingInvitations room={room} />
-      <RoomRoster room={room} />
+      <RoomPeople.Content room={room} />
     </details>
   );
 }
