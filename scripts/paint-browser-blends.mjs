@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { assertBlendResults } from './paint-browser-blend-results.mjs';
 
 export async function verifyBlendModes(page) {
   const results = await page.evaluate(async () => {
@@ -59,13 +59,9 @@ export async function verifyBlendModes(page) {
         partial,
         { w: 12, h: 10, mime: 'image/png', transparent: true, quality: 1 },
         make,
+        { loadRgbaPng: () => import('/paint/modules/export-rgba-png.js') },
       );
-      const bitmap = await createImageBitmap(blob);
-      const decoded = canvas();
-      decoded.getContext('2d').drawImage(bitmap, 0, 0);
-      bitmap.close();
       const original = pixels(partial);
-      const exported = pixels(decoded);
       const outside = (data) =>
         data.filter((_, i) => {
           const x = Math.floor(i / 4) % 12;
@@ -79,20 +75,11 @@ export async function verifyBlendModes(page) {
         outsideError: compare(outside(original), outside(before)),
         partialError: compare(premultiply(original), premultiply(pixels(full))),
         referenceError: compare(pixels(full), pixels(reference)),
-        exportError: compare(premultiply(original), premultiply(exported)),
+        original: [...original],
+        png: [...new Uint8Array(await blob.arrayBuffer())],
       });
     }
     return result;
   });
-  assert.equal(results.length, 16);
-  console.log('Blend pixel errors:', JSON.stringify(results));
-  for (const { blend, supported, partialError, referenceError, exportError, repeatedError, outsideError } of results) {
-    assert.ok(supported, blend + ': browser supports composite operation');
-    assert.equal(repeatedError, 0, blend + ': repeated preview is bit-identical');
-    assert.equal(outsideError, 0, blend + ': pixels outside dirty region are untouched');
-    assert.equal(partialError, 0, blend + ': dirty and full redraws are identical');
-    assert.equal(referenceError, 0, blend + ': matches direct canvas composition');
-    assert.ok(exportError <= 1, blend + ': transparent PNG preserves premultiplied pixels');
-  }
-  console.log('All 16 blend modes: dirty/full/reference composition and transparent PNG parity');
+  assertBlendResults(results);
 }

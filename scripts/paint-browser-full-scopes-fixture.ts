@@ -4,7 +4,13 @@ import type { CorrectionRecord } from '../src/paint/engine/color-correction-stac
 import type { calculateColorScopes } from '../src/paint/engine/color-correction-scopes.js';
 
 export const size = { width: 517, height: 265 };
-export const makeCanvas = () => document.createElement('canvas');
+// WebKit on Linux rounds a large canvas on the graphics path and a small one in software.
+// Reading often keeps each canvas in software, so a strip and the whole picture agree.
+export const makeCanvas = () => {
+  const canvas = document.createElement('canvas');
+  canvas.getContext('2d', { willReadFrequently: true });
+  return canvas;
+};
 export const noop = () => {};
 export const yieldControl = () => Promise.resolve();
 

@@ -34,6 +34,11 @@ async function verifyQuality(dialog) {
 async function verifyOpaqueBackground(dialog, audit, format) {
   const { checkbox: transparency, label } = await verifyCheckboxTarget(dialog, 'Preserve transparency');
   assert.equal(await transparency.isChecked(), true);
+  // Firefox shows the focus ring only when the keyboard moved the focus.
+  await transparency.focus();
+  await transparency.press('Shift+Tab');
+  await dialog.page().keyboard.press('Tab');
+  assert.equal(await transparency.evaluate((element) => element === document.activeElement), true);
   await transparency.press('Space');
   assert.equal(await transparency.isChecked(), false);
   await verifyCheckboxFocus(label);

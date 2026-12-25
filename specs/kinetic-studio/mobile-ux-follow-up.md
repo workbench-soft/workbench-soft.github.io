@@ -283,6 +283,35 @@ KUX10: переход из кампании к сохранённым черте
 - **Ручные шаги, не пройдены:** Android и iPhone, TalkBack и VoiceOver,
   первая миссия с новым игроком.
 
+### KUX10 — Safari в симуляторе iPhone, 2026-12-25
+
+Это данные симулятора: iPhone 17, iOS 26, настоящий Mobile Safari на
+macOS-раннере GitHub, локальная сборка. Физический телефон и VoiceOver
+они не заменяют, пункты выше остаются открытыми.
+
+- **Как запустить:** вручную, workflow `kinetic-ios-safari.yml`. Раннер часто
+  не находится или работает медленно, поэтому это не обязательная проверка.
+- **Прошло в прогоне [51743076023](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51743076023):** показ и скрытие панелей браузера,
+  запуск первой миссии, кнопки в обеих ориентациях, установка, перенос,
+  поворот и отмена в portrait, поиск деталей с экранной клавиатурой
+  в portrait, уход в другое приложение во время запуска в комнате
+  (portrait) и в локальном проекте.
+- **Прошло в прогоне [51751721787](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51751721787):** поиск с клавиатурой и уход
+  в другое приложение в landscape.
+- **Найдено и исправлено:** пустая полоса под панелью [#2764](https://github.com/workbench-soft/workbench-soft.github.io/pull/2764), кнопки
+  карточки результата [#2765](https://github.com/workbench-soft/workbench-soft.github.io/pull/2765), поиск уходил из вида над клавиатурой
+  и страница увеличивалась [#2856](https://github.com/workbench-soft/workbench-soft.github.io/pull/2856), карточка результата мешала
+  поставить следующую деталь [#2857](https://github.com/workbench-soft/workbench-soft.github.io/pull/2857). У каждого есть регрессионный тест.
+- **Не подтверждено в Safari:** перенос, поворот и отмена в landscape.
+  В [51751721787](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51751721787) после неудачного запуска для доски осталась узкая
+  полоса, и перенос попал в кнопку запуска. Исправление из
+  [#2857](https://github.com/workbench-soft/workbench-soft.github.io/pull/2857) проверено только в Chromium.
+- **Причина не установлена:** в том же прогоне вторая отмена в portrait
+  не сработала за 1,2 с. В [51743076023](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51743076023) она прошла. Теперь тест ждёт дольше.
+- **Чем закончилось:** следующие прогоны [51758099127](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51758099127) и [51763127964](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51763127964)
+  не дошли до меню. В первом упал локальный сервер, во втором раннер
+  отдавал небольшие файлы по 24 с.
+
 ### KUX10 — проверенные ревизии
 
 - На `0abcd62763b7ae1e1a0e5c244f5e9c4d26684bdd` прошли все пять

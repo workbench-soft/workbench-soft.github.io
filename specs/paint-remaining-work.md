@@ -109,8 +109,10 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
       dry run. Evidence, 2026-12-25: `verifyTaggedProfileCorrection`, the layer
       and the container checks pass in Edge 159 and Chromium 134, and
       `project-retained-png.test.ts` keeps the canvas setting.
-- [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
-      engine can't run is named with its reason.
+- [x] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
+      engine can't run is named with its reason. Evidence: 3 jobs on main, 5
+      skipped steps and 5 fixed defects in
+      [Paint in Firefox, Safari and Edge](../docs/paint-browser-engines.md).
 - [ ] M06: a long mixed retouch session on an 8 MP photo (R08).
 
 ## Interface and docs
