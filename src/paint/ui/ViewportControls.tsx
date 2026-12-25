@@ -1,6 +1,9 @@
 import { Maximize, Minus, Plus } from 'lucide-react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
+import { resultCopy } from './result-copy';
+import { SpokenResult } from './SpokenResult';
+import { fill } from './status-text';
 import type { ViewportPort, ViewportState } from './viewport-types';
 import { viewportPresentation } from '../../../public/paint/modules/viewport-command-port.js';
 
@@ -11,7 +14,12 @@ export function ViewportControls({ port, store }: Props) {
   const canZoomIn = useStore(store, (state) => state.canZoomIn);
   const canZoomOut = useStore(store, (state) => state.canZoomOut);
   const wheelMode = useStore(store, (state) => state.wheelMode);
-  return <ViewportButtons state={{ percent, canZoomIn, canZoomOut, wheelMode }} commands={port.commands} />;
+  return (
+    <>
+      <ViewportButtons state={{ percent, canZoomIn, canZoomOut, wheelMode }} commands={port.commands} />
+      <SpokenResult result={fill(resultCopy().zoom, percent)} />
+    </>
+  );
 }
 
 type ButtonProps = { state?: ViewportState; commands?: ViewportPort['commands'] };

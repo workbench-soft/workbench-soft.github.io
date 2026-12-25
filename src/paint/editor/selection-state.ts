@@ -1,3 +1,4 @@
+import { say } from './tool-settings.js';
 import type { ModifierInput } from './input-types.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
@@ -65,6 +66,8 @@ export function updateSelectionBounds() {
   input.selectionBounds = input.selected ? pixelBounds(surfaces.mask) : null;
   input.selected = Boolean(input.selectionBounds);
   shared.sharedPresence?.setSelection(input.selectionBounds);
+  const b = input.selectionBounds;
+  say(b ? 'Selection: ' + b.w + ' × ' + b.h + ' px' : 'Selection cleared.');
 }
 
 export function refreshSelectionHandles() {

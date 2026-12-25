@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Memories:** the page and the guides use the new tab names, Memories, Months and Trips. They describe Share in the photo view, the frame on the last opened photo and the slider for the time on the phone. The privacy policy says when the phone copy goes.
+- **Paint says what a command did:** Undo, Redo and the selection commands show their result in the status bar, and a screen reader also hears the zoom and the new place of a layer. In 9 languages.
+- **Paint Smudge:** the trail is smooth. Before, a big brush left copies of what it had picked up, such as 4 pairs of eyes on a face.
 - **Paint Smart select, AI mode:** a click selects the whole object more often, such as a motorcycle and not only its tank.
 - **Draw in Paint from the keyboard:** on the canvas the arrows move a target, Enter clicks or starts and finishes a stroke, and Escape cancels it. Space with the arrows pans.
 - **Paint Smart select:** one click in Fast mode takes a whole line drawing, also when its strokes do not touch. A click in the middle of a thick letter or a button works too. Before, such a click could take part of the drawing or fail.

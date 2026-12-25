@@ -3,7 +3,7 @@ import type { Arch } from '../../types';
 const core: Arch['features'] = {
   'Daily reminder':
     'expo-notifications holder enkeltpåminnelser for de neste 7 dagene, planlagt fra indeksen av bakgrunnsjobben. En utenlandstur den dagen velger året.',
-  Today:
+  Memories:
     'En spørring mot en tabell med antall bilder per dag finner hvert år med bilder på denne datoen. Utløsere holder tabellen oppdatert, så filradene blir ikke lest.',
   Trips:
     'Appen skjærer ut rekker av dager i utlandet fra tallene per dag. Turlenken åpner bildene fra første til siste dag. Legg til et tidligere bosted og datoene under Innstillinger, Hjem. Memories bruker dette bostedet til å finne turer i den perioden. Appen søker i den lokale stedsdatabasen og bruker bostedet som gjelder på fotodatoen. Telefoner med samme NAS-galleri deler innstillingene via WebDAV.',
@@ -22,6 +22,8 @@ const core: Arch['features'] = {
     'En Node-server på NAS-en leverer nettversjonen og sender WebDAV videre på samme adresse. Tailscale Serve holder den inne i tailnettet.',
   Organize:
     'Hvert kort kjører én jobb: kamerasorteringen, opplastingen eller frigjøringen. Mappereglene i Rust planlegger mappe og navn før en fil flyttes. På Android hindrer en felles skrivekø at sortering og overføring endrer de samme filene samtidig. Kortene viser målt fremdrift for trinnet eller en ubestemt indikator, og beholder resultatet. Stopp kutter åpne lesinger med en gang, og en endring som alt er sendt til NAS-en, fullføres i bakgrunnen. Når NAS-en slutter å svare, settes jobben på pause ved filen den er på.',
+  'Synced photos stay for a chosen time':
+    'Indeksen noterer når hver opplasting ble ferdig. Når den valgte tiden er over, sjekker en bakgrunnsjobb kopien på NAS-en på nytt og sletter først da filen på telefonen.',
   'Import from Google Photos':
     'Picker API i Google Foto viser bare det personen velger. Appen laster dem ned til kameramappen, og opplastingen tar dem videre.',
   'Sort picked photos on the NAS':

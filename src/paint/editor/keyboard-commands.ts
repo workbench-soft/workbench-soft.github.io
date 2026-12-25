@@ -11,8 +11,7 @@ import { refreshModifierHints, syncModifiers } from './pointer-modifiers.js';
 import { cancelSmart, smartKeyboard } from './smart-selection.js';
 import { moveKeyboard } from './transform-keyboard.js';
 import { redo, undo } from './document-restore.js';
-import { deleteSelection, selectAll } from './selection-commands.js';
-import { clearMask } from './selection-state.js';
+import { deleteSelection, deselect, selectAll } from './selection-commands.js';
 import { cancelNavigation } from './pointer-events.js';
 import { cancelAi } from './inpaint-dialog.js';
 import { choose, updateGuide } from './tool-palette.js';
@@ -46,7 +45,7 @@ export function initializeKeyboardCommands() {
       redo,
       export: ui.download,
       selectAll,
-      clearMask,
+      clearMask: deselect,
       fit,
       actual: actualSize,
       zoomOut: () => setZoom(view.zoom * 0.8),
