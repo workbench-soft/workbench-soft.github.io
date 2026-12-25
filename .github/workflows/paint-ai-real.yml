@@ -3,9 +3,23 @@ on:
   pull_request:
     paths:
       - 'public/paint/smart-selection-worker.js'
-      - 'public/paint/modules/smart-mask-ranking.js'
-      - 'scripts/paint-browser-ai-real.mjs'
-      - 'scripts/paint-browser-ai-photos.mjs'
+      - 'public/paint/modules/smart-*.js'
+      - 'public/paint/modules/flood-fill.js'
+      - 'public/paint/modules/worker-requests.js'
+      - 'scripts/paint-browser-ai-*'
+      - 'scripts/paint-browser-picture-asset.mjs'
+      - 'scripts/paint-browser-server.mjs'
+      - '.github/workflows/paint-ai-real.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public/paint/smart-selection-worker.js'
+      - 'public/paint/modules/smart-*.js'
+      - 'public/paint/modules/flood-fill.js'
+      - 'public/paint/modules/worker-requests.js'
+      - 'scripts/paint-browser-ai-*'
+      - 'scripts/paint-browser-picture-asset.mjs'
+      - 'scripts/paint-browser-server.mjs'
       - '.github/workflows/paint-ai-real.yml'
   workflow_dispatch:
 permissions:
@@ -31,12 +45,11 @@ jobs:
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
         run: node scripts/paint-browser-ai-real.mjs
-      - name: Download annotated Penn-Fudan photo fixtures
-        run: |
-          curl --fail --location --retry 2 --max-time 180 https://www.cis.upenn.edu/~jshi/ped_html/PennFudanPed.zip --output "$RUNNER_TEMP/PennFudanPed.zip"
-          unzip -q "$RUNNER_TEMP/PennFudanPed.zip" 'PennFudanPed/PNGImages/FudanPed00001.png' 'PennFudanPed/PNGImages/FudanPed00046.png' 'PennFudanPed/PedMasks/FudanPed00001_mask.png' 'PennFudanPed/PedMasks/FudanPed00046_mask.png' -d "$RUNNER_TEMP"
-      - name: Measure actual photo segmentation mask IoU
+      - name: Select line drawings with separate strokes
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
-          PAINT_PHOTO_FIXTURES: ${{ runner.temp }}/PennFudanPed
+        run: node scripts/paint-browser-ai-drawings.mjs
+      - name: Measure the overlap with hand-drawn outlines on 12 photos
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
         run: node scripts/paint-browser-ai-photos.mjs
