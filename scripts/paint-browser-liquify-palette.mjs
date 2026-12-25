@@ -3,16 +3,24 @@ import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 
 const modal = '.liquify-dialog[data-state="open"]';
 
-/** A push aimed at a photo that still moves would miss it, so each painted frame has it in one place. */
+/**
+ * A push aimed at a photo that still moves would miss it, so each painted frame has it in one place.
+ * A new resize observer reports after the layout of the editor and right before the paint. A timer can
+ * also fire between an update of the page and its layout, and see a place that no one gets to see.
+ */
 async function verifyStillPhoto(page, entry) {
   await page.evaluate(() => {
     window.paintLiquifyPlaces = [];
     const read = () => {
       const photo = document.querySelector('.liquify-viewport canvas');
-      if (photo) window.paintLiquifyPlaces.push(Math.round(photo.getBoundingClientRect().x));
-      if (window.paintLiquifyPlaces.length < 30) requestAnimationFrame(() => setTimeout(read));
+      if (photo)
+        new ResizeObserver((_, observer) => {
+          observer.disconnect();
+          window.paintLiquifyPlaces.push(Math.round(photo.getBoundingClientRect().x));
+        }).observe(photo);
+      if (window.paintLiquifyPlaces.length < 30) requestAnimationFrame(read);
     };
-    requestAnimationFrame(() => setTimeout(read));
+    requestAnimationFrame(read);
   });
   await entry.click();
   await page.waitForFunction(() => window.paintLiquifyPlaces.length >= 30);
