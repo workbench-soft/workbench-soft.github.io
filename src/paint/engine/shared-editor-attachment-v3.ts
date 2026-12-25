@@ -32,6 +32,15 @@ export function createV3EditorAttachment<Local, Prepared>(
         lease.replacePrepared(document);
         previous = next;
       },
+      async restore(assert) {
+        const check = () => guard(assert);
+        const confirmed = previous;
+        check();
+        const document = await ports.prepareV3!(confirmed, undefined, check);
+        check();
+        // A newer shared version already replaced the refused edit.
+        if (previous === confirmed) lease.replacePrepared(document);
+      },
       refresh: lease.refresh,
       detach: lease.detach,
     };

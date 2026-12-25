@@ -6,7 +6,7 @@ import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
 
-assert.ok(process.env.PAINT_BROWSER_TOOLS && process.env.PAINT_SPOT_ASSETS && process.env.PAINT_SPOT_OUTPUT);
+assert.ok(process.env.PAINT_BROWSER_TOOLS && process.env.PAINT_SPOT_OUTPUT);
 const require = createRequire(join(resolve(process.env.PAINT_BROWSER_TOOLS), 'package.json'));
 export const sharp = require('sharp');
 export const output = resolve(process.env.PAINT_SPOT_OUTPUT);
@@ -32,7 +32,7 @@ export async function openPortrait(browser, url, name, { width, height }, buffer
 }
 
 /** Runs each case in the network-blocked offline editor and saves the metrics. */
-export async function runPortraits(cases, verify, file = 'metrics.json') {
+export async function runPortraits(cases, verify, file = 'metrics.json', afterwards) {
   process.env.PAINT_BROWSER_DIST = '1';
   await mkdir(output, { recursive: true });
   const { server, url } = await startPaintServer();
@@ -44,6 +44,7 @@ export async function runPortraits(cases, verify, file = 'metrics.json') {
     await offline.verify(browser);
     const results = [];
     for (const entry of cases) results.push(await verify(browser, url, entry));
+    await afterwards?.(browser, url);
     const report = JSON.stringify({ browser: browser.version(), results }, null, 2) + '\n';
     await writeFile(join(output, file), report);
     console.log(report.trim());

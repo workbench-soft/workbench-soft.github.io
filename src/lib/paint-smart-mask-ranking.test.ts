@@ -10,12 +10,13 @@ describe('smart object mask ranking', () => {
     bestObjectMask([...part, ...candidate], [0.91, score], 4, 4, 1, 1);
   const expected = (m: Uint8Array) => Uint8Array.from(m, (v) => v * 255);
 
-  it('prefers a containing object within a narrow confidence tie', () => {
+  it('prefers a containing object unless the model is much less sure of it', () => {
     expect(rank(whole, 0.89)).toEqual(expected(whole));
+    expect(rank(whole, 0.75)).toEqual(expected(whole));
   });
 
   it('preserves the most confident mask when confidence differs materially', () => {
-    expect(rank(whole, 0.85)).toEqual(expected(part));
+    expect(rank(whole, 0.7)).toEqual(expected(part));
   });
 
   it('does not prefer unrelated larger masks or the entire frame', () => {

@@ -9,8 +9,7 @@ import { createV3CheckpointCommands } from './room-v3-session-checkpoint';
 import { createV3SessionResize } from './room-v3-session-resize';
 import type { SharedReplacementCheckpoint } from './shared-room-replacement';
 import type { ShareSource } from './share-source-types';
-import type { V3SessionOptions, V3CorrectionInput, V3RestoreInput } from './room-v3-session-types';
-import type { V3RasterInput } from './room-v3-prepare-raster';
+import type { V3SessionOptions, V3RestoreInput } from './room-v3-session-types';
 
 export async function openRoomV3Session(options: V3SessionOptions) {
   const owner = new AbortController();
@@ -54,27 +53,26 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       runtime.fail(new SharedRoomFailure('generation'));
       return receipt;
     });
+  const submit =
+    <Input, Result>(task: (input: Input) => Promise<Result>) =>
+    (input: Input) => {
+      const captured = structuredClone(input);
+      return runtime.action(() => task(captured));
+    };
   let closing: Promise<void> | undefined;
   return {
     connect: connection.connect,
     status: runtime.snapshot,
     awareness: transport.awareness,
     presenceSize: state.presenceSize,
-    edit(input: V3CorrectionInput) {
-      const captured = structuredClone(input);
-      return runtime.action(() => commands.edit(captured));
-    },
-    raster(input: V3RasterInput) {
-      const captured = structuredClone(input);
-      return runtime.action(() => commands.raster(captured));
-    },
+    edit: submit(commands.edit),
+    raster: submit(commands.raster),
+    layers: submit(commands.layers),
+    document: submit(commands.document),
     checkpoint: () => replaceGeneration(generation.checkpoint),
     resize: (basis: SharedReplacementCheckpoint, source: ShareSource) => replaceGeneration(() => resize(basis, source)),
     listGenerations: () => runtime.action(generation.list),
-    readGeneration(input: V3RestoreInput) {
-      const captured = structuredClone(input);
-      return runtime.action(() => generation.read(captured));
-    },
+    readGeneration: submit(generation.read),
     restoreGeneration(input: V3RestoreInput) {
       const captured = structuredClone(input);
       return replaceGeneration(() => generation.restore(captured));

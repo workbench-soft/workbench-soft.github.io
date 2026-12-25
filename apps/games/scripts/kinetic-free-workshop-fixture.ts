@@ -5,10 +5,16 @@ import { connected } from './kinetic-smoke-helpers.ts';
 
 export const workshopSocket = /\/games\/ws\/machine(?:-private)?\/[^/?]+(?:\?.*)?$/;
 
+// A browser that already holds the page may ask whether it changed. WebKit then reports the answer, 304.
+async function openPage(page: Page, href: string) {
+  const status = (await page.goto(href))?.status();
+  assert.ok(status === 200 || status === 304, `${href} answered ${status}`);
+}
+
 // Free Workshop is entered from Home. The resulting private room requires an invitation for each fresh peer.
 export async function openFreeWorkshop(page: Page, base = page.url()) {
   const menu = new URL('/games/kinetic/', base);
-  assert.equal((await page.goto(menu.href))?.status(), 200);
+  await openPage(page, menu.href);
   await page.locator('[data-menu-mode="workshop"]').click();
   await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await connected(page);
@@ -22,7 +28,7 @@ export async function openMissionTransitionWorkshop(page: Page, base = page.url(
   await openFreeWorkshop(page, base);
   const url = new URL(page.url());
   url.searchParams.delete('layout');
-  assert.equal((await page.goto(url.href))?.status(), 200);
+  await openPage(page, url.href);
   await connected(page);
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   await page.locator('#current-mission').waitFor({ state: 'visible' });
