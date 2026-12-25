@@ -3,6 +3,7 @@ import { shapedSpec } from '../machine-part-shape.ts';
 import type { Body, Link } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { bodyDesc, type SpatialEntry } from './spatial-body.ts';
+import { connectSpatialHoists } from './spatial-hoist-links.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
 import { connectSpatialLinks } from './spatial-links.ts';
 import { connectSpatialNails } from './spatial-nails.ts';
@@ -30,6 +31,7 @@ export function createSpatialEntries(
     return { model, body, ...joints };
   });
   connectSpatialLinks(R, world, bodies, items, links);
+  connectSpatialHoists(R, world, entries, items, links);
   connectSpatialNails(R, world, entries);
   entries.push(...loadShots(R, world, entries, colliders));
   return entries;

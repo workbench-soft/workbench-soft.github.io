@@ -3,6 +3,7 @@ import { PARTS, STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialTransmissionSolver } from './spatial-transmission.ts';
+import { spatialHoistSolver } from './spatial-hoists.ts';
 import { rotate } from './spatial-pose.ts';
 
 const dot = (a: Vector, b: Vector) => a.x * b.x + a.y * b.y + a.z * b.z;
@@ -32,6 +33,7 @@ export function spatialSolver(world: World, entries: SpatialEntry[], items: Body
   const R = rapier();
   const events = new R.EventQueue(true);
   const { installed, meshes, update, project } = spatialTransmissionSolver(entries, items, links, validate);
+  const hoists = spatialHoistSolver(world, entries, items);
   const guides = new Map<number, ReturnType<typeof pose>>();
   for (const { model, body } of entries) {
     if (!PARTS[model.kind].oneWay) continue;
@@ -61,8 +63,10 @@ export function spatialSolver(world: World, entries: SpatialEntry[], items: Body
         if (body?.isDynamic()) cargo.set(collider.handle, { ...pose(collider), velocity: body.linvel() });
       });
     update();
+    hoists.pull();
     world.step(events, guides.size || meshes.size ? hooks : undefined);
     if (installed.length) project();
+    hoists.settle();
   };
   return { events, solve, transmissionLinks: installed };
 }

@@ -8,6 +8,7 @@ import { paintSpatialAir } from './air-overlay.ts';
 import { paintSpatialFire } from './fire-overlay.ts';
 import { cutawayEye, cutOpacity, CUT_FADE_MS, depthRange, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
+import { paintSpatialHoists } from './hoist-strands.ts';
 import { activeGhost } from './ghost.ts';
 import { paintSpatialCircuitLabels } from './circuit-labels.ts';
 import { paintSpatialGoals } from './goal-markers.ts';
@@ -74,6 +75,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   s.scene.render(parts, view, s.running, now, { camera, skip });
   paintSpatialTransmissions(s, camera, parts, skip);
   paintSpatialLinks(s, camera, parts, skip);
+  paintSpatialHoists(s, camera, parts, skip);
   paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
   paintSpatialAir(s, camera, skip, now, reducedMotion);

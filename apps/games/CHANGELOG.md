@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D: all five lifting blocks work. Two loads hang on one rope at any depth, the heavier one lifts the other at the ratio of the block, and a load at the block holds the pair.
 - Kinetic 3D: the toothed rack, the ratchet pulley and both chain links work. A pinion moves the rack in any plane and the whole drive stops at its end, the ratchet turns one way only, and a chain folds through depth.
 - Kinetic 3D: compressors, the air valve and both air pistons work. A hose runs through depth, pressure pushes a piston along its own rail at any angle, and a vented piston springs back.
 - Kinetic workshop: the game mode panel loads after you join a room, so the workshop opens with less to download.
