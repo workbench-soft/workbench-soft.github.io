@@ -1,0 +1,52 @@
+import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+
+export const TALKBACK = 'com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService';
+const EV = { SYN: 0, KEY: 1, ABS: 3 };
+const AXIS = { slot: 47, x: 53, y: 54, id: 57 };
+const BTN_TOUCH = 330;
+
+const axis = (code: number, maximum: number) => ({
+  code,
+  info: { value: 0, minimum: 0, maximum, fuzz: 0, flat: 0, resolution: 0 },
+});
+
+/** A second touch screen. `adb input` skips TalkBack, but touches from a device go through it like a finger does. */
+export async function talkbackFinger(serial: string, program: string, width: number, height: number) {
+  const child = spawn(program, ['-s', serial, 'shell', 'uinput', '-'], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const send = (command: string, body: object) => child.stdin.write(JSON.stringify({ id: 1, command, ...body }) + '\n');
+  send('register', {
+    name: 'Kinetic test finger',
+    vid: 0x18d1,
+    pid: 0x4ee1,
+    bus: 'usb',
+    configuration: [
+      { type: 100, data: [EV.KEY, EV.ABS] },
+      { type: 101, data: [BTN_TOUCH] },
+      { type: 103, data: Object.values(AXIS) },
+      { type: 110, data: [1] },
+    ],
+    abs_info: [axis(AXIS.slot, 9), axis(AXIS.x, width - 1), axis(AXIS.y, height - 1), axis(AXIS.id, 65535)],
+  });
+  await delay(2500);
+  let touch = 0;
+  const inject = (...events: number[]) => send('inject', { events: [...events, EV.SYN, 0, 0] });
+  async function tap(x: number, y: number) {
+    const start = [EV.ABS, AXIS.slot, 0, EV.ABS, AXIS.id, ++touch, EV.ABS, AXIS.x, x, EV.ABS, AXIS.y, y];
+    inject(...start, EV.KEY, BTN_TOUCH, 1);
+    await delay(50);
+    inject(EV.ABS, AXIS.id, -1, EV.KEY, BTN_TOUCH, 0);
+  }
+  return {
+    /** One tap moves the TalkBack focus to what is under the finger. Two quick taps activate it. */
+    async activate(x: number, y: number) {
+      await tap(x, y);
+      await delay(1200);
+      await tap(x, y);
+      await delay(90);
+      await tap(x, y);
+      await delay(900);
+    },
+    close: () => void child.stdin.end(),
+  };
+}
