@@ -231,11 +231,17 @@ credit writes are not trusted as verified results.
 
 ## Content and compatibility contract
 
-The authored registry contains 193 entries. The curated selection excludes
-duplicate exact-route copies, repeated catalogue demonstrations and several
-old puzzles with a narrower tested placement window. Excluded entries remain
+The curated selection lists the exact-route revision of a mission where one
+exists, and excludes the mission it replaced, repeated catalogue demonstrations
+and several old puzzles with a narrower tested placement window. Excluded entries remain
 playable under their existing IDs. The first 133 IDs, titles and mission rule
 hashes are pinned to the pre-W05 baseline. The new missions are appended.
+
+A campaign entry with `replaces` took over an earlier mission whose goal named
+a part kind. The rules are the same except that the goal now names each part by
+ID. Stored data keeps the earlier ID; `campaignId` in `machine-curated-campaign.ts`
+maps it when the campaign reads completions, records, skips, hints and saved
+workshops. Rooms, links and replays of the earlier mission run it unchanged.
 
 Public level data contains starting parts, objectives, inventories and limits.
 Reference parts and connections remain in authoring and validation modules.

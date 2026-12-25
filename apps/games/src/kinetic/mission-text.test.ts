@@ -5,7 +5,7 @@ import { FIRST_CAMPAIGN, getLevel } from '../shared/machine-levels.ts';
 import { POWER_START } from '../shared/machine-power-remix-builder.ts';
 import { REMIX_START } from '../shared/machine-remix-builder.ts';
 import { v2LevelId } from '../shared/machine-v2-id.ts';
-import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
+import { CURATED_CAMPAIGN, curatedMission } from '../shared/machine-curated-campaign.ts';
 import { missionTextIssues } from './i18n/missions/check.ts';
 import { clientMissionText, finalHintText } from './i18n/missions/source.ts';
 import en from './i18n/missions/en.json' with { type: 'json' };
@@ -36,7 +36,9 @@ describe('mission text catalogues', () => {
   it('rebuilds the English source text of every mission kind', () => {
     for (const index of samples) {
       const level = getLevel(index)!;
-      const { title, description, hint, difficulty } = level;
+      const { description, hint, difficulty } = level;
+      const mission = curatedMission(index);
+      const title = mission?.replaces === undefined ? level.title : mission.title;
       expect({ index, ...levelText(index, level) }).toEqual({ index, title, description, hint, difficulty });
     }
   });

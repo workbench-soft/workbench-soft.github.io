@@ -119,6 +119,9 @@ Pipeline:
 - Все цели привязаны к конкретным ID/ports, а не только kind; проверка
   ordered event sequence, min/max duration, tolerance, forbidden events,
   optional multiple valid routes. Проверить server anti-cheat.
+  Кампания показывает exact-route ревизии: 34 миссии сменили ID, поле
+  `replaces` засчитывает прогресс прежней. -165 остаётся: её цель считает две
+  разные рампы по ID деталей, а зоны ревизии -463 отвергли бы верные решения.
 - Сохранять минимальный контрпример при падении: seed, version,
   blueprint, ticks, event trace, replay. Без секретов и личных данных.
 
