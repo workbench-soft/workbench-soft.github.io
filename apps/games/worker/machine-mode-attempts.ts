@@ -1,4 +1,4 @@
-import type { ModeNoticeCode } from '../src/shared/machine-mode-command.ts';
+import type { ModeNoticeCode } from '../src/shared/machine-mode-notice.ts';
 import { evaluateChunk, evaluationJob } from '../src/shared/machine-mode-evaluate.ts';
 import { recordAttempt, updateCompetitor } from '../src/shared/machine-mode-competition.ts';
 import type { ModeContext } from './machine-mode-context.ts';
