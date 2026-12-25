@@ -64,7 +64,7 @@ const arch: Arch = {
       "Une réponse de carte contient jusqu'à 400 stations pour la zone affichée.",
     ],
     data: [
-      "D1 contient station, price_now, price_daily, price_report, ev_site et ev_price. L'id d'une station porte la source, comme nsw-1234.",
+      "D1 contient station, price_now, price_daily, area_daily, price_report, ev_site et ev_price. L'id d'une station porte la source, comme nsw-1234.",
       'price_now a une ligne par station et carburant. Un trigger verse chaque changement dans price_daily avec le plus bas, le plus haut et le nombre du jour.',
       'Le téléphone ne garde que le choix du carburant et les réglages. Les prix vivent dans D1.',
     ],

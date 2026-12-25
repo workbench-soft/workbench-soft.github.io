@@ -58,7 +58,7 @@ const arch: Arch = {
       '一次地图应答最多带回屏幕范围内的 400 个加油站。',
     ],
     data: [
-      'D1 存放 station、price_now、price_daily、price_report、ev_site 和 ev_price。加油站 id 带着数据源，如 nsw-1234。',
+      'D1 存放 station、price_now、price_daily、area_daily、price_report、ev_site 和 ev_price。加油站 id 带着数据源，如 nsw-1234。',
       'price_now 每个加油站和油品一行。触发器把每次变动汇入 price_daily，记下当天的最低、最高和次数。',
       '手机只保存所选油品和设置，价格都在 D1。',
     ],

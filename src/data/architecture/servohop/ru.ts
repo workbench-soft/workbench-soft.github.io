@@ -61,7 +61,7 @@ const arch: Arch = {
       'Ответ для карты держит до 400 заправок для рамки на экране.',
     ],
     data: [
-      'В D1 лежат station, price_now, price_daily, price_report, ev_site и ev_price. Id заправки хранит источник, например nsw-1234.',
+      'В D1 лежат station, price_now, price_daily, area_daily, price_report, ev_site и ev_price. Id заправки хранит источник, например nsw-1234.',
       'В price_now одна строка на заправку и топливо. Триггер вносит каждое изменение в price_daily с минимумом, максимумом и числом за день.',
       'На телефоне только выбор топлива и настройки. Цены живут в D1.',
     ],

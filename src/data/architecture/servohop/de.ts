@@ -61,7 +61,7 @@ const arch: Arch = {
       'Eine Kartenantwort enthält bis zu 400 Tankstellen für den Ausschnitt auf dem Bildschirm.',
     ],
     data: [
-      'D1 hält station, price_now, price_daily, price_report, ev_site und ev_price. Die Stations-ID trägt die Quelle, etwa nsw-1234.',
+      'D1 hält station, price_now, price_daily, area_daily, price_report, ev_site und ev_price. Die Stations-ID trägt die Quelle, etwa nsw-1234.',
       'price_now hat eine Zeile pro Station und Kraftstoff. Ein Trigger rechnet jede Änderung in price_daily ein, mit Tiefst, Höchst und Anzahl des Tages.',
       'Das Handy speichert nur die Kraftstoffwahl und die Einstellungen. Die Preise liegen in D1.',
     ],
