@@ -3,6 +3,7 @@ import { airUpdater } from '../machine-air-physics.ts';
 import { fireUpdater } from '../machine-fire-physics.ts';
 import { launcherUpdater } from '../machine-launcher-physics.ts';
 import { hasSignal } from '../machine-signal-graph.ts';
+import { surpriseUpdater } from '../machine-surprise-physics.ts';
 import { PARTS, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { spatialAirForces } from './spatial-air-forces.ts';
@@ -33,7 +34,7 @@ export function spatialMechanisms(
   colliders: Map<number, Body>,
   links: Link[],
 ): () => void {
-  const realm = spatialRealm(world, entries, colliders);
+  const realm = spatialRealm(world, entries, items, colliders);
   const updates = [
     latches(entries, items),
     spatialSlides(entries, items),
@@ -44,6 +45,7 @@ export function spatialMechanisms(
     spatialRunners(world, entries, items, colliders),
     fireUpdater(realm, entries, items),
     launcherUpdater(realm, entries, items, links, fireSpatialShot(realm, entries, items)),
+    surpriseUpdater(realm, entries, items),
     airUpdater(realm, entries, items),
   ];
   return () => {

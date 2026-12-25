@@ -7,6 +7,7 @@ import { nailsFixture } from './spatial-nails-fixture.ts';
 import { drawnChuteFixture } from './spatial-drawn-fixture.ts';
 import { winchesFixture } from './spatial-winches-fixture.ts';
 import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
+import { surpriseFixture } from './spatial-surprise-fixture.ts';
 import { reactionsFixture } from './spatial-reactions-fixture.ts';
 import { transmissionFixture } from './spatial-transmission-fixture.ts';
 import { clutchFixture } from './spatial-clutch-fixture.ts';
@@ -52,5 +53,6 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-fire': fixtureHashes(fireFixture),
     'fixture-launchers': fixtureHashes(launchersFixture),
     'fixture-air': fixtureHashes(airFixture),
+    'fixture-surprise': fixtureHashes(surpriseFixture),
   };
 }
