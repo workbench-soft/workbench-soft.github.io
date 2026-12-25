@@ -1,5 +1,5 @@
 import { drag } from './paint-browser-move.mjs';
-import { arrowPath, ellipseArea, penArea, rectArea, rectPath } from './paint-browser-exact-area.mjs';
+import { arrowPath, ellipseArea, ellipsePath, penArea, rectArea, rectPath } from './paint-browser-exact-area.mjs';
 import { a, b, color, steps, use } from './paint-browser-exact-tools.mjs';
 
 const shorter = { x: b.x - 1, y: b.y };
@@ -31,7 +31,7 @@ function outline(name, tool, width, path, wrong = {}) {
     tool,
     width,
     opacity: 50,
-    filled: tool === 'rect' ? false : undefined,
+    filled: tool === 'rect' || tool === 'ellipse' ? false : undefined,
     area: drawn(a, b),
     wrong: {
       'a pen 1 px wider': drawn(a, b, width + 1),
@@ -64,6 +64,7 @@ export const calculatedShapes = [
     'a head 1 px longer': penArea(arrowPath(a, b, 11), 2),
   }),
   outline('rectangle outline', 'rect', 5, rectPath),
+  outline('ellipse outline', 'ellipse', 6, ellipsePath),
   filled('filled rectangle', 'rect', rectArea),
   filled('filled ellipse', 'ellipse', ellipseArea),
 ];

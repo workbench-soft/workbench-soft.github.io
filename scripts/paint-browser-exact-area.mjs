@@ -41,6 +41,17 @@ export function rectPath(a, b) {
   return [a, { x: b.x, y: a.y }, b, { x: a.x, y: b.y }, a];
 }
 
+export function ellipsePath(a, b) {
+  const center = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  return Array.from({ length: 181 }, (_, i) => {
+    const angle = (i * Math.PI) / 90;
+    return {
+      x: center.x + ((b.x - a.x) / 2) * Math.cos(angle),
+      y: center.y + ((b.y - a.y) / 2) * Math.sin(angle),
+    };
+  });
+}
+
 /** A line with 2 head strokes, each turned back by 1/7 of a half turn. */
 export function arrowPath(a, b, head) {
   const back = Math.atan2(a.y - b.y, a.x - b.x);
