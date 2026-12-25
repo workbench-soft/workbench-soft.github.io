@@ -532,10 +532,14 @@ An independent review used the retouch tools on real skin at native size, a
       detail is copied, and the present spot checks pass. A check on main fails
       on the old kernel. State: implemented. Evidence: "Skin texture after Spot
       Healing" below.
-- [ ] R05e: Even end of a Dodge or Burn stroke. Depends on: none. Paths:
+- [x] R05e: Even end of a Dodge or Burn stroke. Depends on: none. Paths:
       `src/paint/engine/retouch-stroke*.ts`, `retouch-session.ts`.
       Acceptance: the end of a stroke is no stronger than its middle, and a
-      short last movement still counts. State: planned. Evidence: none.
+      short last movement still counts. State: implemented. Cause: a stroke
+      closed with a full dab wherever it stopped, on top of the last one. It
+      now adds only the share of a step that no dab covers yet. Evidence:
+      `retouch-stroke-end.test.ts`. With a 16 px brush the end was up to 32%
+      stronger than the middle in EV, and is now within 5%.
 - [ ] R05f: Gentle first strength for Dodge and Burn. Depends on: none. Paths:
       `src/paint/editor/tool-settings.ts` and its callers. Acceptance: both
       tools start at about 15%, the other tools at 50%, and a value the person

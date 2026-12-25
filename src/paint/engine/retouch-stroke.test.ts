@@ -35,6 +35,21 @@ describe('Paint retouch stroke sampling', () => {
     expect(stroke.move({ x: 8, y: 0 })).toBeNull();
   });
 
+  it('ends an even stroke with the uncovered share of a step', () => {
+    const ends = [1, 2, 3, 4].map((length) => {
+      const shares: number[] = [];
+      const add = (_: unknown, share: number) => {
+        shares.push(share);
+        return null;
+      };
+      const stroke = createRetouchStroke({ x: 0, y: 0 }, 16, add, true);
+      stroke.move({ x: length, y: 0 });
+      stroke.finish();
+      return shares;
+    });
+    expect(ends).toEqual([[1], [1], [1, 0.25], [1, 1]]);
+  });
+
   it('ignores no-op dabs while preserving changed dirty regions', () => {
     const stroke = createRetouchStroke({ x: 0, y: 0 }, 16, (point) =>
       point.x < 8 ? null : { x: Math.floor(point.x), y: 0, w: 1, h: 1 },
