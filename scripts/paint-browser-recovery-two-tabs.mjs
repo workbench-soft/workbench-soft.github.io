@@ -4,15 +4,14 @@ import { projectAdmissionFixture } from './paint-browser-project-admission-fixtu
 import { openAdmissionFile, readAdmissionPixels } from './paint-browser-project-admission-state.mjs';
 
 const recentId = (page) => page.evaluate(() => sessionStorage.getItem('paint-recent-project'));
+// The tabs are German, so each message comes from the German catalog.
 const saved = (page, name) =>
   page.waitForFunction(
-    (name) => document.querySelector('#recoveryStatus').textContent.startsWith(`Saved locally: ${name}. `),
+    (name) => document.querySelector('#recoveryStatus').textContent.startsWith(`Lokal gespeichert: ${name}. `),
     name,
   );
 const reopened = (page) =>
-  page.waitForFunction(
-    () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
-  );
+  page.waitForFunction(() => document.querySelector('#status').textContent === 'Letztes Projekt mit Verlauf geöffnet.');
 
 async function stroke(page, color, y) {
   await page.locator('[data-tool="brush"]').click();
@@ -67,7 +66,7 @@ export async function verifyRecoveryTwoTabs(browser, url) {
       assert.deepEqual(await readAdmissionPixels(page), previous, 'each tab keeps its own history');
     }
     await second.locator('#recentFiles').click();
-    await second.getByRole('button', { name: 'Open tabs.paint.json', exact: true }).waitFor();
+    await second.getByRole('button', { name: 'tabs.paint.json öffnen', exact: true }).waitFor();
     assert.deepEqual(errors, []);
     console.log('Two tabs on one project keep both results, histories and identities');
   } finally {
