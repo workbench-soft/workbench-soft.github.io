@@ -8,14 +8,14 @@ description: Tegn, retusjer, rediger lag og forbedre bilder lokalt med KI.
 
 ## Tegning og retusjering
 
-Åpne et bilde eller et tomt lerret. Velg pensel, blyant, viskelær, linje, rektangel, ellipse eller pil, og juster egenskapene. Med klonestempelet holder du Alt (Option på Mac), klikker kilden og maler på målet. Kildesirkelen følger forskyvningen; myke kanter glatter overgangen. Shift begrenser strøk til åtte retninger, linjer til 45 grader og lager kvadrater eller sirkler. Ctrl (Command) tegner fra sentrum. Text (T) støtter flere linjer, skrifttype, størrelse, farge, opasitet, fet og kursiv.
+Åpne et bilde eller et tomt lerret. Velg pensel, blyant, viskelær, linje, rektangel, ellipse eller pil, og juster egenskapene. Med klonestempelet holder du Alt (Option på Mac), klikker kilden og maler på målet. Kildesirkelen følger forskyvningen; myke kanter glatter overgangen. Shift begrenser strøk til åtte retninger, linjer til 45 grader og lager kvadrater eller sirkler. Ctrl (Command) tegner fra sentrum. **Tekst** (T) støtter flere linjer, skrifttype, størrelse, farge, opasitet, fet og kursiv.
 
 ## Retusjering
 
-Gruppen Retusjering har Gni ut, Punktreparasjon, Reparasjonspensel, Klonestempel, Utjevning, Lysne og Mørkne. Size, Styrke og Feather styrer hvert strøk. Med styrke 0 % blir bildet uendret.
+Gruppen Retusjering har Gni ut, Punktreparasjon, Reparasjonspensel, Klonestempel, Utjevning, Lysne og Mørkne. **Størrelse**, Styrke og **Myk kant** styrer hvert strøk. Med styrke 0 % blir bildet uendret.
 
 - **Punktreparasjon** trykk på eller mal over en liten flekk, så fyller Paint den fra området rundt.
-- **Reparasjonspensel og Klonestempel** trykk Set anchor og trykk på kilden, eller klikk på den med Alt (Option på Mac). Mal så over stedet du vil rette. Justert beholder avstanden til kilden fra strøk til strøk med Reparasjonspenselen.
+- **Reparasjonspensel og Klonestempel** trykk **Angi kilde** og trykk på kilden, eller klikk på den med Alt (Option på Mac). Mal så over stedet du vil rette. Justert beholder avstanden til kilden fra strøk til strøk med Reparasjonspenselen.
 - **Gni ut, Utjevning, Lysne og Mørkne** dra for å blande farger, myke opp fin tekstur, gjøre lysere eller mørkere. Område begrenser Lysne og Mørkne til skygger, mellomtoner eller høylys.
 
 Hvert strøk angres i ett steg. Verktøyene virker med mus, penn og finger, og knappene svarer på Tab, Enter og Mellomrom.
@@ -26,7 +26,7 @@ Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunns
 
 ## Smart markering og hurtigtaster
 
-Smart markering kan gjenkjenne et objekt eller velge piksler i forgrunnen. Etter et vellykket valg aktiverer Paint Move automatisk, slik at du kan dra resultatet med en gang. Et eksisterende ulåst objektlag velges og kan flyttes; et låst objekt forblir valgt og ber deg låse det opp først.
+Smart markering kan gjenkjenne et objekt eller velge piksler i forgrunnen. Etter et vellykket valg aktiverer Paint **Flytt** automatisk, slik at du kan dra resultatet med en gang. Et eksisterende ulåst objektlag velges og kan flyttes; et låst objekt forblir valgt og ber deg låse det opp først.
 
 **?**-knappen nederst til høyre åpner en ikke-modal oversikt over hurtigtaster over redigeringsflaten. Den viser verktøytaster, redigeringskommandoer, lerretsnavigering, markeringsmodifikatorer og hint for gjeldende verktøy. Escape lukker oversikten og gir fokus tilbake til hjelpeknappen; et klikk utenfor lukker den også. Oversikten ligger utenfor egenskapspanelet og bruker ikke av arbeidsområdets høyde.
 
@@ -52,21 +52,21 @@ Når forhåndsvisningen har fokus, flytter piltastene penselen, med Shift lenger
 
 ## Eksport
 
-Export eller Ctrl/Command+S åpner PNG-, JPEG- eller WebP-eksport. Velg størrelse eller forhåndsinnstilling, proporsjoner, kvalitet og bakgrunn. JPEG bevarer ikke gjennomsiktighet. Lagre prosjektet separat for videre redigering.
+**Eksporter** eller Ctrl/Command+S åpner PNG-, JPEG- eller WebP-eksport. Velg størrelse eller forhåndsinnstilling, proporsjoner, kvalitet og bakgrunn. JPEG bevarer ikke gjennomsiktighet. Lagre prosjektet separat for videre redigering.
 
 ## Lokal reparasjon og objektfjerning
 
-Marker uønsket område på et redigerbart lag og velg Inpaint selection. Local repair (smooth, free) rekonstruerer glatte bakgrunner; Local repair (texture, free) søker nærliggende tekstur og bruker glatt reparasjon ved behov. Juster kantblanding. Begge behandler i nettleseren uten bildeopplasting, konto eller modellnedlasting. De forstår ikke tekstinstruksjoner og garanterer ikke semantisk rekonstruksjon. Angre gjenoppretter originalen.
+Marker uønsket område på et redigerbart lag og velg **Fyll utvalget med KI**. **Lokal reparasjon (jevn, gratis)** rekonstruerer glatte bakgrunner; **Lokal reparasjon (tekstur, gratis)** søker nærliggende tekstur og bruker glatt reparasjon ved behov. Juster kantblanding. Begge behandler i nettleseren uten bildeopplasting, konto eller modellnedlasting. De forstår ikke tekstinstruksjoner og garanterer ikke semantisk rekonstruksjon. Angre gjenoppretter originalen.
 
 ## KI-oppskalering
 
-Velg AI upscale, Real-ESRGAN-modell for foto, animasjon eller video og tilgjengelig 2×/4× skala. Modellen lastes ned første gang og kjøres lokalt i en worker med WebGPU eller CPU. Store bilder krever tid og minne. Show original sammenligner, Save PNG lagrer, Open as new image erstatter uttrykkelig dokumentet med et flatt bilde. Generering og lagring av forhåndsvisningen endrer ikke originallagene. KI kan dikte opp detaljer; kontroller resultatet.
+Velg **KI-oppskalering**, Real-ESRGAN-modell for foto, animasjon eller video og tilgjengelig 2×/4× skala. Modellen lastes ned første gang og kjøres lokalt i en worker med WebGPU eller CPU. Store bilder krever tid og minne. **Vis originalen** sammenligner, **Lagre PNG** lagrer, **Åpne som nytt bilde** erstatter uttrykkelig dokumentet med et flatt bilde. Generering og lagring av forhåndsvisningen endrer ikke originallagene. KI kan dikte opp detaljer; kontroller resultatet.
 
 ## Lagring
 
-Save project bevarer det redigerbare dokumentet og merker gjeldende revisjon som lagret. Bildeeksport lagrer ikke prosjektet. Ved åpning, erstatning, nytt dokument eller avslutning kan du få varsel om ulagrede endringer.
+**Lagre prosjekt** bevarer det redigerbare dokumentet og merker gjeldende revisjon som lagret. Bildeeksport lagrer ikke prosjektet. Ved åpning, erstatning, nytt dokument eller avslutning kan du få varsel om ulagrede endringer.
 
-For å fortsette etter at du har lukket Paint eller lastet inn siden på nytt, åpner du **Recent files** på verktøylinjen og velger prosjektet. Hvis lokal gjenoppretting var aktivert, åpner Paint den siste gjenopprettingskopien som ble lagret i denne nettleserprofilen, med redigeringshistorikken som fulgte med. Last ned en prosjektfil med **Save project** for å beholde en egen kopi eller åpne prosjektet i en annen nettleser.
+For å fortsette etter at du har lukket Paint eller lastet inn siden på nytt, åpner du **Nylige filer** på verktøylinjen og velger prosjektet. Hvis lokal gjenoppretting var aktivert, åpner Paint den siste gjenopprettingskopien som ble lagret i denne nettleserprofilen, med redigeringshistorikken som fulgte med. Last ned en prosjektfil med **Lagre prosjekt** for å beholde en egen kopi eller åpne prosjektet i en annen nettleser.
 
 Lag først en før-og-etter-forhåndsvisning av det valgte området. Bruk reparasjonen, eller avbryt med Escape for å beholde originalen og historikken.
 

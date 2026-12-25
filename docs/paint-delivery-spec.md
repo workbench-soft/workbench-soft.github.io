@@ -47,11 +47,8 @@ runs they cite. Use these continuation points for the current queue.
   v3 editor. Browser fixtures cover exact history, stale revisions and the
   local-project requirement in legacy rooms. Continue with authenticated
   two-client verification and physical acceptance. R06
-  palette work is tracked in
-  [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
-  and [#2245](https://github.com/workbench-soft/workbench-soft.github.io/issues/2245).
-  The PR conflicts with main and its follow-up calls for browser interaction
-  and localization work before acceptance. Keep R07/R08 shared, portrait,
+  is implemented, see the [delivery plan](paint-retouch.md#r06-delivery-plan-2026-12-17).
+  It replaced [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114). Keep R07/R08 shared, portrait,
   physical-device and production evidence open.
 - **W10–W13 / P20–P24:** Record device measurements and complete the manual
   accessibility and browser/device matrices. For W13, record the Pages and

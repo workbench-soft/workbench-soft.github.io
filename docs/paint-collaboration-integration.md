@@ -56,6 +56,11 @@ Undo across restart or checkpoint boundaries still requires P17/P18 contracts an
 
 ## Supported actions and conflict handling
 
+This table describes version 2 rooms, the ones in production. Version 3 rooms
+also share layers, text, imports, transforms and retouch strokes. They are off
+in production, and [the remaining work](../specs/paint-remaining-work.md#rooms-w09)
+lists their evidence.
+
 | Action                                                                                          | Attached owner/editor               | Viewer                         |
 | ----------------------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------ |
 | Brush, pencil, eraser, rectangle, ellipse, line, arrow and fill                                 | Completed raster patches are shared | Blocked                        |

@@ -42,11 +42,8 @@ document stack separately. Existing raster admission remains mandatory.
 Each current, baseline, undo and redo recovery entry can carry its own
 validated stack, including disabled records; no preview images are persisted.
 
-The editor must still capture and restore the stack in every document
-snapshot, clear it on a new document, preserve it through dimensions changes,
-and render it after layer blending during redraw and export. Do not enable
-version-3 saving or opening in the live editor until all those paths honor
-the same stack. The current raster-only reader rejects version 3 rather than
+The editor captures and restores the stack in every document snapshot, as
+[local document integration](#local-document-integration) describes. The current raster-only reader rejects version 3 rather than
 silently displaying an unadjusted document.
 
 The codec regression tests cover legacy compatibility, JSON and structured
@@ -75,10 +72,8 @@ The regression fixture uses the existing document history engine rather than
 a second adjustment history. It proves Undo/Redo, removal, raster identity,
 draft isolation, no-op, cancellation, stale revision and retry behavior.
 
-The live editor capture/restore/reset adapters and redraw/export paths still
-need to use the new snapshot field and transaction port together. No version-3
-project is admitted to the live editor, and no composition Apply entry is
-exposed by this slice. The runtime bundle remains unchanged.
+The live editor uses the snapshot field and the transaction port together, as
+the next sections describe.
 
 ## Local document integration
 
@@ -99,8 +94,7 @@ joined and the local snapshot restored on leaving.
 The browser regression opens a version-3 fixture, verifies displayed color,
 saves original raster data and adjustment metadata, edits a layer, exercises
 undo/redo, reopens the saved project, and checks disabled and legacy states.
-The separate whole-composition target selector and edit session UI remain
-outstanding; this checkpoint supports local projects containing the metadata.
+The target selector and its edit session came later, in the next section.
 
 ## Interactive whole-composition target
 
