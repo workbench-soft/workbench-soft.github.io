@@ -11,7 +11,7 @@ const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect',
 const retouchTools = new Set(['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn', 'clone']);
 
 // These tools publish complete pixels through the document command.
-const resultTools = new Set(['text']);
+const resultTools = new Set(['text', 'transform']);
 
 export function createV3EditorCommands(options: {
   session: () => RoomV3Session;
