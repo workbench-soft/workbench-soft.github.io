@@ -73,6 +73,8 @@ const features: Arch['features'] = {
     'OpenActivity on Android takes each video and music file and passes the read grant to the player. On the desktop the installer registers the types, and the page takes the file once from /luna/opened and plays it from its own folder.',
   'Four home destinations and a content filter':
     'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all. The destination and content-type selectors are separate outlined controls with an 8-unit gap; focus remains distinct from selection. Films, Series, Cartoons, Music and Audiobooks start in ascending order by the names on screen. Each library remembers its sort direction.',
+  'Filter this list':
+    'Android takes each label from the list adapter, and the shared webOS and desktop page takes it from the row. Both keep the rows whose label contains each typed word, in any letter case. The check runs in short batches, so a long list stays responsive. Choosing a match runs the action of the original row. Search across libraries is separate and reads the local index.',
   'Headset seeking':
     'Bluetooth and system Next/Previous switch songs once per press during music, and seek within the current audiobook or film. Explicit Fast Forward/Rewind always seek. The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings. Choose Auto, 5, 10 or 30 seconds directly in More actions.',
 };

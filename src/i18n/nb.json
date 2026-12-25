@@ -2007,6 +2007,10 @@
               "Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig. Velgerne for visning og innholdstype er separate, innrammede kontroller med tydelig avstand mellom seg. Filmer, serier, tegnefilmer, musikk og lydbøker sorteres først stigende etter navnet på skjermen. Hvert bibliotek husker sin egen sorteringsretning."
             ],
             [
+              "Filtrer denne listen",
+              "Skriv noen ord for å snevre inn listen du er i. Rekkefølgen på ordene spiller ingen rolle, og når du fjerner dem, kommer den opprinnelige rekkefølgen tilbake. På Android virker filteret i listen på startskjermen, avspillingskøen og kapittellisten. «Søk i alle biblioteker» bruker de samme ordene i alle indekserte medier. LG webOS, Windows og macOS viser filteret over medielistene, og søket i hele biblioteket er fortsatt på startskjermen."
+            ],
+            [
               "Spoling med hodesett",
               "Neste og Forrige via Bluetooth eller systemet bytter sang én gang per trykk i musikk og spoler i lydbøker og filmer. Spol frem og tilbake spoler alltid. Auto spoler 5 sekunder per trykk og øker trinnet når enheten støtter hold. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger»."
             ],
