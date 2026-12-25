@@ -7,6 +7,10 @@ on:
         description: 'Successful Games deployment run ID on main'
         required: true
         type: string
+      modes:
+        description: 'Also play one match in each game mode and one own mission (opens five more rooms)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,7 +55,7 @@ jobs:
     needs: [deployment, quota]
     if: needs.deployment.outputs.sha != '' && needs.quota.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -69,3 +73,7 @@ jobs:
         env:
           KINETIC_RELEASE_SHA: ${{ needs.deployment.outputs.sha }}
         run: mise x -- node scripts/kinetic-production-n05-smoke.ts
+      - name: Play each game mode and an own mission on the exact deployed release
+        if: inputs.modes
+        working-directory: apps/games
+        run: mise x -- node scripts/kinetic-production-modes-smoke.ts
