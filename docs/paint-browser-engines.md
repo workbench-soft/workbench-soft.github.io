@@ -1,0 +1,67 @@
+# Paint in Firefox, Safari and Edge
+
+The [engine workflow](../.github/workflows/paint-engines.yml) runs the function
+checks of Paint in Firefox, WebKit and Edge on each push to main. It has 1 job
+per browser. The [quality workflow](../.github/workflows/paint-browser.yml)
+runs the same checks in Chromium, in 3 modes.
+
+WebKit is the engine of Safari. Playwright builds it for Linux and Windows, so
+these checks don't replace a run on a Mac or an iPhone.
+
+## Run it
+
+```sh
+PAINT_BROWSER_ENGINE=webkit PAINT_BROWSER_DIST=1 PAINT_BROWSER_ROOT=dist-paint \
+  mise x -- node scripts/paint-browser-check.mjs
+```
+
+`PAINT_BROWSER_ENGINE` takes `chromium`, `firefox`, `webkit` or `msedge`.
+`PAINT_BROWSER_TOOLS` names the folder with Playwright 1.51.1 and axe-core. A
+run in Firefox, WebKit or Edge goes on after a failed step and lists each one
+at the end.
+
+## Steps an engine skips
+
+The log names each skip with its reason. The list is `chromiumOnly` in
+`scripts/paint-browser-engine-steps.mjs`.
+
+| Step                          | Skipped in      | Reason                                                       |
+| ----------------------------- | --------------- | ------------------------------------------------------------ |
+| `verifyPenAndTouch`           | Firefox, WebKit | Pen and touch input come from the Chromium DevTools protocol |
+| `verifyTemporaryTouch`        | Firefox, WebKit | Same                                                         |
+| `verifySharedTouch`           | Firefox, WebKit | Same                                                         |
+| `verifyLiquifyPreviewDom`     | Firefox, WebKit | Same                                                         |
+| `verifyLiquifyMountedPreview` | Firefox, WebKit | Same                                                         |
+
+Edge is built on Chromium and runs each step.
+
+## Parts of a step that differ
+
+- **Mouse position** Firefox and WebKit cut it to whole pixels, so a stroke by
+  keyboard and one by mouse aren't compared there.
+- **Touch and mouse** the Firefox driver sends one or the other on a page. A
+  page that needs both gets clicks.
+- **Transformed text** WebKit can round a turned translucent layer after it
+  reopens, see [Exact raster](../specs/paint-exact-raster.md). Its pixels are
+  not compared there.
+- **Private storage** the test window of WebKit rejects a Blob in IndexedDB and
+  empties Cache Storage on a reload. The fixtures store an ArrayBuffer, as the
+  editor does there, and the model cache check skips its reload.
+- **Color scopes** WebKit on Linux rounds the strips of a scope differently
+  from the whole picture. SHARE_TEXT
+
+Edge and Chromium run without the graphics card. With it, a translucent pixel
+can differ by 1 or 2 levels.
+
+## Defects found this way
+
+- **Safari focus** a dialog opened by mouse gave the focus back to the page
+  ([#2860](https://github.com/workbench-soft/workbench-soft.github.io/pull/2860)).
+- **Firefox focus** Tab left a focused tool with 2 of its 36 px visible at 200%
+  text (#2860 too).
+- **Firefox and Safari upscale** Save PNG changed translucent colors by 2 levels
+  ([#2862](https://github.com/workbench-soft/workbench-soft.github.io/pull/2862)).
+- **Safari drags** a drag that left the canvas selected the text of the panels
+  ([#2869](https://github.com/workbench-soft/workbench-soft.github.io/pull/2869)).
+- **Safari panel** a long option let the side panel scroll sideways
+  ([#2875](https://github.com/workbench-soft/workbench-soft.github.io/pull/2875)).

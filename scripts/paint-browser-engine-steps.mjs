@@ -23,7 +23,9 @@ export async function launchEngine(options = {}) {
   const types = { chromium: 'chromium', msedge: 'chromium', firefox: 'firefox', webkit: 'webkit' };
   const type = playwright[types[engine]];
   if (!type) throw new Error('Unknown browser engine: ' + engine);
-  return adaptBrowser(await type.launch({ headless: true, ...launchOptions[engine], ...options }), engine);
+  const browser = await type.launch({ headless: true, ...launchOptions[engine], ...options });
+  if (engine !== 'chromium') console.log(engine + ' is version ' + browser.version());
+  return adaptBrowser(browser, engine);
 }
 
 const failures = [];
