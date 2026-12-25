@@ -3,6 +3,7 @@ import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { PartTile } from '../components/kinetic/PartTile.tsx';
+import { AboutWindow } from '../components/kinetic/part-about-lazy.ts';
 import { beginPartDrag } from './library-drop.ts';
 import { closeCompactPanels } from './panel-ui.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
@@ -45,7 +46,7 @@ describe('Part library accessible native controls', () => {
     expect(beginPartDrag).not.toHaveBeenCalled();
   });
 
-  it('describes the real default size and purpose, with a keyboard-accessible About disclosure and favorite', () => {
+  it('describes the real default size and purpose, with a keyboard-accessible About disclosure and favorite', async () => {
     const onFavorite = vi.fn<(kind: Kind) => void>();
     const root = document.createElement('div');
     document.body.append(root);
@@ -77,7 +78,10 @@ describe('Part library accessible native controls', () => {
       expect(about.getAttribute('aria-label')).toBe('About Brass ball');
       expect(about.getAttribute('aria-expanded')).toBe('false');
       about.focus();
-      act(() => about.click());
+      await act(async () => {
+        about.click();
+        await AboutWindow.load();
+      });
       expect(about.getAttribute('aria-expanded')).toBe('true');
       const panel = root.querySelector('#part-about-ball')!;
       expect(panel.querySelector('#part-size-ball')?.textContent).toBe('44 × 44 px');
