@@ -12,6 +12,8 @@ export async function loadRoomBackup() {
     await build({
       entryPoints: [fileURLToPath(new URL('../../../../src/paint/collaboration/room-backup.ts', import.meta.url))],
       outfile,
+      // The editor's files sit outside this package, so they find yjs here when the site is not installed.
+      nodePaths: [fileURLToPath(new URL('../../node_modules', import.meta.url))],
       bundle: true,
       format: 'esm',
       platform: 'node',
