@@ -4,8 +4,8 @@ $ErrorActionPreference = 'Stop'
 $key = 'WORKBENCH_SOFT_GITHUB_IO_PRIVATE_GITHUB_TOKEN'
 $app = Join-Path $env:WBS_ROOT 'workbench-soft.github.io\apps\private'
 $env:BWS_ACCESS_TOKEN = [Environment]::GetEnvironmentVariable('BWS_ACCESS_TOKEN', 'User')
-$project = (mise x -- bws project list -o json | ConvertFrom-Json | Where-Object { $_.name -eq 'workbench-soft' }).id
-$saved = mise x -- bws secret list $project -o json | ConvertFrom-Json | Where-Object { $_.key -eq $key }
+$project = ((mise x -- bws project list -o json | ConvertFrom-Json) | Where-Object { $_.name -eq 'workbench-soft' }).id
+$saved = (mise x -- bws secret list $project -o json | ConvertFrom-Json) | Where-Object { $_.key -eq $key }
 
 if ($saved) {
   Write-Host "done: $key is already in Bitwarden"
