@@ -79,7 +79,7 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 ### Text layers
 
 The check adds a two-line text in bold italic, and then changes its words, moves
-it past the edge, turns it, widens it, changes its opacity and blend, duplicates
+it back from the right edge, turns it, narrows it, changes its opacity and blend, duplicates
 it and paints on it. That is 11 steps on translucent layers.
 
 - **History** each step matches on Undo and Redo, and the whole history again in both directions.
@@ -111,7 +111,7 @@ it and paints on it. That is 11 steps on translucent layers.
   - X09d: each run also compares the painted pixels with a wrong opacity, offset, width or shape size, and fails unless each one breaks the limit.
   - X09e: the limits are measured in Chromium, Firefox and WebKit, with the reason for each one wider than the limit of the other tools.
 - [x] X10: the outline of an ellipse has no pale spots. Depends on: none. Paths: `src/paint/engine/drawing-paths.ts`. Acceptance: each pixel that lies whole inside the line has the full color in 3 engines. State: verified. Merged in [#2827](https://github.com/workbench-soft/workbench-soft.github.io/pull/2827). The 3 cold restart jobs pass on [main](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51745447801) on 2026-12-25. Evidence: a new case of `drawing-paths.test.ts` fails before the change and passes after it. On the compiled build, the largest error inside a 6 px outline at 50% opacity fell from 19.4 to 1.7 levels in Chromium 134. Firefox 135 is 2.3 levels off and WebKit 18.4 on Windows 1.4. Found while measuring X09.
-- [x] X11: text layers keep exact pixels through Undo, Redo, save and reopen. Depends on: X02, X03. Paths: `scripts/paint-browser-exact-text*.mjs`. Acceptance: 11 text steps match with zero tolerance in 3 engines. State: implemented, main checks pending. Evidence: Chromium 134 and Firefox 135 pass on Windows on 2026-12-25. WebKit 18.4 on Windows passes for Undo and Redo, see "Text layers".
+- [x] X11: text layers keep exact pixels through Undo, Redo, save and reopen. Depends on: X02, X03. Paths: `scripts/paint-browser-exact-text*.mjs`. Acceptance: 11 text steps match with zero tolerance in 3 engines. State: implemented, main checks pending. Evidence: Chromium 134, Firefox 135 and WebKit 18.4 pass on Linux on 2026-12-25, in the Playwright 1.51.1 image. For WebKit on Windows see "Text layers".
 
 ## Continuation
 

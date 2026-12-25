@@ -52,9 +52,9 @@ async function brush(page) {
 export const textSteps = [
   ['add a text', addText],
   ['change the words', (page) => editText(page, 'Quartz\njelly 8')],
-  ['move it past the left edge', (page) => press(page, 'Shift+ArrowLeft')],
+  ['move it to the left', (page) => press(page, 'Shift+ArrowLeft')],
   ['turn it by 15 degrees', (page) => press(page, ']')],
-  ['make it wider', (page) => press(page, 'Control+Shift+ArrowRight')],
+  ['make it narrower', (page) => press(page, 'Control+Shift+ArrowLeft')],
   ['move it down', (page) => press(page, 'Shift+ArrowDown')],
   ['layer opacity', opacity],
   ['layer blend', (page) => page.locator('#layerBlend').selectOption('multiply')],
