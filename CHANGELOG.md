@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Draw in Paint from the keyboard:** on the canvas the arrows move a target, Enter clicks or starts and finishes a stroke, and Escape cancels it. Space with the arrows pans.
 - **Paint tools in 9 languages:** each tool and group in the palette follows the browser language, and a screen reader hears the right language.
 - **Paint with a screen reader:** Layers, Properties, Alignment and Selection are headings, the canvas has a role, and the zoom button tells its level.
 - **Paint keyboard focus:** a dialog scrolls to the control that Tab reaches. When Undo, Redo or a layer button turns itself off, the next button takes the focus. Before, the keyboard went back to the start of the page.

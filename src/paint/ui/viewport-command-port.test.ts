@@ -5,7 +5,14 @@ import { publishViewportPort, viewportPresentation } from '../engine/viewport-co
 describe('Paint viewport UI boundary', () => {
   it('publishes only visible changes in zoom and wheel mode', () => {
     const target = new EventTarget();
-    const commands = { zoomIn: vi.fn(), zoomOut: vi.fn(), actualSize: vi.fn(), fit: vi.fn(), toggleWheelMode: vi.fn() };
+    const commands = {
+      zoomIn: vi.fn(),
+      zoomOut: vi.fn(),
+      actualSize: vi.fn(),
+      fit: vi.fn(),
+      toggleWheelMode: vi.fn(),
+      pan: vi.fn(),
+    };
     const releaseNative = vi.fn();
     const published = publishViewportPort(target, commands, 1, 'zoom', releaseNative);
     const receive = vi.fn();
