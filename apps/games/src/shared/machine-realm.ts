@@ -36,6 +36,19 @@ export type Realm<E extends Thing> = {
   impulse: (e: E, newtonSeconds: Vec) => void;
   setVelocity: (e: E, v: Vec) => void;
   touching: (a: E, b: E) => boolean;
+  /** Whether a straight line between two parts crosses no fixed solid body. */
+  sees: (from: E, to: E) => boolean;
+  /** Calls `meet` when a part of one group first touches one of the other; run the result once per tick. */
+  onMeet: (some: readonly E[], others: readonly E[], meet: (a: E, b: E) => void) => () => void;
+  /** Keeps a creature from tipping over, and turns it to face a way along the ground. */
+  stand: (e: E) => void;
+  face: (e: E, way: Vec) => void;
+  /** Switches the motor of an axle. */
+  drive: (e: E, on: boolean) => void;
+  /** The ropes on a part: how fast the other end moves, in m/s, and whether the rope is taut. */
+  tugs: (e: E) => { rope: unknown; speed: number; taut: boolean }[];
+  /** Opens a part: it stops blocking bodies and sight. */
+  open: (e: E) => void;
   /** Takes a body out of the run: no contacts, no forces. */
   remove: (e: E) => void;
   /** Takes a popped body out of sight as well. */

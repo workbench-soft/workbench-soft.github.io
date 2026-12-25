@@ -29,7 +29,7 @@ export function deviceUpdater(world: World, entries: Entry[], items: Body[], lin
     lightUpdater(world, entries, items),
     surpriseUpdater(realm, entries, items),
     airUpdater(realm, entries, items),
-    animalUpdater(world, entries, items),
+    animalUpdater(realm, entries, items),
   ];
   return () => {
     for (const update of updates) update();

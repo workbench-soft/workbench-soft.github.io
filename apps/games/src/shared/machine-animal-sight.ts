@@ -1,33 +1,30 @@
-import type { Vec2Value, World } from 'planck';
-import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { PPM } from './machine-physics-scale.ts';
+import { distance as metres, type Realm, type Thing, type Vec } from './machine-realm.ts';
 
-/** Whether a straight line from `from` to `to` crosses no fixed solid part; an open curtain is a sensor. */
-export function inSight(world: World, from: Entry, to: Entry): boolean {
-  const a = from.body.getPosition();
-  const b = to.body.getPosition();
-  if (a.x === b.x && a.y === b.y) return true;
-  let blocked = false;
-  world.rayCast(a, b, (fixture) => {
-    const body = fixture.getBody();
-    if (body === from.body || body === to.body || !body.isStatic() || fixture.isSensor()) return -1;
-    blocked = true;
-    return 0;
-  });
-  return !blocked;
+export const STILL: Vec = { x: 0, y: 0, z: 0 };
+export const goes = (dir: Vec) => dir.x !== 0 || dir.z !== 0;
+/** Speed along the ground, in m/s. */
+export const pace = (v: Vec) => Math.hypot(v.x, v.z);
+export const back = ({ x, z }: Vec): Vec => ({ x: -x, y: 0, z: -z });
+
+export const distance = <E extends Thing>(realm: Realm<E>, a: E, b: E) => metres(realm.at(a), realm.at(b)) * PPM;
+
+/** The way along the ground from one part to another, and how far it is in px. */
+export function way<E extends Thing>(realm: Realm<E>, from: E, to: E): { ahead: Vec; far: number } {
+  const [a, b] = [realm.at(from), realm.at(to)];
+  const [dx, dz] = [(b.x - a.x) * PPM, (b.z - a.z) * PPM];
+  const far = Math.hypot(dx, dz);
+  return { ahead: far > 0 ? { x: dx / far, y: 0, z: dz / far } : STILL, far };
 }
 
-export const pixels = (p: Vec2Value) => ({ x: p.x * PPM, y: p.y * PPM });
-export const distance = (a: Entry, b: Entry) =>
-  Math.hypot(a.body.getPosition().x - b.body.getPosition().x, a.body.getPosition().y - b.body.getPosition().y) * PPM;
-
 /** The nearest of `targets` within `range` px that `self` sees, in entry order on ties. */
-export function nearestSeen(world: World, self: Entry, targets: Entry[], range: number): Entry | undefined {
-  let best: Entry | undefined;
+export function nearestSeen<E extends Thing>(realm: Realm<E>, self: E, targets: readonly E[], range: number) {
+  let best: E | undefined;
   let bestDistance = range;
   for (const target of targets) {
     if (target === self) continue;
-    const d = distance(self, target);
-    if ((best ? d < bestDistance : d <= range) && inSight(world, self, target)) {
+    const d = distance(realm, self, target);
+    if ((best ? d < bestDistance : d <= range) && realm.sees(self, target)) {
       best = target;
       bestDistance = d;
     }

@@ -1,5 +1,5 @@
 {
-  "engine": "kinetic-rapier3d-deterministic-0.21.0-v29",
+  "engine": "kinetic-rapier3d-deterministic-0.21.0-v30",
   "ticks": [60, 600, 3600],
   "hashes": {
     "fixture-0": ["965de355", "f79537af", "3172a4e9"],
@@ -39,6 +39,7 @@
     "fixture-fire": ["7bea6b4f", "ff421b68", "f779039c"],
     "fixture-launchers": ["8211ac9d", "f91cd3a1", "ba73410b"],
     "fixture-air": ["7384eb34", "a212f64f", "7bdb38fb"],
-    "fixture-surprise": ["3c7a375e", "266a2d19", "5aa7240e"]
+    "fixture-surprise": ["3c7a375e", "266a2d19", "5aa7240e"],
+    "fixture-animals": ["b0f94618", "5601d1c6", "753eed3d"]
   }
 }

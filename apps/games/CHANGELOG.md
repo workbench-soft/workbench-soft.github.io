@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D: animals work. The mouse, the cat and the pedestrian walk across the floor in any direction and turn to face their way. The monkey, its curtain, the lizard and the can opener work at any depth.
 - Kinetic 3D: scissors, needle, jack-in-the-box, delay box, wind-up toy and kettle work. Scissors cut a rope at any depth, sharp things pop balloons, and the whistling kettle blows steam the way its spout points.
 - Kinetic 3D: bellows and the hot-air balloon work. A load on the bellows blows a puff along its spout, a flame under the balloon lifts it, and any draught puts out a candle.
 - Kinetic 3D: the cannon and the toy gun shoot in any direction. A flame or a signal fires the cannon, and a tug on its rope fires the gun.

@@ -40,6 +40,10 @@ A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its c
 
 Each launcher gets its projectile when the Rapier world is created, switched off and far above the workshop, so every updater already knows the body. The shot switches it on at the muzzle and adds it to the live parts. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
 
+## Kinetic animals in two worlds
+
+An animal decides on a unit step along the ground. Planck keeps it on the sheet; Rapier lets it point into depth and turns the upright body to face it. Sight in Rapier asks each fixed collider in turn, because the world’s own ray cast knows no bodies before the first step. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
+
 ## Kinetic spatial ropes
 
 Rapier reports a rope and a spring as the same generic joint, so `spatial-ropes.ts` keeps the handles of the rope joints of each run. Scissors and popped balloons remove those joints. A winch stops pulling once its rope is cut. [W18](../../../specs/kinetic-studio/16-genre-parity.md)
