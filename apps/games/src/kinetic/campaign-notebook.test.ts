@@ -1,6 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { observeCampaign, loadCampaignRecords } from './campaign-notebook.ts';
+import { campaignId } from '../shared/machine-curated-campaign.ts';
 import type { EditorState } from './state.ts';
 
 const state = () =>
@@ -33,7 +34,9 @@ describe('W05 authoritative run observations', () => {
     s.runControl = { runId: 'run-b', switchRevision: 0 };
     await observeCampaign(s);
     await observeCampaign(s);
-    expect(await loadCampaignRecords()).toMatchObject([{ level: -2, attempts: 2, completed: true, bestParts: 1 }]);
+    expect(await loadCampaignRecords()).toMatchObject([
+      { level: campaignId(-2), attempts: 2, completed: true, bestParts: 1 },
+    ]);
     const reloaded = state();
     Object.assign(reloaded, { running: false, phase: 'victory', won: true, runControl: s.runControl });
     await observeCampaign(reloaded);

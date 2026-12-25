@@ -1,4 +1,5 @@
 import { campaignSeriesFor } from '../shared/machine-campaign-series.ts';
+import { campaignId } from '../shared/machine-curated-campaign.ts';
 import { levelBlueprint } from '../shared/machine-levels.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import type { EditorState } from './state.ts';
@@ -28,7 +29,9 @@ async function localDestination(saved: CampaignSession | undefined, level: numbe
   const db = await openLocalDrafts();
   try {
     const previous = saved && (await db.read(saved.room.slice(6)));
-    return previous?.backup.level === level ? previous.id : (await db.create(startingBlueprint(level))).id;
+    return previous && campaignId(previous.backup.level) === campaignId(level)
+      ? previous.id
+      : (await db.create(startingBlueprint(level))).id;
   } finally {
     db.close();
   }
@@ -39,7 +42,7 @@ async function onlineDestination(saved: CampaignSession | undefined, level: numb
     const db = await openRecentProjects();
     try {
       const latest = (await db.list()).find((entry) => entry.room === saved.room);
-      if ((latest?.level ?? saved.level) === level) return saved.room;
+      if (campaignId(latest?.level ?? saved.level) === campaignId(level)) return saved.room;
     } finally {
       db.close();
     }
@@ -56,7 +59,7 @@ export async function playCampaignMission(s: EditorState, level: number, current
   const active = campaignSeriesFor(s.level);
   if (active?.id === target.id) {
     rememberCampaignSession(store, s.room, s.level);
-    if (s.level !== level) return chooseLevel(s, level);
+    if (campaignId(s.level) !== campaignId(level)) return chooseLevel(s, level);
     if (s.won) simulationAction(s, 'play');
     return true;
   }
