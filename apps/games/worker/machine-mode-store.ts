@@ -22,6 +22,9 @@ const isWorld = (value: unknown): value is ModeWorld =>
   (value as ModeWorld).rev >= 0 &&
   validWorldReceipts((value as ModeWorld).commands, (value as ModeWorld).receipts, (value as ModeWorld).rev);
 
+/** The runtime when this session already loaded it. */
+export const loadedRuntime = (owner: object) => runtimes.get(owner);
+
 // One runtime per room session. Mode state and competitor worlds reload from
 // storage after hibernation or a restart (PRG-S09).
 export function modeRuntime(owner: object, storage: RoomStorage, level: number): Promise<ModeRuntime> {

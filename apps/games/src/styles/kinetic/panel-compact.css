@@ -9,7 +9,10 @@
   --compact-dock-height: min(320px, calc((100% - var(--panel-rail)) * 0.37));
 }
 
-.studio-layout[data-layout='compact']:is([data-library-expanded='true'], [data-open-panel='inspector']) {
+.studio-layout[data-layout='compact']:is(
+    [data-open-panel='library']:where([data-library-expanded='true']),
+    [data-open-panel='inspector']
+  ) {
   --compact-dock-height: min(420px, calc((100% - var(--panel-rail)) * 0.44));
 }
 

@@ -61,6 +61,9 @@ jobs:
           mkdir -p "${{ runner.temp }}/kinetic-browser-screenshots"
           mise x -- node scripts/kinetic-port-profile.ts > "${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json"
       - run: mise run build
+      - name: Kill and restart the Worker under rooms with 2, 4 and 12 people
+        if: matrix.shard == 'collaboration'
+        run: mise x -- node scripts/kinetic-crash-restart.ts
       - name: Run browser checks against the local Worker
         env:
           KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-browser-screenshots

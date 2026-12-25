@@ -218,11 +218,18 @@ headless smoke доказательством комфортного FPS.
 
 ## 5. KUX10 — Реальная приёмка и публикация (P0)
 
-- [ ] Свежие mobile-ux, editor, authoring, collaboration и применимые
+- [x] Свежие mobile-ux, editor, authoring, collaboration и применимые
       Chromium/Firefox/WebKit checks зелёные на итоговой ревизии.
       Перепроверить ранее падавшие сценарии, исправить причину, не ослабляя
       asserts и publication gates. Пройти существующий набор Games checks
       и фактический Cloudflare deploy; Pages не является релизом Kinetic.
+      Проверено 2026-12-25 на `9e52a353`, его код игр совпадает с
+      опубликованным `0fcef9fd`: [пять наборов Chromium](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706491727),
+      [Firefox и WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706494660),
+      [инспектор](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706497234),
+      [доступность](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706500035),
+      [3D-физика](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706503140),
+      [Games и публикация](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51694635067).
 - [ ] На физических Android/iOS пройти KUX07–KUX09, включая portrait,
       landscape, системный Back, изменение системных панелей браузера,
       safe areas, экранную клавиатуру, потерю фокуса и возврат.
@@ -234,23 +241,45 @@ headless smoke доказательством комфортного FPS.
       [C02 playtest protocol](../../apps/games/docs/kinetic-campaign-playtest.md),
       не подменять его агентским просмотром. Сохранять наблюдения без
       персональных данных; необъяснимые остановки/промахи возвращать в KUX07–KUX09.
-- [ ] Сверить фактический source marker опубликованного Games с SHA
+- [x] Сверить фактический source marker опубликованного Games с SHA
       приёмки и выполнить безопасный production smoke. Зафиксировать
       main Checks, AutoHeal или точную причину отсутствия результата,
       deploy job, screenshot review, измерения и ручные шаги.
       Успешный старый deploy не доказывает новую версию.
+      Проверено 2026-12-25, [запись приёмки](#kux10--приёмка-выпуска-0fcef9fd).
 - [ ] При реализации каждого среза обновить текущую спеку, repo docs
       и применимые девять языковых каталогов, архитектуру/гайд сайта
       через `feature-docs`; проверить parity и publication. Не публиковать
       будущие возможности как уже доступные. Поддерживать
       [status](08-status.md) и [реестр](11-task-register.md).
       DONE только при доказательствах всех применимых критериев.
+      **Осталось:** опубликовать описание телефонного редактора на сайте
+      на девяти языках, [#2761](https://github.com/workbench-soft/workbench-soft.github.io/pull/2761).
 
 KUX10: переход из кампании к сохранённым чертежам позиционирует и фокусирует
 заголовок раскрытия; соседние секции разделены каноническим отступом.
 Тест требует доступный заголовок и сохраняет полную проверку axe. При
 нарушении target-size дополнительно фиксируются clipping ancestors,
 точки hit-test и скриншот. Полная приёмка остаётся OPEN.
+
+### KUX10 — приёмка выпуска 0fcef9fd
+
+Проверено 2026-12-25 на `0fcef9fd3fb9f30bdaaff270ca6513d9930138fe`.
+
+- **Публикация:** [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51694635067) прошёл все проверки. После
+  выкладки сайт отдал этот же SHA в `release.json`.
+- **Рабочая версия:** ночной прогон [51703139587](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51703139587) запустил
+  одиннадцать наборов Kinetic, все прошли. Кампания, W04 и звук сверили SHA
+  сайта до или после своих проверок.
+- **AutoHeal:** результата нет, потому что на main не было упавших проверок.
+- **Снимки:** состояния до KUX и в выпуске сняты локально из этих же
+  исходников и [просмотрены](evidence/kux-before-after-0fcef9fd.webp).
+  Найдены мелкие значки деталей в полоске и подпись цели под колесом,
+  исправление в [#2759](https://github.com/workbench-soft/workbench-soft.github.io/pull/2759).
+- **Измерения:** при скоростях 0,25×, 0,5×, 1× и 2× за 924 мс прошло
+  14, 28, 56 и 111 тактов ([W07](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51703212627)).
+- **Ручные шаги, не пройдены:** Android и iPhone, TalkBack и VoiceOver,
+  первая миссия с новым игроком.
 
 ### KUX10 — проверенные ревизии
 

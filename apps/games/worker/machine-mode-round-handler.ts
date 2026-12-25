@@ -59,7 +59,14 @@ function roundChange(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd:
 // Round commands: sync/join, host mode choice, ready, start, end, new round.
 export async function handleRoundCommand(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd: ModeCommand) {
   const before = runtime.state;
-  const result = roundChange(ctx, runtime, ws, cmd);
+  let result = roundChange(ctx, runtime, ws, cmd);
+  if (cmd.t === 'mode-start' && typeof result === 'object' && ctx.session.sim.phase !== 'edit') {
+    // A round starts from the design at rest: an earlier run or victory must not reach into it.
+    const { record } = ctx.session;
+    await ctx.session.resetTo({ ...record, rev: record.rev + 1, won: false }, undefined, { t: 'reset' });
+    ctx.sendState?.();
+    result = roundChange(ctx, runtime, ws, cmd);
+  }
   if (typeof result === 'string') {
     modeNotice(ctx, ws, result);
     return;
