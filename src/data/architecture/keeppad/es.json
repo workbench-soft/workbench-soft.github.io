@@ -123,6 +123,7 @@
     "Remove ads": "expo-iap vende el producto con Google Play Billing. Restaurar compra lo recupera en un teléfono nuevo con la misma cuenta.",
     "Loud sound from the phone speaker": "El módulo nativo manda cada sonido al altavoz del teléfono a todo volumen. Un refuerzo suma 6 dB, y el volumen vuelve tras el sonido.",
     "Notes about a person go to Memories": "La app compara la primera palabra de la nota con los nombres de Memories. La nota ordenada y con fecha va a ese diario por WebDAV.",
+    "Russian, word for word": "GigaAM v3 lee la grabación de la nota con sherpa-onnx. La app descarga una vez el archivo del modelo, comprueba su hash y sigue una descarga cortada.",
     "KeepPad Pro": "expo-iap vende Pro con Google Play, y un módulo Pro lo comprueba antes de cada acción bloqueada. Un reembolso apaga Pro en el siguiente inicio.",
     "Fast scroll": "El paquete fast-scroll del estudio envuelve la lista de notas. La lista sigue al control en cada fotograma. iOS y la web mantienen su propia barra.",
     "Notes in the phone backup": "Android Auto Backup copia la base de notas y los ajustes a Google Drive. Las reglas de copia en la config de la app dejan fuera las grabaciones y los tokens de acceso.",

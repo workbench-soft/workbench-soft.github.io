@@ -308,7 +308,7 @@
             ],
             [
               "Tagebuch über eine Person",
-              "Notizen dazu, was eine Person getan und gesagt hat, mit Datum und Alter. Tippe auf eine Notiz, um sie zu ändern oder zu löschen, und füge Fotos und Videos vom Handy oder aus der Bibliothek hinzu. Neben jeder Notiz stehen die Fotos dieses Tages, und ein verknüpftes Google Doc bleibt in beide Richtungen gleich."
+              "Notizen dazu, was eine Person getan und gesagt hat, mit Datum und Alter. Tippe auf eine Notiz, um sie zu ändern oder zu löschen, und füge Fotos und Videos vom Handy oder aus der Bibliothek hinzu. Neben jeder Notiz stehen die Fotos dieses Tages, und ein verknüpftes Google Doc bleibt in beide Richtungen gleich. Eine Notiz aus KeepPad bringt ihre Aufnahme mit, samt Wiedergabetaste."
             ],
             [
               "Suche nach dem, was ein Foto zeigt",
@@ -671,7 +671,11 @@
             ],
             [
               "Notizen über eine Person gehen an Memories",
-              "Eine Notiz, die mit dem Namen einer Person aus Memories beginnt, landet in ihrem Tagebuch auf dem NAS zu Hause."
+              "Eine Notiz, die mit dem Namen einer Person aus Memories beginnt, landet in ihrem Tagebuch auf dem NAS zu Hause. Die Aufnahme geht mit."
+            ],
+            [
+              "Russisch, Wort für Wort",
+              "Unter Android liest ein zweites Sprachmodell russische Notizen über eine Person direkt auf dem Handy. Erfundene Wörter schreibt es so, wie es sie hört, und KeepPad lernt deine Schreibweisen aus deinen Korrekturen. Das Modell lädst du in den Einstellungen herunter, 225 MB."
             ],
             [
               "KeepPad Pro",

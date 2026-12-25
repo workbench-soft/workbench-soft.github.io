@@ -123,6 +123,7 @@
     "Remove ads": "expo-iap selger produktet gjennom Google Play Billing. Gjenopprett kjøp henter det tilbake på en ny telefon med samme konto.",
     "Loud sound from the phone speaker": "Den native modulen sender hver lyd til den innebygde høyttaleren med full styrke. En forsterker legger til 6 dB, og volumet går tilbake etter lyden.",
     "Notes about a person go to Memories": "Appen sammenligner det første ordet i notatet med navnene i Memories. Det ryddede og daterte notatet går til den dagboken via WebDAV.",
+    "Russian, word for word": "GigaAM v3 leser opptaket av notatet gjennom sherpa-onnx. Appen laster ned modellfilen én gang, sjekker hashen og fortsetter en avbrutt nedlasting.",
     "KeepPad Pro": "expo-iap selger Pro gjennom Google Play, og én Pro-modul sjekker det før hver låst handling. En refusjon slår av Pro ved neste start.",
     "Fast scroll": "Studioets fast-scroll-pakke pakker inn notatlisten. Listen følger knotten hvert bilde. iOS og nettet beholder sitt eget rullefelt.",
     "Notes in the phone backup": "Android Auto Backup kopierer notatdatabasen og innstillingene til Google Disk. Regler for sikkerhetskopi i appkonfigurasjonen holder opptak og påloggingstokener utenfor.",

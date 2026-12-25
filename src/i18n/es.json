@@ -308,7 +308,7 @@
             ],
             [
               "Diario de una persona",
-              "Notas sobre lo que una persona hizo y dijo, con la fecha y la edad. Toca una nota para editarla o borrarla, y añade fotos y vídeos del móvil o de la biblioteca. Junto a cada nota salen las fotos de ese día, y un Google Doc vinculado se actualiza en ambos sentidos."
+              "Notas sobre lo que una persona hizo y dijo, con la fecha y la edad. Toca una nota para editarla o borrarla, y añade fotos y vídeos del móvil o de la biblioteca. Junto a cada nota salen las fotos de ese día, y un Google Doc vinculado se actualiza en ambos sentidos. Una nota de KeepPad llega con su grabación y un botón para escucharla."
             ],
             [
               "Buscar por lo que muestra una foto",
@@ -674,7 +674,11 @@
             ],
             [
               "Las notas sobre una persona van a Memories",
-              "Una nota que empieza con el nombre de alguien de Memories va a su diario en el NAS de casa."
+              "Una nota que empieza con el nombre de alguien de Memories va a su diario en el NAS de casa. Su grabación va con ella."
+            ],
+            [
+              "Ruso, palabra por palabra",
+              "En Android, un segundo modelo de voz lee en el teléfono las notas en ruso sobre una persona. Escribe las palabras inventadas como las oye, y KeepPad aprende tu forma de escribirlas de tus correcciones. El modelo de 225 MB se descarga en los ajustes."
             ],
             [
               "KeepPad Pro",
