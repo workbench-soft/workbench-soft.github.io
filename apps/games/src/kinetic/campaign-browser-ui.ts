@@ -61,7 +61,7 @@ function mount(s: EditorState) {
           refreshRoomCredits(s);
         },
         onOpen: (room) => location.assign(roomLink(new URL(location.href), room)),
-        onBackups: openCampaignCheckpoints,
+        onBackups: () => void openCampaignCheckpoints(),
         onSnapshot: () =>
           s.connected && s.member?.role !== 'viewer' && s.level === -1 && s.phase === 'edit'
             ? structuredClone(s.design)

@@ -8,7 +8,6 @@ import { chooseLevel } from './actions.ts';
 import { simulationAction } from './transport-ui.ts';
 import { tutorialCanLeave } from './tutorial-observation.ts';
 import { localRoom, openDraft, openOnlineRoom } from './local-route.ts';
-import { openLocalDrafts } from './local-draft-storage.ts';
 import { forkPrivateRoom } from './private-room-api.ts';
 import { openRecentProjects } from './recent-project-storage.ts';
 import { readCampaignSession, rememberCampaignSession, type CampaignSession } from './campaign-session.ts';
@@ -26,6 +25,7 @@ function startingBlueprint(level: number): BlueprintBackup {
 }
 
 async function localDestination(saved: CampaignSession | undefined, level: number) {
+  const { openLocalDrafts } = await import('./local-draft-storage.ts');
   const db = await openLocalDrafts();
   try {
     const previous = saved && (await db.read(saved.room.slice(6)));
