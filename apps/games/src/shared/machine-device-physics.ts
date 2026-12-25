@@ -21,7 +21,7 @@ export function deviceUpdater(world: World, entries: Entry[], items: Body[], lin
   const realm = planarRealm(world, entries, items);
   const updates = [
     runnerUpdater(world, entries, items),
-    applianceUpdater(world, entries, items),
+    applianceUpdater(realm, entries, items),
     propUpdater(world, entries, items),
     launcherUpdater(realm, entries, items, links, (entry) => fireShot(world, entry, items, entries)),
     strikeUpdater(entries, items),

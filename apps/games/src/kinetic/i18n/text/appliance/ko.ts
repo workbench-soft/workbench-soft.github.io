@@ -5,6 +5,7 @@ export default {
   powerStrip: '멀티탭',
   deskLamp: '책상 램프',
   toaster: '토스터',
+  toastSlice: '토스트 조각',
   vacuumCleaner: '진공청소기',
   kitchenMixer: '주방 믹서',
   electricMotor: '전기 모터',
@@ -13,7 +14,9 @@ export default {
     powerStrip: '어느 입력선의 전기든 연결된 모든 기기로 보냅니다.',
     deskLamp:
       '전기가 있고 스위치가 켜져 있는 동안 갓에서 빛납니다. 줄이 로프로 확 당겨지면 스위치가 바뀝니다. 빛 센서가 빛줄기를 감지합니다.',
-    toaster: '전기가 들어오고 1초 뒤 위에 놓인 물체를 위로 튕겨 올립니다.',
+    toaster:
+      '전기가 들어오고 1초 뒤 위에 놓인 물체를 위로 튕겨 올립니다. 위에 아무것도 없으면 안에 든 토스트를 한 번 튕겨 냅니다.',
+    toastSlice: '가벼운 토스트 조각입니다. 토스터도 자기 토스트를 튕겨 냅니다.',
     vacuumCleaner: '전기가 있는 동안 가벼운 물체를 노즐 쪽으로 끌어당깁니다.',
     kitchenMixer: '전기가 있는 동안 축을 빠르지만 약하게 돌립니다. 벨트로 풀리에 연결하세요.',
     electricMotor: '전기가 있는 동안 벨트를 천천히 강한 힘으로 돌립니다.',
@@ -22,6 +25,11 @@ export default {
     title: '토스트 발사',
     description: '벽돌을 높은 선반으로 옮기세요. 쇠공이 떨어지면서 콘센트를 칩니다.',
     hint: '벽돌 아래에 토스터를 두고 콘센트에서 선을 연결하세요.',
+  },
+  slices: {
+    title: '토스트 두 조각',
+    description: '토스트 두 조각을 모두 바구니에 넣으세요.',
+    hint: '빈 토스터는 자기 토스트를 튕겨 냅니다. 바구니 쪽으로 기울이고 콘센트를 두 토스터에 연결하세요.',
   },
   sweep: {
     title: '깨끗한 청소',

@@ -5,6 +5,7 @@ export default {
   powerStrip: 'Regleta',
   deskLamp: 'Lámpara de escritorio',
   toaster: 'Tostadora',
+  toastSlice: 'Rebanada de pan tostado',
   vacuumCleaner: 'Aspiradora',
   kitchenMixer: 'Batidora de cocina',
   electricMotor: 'Motor eléctrico',
@@ -14,7 +15,9 @@ export default {
     powerStrip: 'Pasa la corriente de cualquier cable de entrada a todos los aparatos conectados.',
     deskLamp:
       'Ilumina desde su pantalla mientras tiene corriente y su interruptor está encendido. Una cuerda que se tensa de golpe en el cordón cambia el interruptor. Los sensores de luz ven el haz.',
-    toaster: 'Tras 1 segundo con corriente, lanza hacia arriba lo que tiene encima.',
+    toaster:
+      'Tras 1 segundo con corriente, lanza hacia arriba lo que tiene encima. Si no hay nada, expulsa una vez su propia rebanada.',
+    toastSlice: 'Una rebanada ligera. La tostadora también expulsa una suya.',
     vacuumCleaner: 'Con corriente, atrae los objetos ligeros y sueltos hacia su boquilla.',
     kitchenMixer: 'Con corriente, gira su eje rápido pero con poca fuerza. Únelo a una polea con una correa.',
     electricMotor: 'Con corriente, gira su correa despacio y con mucha fuerza.',
@@ -23,6 +26,11 @@ export default {
     title: 'Salta la tostada',
     description: 'Lleva el ladrillo a la repisa alta. La bola de acero golpeará el enchufe al caer.',
     hint: 'Pon la tostadora bajo el ladrillo y conecta el enchufe a ella.',
+  },
+  slices: {
+    title: 'Tostadas para dos',
+    description: 'Mete las dos rebanadas en la cesta.',
+    hint: 'Una tostadora vacía expulsa su propia rebanada. Inclínala hacia la cesta y conecta el enchufe a las dos tostadoras.',
   },
   sweep: {
     title: 'Limpieza total',

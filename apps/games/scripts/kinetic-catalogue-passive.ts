@@ -22,7 +22,7 @@ export const PASSIVE_CATEGORIES = [
       ['hollow-rolling-cargo', ['steelRing', 'woodRing']],
       ['eccentric-cargo', ['offsetWeightLeft', 'offsetWeightRight']],
       ['special-ball', ['superBall', 'billiardBall', 'ironBall', 'beachBall', 'cannonball', 'pellet']],
-      ['sliding-cargo', ['crate', 'weight', 'brick', 'block', 'hardwoodCube']],
+      ['sliding-cargo', ['crate', 'weight', 'brick', 'block', 'hardwoodCube', 'toastSlice']],
     ],
   },
   {

@@ -8,7 +8,7 @@ import { level, spatialCreatures } from './spatial-creatures.ts';
 import { flowOn, forwardOf } from './spatial-fields.ts';
 import { shatter } from './spatial-impacts.ts';
 import { spatialRotorAxis } from './spatial-joints.ts';
-import { spatialPresses } from './spatial-press.ts';
+import { spatialHousehold } from './spatial-household.ts';
 import { axleDot } from './spatial-transmission-graph.ts';
 import { spatialDepth } from './spatial-catalog.ts';
 import { cutSpatialRopes, jointed } from './spatial-ropes.ts';
@@ -61,7 +61,7 @@ export function spatialRealm(
     },
     ahead: (entry) => level(facing.get(entry) ?? forwardOf(entry)),
     blow: (air, from, target, mass) => flowOn(air, from, facing.get(from) ?? forwardOf(from), target, mass),
-    presses: spatialPresses(world, entries, colliders),
+    ...spatialHousehold(world, entries, items, colliders),
     loose: ({ body }) => body.isDynamic(),
     wake: ({ body }) => body.wakeUp(),
     force: ({ body }, { x, y, z }) => body.applyImpulse({ x: x * STEP, y: y * STEP, z: z * STEP }, true),
