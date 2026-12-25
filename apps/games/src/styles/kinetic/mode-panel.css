@@ -26,7 +26,7 @@
 .mode-panel [aria-current='step'] {
   font-weight: 700;
 }
-.mode-panel button {
+.mode-panel :is(button, select) {
   min-block-size: var(--wbs-component-button-minimum);
   justify-self: start;
 }
@@ -45,7 +45,7 @@
   border: 1px solid var(--wbs-color-border);
   border-radius: var(--wbs-component-panel-radius);
 }
-.mode-setup label:has(small) {
+.mode-setup label {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
