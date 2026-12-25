@@ -1,5 +1,46 @@
 # Paint editor startup performance
 
+## Published React editor
+
+The live editor at `workbench-soft.com/paint/` has working React controls after
+428.6 ms at the median. Ready means that the tool palette, the side panel, the
+layer list and the Color correction button answer. Then a real brush stroke must
+draw.
+
+Each cell is the median, then the p95, of 20 starts in milliseconds. Each start uses
+a new browser context with an empty cache. Measured on 2026-12-25. Machine: Windows 11
+laptop, Intel Core Ultra 9 275HX, headless Chromium 134.0.6998.35, other work
+running at the same time.
+
+| Measurement             | Local build   | Local, CPU 4 times slower | Live site       | Live, CPU 4 times slower |
+| ----------------------- | ------------- | ------------------------- | --------------- | ------------------------ |
+| First paint             | 88 / 176      | 224 / 508                 | 236 / 1,460     | 376 / 1,344              |
+| Largest paint           | 124 / 420     | 512 / 1,300               | 256 / 1,460     | 476 / 1,344              |
+| Canvas and layer list   | 113.3 / 254.8 | 1,042.8 / 1,547.9         | 319.2 / 2,912   | 776.8 / 2,411.1          |
+| React controls ready    | 183.2 / 411.8 | 2,041.3 / 4,080.6         | 428.6 / 3,045.9 | 1,534.8 / 2,486.8        |
+| Long tasks beyond 50 ms | 13 / 171      | 1,470 / 3,490             | 80 / 2,744      | 882 / 1,991              |
+
+- **Download** 6 scripts of 244.35 KB and 5 style files of 13.89 KB, both after
+  gzip.
+- **New browser process** its first page took 755.6 ms locally and 1,501.2 ms on the
+  live site. The table leaves that start out.
+- **Limits** the p95 of the React controls is at most 2,000 ms, or 6,000 ms on the
+  slowed CPU. First paint is at most 1,000 ms and 2,500 ms. Scripts stay under
+  270 KB and styles under 20 KB.
+- **Outside this check** phones, slow mobile networks and Safari.
+
+The `startup` job of the
+[performance workflow](../.github/workflows/paint-performance.yml) checks the limits on
+main. To run it, build with `pnpm paint:build` first:
+
+```sh
+PAINT_BROWSER_TOOLS=/path/to/browser-tools PAINT_BROWSER_DIST=1 PAINT_BROWSER_ROOT=dist-paint \
+  node scripts/paint-perf-startup.mjs
+```
+
+`PAINT_STARTUP_URL=https://workbench-soft.com/paint/` measures the live page. It has
+no limits, since the network is part of the result.
+
 ## P20 native Upscale views
 
 The fallback model list and result preview load on the first native Upscale
