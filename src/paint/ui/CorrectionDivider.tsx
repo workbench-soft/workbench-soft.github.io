@@ -12,7 +12,6 @@ export function CorrectionDivider({ copy, split, setSplit }: Props) {
   const badge = {
     position: 'absolute',
     top: 8,
-    minHeight: 32,
     padding: '4px 10px',
     borderRadius: 6,
     background: 'rgba(15,15,15,.86)',
