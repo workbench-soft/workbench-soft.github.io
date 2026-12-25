@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { verifyBlendModes } from './paint-browser-blends.mjs';
+import { verifyNativeSelection } from './paint-browser-native-selection.mjs';
 import { verifySelectionResize } from './paint-browser-selection-resize.mjs';
 
 export async function verifyRasterCompositing(page, browser, url) {
@@ -32,6 +33,7 @@ export async function verifyRasterCompositing(page, browser, url) {
   console.log('Full and dirty-region soft-mask compositing match');
   await verifyBlendModes(page);
   await verifySelectionResize(browser, url);
+  await verifyNativeSelection(browser, url);
 }
 
 export async function verifyTextModifiers(page) {
