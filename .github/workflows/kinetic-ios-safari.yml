@@ -42,6 +42,8 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl list devices booted
+          # The first start of an app is slow, so the app for the switch test starts here.
+          xcrun simctl launch "$udid" com.apple.Preferences
           echo "SIM_UDID=$udid" >> "$GITHUB_ENV"
       - name: Install Appium
         run: |
@@ -52,14 +54,24 @@ jobs:
           app=$(find "$RUNNER_TEMP/wda" -maxdepth 2 -name '*.app' | head -n 1)
           if [ -z "$app" ]; then echo "::error::No driver app in the download"; exit 1; fi
           echo "WDA_APP=$app" >> "$GITHUB_ENV"
+      - name: Trust a certificate for this run
+        run: |
+          # Safari drops the Secure room cookie over plain HTTP, so rooms open over HTTPS only.
+          openssl req -x509 -newkey rsa:2048 -nodes -days 7 -subj "/CN=127.0.0.1" \
+            -addext "subjectAltName=IP:127.0.0.1" -addext "extendedKeyUsage=serverAuth" \
+            -keyout "$RUNNER_TEMP/key.pem" -out "$RUNNER_TEMP/cert.pem"
+          xcrun simctl keychain "$SIM_UDID" add-root-cert "$RUNNER_TEMP/cert.pem"
       - name: Play the first mission in Mobile Safari
+        env:
+          KINETIC_TEST_ORIGIN: https://127.0.0.1:8787
         run: |
           mkdir -p "$KINETIC_SCREENSHOT_DIR"
-          mise x -- pnpm exec wrangler dev --local --port 8787 > "$KINETIC_SCREENSHOT_DIR/worker.log" 2>&1 &
+          mise x -- pnpm exec wrangler dev --local --port 8787 --local-protocol https \
+            --https-key-path "$RUNNER_TEMP/key.pem" --https-cert-path "$RUNNER_TEMP/cert.pem" > "$KINETIC_SCREENSHOT_DIR/worker.log" 2>&1 &
           mise x -- appium --log-level info > "$KINETIC_SCREENSHOT_DIR/appium.log" 2>&1 &
           trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
-          for url in http://127.0.0.1:8787/games/kinetic/ http://127.0.0.1:4723/status; do
-            curl --fail --silent --retry 60 --retry-connrefused --retry-delay 1 "$url" > /dev/null
+          for url in https://127.0.0.1:8787/games/kinetic/ http://127.0.0.1:4723/status; do
+            curl --fail --silent --cacert "$RUNNER_TEMP/cert.pem" --retry 60 --retry-connrefused --retry-delay 1 "$url" > /dev/null
           done
           mise x -- node scripts/kinetic-ios-acceptance.ts
       - name: Show the end of the Appium log

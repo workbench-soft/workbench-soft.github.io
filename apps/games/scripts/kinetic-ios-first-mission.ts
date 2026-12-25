@@ -34,7 +34,12 @@ async function changed(page: IphonePage, label: string, act: () => Promise<void>
   const before = JSON.stringify(await design(page));
   await act();
   await settle();
-  const after = await design(page);
+  let after = await design(page);
+  // A slow Mac can take longer than a phone to confirm an edit with the room.
+  for (let wait = 0; wait < 10 && JSON.stringify(after) === before; wait++) {
+    await settle();
+    after = await design(page);
+  }
   assert.notEqual(JSON.stringify(after), before, label + ' changes the machine');
   return after;
 }
