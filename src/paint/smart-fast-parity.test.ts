@@ -8,6 +8,7 @@ const modules = [
   'smart-fast-selection',
   'smart-ink',
   'smart-ink-components',
+  'smart-ink-drawn',
   'smart-illustration',
   'smart-illustration-ink',
 ];
