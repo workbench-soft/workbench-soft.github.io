@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
+import { storedPng } from './paint-browser-engine-steps.mjs';
 import { pixel } from './paint-browser-move.mjs';
 import { projectAdmissionFixture } from './paint-browser-project-admission-fixture.mjs';
 import { openAdmissionFile, readAdmissionPixels } from './paint-browser-project-admission-state.mjs';
 
 async function seedRecentProject(page) {
-  await page.evaluate(async () => {
+  await page.evaluate(async (read) => {
     const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
       await import('/paint/modules/recovery-store.js');
     const canvas = document.createElement('canvas');
@@ -13,7 +14,7 @@ async function seedRecentProject(page) {
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#ff0000';
     ctx.fillRect(0, 0, 32, 24);
-    const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    const png = await (await fetch(canvas.toDataURL()))[read]();
     const layer = { name: 'Red', visible: true, locked: false, opacity: 1, blend: 'source-over', png };
     const project = { format: 'workbench-paint', version: 1, width: 32, height: 24, active: 0, layers: [layer] };
     const db = await openRecoveryDatabase();
@@ -24,7 +25,7 @@ async function seedRecentProject(page) {
     } finally {
       db.close();
     }
-  });
+  }, storedPng);
 }
 
 async function pauseNextHeaderRead(page) {

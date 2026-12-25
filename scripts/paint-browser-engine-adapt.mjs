@@ -9,9 +9,11 @@ function firefoxOptions({ isMobile = false, ...options } = {}) {
 }
 
 // Firefox and WebKit scroll to the focused control in the frame after the Tab key. Chromium does it at once.
-function settleTab(page) {
+// WebKit shows a dialog up to 50 ms before the dialog listens for Escape, faster than a person presses it.
+function settleKeys(page) {
   const press = page.keyboard.press.bind(page.keyboard);
   page.keyboard.press = async (key, options) => {
+    if (key === 'Escape') await page.waitForTimeout(50);
     await press(key, options);
     if (/(^|\+)Tab$/.test(key)) await page.evaluate(nextFrames);
   };
@@ -35,7 +37,7 @@ export function adaptBrowser(browser, engine) {
   browser.newContext = async (settings) => {
     const context = await newContext(engine === 'firefox' ? firefoxOptions(settings) : settings);
     const newPage = context.newPage.bind(context);
-    context.newPage = async () => ignoreStoppedPictures(settleTab(await newPage()));
+    context.newPage = async () => ignoreStoppedPictures(settleKeys(await newPage()));
     return context;
   };
   return browser;

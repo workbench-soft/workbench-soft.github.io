@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { storedPng } from './paint-browser-engine-steps.mjs';
 import { pixel } from './paint-browser-move.mjs';
 import { durableRecord } from './paint-browser-recovery-durable-record.mjs';
 
 async function seedProjects(page) {
-  await page.evaluate(async () => {
+  await page.evaluate(async (read) => {
     const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
       await import('/paint/modules/recovery-store.js');
     const snapshot = async (color) => {
@@ -13,7 +14,7 @@ async function seedProjects(page) {
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = color;
       ctx.fillRect(0, 0, 40, 30);
-      const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const png = await (await fetch(canvas.toDataURL()))[read]();
       const layer = { name: 'Ink', visible: true, locked: false, opacity: 1, blend: 'source-over', png };
       return { format: 'workbench-paint', version: 1, width: 40, height: 30, active: 0, layers: [layer] };
     };
@@ -32,7 +33,7 @@ async function seedProjects(page) {
     } finally {
       db.close();
     }
-  });
+  }, storedPng);
 }
 
 export async function abortNextRecentRefresh(page) {

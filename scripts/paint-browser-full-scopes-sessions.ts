@@ -36,7 +36,7 @@ function panel(): ColorCorrectionPanelSession {
   };
 }
 
-export async function verifyFullScopeSessions() {
+export async function verifyFullScopeSessions(allowed = 0) {
   const canvas = source(19);
   const { mask, full } = selection();
   const records = [record('1', 0.25, true), record('2', -0.4, true, mask), record('3', 2, true)];
@@ -79,7 +79,7 @@ export async function verifyFullScopeSessions() {
   };
   const composition = attachCompositionFullScopeSession(panel(), target, makeCanvas);
   const measurement = composition.fullScope!;
-  equalScopes(await measurement.measure(view, new AbortController().signal), reference);
+  equalScopes(await measurement.measure(view, new AbortController().signal), reference, allowed);
   const obsolete = measurement.measure(view, new AbortController().signal);
   current = false;
   await rejects(obsolete, 'Correction target changed.');

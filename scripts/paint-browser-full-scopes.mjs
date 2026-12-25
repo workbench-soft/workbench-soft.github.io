@@ -30,7 +30,7 @@ export async function verifyFullScopeTargets(browser) {
   try {
     await page.addScriptTag({ content: result.outputFiles[0].text });
     assert.equal(await page.evaluate(() => window.paintFullScopes.verifyLayerScopeTarget()), 5);
-    assert.equal(await page.evaluate(() => window.paintFullScopes.verifyFullScopeSessions()), 8);
+    assert.equal(await page.evaluate((allowed) => window.paintFullScopes.verifyFullScopeSessions(allowed), allowed), 8);
     await step(verifyCompositionScopes, page);
     console.log(
       'Full-resolution layer and composition scopes: exact densities, bounded canvases and cancellation passed',
