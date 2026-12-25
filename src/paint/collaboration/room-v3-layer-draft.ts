@@ -4,7 +4,7 @@ import { SharedRoomFailure } from './room-api';
 import { decodeRoomBytes } from './room-bytes';
 import { readDocumentV3 } from './document-v3-read';
 import { admitV3LayerEdit } from './document-v3-layer-transition';
-import { validateDocumentV3CorrectionTransition } from './document-v3-correction-transition';
+
 import { readRoomV3DraftEnvelope, type RoomV3DraftEnvelope, type RoomV3DraftIdentity } from './room-v3-draft';
 import { newCorrectionAssets } from './room-v3-asset-manifest';
 import { readRoomV3State } from './room-v3-state';
@@ -13,7 +13,7 @@ export type RoomV3LayerDraft = RoomV3DraftEnvelope<3>;
 
 export function admitRoomV3LayerDraft(raw: unknown, identity: RoomV3DraftIdentity) {
   const draft = readRoomV3DraftEnvelope(raw, identity, 3);
-  const { epoch, expectedRevision, update } = draft.commit;
+  const { id, epoch, expectedRevision, update } = draft.commit;
   const authority = { memberId: identity.memberId, role: 'editor' as const, revision: expectedRevision };
   const before = new Y.Doc(),
     after = new Y.Doc();
@@ -24,12 +24,8 @@ export function admitRoomV3LayerDraft(raw: unknown, identity: RoomV3DraftIdentit
     Y.applyUpdate(after, decodeRoomBytes(update, limits.updateBytes));
     const basis = readDocumentV3(before);
     const next = readDocumentV3(after);
-    if (
-      basis.raster.epoch !== epoch ||
-      validateDocumentV3CorrectionTransition(before, after, authority, expectedRevision)
-    )
-      throw new SharedRoomFailure('operation');
-    const changes = admitV3LayerEdit(basis, next, authority, expectedRevision);
+    if (basis.raster.epoch !== epoch) throw new SharedRoomFailure('operation');
+    const { changes } = admitV3LayerEdit(basis, next, authority, expectedRevision, id);
     return { draft, assets: newCorrectionAssets(next.assets, basis.assets), changes, basis };
   } finally {
     before.destroy();

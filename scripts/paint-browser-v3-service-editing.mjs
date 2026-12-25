@@ -6,8 +6,9 @@ import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyV3ServiceLayers } from './paint-browser-v3-service-layers.mjs';
+import { verifyV3ServiceLifecycle } from './paint-browser-v3-service-lifecycle.mjs';
 
-const steps = { layers: verifyV3ServiceLayers };
+const steps = { layers: verifyV3ServiceLayers, lifecycle: verifyV3ServiceLifecycle };
 
 /** Editor actions in V3 rooms, each against a room of its own on the local Worker. */
 export async function verifyV3ServiceEditing(browser, url, only = Object.keys(steps)) {

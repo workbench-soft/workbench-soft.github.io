@@ -1,7 +1,7 @@
 import type { SharedLayerCommands, SharedRole } from './editor-port';
 import type { DocumentV2Layer } from './document-v2-types';
 import type { RoomV3Session } from './room-v3-session';
-import { canEditLayerField, type LayerFieldEdit } from './document-v3-layer-transition';
+import { canEditLayerField, type LayerFieldEdit } from './document-v3-layer-fields';
 import { createSharedLayerCommands } from './editor-layer-commands';
 import { validateLayer, type LayerProperties } from './layer-metadata';
 

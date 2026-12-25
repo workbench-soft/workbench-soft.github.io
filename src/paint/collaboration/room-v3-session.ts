@@ -68,6 +68,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     edit: submit(commands.edit),
     raster: submit(commands.raster),
     layers: submit(commands.layers),
+    document: submit(commands.document),
     checkpoint: () => replaceGeneration(generation.checkpoint),
     resize: (basis: SharedReplacementCheckpoint, source: ShareSource) => replaceGeneration(() => resize(basis, source)),
     listGenerations: () => runtime.action(generation.list),
