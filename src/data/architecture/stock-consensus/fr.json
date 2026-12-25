@@ -1,5 +1,5 @@
 {
-  "summary": "Un Worker en Rust garde les clients et envoie les rapports. Un petit collecteur lit les avis des courtiers hors de Cloudflare et les transmet au Worker.",
+  "summary": "Un Worker en Rust garde les clients et envoie les rapports. Un petit collecteur lit les idées des maisons d’investissement et les transmet au Worker.",
   "parts": [
     {
       "name": "Rust",
@@ -22,8 +22,8 @@
   ],
   "links": [
     {
-      "to": "T-Bank",
-      "text": "La page publique de prévisions de chaque action, avec les avis des courtiers."
+      "to": "AZRI",
+      "text": "Les idées publiques d’environ 30 maisons d’investissement russes, avec l’objectif, la date et l’horizon de chacune."
     },
     {
       "to": "TradingView",
@@ -41,14 +41,14 @@
     ],
     "data": [
       "La base garde les clients, leurs actions, les derniers avis des courtiers et les rapports envoyés.",
-      "Un avis de plus de 180 jours ne vote pas."
+      "Une idée de plus d’un an ne vote pas, et chaque maison a une voix par horizon."
     ],
     "interfaces": [
       "Telegram transmet chaque commande au Worker par webhook.",
       "Le collecteur envoie ses résultats à une adresse protégée du Worker."
     ],
     "reliability": [
-      "Le collecteur relit une page incomplète jusqu’à 6 fois et garde les derniers avis.",
+      "Le collecteur relit une page en erreur jusqu’à 3 fois et garde les dernières idées.",
       "Une trace de chaque envoi évite de recevoir deux fois le même rapport."
     ],
     "security": [
@@ -69,7 +69,7 @@
     ]
   },
   "features": {
-    "Daily report": "Les voix du jour et du mois viennent des graphiques et de l’indice. L’année compte un avis par courtier, ou à défaut le graphique mensuel. Une égalité signifie garder, et le rapport le dit.",
+    "Daily report": "Le jour compte les notes graphiques et l’indice. Le mois ajoute les idées de 3 mois au plus, et l’année compte une idée plus longue par maison. Un objectif proche du cours signifie garder, une égalité aussi.",
     "Own portfolio": "Les commandes ajoutent et retirent des titres dans la base. Le bot cherche d’abord chaque nouveau titre dans la liste de la bourse.",
     "Report by email": "Le Worker envoie la lettre par Cloudflare Email Routing, qui n’accepte que les adresses confirmées.",
     "Invite links": "Le Worker garde un code aléatoire par lien et l’annule quand une personne ouvre le bot."

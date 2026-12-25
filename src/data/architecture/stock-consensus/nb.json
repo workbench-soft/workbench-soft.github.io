@@ -1,5 +1,5 @@
 {
-  "summary": "En Worker i Rust holder på kundene og sender rapportene. En liten innsamler leser meglersyn utenfor Cloudflare og gir dem til Workeren.",
+  "summary": "En Worker i Rust holder på kundene og sender rapportene. En liten innsamler leser ideene fra investeringshus og gir dem til Workeren.",
   "parts": [
     {
       "name": "Rust",
@@ -22,8 +22,8 @@
   ],
   "links": [
     {
-      "to": "T-Bank",
-      "text": "Den åpne prognosesiden for hver aksje, med meglernes syn."
+      "to": "AZRI",
+      "text": "Åpne ideer fra rundt 30 russiske investeringshus, med kursmål, dato og horisont for hver."
     },
     {
       "to": "TradingView",
@@ -41,14 +41,14 @@
     ],
     "data": [
       "Databasen har kundene, aksjene deres, de nyeste meglersynene og sendte rapporter.",
-      "Meglersyn eldre enn 180 dager stemmer ikke."
+      "Ideer eldre enn ett år stemmer ikke, og hvert hus har én stemme per horisont."
     ],
     "interfaces": [
       "Telegram gir hver kommando til Workeren med en webhook.",
       "Innsamleren sender resultatet til en beskyttet adresse i Workeren."
     ],
     "reliability": [
-      "Innsamleren leser en ufullstendig side opptil 6 ganger og beholder de siste synene.",
+      "Innsamleren leser en side med feil opptil 3 ganger og beholder de siste ideene.",
       "En logg over hver sending hindrer at samme rapport kommer to ganger."
     ],
     "security": [
@@ -69,7 +69,7 @@
     ]
   },
   "features": {
-    "Daily report": "Stemmene for dag og måned kommer fra grafer og indeks. Året teller ett syn per megler, eller månedsgrafen når syn mangler. Likt antall betyr hold, og rapporten sier det.",
+    "Daily report": "Dagen teller grafvurderinger og indeksen. Måneden legger til ideer på opptil 3 måneder, og året teller én lengre idé per hus. Et mål nær kursen betyr hold, og det gjør også likt antall.",
     "Own portfolio": "Kommandoer legger til og fjerner aksjer i databasen. Boten sjekker først hver ny aksje mot børslisten.",
     "Report by email": "Workeren sender brevet gjennom Cloudflare Email Routing, som bare godtar bekreftede adresser.",
     "Invite links": "Workeren lagrer en tilfeldig kode per lenke og gjør den ugyldig når noen åpner boten."
