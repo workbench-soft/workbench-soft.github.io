@@ -1,4 +1,4 @@
-import type { Space } from './machine-space.ts';
+import { partDistance, type Space } from './machine-space.ts';
 import { spatialTransmissionSpan } from './machine-spatial-transmission.ts';
 import { PARTS, type Link, type Part } from './machine.ts';
 import { transmissionBudget } from './machine-inventory.ts';
@@ -18,7 +18,7 @@ const centerSpan = (a: Part, b: Part, space?: Space) =>
 
 export function validSpacing(a: Part, b: Part, space?: Space) {
   const kind = transmissionType(a, b);
-  if (kind === 'rack') return space !== 'spatial' && rackSpacing(a, b);
+  if (kind === 'rack') return rackSpacing(a, b, space);
   const distance = centerSpan(a, b, space);
   if (distance === undefined) return false;
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
@@ -76,5 +76,5 @@ export function transmissionLink(
     return undefined;
   if (type === 'rack' && rackOccupied(a, b, links)) return undefined;
   if (closesTransmissionCycle(a.id, b.id, links)) return undefined;
-  return { id, from: a.id, to: b.id, length: centerSpan(a, b, space)!, type };
+  return { id, from: a.id, to: b.id, length: type === 'rack' ? partDistance(a, b) : centerSpan(a, b, space)!, type };
 }

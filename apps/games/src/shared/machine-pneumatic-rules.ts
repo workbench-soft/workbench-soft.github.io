@@ -1,4 +1,5 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
+import { partDistance } from './machine-space.ts';
 import { AIR_FAN_OUT, MAX_HOSE_LENGTH } from './machine-pneumatic-profile.ts';
 import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
@@ -28,7 +29,7 @@ export function makeHose(a: Part, b: Part, links: Link[], budget: number, id: st
   if (!pair || a.id === b.id) return;
   const [from, to] = pair;
   const hoses = links.filter((link) => link.type === 'hose');
-  const length = Math.max(12, Math.hypot(a.x - b.x, a.y - b.y));
+  const length = Math.max(12, partDistance(a, b));
   if (length > MAX_HOSE_LENGTH || hoses.length >= budget || hoses.some((link) => link.to === to.id)) return;
   if (hoses.filter((link) => link.from === from.id).length >= AIR_FAN_OUT || cyclic(from.id, to.id, hoses)) return;
   return { id, type: 'hose', from: from.id, to: to.id, length };

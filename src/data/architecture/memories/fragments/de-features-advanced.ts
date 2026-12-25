@@ -5,7 +5,7 @@ const advanced: Arch['features'] = {
     'expo-iap verkauft das Produkt über Google Play und den App Store. Ein Modul prüft den Kauf, bevor eine gesperrte Funktion aufgeht. Ein Zähler auf dem Telefon merkt sich die 5 Gratissuchen des Kalendermonats, und die Personenliste markiert die 3 Personen mit den meisten Fotos als gratis.',
   'Desktop sorter':
     'Eine Tauri-App mit Rust-Backend sortiert einen Ordner auf dem Computer. Sie bindet dasselbe Crate der Ordnerregeln ein wie das Handy.',
-  Archive:
+  Months:
     'Die Monatsliste liest die Fotozahlen pro Tag, die Trigger aktuell halten. Ein Tipp fragt die Dateien des Monats nach Aufnahmezeit ab.',
   'Trip list and places map':
     'Die Reiseliste verbindet Auslandsreisen mit Fahrten im Inland aus den Zahlen pro Tag. Leaflet in einem WebView zeichnet die Karte aus Fotozahlen pro kleiner Rasterzelle. Auslandsreisen erscheinen auf eigenen Kacheln pro Land, auch wenn sich die Reisedaten überschneiden.',

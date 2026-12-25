@@ -1,5 +1,6 @@
 import type { Link, Part } from './machine.ts';
 import { hasHoistPorts, HOIST_OFFSETS } from './machine-cable-ports.ts';
+import { add, rotate } from './spatial/spatial-pose.ts';
 import { loosePayload, validRopeLength } from './machine-rope-rules.ts';
 
 export type HoistSide = 'hoistLeft' | 'hoistRight';
@@ -8,13 +9,20 @@ export const isHoist = (p: Part) => hasHoistPorts(p.kind);
 
 export function hoistPort(p: Part, side: HoistSide) {
   const offset = HOIST_OFFSETS[side];
-  return { x: p.x + Math.cos(p.a) * offset, y: p.y + Math.sin(p.a) * offset };
+  if (!p.q) return { x: p.x + Math.cos(p.a) * offset, y: p.y + Math.sin(p.a) * offset, z: p.z ?? 0 };
+  const [x, y, z, w] = p.q;
+  return add({ x: p.x, y: p.y, z: p.z ?? 0 }, rotate({ x, y, z, w }, { x: offset, y: 0, z: 0 }));
 }
+
+/** From a port to the middle of its load, in px. */
+export const strandLength = (load: Part, port: { x: number; y: number; z: number }) =>
+  Math.hypot(load.x - port.x, load.y - port.y, (load.z ?? 0) - port.z);
 
 function portLength(hoist: Part, load: Part, side: HoistSide) {
   const point = hoistPort(hoist, side);
-  if (!isHoist(hoist) || !loosePayload(load) || load.y - point.y < 40 || Math.abs(load.x - point.x) > 32) return;
-  const length = Math.hypot(load.x - point.x, load.y - point.y);
+  const aside = Math.hypot(load.x - point.x, (load.z ?? 0) - point.z);
+  if (!isHoist(hoist) || !loosePayload(load) || load.y - point.y < 40 || aside > 32) return;
+  const length = strandLength(load, point);
   return validRopeLength(length) ? length : undefined;
 }
 

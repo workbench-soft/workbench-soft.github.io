@@ -36,7 +36,7 @@ A folder you named yourself, such as `03.15 - 03.17 Wedding`, keeps its name. Th
 1. Open the Organize tab in Memories.
 2. Press "Allow access to the photos on the phone". Android opens "All files access". Turn it on for Memories and go back.
 3. The card "From the phone to the NAS" counts the photos that are only on the phone. Press "Move to the NAS".
-4. Agree to remove the originals from the phone, or turn on "Keep a copy on the phone" first.
+4. The question names how long the files stay on the phone after the upload. Press "Upload". To change the time, open Settings, "Phone to NAS" and move the slider, from 1 day to "Always".
 
 A bar shows the progress, the file under way and the time left. Swipe the app away and the upload goes on with a notification.
 
@@ -48,11 +48,11 @@ A bar shows the progress, the file under way and the time left. Swipe the app aw
 
 ## Keep it going on its own
 
-"Move new photos to the NAS on their own" is on from the start. The app then uploads the new camera photos every few hours, with the app closed. Settings, "Sync over mobile data" decides whether it may use mobile data. Off, it waits for Wi-Fi.
+The app asks once whether to move new photos on their own. The switch "Move new photos to the NAS on their own" sits in Settings, "Phone to NAS". When it is on, the app uploads the new camera photos every few hours, with the app closed. Settings, "Sync over mobile data" decides whether it may use mobile data. Off, it waits for Wi-Fi.
 
 ## Free up the phone after a copy
 
-Kept a copy on the phone? The card "Free up the phone" finds the phone files the NAS already has. It reads each NAS copy in full and compares every byte with the phone file. A review screen shows each pair before anything goes.
+The app deletes a synced file from the phone once the time on the slider is over, after a fresh check of the NAS copy. To free the space sooner, use the card "Free up the phone". It finds the phone files the NAS already has, reads each NAS copy in full and compares every byte with the phone file. A review screen shows each pair before anything goes.
 
 ## Sort the photos already on the NAS
 

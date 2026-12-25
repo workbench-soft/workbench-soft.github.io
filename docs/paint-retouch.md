@@ -477,6 +477,44 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       Chromium 134, and runs with the endurance check. The numbers are under
       "Large canvas evidence" below.
 
+### Pen input (2026-12-25)
+
+The [check](../scripts/paint-browser-pen-retouch.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml). It sends pen
+events through Chromium's input path over the smile line of the Collins
+portrait, with Smudge, Spot healing, Healing, Clone, Smoothing, Dodge, Burn and
+the Liquify dialog.
+
+- **Pressure** pen pressure changes the width of Brush, Pencil and Eraser only.
+  A retouch stroke at 0.1, at 1 and at a changing pressure gives the same bytes
+  as a mouse stroke over the same points.
+- **History** each pen stroke is one step, with exact Undo and Redo.
+- **Cancel** a stroke the system cancels leaves every byte and adds no step.
+- **Source** a pen tap sets the source of Healing and Clone.
+- **Not covered** a physical pen, tilt and palm rejection.
+
+### Liquify and Smudge on portraits (2026-12-25)
+
+The [check](../scripts/paint-browser-portrait-reshape.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml). It uses the same
+digest-pinned NASA portraits. Liquify pushes the edge of the jaw 10 px inwards
+with a 44 px brush at 60%. Smudge pulls the hair 18 px onto the forehead with a
+16 px brush.
+
+| Measure                                        | Collins           | Jemison           |
+| ---------------------------------------------- | ----------------- | ----------------- |
+| Liquify, jaw edge moved in the middle          | 6.2 px            | 5.8 px            |
+| Liquify, moved 8 px above and below            | 4.1, 5.1 px       | 5.5, 5.6 px       |
+| Liquify, changed and exact pixels              | 1,389 and 259,933 | 1,380 and 207,197 |
+| Smudge, forehead darker at 30% and 80%, levels | 31, 96            | 53, 146           |
+
+- **Background** each pixel outside the reach of the brush is byte-exact, and
+  so is all alpha. Each action is one step, with exact Undo and Redo.
+- **Own look** the jaw line stays smooth and the wall behind it has no smear.
+  This was the author's look, not an independent review.
+- **Defect found** Smudge printed copies of the hair along its trail. The fix
+  is under "Smudge trail" above.
+
 ### Portrait evidence (2026-12-23)
 
 The [runner](../scripts/paint-browser-healing-portrait.mjs) reads the same

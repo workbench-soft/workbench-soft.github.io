@@ -1,22 +1,13 @@
 import { STEP, type Body } from '../machine.ts';
 import { recordPhysicsEvent } from '../machine-physics-events.ts';
-import { axleDot, type Rotor } from './spatial-transmission-graph.ts';
-
-function inverseInertia({ body, axis }: Rotor) {
-  const { x, y, z } = axis;
-  const m = body.effectiveWorldInvInertia();
-  return axleDot(axis, {
-    x: m.m11 * x + m.m12 * y + m.m13 * z,
-    y: m.m12 * x + m.m22 * y + m.m23 * z,
-    z: m.m13 * x + m.m23 * y + m.m33 * z,
-  });
-}
+import { inverseInertia, push, speedOf } from './spatial-axle.ts';
+import type { Rotor } from './spatial-transmission-graph.ts';
 
 export function sampleComponent(component: Rotor[]) {
   let momentum = 0;
   let combinedInertia = 0;
   const samples = component.map((rotor) => {
-    const speed = axleDot(rotor.axis, rotor.body.angvel());
+    const speed = speedOf(rotor);
     const inertia = 1 / inverseInertia(rotor);
     momentum += inertia * rotor.factor * speed;
     combinedInertia += inertia * rotor.factor * rotor.factor;
@@ -37,10 +28,11 @@ export type ComponentMotion = NonNullable<ReturnType<typeof sampleComponent>>;
 /** Apply the final velocities once, and measure the reactions along the rigid tree. */
 export function applyComponent(items: Body[], motion: ComponentMotion) {
   const { component, samples, speed, clutchImpulses } = motion;
-  const reactions = component.map(({ id, body, axis, factor }, i) => {
+  const reactions = component.map((rotor, i) => {
+    const { id, factor } = rotor;
     const change = speed * factor - samples[i].speed;
     const impulse = Math.abs(change) <= 1e-6 ? 0 : change * samples[i].inertia;
-    if (impulse) body.applyTorqueImpulse({ x: axis.x * impulse, y: axis.y * impulse, z: axis.z * impulse }, true);
+    if (impulse) push(rotor, impulse);
     // The belt directly supplied this impulse at the shaft. Rigid edges carry the remainder.
     return impulse * factor - (clutchImpulses.get(id) ?? 0);
   });

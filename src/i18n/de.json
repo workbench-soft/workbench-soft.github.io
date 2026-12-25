@@ -210,7 +210,7 @@
               "Eine Mitteilung zur gewählten Zeit nennt Jahr und Ort, etwa „Vor 3 Jahren in Japan“. Reisen ins Ausland kommen zuerst."
             ],
             [
-              "Heute",
+              "Erinnerungen",
               "Dieser Monat und Tag in jedem Jahr der Bibliothek. Ein Tipp auf das Datum wählt einen anderen Tag."
             ],
             [
@@ -219,7 +219,7 @@
             ],
             [
               "Fotos",
-              "Alle Fotos und Videos, neueste zuerst, mit einer Überschrift pro Tag. Das Archiv listet jedes Jahr und jeden Monat mit Anzahl."
+              "Alle Fotos und Videos, neueste zuerst, mit einer Überschrift pro Tag. Damit öffnet die App. Ein Rahmen markiert in jeder Ansicht das zuletzt geöffnete Foto."
             ],
             ["Nach Ort filtern", "Jeder Tag nennt, wo er war. Eine Filterleiste sucht Orte und wählt Geräte."],
             [
@@ -247,6 +247,10 @@
               "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei. Unter Android zeigen die Karten für Sortierung und Übertragung den aktuellen Schritt, die Dateianzahl und das Ergebnis. Vor der Übertragung wird das Handy erneut geprüft. Stopp wirkt sofort. Fortsetzen macht mit den übrigen Dateien weiter, auch nach einem Ausfall des NAS."
             ],
             [
+              "Synchronisierte Fotos bleiben für eine gewählte Zeit",
+              "Ein Regler in den Einstellungen behält hochgeladene Fotos 1 Tag bis 1 Jahr oder immer auf dem Handy. Danach prüft die App die Kopie auf dem NAS noch einmal und löscht die Datei auf dem Handy."
+            ],
+            [
               "Import aus Google Fotos",
               "Fotos in Google Fotos auswählen, und die App lädt sie nach DCIM, von wo sie auf das NAS gehen."
             ],
@@ -254,7 +258,10 @@
               "Auf dem NAS sortieren",
               "Gewählte NAS-Dateien bekommen Datumsnamen und Ordner, auf dem NAS und im Index zugleich. Während des Sortierens zeigt die Karte die bearbeiteten Ordner. In der Prüfung ist der alte Pfad rot und der neue grün. Beim Sortieren eines Monats werden Ordner wie 2025/5 und 2025/05 unter 2025/05 zusammengeführt. Beim Sortieren alter Reiseexporte kommen Städte und Sammlungen in einen gemeinsamen Reiseordner. Nummerierte Albumkopien werden zusammengeführt."
             ],
-            ["Betrachter", "Fotos und Videos im Vollbild, mit Wischen zum nächsten. Videos laufen direkt vom NAS."],
+            [
+              "Betrachter",
+              "Fotos und Videos im Vollbild, mit Wischen zum nächsten. Teilen bleibt immer im Bild und schickt das gezeigte Foto oder Video an jede App. Videos laufen direkt vom NAS."
+            ],
             [
               "Mit dem NAS verbinden",
               "Die App findet das NAS im WLAN. Eine Anmeldung öffnet den Fotoordner über WebDAV."
@@ -290,10 +297,10 @@
               "Sortierer am Computer",
               "Die Desktop-App sortiert einen Ordner in dieselben Jahr-, Ort- und Tagesordner wie das Telefon."
             ],
-            ["Archiv", "Jedes Jahr und jeder Monat mit der Zahl der Fotos. Ein Tipp öffnet den ganzen Monat."],
+            ["Monate", "Jedes Jahr und jeder Monat mit der Zahl der Fotos. Ein Tipp öffnet den ganzen Monat."],
             [
               "Reiseliste und Ortskarte",
-              "Das Archiv listet Auslandsreisen und Roadtrips und zeigt jedes Foto mit GPS auf einer Karte, nach Jahr. Auslandsreisen erscheinen auf eigenen Kacheln pro Land, auch wenn sich die Reisedaten überschneiden."
+              "Der Tab „Reisen“ listet Auslandsreisen und Roadtrips. „Monate“ öffnet eine Karte mit jedem Foto mit GPS, nach Jahr. Auslandsreisen erscheinen auf eigenen Kacheln pro Land, auch wenn sich die Reisedaten überschneiden."
             ],
             [
               "Personen",

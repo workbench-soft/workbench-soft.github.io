@@ -3,7 +3,7 @@ import type { Arch } from '../../types';
 const core: Arch['features'] = {
   'Daily reminder':
     'expo-notifications garde des rappels ponctuels pour les 7 prochains jours, planifiés depuis l’index par la tâche de fond. Un voyage à l’étranger ce jour-là choisit l’année.',
-  Today:
+  Memories:
     'Une requête sur une table de comptes de photos par jour trouve chaque année avec des photos à cette date. Des déclencheurs tiennent ces comptes, donc les lignes de fichiers restent de côté.',
   Trips:
     'L’app découpe les suites de jours à l’étranger dans les comptes par jour. Le lien du voyage ouvre les photos du premier au dernier jour. Ajoutez un ancien lieu de résidence et ses dates dans Réglages, Domicile. Memories utilise ce lieu pour repérer les voyages de cette période. L’application interroge sa base de lieux hors ligne et applique le domicile correspondant à la date de chaque photo. Les téléphones d’une même galerie NAS partagent ces réglages via WebDAV.',
@@ -23,6 +23,8 @@ const core: Arch['features'] = {
     'Un serveur Node du NAS sert la version web et relaie WebDAV sur la même adresse. Tailscale Serve le garde dans le tailnet.',
   Organize:
     'Chaque carte lance une tâche : le tri de l’appareil photo, l’envoi ou la libération de place. Les règles de dossiers en Rust prévoient dossier et nom avant chaque déplacement. Sur Android, une file d’écriture commune empêche le tri et le transfert de modifier les mêmes fichiers simultanément. Les cartes affichent la progression de l’étape ou un indicateur indéterminé et conservent le résultat. L’arrêt coupe tout de suite les lectures en cours, et un changement déjà envoyé au NAS se termine en arrière-plan. Quand le NAS ne répond plus, la tâche se met en pause sur son fichier.',
+  'Synced photos stay for a chosen time':
+    'L’index note la fin de chaque envoi. Une fois la durée choisie écoulée, une tâche de fond revérifie la copie sur le NAS, puis supprime le fichier du téléphone.',
   'Import from Google Photos':
     'L’API Picker de Google Photos ne montre que les éléments choisis par la personne. L’app les télécharge dans le dossier de l’appareil photo et l’envoi les reprend.',
   'Sort picked photos on the NAS':
