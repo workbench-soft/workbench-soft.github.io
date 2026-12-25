@@ -7,6 +7,7 @@ on:
       - 'src/paint/**'
       - 'public/paint/**'
       - 'scripts/paint-perf-*.mjs'
+      - 'src/pages/paint/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'mise.toml'
@@ -34,3 +35,27 @@ jobs:
         run: mise x -- node --test scripts/paint-perf-room-budget.node.mjs
       - name: Measure room traffic, cursor rate and replay against the local Worker
         run: mise x -- node scripts/paint-perf-room.mjs
+  startup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check the startup limits
+        run: mise x -- node --test scripts/paint-perf-startup-report.node.mjs
+      - uses: ./.github/actions/astro-assets
+      - name: Install the pinned browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Build the published editor
+        run: mise x -- pnpm build
+      - name: Measure the start of the published React editor
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist
+        run: mise x -- node scripts/paint-perf-startup.mjs
