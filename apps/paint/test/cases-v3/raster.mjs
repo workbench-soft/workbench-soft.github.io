@@ -12,6 +12,8 @@ function rasterBody(current, layerId, author, extra = {}) {
   }
 }
 
+const copyPatch = (doc) => doc.getArray(roots.raster).get(0);
+
 export async function run(t, context) {
   const { service } = context;
   await t.test('v3 admits only one guarded raster append and preserves corrections', async () => {
@@ -45,7 +47,11 @@ export async function run(t, context) {
       }
       const mixed = cloneDoc(after);
       try {
-        const update = change(mixed, () => mixed.getMap(roots.layers).get(f.layerId).set('name', 'Other'));
+        const operation = { ...copyPatch(mixed), id: randomUUID() };
+        const update = change(mixed, () => {
+          mixed.getMap(roots.layers).get(f.layerId).set('name', 'Other');
+          mixed.getArray(roots.raster).push([operation]);
+        });
         assert.equal(
           (await send(service, f, envelope(mixed, update, { expectedRevision: after.revision }))).status,
           409,

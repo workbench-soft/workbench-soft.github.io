@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { cpus, totalmem, platform, release } from 'node:os';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { startOfflineProxy } from './paint-browser-offline.mjs';
@@ -21,25 +20,14 @@ import { verifyRealFullScopeUI } from './paint-browser-full-scope-real-ui.mjs';
 import { verifyFullSizeCorrectionApply } from './paint-browser-soak-correction-apply.mjs';
 import { verifyRetouchEndurance } from './paint-browser-soak-retouch.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
+import { createSoakReport, enforceSoakMemory } from './paint-browser-soak-report.mjs';
 assert.equal(process.env.PAINT_BROWSER_DIST, '1', 'run against the actual compiled editor');
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
 const { server, url } = await startPaintServer();
 let browser;
 let offline;
-const report = {
-  revision: process.env.GITHUB_SHA || null,
-  environment: {
-    cpu: cpus()[0]?.model,
-    logicalCpus: cpus().length,
-    memory: totalmem(),
-    platform: platform(),
-    kernel: release(),
-  },
-  batches: [],
-  errors: [],
-  passed: false,
-};
+const report = createSoakReport();
 const persist = () => writeFile(process.env.PAINT_SOAK_OUTPUT, JSON.stringify(report, null, 2) + '\n');
 try {
   offline = await startOfflineProxy(url);
@@ -88,6 +76,7 @@ try {
   await verifyRepairEndurance(browser, url, report, persist);
   await verifyRepairCorpus(browser, url, report, persist);
   assert.deepEqual(report.errors, [], 'no uncaught application errors during the endurance session');
+  enforceSoakMemory(report);
   report.passed = true;
 } finally {
   try {

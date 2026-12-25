@@ -58,7 +58,7 @@ export async function connectRoomV3Editor(
     busy: port.busy,
     resize: options.enableCheckpoints,
     failed: options.onError,
-    rasterTarget: port.rasterV3 ? raster.allowed : undefined,
+    ...(port.rasterV3 ? { rasterTarget: raster.allowed, layers: raster.layers } : {}),
   });
   session = await openRoomV3Session({
     ...options,

@@ -32,7 +32,8 @@ Acceptance for each V3 edit: one durable operation, exact peer pixels and layers
 author-local Undo and Redo, viewer and locked-layer refusal, and one replay
 after an interrupted request, in the authenticated local Worker test.
 
-- [ ] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
+- [x] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
+      Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [ ] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Depends on: C01.
 - [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
@@ -71,12 +72,15 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
 `paint-browser.yml`, `paint-endurance.yml` and their docs.
 
-- [ ] M01: correction preview latency for a layer, a selection and the
+- [x] M01: correction preview latency for a layer, a selection and the
       composition, against 100 ms p95 and 30 frames per second (P25.8). A miss
-      gets a measured fix.
+      gets a measured fix. Evidence: 41 to 60 frames per second and a p95 of at
+      most 54.2 ms on a laptop, in the
+      [preview benchmark](../docs/paint-color-correction-panel.md#8-mp-interactive-preview-benchmark).
 - [ ] M02: shared traffic, awareness rate and replay time against the local
       Worker, with budgets (P20.3).
-- [ ] M03: memory budgets from measured main runs (P20.3).
+- [x] M03: memory budgets from measured main runs (P20.3). Evidence: 60 green runs
+      set the limits in [Memory budgets](../docs/paint-editor-endurance.md#memory-budgets).
 - [ ] M04: startup of the published React editor (P20.1).
 - [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
       engine can't run is named with its reason.

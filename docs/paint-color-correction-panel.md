@@ -179,34 +179,62 @@ the stale shadow sample was 18 instead of the applied 35.
 
 ## 8 MP interactive preview benchmark
 
-Run the benchmark after `pnpm paint:build`, with Playwright 1.51.1, Chromium 134 and axe-core 4.10.3
-installed into the directory passed as `PAINT_BROWSER_TOOLS`.
+The preview follows the slider at 41 to 60 frames per second on a laptop with a
+graphics card. The slowest p95 from input to canvas write is 54.2 ms. P25.8 asks
+for at least 30 frames per second and at most 100 ms.
+
+### What was wrong
+
+- **Skipped frames** the worker needs about 15 ms for one 512×256 preview, and
+  a 60 Hz slider sends a new value each 16.7 ms. A finished frame was thrown
+  away when a newer value was waiting, so slow frames produced no picture.
+- **Flashes** each input put the uncorrected picture back until its own frame
+  was ready.
+- **Now** each finished frame is painted, and it stays until the next one. The
+  canvas keeps `aria-busy` until the frame of the current recipe is painted.
+  Auto and Reset still start from the uncorrected picture.
+
+### Measurements
+
+Synthetic 4000×2000 project, 3 runs per target, on 2026-12-25. Machine: Windows
+11 laptop, Intel Core Ultra 9 275HX, other work running at the same time.
+Browser: Chromium 134.0.6998.35. Each run has 24 separate changes and 136
+changes on successive frames. Cells list the 3 runs in order.
+
+| Full Chromium with a graphics card | Before              | After               |
+| ---------------------------------- | ------------------- | ------------------- |
+| Layer, painted per second          | 33.33, 8.68, 53.78  | 47.62, 52.49, 50.42 |
+| Selection, painted per second      | 48.58, 53.65, 55.76 | 59.64, 60.07, 56.64 |
+| Composition, painted per second    | 40.26, 19.65, 35.28 | 59.20, 41.14, 59.54 |
+| Layer, moving p95 in ms            | 16.6, 19.0, 16.2    | 54.2, 29.4, 51.6    |
+| Selection, moving p95 in ms        | 14.8, 15.0, 11.7    | 13.7, 13.7, 31.3    |
+| Composition, moving p95 in ms      | 16.4, 16.5, 16.7    | 20.1, 35.2, 27.8    |
+| Uncorrected flashes in 9 runs      | 800                 | 0                   |
+
+The moving p95 went up because the slow frames now count. Before, they were
+thrown away.
+
+The headless shell has no graphics card and draws on the processor. There the
+page itself reaches 25.55 to 30.83 inputs per second, and the preview painted
+136 of 136 inputs in all 9 runs. So the drawing speed of that browser is the
+limit there. The older Linux runs measured 19.20, 8.68 and 15.89 in the same
+kind of browser. The run at 8.68 also lost 20 of 34 frames to the defect above.
+
+### Run it
+
+Run `pnpm paint:build` first. `PAINT_BROWSER_TOOLS` holds Playwright 1.51.1.
+`PAINT_PREVIEW_GPU=1` picks full Chromium, and `PAINT_PREVIEW_RUNS` sets the
+runs.
 
 ```sh
 PAINT_BROWSER_TOOLS=/path/to/browser-tools PAINT_BROWSER_DIST=1 PAINT_BROWSER_ROOT=dist-paint \
   node scripts/paint-browser-correction-preview-benchmark.mjs
 ```
 
-The benchmark opens a synthetic 4000×2000 project and dispatches range input events
-to the React Exposure control. It times input to matching RGBA data painted into the 512×256
-preview canvas. One phase waits for each of 24 changes to paint. A second phase sends 34 changes
-on successive animation frames, requires the final change to paint, and reports both submitted
-and painted rates. JSON includes individual matched frame timings. A dropped input does not count
-as a rendered frame. The timing ends at the Canvas write and excludes compositor presentation.
-
-Three paired runs on Linux 6.18.64, headless Chromium 134.0.6998.35 and Intel Xeon
-Platinum 8573C compared `fa513248` with layout-phase painting. Each cell reports
-the three runs in pair order. The browser ran in a shared container and the input rate varied.
-
-| Measurement                                  | Baseline            | Layout-phase painting |
-| -------------------------------------------- | ------------------- | --------------------- |
-| Isolated input-to-write p95 (ms)             | 92.8, 233.4, 118.5  | 48.5, 108.6, 82.7     |
-| Continuous input rate (per second)           | 17.02, 14.38, 16.56 | 19.24, 21.58, 16.67   |
-| Continuous matching canvas frames (of 34)    | 1, 1, 1             | 34, 14, 33            |
-| Continuous matching canvas writes per second | 0.49, 0.41, 0.47    | 19.20, 8.68, 15.89    |
-
-P25.8 remains open. Repeat on documented desktop and mobile reference devices
-and measure presentation, selection and composition previews, and full-size Apply and export.
+The `correction-latency` job runs it on main. It fails on a p95 over 100 ms, on
+an uncorrected flash, or on fewer than 30 painted frames per second. On a slower
+browser the floor is 3 of 4 inputs. The timing ends at the Canvas write and
+excludes the display. Phones and signed reference devices remain open.
 
 ## Full-resolution sRGB encoding
 
