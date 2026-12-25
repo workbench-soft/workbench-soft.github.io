@@ -25,6 +25,7 @@ export async function verifyV3OfflineRaster({
   content,
   serviceOrigin,
   errors,
+  operations = 1,
   edit = (page) => draw(page, '#2b9bd0', { x: 90, y: 265 }, { x: 190, y: 300 }),
 }) {
   const before = await waitV3Generation(peer, 1);
@@ -61,7 +62,7 @@ export async function verifyV3OfflineRaster({
     await saved.waitFor({ state: 'hidden' });
     const after = await waitV3Generation(reopened, 1);
     assert.equal(after.revision, before.revision + 1);
-    assert.equal(after.operations, before.operations + 1);
+    assert.equal(after.operations, before.operations + operations);
     assert.deepEqual(requests, [requests[0], requests[0]], 'The saved edit retries the exact request once');
     assert.deepEqual(acknowledgements, [
       {

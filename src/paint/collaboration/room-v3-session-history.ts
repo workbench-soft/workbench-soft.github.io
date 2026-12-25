@@ -1,5 +1,6 @@
 import { SharedRoomFailure } from './room-api';
 import { prepareRoomV3Raster, type V3RasterInput } from './room-v3-prepare-raster';
+import { prepareRoomV3Layer, type V3LayerInput } from './room-v3-prepare-layer';
 import { prepareRoomV3HistoryCorrection } from './room-v3-history-command';
 import { captureRasterHistoryPatch, sameRasterPatch } from './room-v3-raster-history-patch';
 import { planCombinedHistory } from './room-v3-combined-history-plan';
@@ -33,7 +34,18 @@ export function createV3HistoryCommands(options: {
       assertCurrent: () => guard(input.epoch, input.revision),
     });
   }
+  function prepareLayer(current: RoomV3State, input: V3LayerInput) {
+    guard(input.epoch, input.revision);
+    const assertCurrent = () => guard(input.epoch, input.revision);
+    return prepareRoomV3Layer({ identity, state: current, input, id: uuid(), assertCurrent });
+  }
   return {
+    async layers(input: V3LayerInput) {
+      // As with a stroke, the finished edit is saved before any request.
+      if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+      await journal.enqueue(prepareLayer(state.current().state, input), 'edit');
+      return retry();
+    },
     async raster(input: V3RasterInput) {
       // Persist the exact gesture against the admitted base before any HTTP
       // refresh. A lost connection must not discard a completed stroke.
@@ -62,6 +74,9 @@ export function createV3HistoryCommands(options: {
           patch: plan.patch,
         });
         await journal.enqueue(draft, direction);
+      } else if (selected.kind === 'layer') {
+        const { epoch, revision } = current;
+        await journal.enqueue(prepareLayer(current, { epoch, revision, fields: selected.plan.edits }), direction);
       } else {
         const prepared = await prepareRoomV3HistoryCorrection({
           identity,
