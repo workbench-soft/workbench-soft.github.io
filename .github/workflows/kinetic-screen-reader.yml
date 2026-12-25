@@ -1,6 +1,6 @@
 name: Kinetic screen readers
 
-# The first mission with real NVDA and VoiceOver on GitHub's own machines, against the live site.
+# The first mission, a wire and a 3D part with real NVDA and VoiceOver on GitHub's own machines, against the live site.
 # It plays a local project, so it opens no room and writes nothing to production.
 on:
   workflow_dispatch:
@@ -50,6 +50,16 @@ jobs:
         env:
           SCREEN_READER: ${{ matrix.reader }}
         run: mise x -- node scripts/kinetic-screen-reader.ts
+      - name: Wire two parts by keyboard
+        if: ${{ !cancelled() }}
+        env:
+          SCREEN_READER: ${{ matrix.reader }}
+        run: mise x -- node scripts/kinetic-screen-reader-wire.ts
+      - name: Set a depth in the 3D workshop by keyboard
+        if: ${{ !cancelled() }}
+        env:
+          SCREEN_READER: ${{ matrix.reader }}
+        run: mise x -- node scripts/kinetic-screen-reader-depth.ts
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
