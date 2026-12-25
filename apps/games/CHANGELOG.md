@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic workshop: the game mode panel loads after you join a room, so the workshop opens with less to download.
 - Kinetic: the owner of a private workshop can delete it for everyone, after a confirmation. Results already on a player's device stay.
 - Kinetic 3D: the wall socket, power strip, desk lamp, toaster and vacuum cleaner work at any angle.
 - Kinetic: a toaster with nothing on top pops its own slice of toast once. The slice is also a new light part in the library.
