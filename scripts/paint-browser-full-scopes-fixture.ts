@@ -4,7 +4,13 @@ import type { CorrectionRecord } from '../src/paint/engine/color-correction-stac
 import type { calculateColorScopes } from '../src/paint/engine/color-correction-scopes.js';
 
 export const size = { width: 517, height: 265 };
-export const makeCanvas = () => document.createElement('canvas');
+// WebKit on Linux rounds a large canvas on the graphics path and a small one in software.
+// Reading often keeps each canvas in software, so a strip and the whole picture agree.
+export const makeCanvas = () => {
+  const canvas = document.createElement('canvas');
+  canvas.getContext('2d', { willReadFrequently: true });
+  return canvas;
+};
 export const noop = () => {};
 export const yieldControl = () => Promise.resolve();
 
@@ -45,35 +51,18 @@ export function selection() {
   return { mask, full };
 }
 
-// The share of the expected total that sits elsewhere. It is 0 for equal data.
-function difference(a: ArrayLike<number>, b: ArrayLike<number>) {
-  let moved = 0;
-  let total = 0;
-  for (let i = 0; i < b.length; i++) {
-    moved += Math.abs(a[i]! - b[i]!);
-    total += Math.abs(b[i]!);
-  }
-  return moved / total;
-}
-
-export function equalBytes(a: ArrayLike<number>, b: ArrayLike<number>, label: string, allowed = 0) {
+export function equalBytes(a: ArrayLike<number>, b: ArrayLike<number>, label: string) {
   if (a.length !== b.length) throw new Error(`${label}: size mismatch`);
-  if (allowed) {
-    const share = difference(a, b);
-    if (!(share <= allowed)) throw new Error(`${label}: ${share} of the total differs, ${allowed} is allowed`);
-    return;
-  }
   for (let i = 0; i < a.length; i++) {
     if (a[i] !== b[i]) throw new Error(`${label}: index ${i}, ${a[i]} != ${b[i]}`);
   }
 }
 
-export function equalScopes(a: ReturnType<typeof calculateColorScopes>, b: typeof a, allowed = 0) {
+export function equalScopes(a: ReturnType<typeof calculateColorScopes>, b: typeof a) {
   equalBytes(
     [a.coveredPixels, ...Object.values(a.clipping)],
     [b.coveredPixels, ...Object.values(b.clipping)],
     'coverage',
-    allowed,
   );
   const densities = (s: typeof a) => [
     ...Object.values(s.histograms),
@@ -82,7 +71,7 @@ export function equalScopes(a: ReturnType<typeof calculateColorScopes>, b: typeo
     s.vectorscope,
   ];
   const expected = densities(b);
-  densities(a).forEach((array, index) => equalBytes(array, expected[index], `density ${index}`, allowed));
+  densities(a).forEach((array, index) => equalBytes(array, expected[index], `density ${index}`));
 }
 
 export async function rejects(work: Promise<unknown>, message: string) {

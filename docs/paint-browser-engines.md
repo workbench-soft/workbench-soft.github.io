@@ -47,8 +47,9 @@ Edge is built on Chromium and runs each step.
 - **Private storage** the test window of WebKit rejects a Blob in IndexedDB and
   empties Cache Storage on a reload. The fixtures store an ArrayBuffer, as the
   editor does there, and the model cache check skips its reload.
-- **Color scopes** WebKit on Linux rounds the strips of a scope differently
-  from the whole picture. SHARE_TEXT
+- **Color scopes** WebKit on Linux rounds a large canvas on the graphics path and
+  a small one in software. The fixture keeps each canvas in software, and the
+  scopes are then exact in every browser.
 
 Edge and Chromium run without the graphics card. With it, a translucent pixel
 can differ by 1 or 2 levels.
