@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { openIphone, type Device } from './kinetic-ios-driver.ts';
+import type { Device } from './kinetic-ios-driver.ts';
 import { editMission, launchMission } from './kinetic-ios-first-mission.ts';
 import { appSwitch, browserBars, mainControls } from './kinetic-ios-interruptions.ts';
 import { partsSearch } from './kinetic-ios-parts-search.ts';
 import { iphonePage } from './kinetic-ios-page.ts';
 
-/** KUX07 to KUX10 in real Mobile Safari. A failed step is recorded, and the next one still runs. */
+/** KUX07 to KUX10 on a phone, first written for Mobile Safari. A failed step is recorded, and the next one still runs. */
 export async function iphoneAcceptance(device: Device, origin: string) {
   const page = iphonePage(device);
   const failed: string[] = [];
@@ -47,16 +47,4 @@ export async function iphoneAcceptance(device: Device, origin: string) {
   await step('local launch', () => launchMission(page, true));
   await step('local app switch', () => appSwitch(page, 'local', true));
   assert.deepEqual(failed, [], 'Every iPhone step passes');
-}
-
-if (import.meta.main) {
-  const { APPIUM_SERVER = 'http://127.0.0.1:4723', KINETIC_TEST_ORIGIN = 'http://127.0.0.1:8787' } = process.env;
-  const { SIM_UDID, KINETIC_SCREENSHOT_DIR = '.' } = process.env;
-  assert.ok(SIM_UDID, 'SIM_UDID names a booted simulator');
-  const device = await openIphone(APPIUM_SERVER, SIM_UDID, KINETIC_SCREENSHOT_DIR);
-  try {
-    await iphoneAcceptance(device, KINETIC_TEST_ORIGIN);
-  } finally {
-    await device.close();
-  }
 }
