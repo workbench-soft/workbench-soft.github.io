@@ -6,6 +6,7 @@ export function PaintViewportSurface() {
         className="stage"
         id="stage"
         tabIndex={0}
+        role="application"
         aria-label="Image editing area"
         aria-describedby="canvasHelp toolGuide photoDropHint"
       >
