@@ -38,6 +38,8 @@ export function currentMissionOption(level: number): Option | undefined {
   const address = campaignAddress(level);
   if (!address) return undefined;
   const t = missionMenuCopy();
-  const label = { power: t.powerItem, remix: t.remixItem, training: t.trainingItem, v2: t.seedItem }[address.kind];
+  const label = { power: t.powerItem, remix: t.remixItem, training: t.trainingItem, v2: t.seedItem, v3: t.wallItem }[
+    address.kind
+  ];
   return { id: level, label: fill(label, { n: address.number }) };
 }

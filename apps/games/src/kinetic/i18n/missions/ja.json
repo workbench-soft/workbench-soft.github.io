@@ -2390,6 +2390,8 @@
   "template.remix.combined": "両方の課題を、1回の実行でやり遂げましょう。",
   "template.power.title": "パワーラボ {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "壁 {n} / {title}",
+  "v3.place": "坂を ({x}, {y}) の近くに {angle}° 回して置きます。",
   "v2.sentence.fan": "扇風機で、ボールをレシーバーへ動かしましょう。",
   "v2.sentence.magnet": "磁石で、鋼をレシーバーへ動かしましょう。",
   "v2.sentence.hamster": "ハムスターで、ボールをレシーバーへ動かしましょう。",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "1つの動力源、2つの速さ",
   "v2.shared-ratios.objective": "共有する1つのモーターで、異なる速度比で両方のレシーバーに動力を送りましょう。",
   "v2.physical-delivery.title": "信号から動きへ",
-  "v2.physical-delivery.objective": "因果の信号ルートと物理的なアクチュエーターで、積み荷を届けましょう。"
+  "v2.physical-delivery.objective": "因果の信号ルートと物理的なアクチュエーターで、積み荷を届けましょう。",
+  "v3.bridge.title": "穴に橋をかける",
+  "v3.bridge.description": "ボールを壁の開口部に通してホールに入れましょう。床の穴には足場用のくぼみがあります。",
+  "v3.bridge.hint": "坂がボールに速さを与え、くぼみの足場が穴をふさぎます。",
+  "v3.pair.title": "二つの穴",
+  "v3.pair.description": "ボールを壁の開口部に通してホールに入れましょう。途中に穴が二つあり、くぼみごとに決まった部品だけが入ります。",
+  "v3.pair.hint": "足場は広い穴に、短い梁は狭い穴に合います。",
+  "v3.choice.title": "くぼみを選ぶ",
+  "v3.choice.description": "ボールを壁の開口部に通してホールに入れましょう。坂は二つのくぼみに入りますが、開口部へ続くのは一つだけです。",
+  "v3.choice.hint": "坂のくぼみがそれぞれどちらに傾くか確かめ、足場で穴をふさぎます。"
 }

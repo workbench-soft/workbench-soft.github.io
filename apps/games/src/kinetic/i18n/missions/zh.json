@@ -2390,6 +2390,8 @@
   "template.remix.combined": "在一次运行中完成两项任务。",
   "template.power.title": "动力实验室 {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "墙 {n} / {title}",
+  "v3.place": "把斜坡放在 ({x}, {y}) 附近，旋转 {angle}°。",
   "v2.sentence.fan": "用风扇把球送进接收器。",
   "v2.sentence.magnet": "用磁铁把钢件送进接收器。",
   "v2.sentence.hamster": "用仓鼠把球送进接收器。",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "一个来源，两种速度",
   "v2.shared-ratios.objective": "通过一台共用的电机，以不同的速度比给两个接收器供电。",
   "v2.physical-delivery.title": "信号变成运动",
-  "v2.physical-delivery.objective": "用一条因果信号路线和物理执行器送达目标。"
+  "v2.physical-delivery.objective": "用一条因果信号路线和物理执行器送达目标。",
+  "v3.bridge.title": "跨过坑",
+  "v3.bridge.description": "让球穿过墙上的门洞，进入球洞。地面的坑里有一个放平台的凹槽。",
+  "v3.bridge.hint": "斜坡给球速度，凹槽里的平台盖住坑。",
+  "v3.pair.title": "两个坑",
+  "v3.pair.description": "让球穿过墙上的门洞，进入球洞。路上有两个坑，每个凹槽只接受自己的零件。",
+  "v3.pair.hint": "平台适合宽坑，短横梁适合窄坑。",
+  "v3.choice.title": "选对凹槽",
+  "v3.choice.description": "让球穿过墙上的门洞，进入球洞。斜坡能放进两个凹槽，但只有一个通向门洞。",
+  "v3.choice.hint": "看清每个斜坡凹槽朝哪边倾斜，再用平台盖住坑。"
 }

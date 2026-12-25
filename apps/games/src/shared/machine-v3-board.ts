@@ -1,23 +1,24 @@
 import type { Kind } from './machine.ts';
 import type { Socket, TerrainPiece, Zone } from './machine-terrain-types.ts';
+import { START_X, TILT, v3RampSpot } from './machine-v3-ramp.ts';
 import type { V3Shape } from './machine-v3-shape.ts';
 import { box } from './walled/geometry.ts';
 
-export const START_X = 150;
 const WALL_X = 330;
 const DOORWAY = 76;
-const TILT = 0.45;
 const LEFT_EDGE = 60;
 /** Room each bridge part needs: a little less than its own length, so it lies in the pit. */
 const PITS = { beam: 130, shortBeam: 70 } as const;
 
-/** Where a part of the tray belongs. The ramp comes first; its spot is in the hint. */
+/** Where a part of the tray belongs. */
 export type V3Spot = { kind: Kind; x: number; y: number; a: number };
 type Board = { terrain: TerrainPiece[]; sockets: Socket[]; zones: Zone[]; spots: V3Spot[]; sinkX: number };
 
 /** Ball, ramp, wall with a doorway, then pits with a niche for a bridge, and the cup. Drawn left to right. */
-export function v3Board({ variant, floor, gap }: V3Shape): Board {
-  const ramp: V3Spot = { kind: 'ramp', x: START_X + 30, y: floor - 80, a: TILT };
+export function v3Board(shape: V3Shape): Board {
+  const { variant, floor, gap } = shape;
+  const { x: rampX, y: rampY } = v3RampSpot(shape);
+  const ramp: V3Spot = { kind: 'ramp', x: rampX, y: rampY, a: TILT };
   const terrain = [
     box('left', LEFT_EDGE - 10, floor - 190, 20, 420),
     box('wall', WALL_X, (floor - DOORWAY) / 2, 16, floor - DOORWAY),

@@ -24,6 +24,11 @@ describe('Mission selector options', () => {
     }
   });
 
+  it('labels a wall board with its number', () => {
+    const id = campaignLevelId('v3', 7)!;
+    expect(currentMissionOption(id)).toEqual({ id, label: 'Walls and niches · 7' });
+  });
+
   it('labels diverse V2 recommendations with their real seeds and restores an unlisted seed', () => {
     const options = missionGroups().find((group) => group.label === 'Generator V2')!.options;
     expect(options).toHaveLength(100);

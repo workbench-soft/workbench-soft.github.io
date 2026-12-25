@@ -4,6 +4,7 @@ import { LEVELS } from '../../../shared/machine-classics.ts';
 import { CURATED_CAMPAIGN } from '../../../shared/machine-curated-campaign.ts';
 import { CURATED_SOURCES } from '../../../shared/machine-curated-source.ts';
 import type { Level } from '../../../shared/machine-level-types.ts';
+import { v3TemplateText } from '../../../shared/machine-v3-text.ts';
 import { DIFFICULTIES, templateText } from './templates.ts';
 
 export type MissionText = Record<string, string>;
@@ -32,7 +33,7 @@ export function clientMissionText(): MissionText {
     mission.alternatives.forEach((text, i) => (out[prefix + '.alternatives.' + i] = text));
     mission.forbidden.forEach((text, i) => (out[prefix + '.forbidden.' + i] = text));
   }
-  return { ...out, ...templateText() };
+  return { ...out, ...templateText(), ...v3TemplateText() };
 }
 
 /** Construction hints the Worker serves on request; they stay out of the browser bundle. */

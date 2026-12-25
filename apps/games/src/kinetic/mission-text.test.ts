@@ -5,6 +5,7 @@ import { FIRST_CAMPAIGN, getLevel } from '../shared/machine-levels.ts';
 import { POWER_START } from '../shared/machine-power-remix-builder.ts';
 import { REMIX_START } from '../shared/machine-remix-builder.ts';
 import { v2LevelId } from '../shared/machine-v2-id.ts';
+import { V3_COUNT, v3LevelId } from '../shared/machine-v3-id.ts';
 import { CURATED_CAMPAIGN, curatedMission } from '../shared/machine-curated-campaign.ts';
 import { missionTextIssues } from './i18n/missions/check.ts';
 import { clientMissionText, finalHintText } from './i18n/missions/source.ts';
@@ -22,6 +23,7 @@ const samples = [
   ...range(REMIX_START, 100),
   ...range(POWER_START, 100, -1),
   ...range(1, 36).map(v2LevelId),
+  ...range(1, V3_COUNT).map(v3LevelId),
 ];
 
 afterEach(() => setMissionTable('en', {}));

@@ -9,7 +9,7 @@ export async function generatedCampaignSmoke(dialog: Locator) {
   await series.waitFor();
   assert.deepEqual(
     await series.locator('option').evaluateAll((options) => options.map((option) => option.getAttribute('value'))),
-    ['training', 'remix', 'power', 'v2'],
+    ['training', 'remix', 'power', 'v2', 'v3'],
   );
   assert.equal(await series.inputValue(), 'training');
   await number.fill('999999999998');

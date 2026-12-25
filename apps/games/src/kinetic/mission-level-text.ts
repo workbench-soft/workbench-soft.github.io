@@ -6,6 +6,8 @@ import { isPowerLevel } from '../shared/machine-power-remix-builder.ts';
 import { REMIX_START } from '../shared/machine-remix-builder.ts';
 import { isV2Level } from '../shared/machine-v2-id.ts';
 import { missionText } from './mission-text.ts';
+import { isV3Level } from '../shared/machine-v3-id.ts';
+import { v3LevelText } from './mission-v3-text.ts';
 import { v2LevelText } from './mission-v2-text.ts';
 import { campaignText, powerText, remixText, stored, type LevelText } from './mission-generated-text.ts';
 export type { LevelText } from './mission-generated-text.ts';
@@ -22,6 +24,7 @@ function authoredLevelText(index: number, level: Level): LevelText {
 /** A mission's title, brief, hint and difficulty in the shown language. */
 export function levelText(index: number, level: Level): LevelText {
   if (isV2Level(index)) return v2LevelText(index, level);
+  if (isV3Level(index)) return v3LevelText(index, level);
   if (isPowerLevel(index)) return powerText(index, level);
   if (index < -1) return authoredLevelText(index, level);
   if (index < FIRST_CAMPAIGN) return stored('classic.' + index, level);

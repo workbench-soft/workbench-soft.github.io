@@ -11,6 +11,7 @@ export default {
   remixItem: 'Remiks {n}',
   trainingItem: 'Oppdrag {n}',
   seedItem: 'Generator V2 · frø {n}',
+  wallItem: 'Vegger og nisjer · {n}',
   secureBrowser: 'Private rom krever en sikker nettleser.',
   notAuthorized: 'Medlemskap i rommet er ikke tillatt.',
   roomDeleted: 'Eieren har slettet dette rommet.',

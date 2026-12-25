@@ -38,6 +38,7 @@ export function GeneratedCampaign({ connected, onChoose }: Props) {
           <option value="remix">{t.series.remix}</option>
           <option value="power">{t.series.power}</option>
           <option value="v2">{t.series.v2}</option>
+          <option value="v3">{t.series.v3}</option>
         </select>
       </label>
       <label>

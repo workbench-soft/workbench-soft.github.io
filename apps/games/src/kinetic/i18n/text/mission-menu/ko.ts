@@ -11,6 +11,7 @@ export default {
   remixItem: '리믹스 {n}',
   trainingItem: '미션 {n}',
   seedItem: '생성기 V2 · 시드 {n}',
+  wallItem: '벽과 홈 · {n}',
   secureBrowser: '비공개 방에는 보안 브라우저가 필요해요.',
   notAuthorized: '방 참여 권한이 없어요.',
   roomDeleted: '방장이 이 방을 삭제했어요.',

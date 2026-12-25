@@ -42,6 +42,7 @@ export default {
   clear: 'Borrar filtros',
   series: {
     v2: 'Generador V2',
+    v3: 'Muros y nichos',
     power: 'Laboratorio de energía',
     remix: 'Remix de inventos',
     training: 'Entrenamiento de gravedad',

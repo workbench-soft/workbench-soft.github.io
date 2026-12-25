@@ -11,6 +11,7 @@ export default {
   remixItem: 'Remix {n}',
   trainingItem: 'Misión {n}',
   seedItem: 'Generador V2 · semilla {n}',
+  wallItem: 'Muros y nichos · {n}',
   secureBrowser: 'Las salas privadas requieren un navegador seguro.',
   notAuthorized: 'La membresía de la sala no está autorizada.',
   roomDeleted: 'El propietario eliminó esta sala.',

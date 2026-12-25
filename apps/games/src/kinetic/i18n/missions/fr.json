@@ -2390,6 +2390,8 @@
   "template.remix.combined": "Réussis les deux missions dans le même essai.",
   "template.power.title": "Labo de puissance {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "Murs {n} / {title}",
+  "v3.place": "Placez la rampe près de ({x}, {y}), tournée de {angle}°.",
   "v2.sentence.fan": "Utilise le ventilateur pour amener la bille dans le récepteur.",
   "v2.sentence.magnet": "Utilise l’aimant pour amener l’acier dans le récepteur.",
   "v2.sentence.hamster": "Utilise le hamster pour amener la bille dans le récepteur.",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "Une source, deux vitesses",
   "v2.shared-ratios.objective": "Alimente les deux récepteurs avec un moteur partagé, avec des rapports de vitesse différents.",
   "v2.physical-delivery.title": "Du signal au mouvement",
-  "v2.physical-delivery.objective": "Utilise un parcours de signal causal et un actionneur physique pour livrer la charge."
+  "v2.physical-delivery.objective": "Utilise un parcours de signal causal et un actionneur physique pour livrer la charge.",
+  "v3.bridge.title": "Franchir la fosse",
+  "v3.bridge.description": "Faites passer la bille par l’ouverture du mur jusqu’au trou. La fosse dans le sol a une niche pour une plateforme.",
+  "v3.bridge.hint": "La rampe donne sa vitesse à la bille, et la plateforme dans la niche ferme la fosse.",
+  "v3.pair.title": "Deux fosses",
+  "v3.pair.description": "Faites passer la bille par l’ouverture du mur jusqu’au trou. Deux fosses sont sur le chemin, et chaque niche n’accepte que sa propre pièce.",
+  "v3.pair.hint": "La plateforme va dans la fosse large et la poutre courte dans la fosse étroite.",
+  "v3.choice.title": "Choisir la niche",
+  "v3.choice.description": "Faites passer la bille par l’ouverture du mur jusqu’au trou. La rampe entre dans deux niches, mais une seule mène à l’ouverture.",
+  "v3.choice.hint": "Regardez de quel côté penche chaque niche de rampe, puis fermez la fosse avec la plateforme."
 }

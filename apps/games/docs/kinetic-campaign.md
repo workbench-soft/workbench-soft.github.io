@@ -84,6 +84,9 @@ remain stored. Hint usage is also saved. A winning blueprint can be replayed,
 and a checkpoint uses the existing durable blueprint backup system. Reset
 keeps the blueprint for another attempt.
 
+The Generated tab includes Walls and niches, with boards 1 to 324. Each number is
+another board, and a test solves every one.
+
 The Generated tab includes Generator V2, with seeds 1 to 1,000,000,000 in its
 own versioned range. The published Gravity training, Remix and Power Lab series
 retain their original seed numbers, ranges and mappings. The custom tab opens

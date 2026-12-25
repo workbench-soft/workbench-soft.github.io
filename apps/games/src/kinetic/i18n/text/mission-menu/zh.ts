@@ -11,6 +11,7 @@ export default {
   remixItem: '混搭 {n}',
   trainingItem: '任务 {n}',
   seedItem: '生成器 V2 · 种子 {n}',
+  wallItem: '墙与凹槽 · {n}',
   secureBrowser: '私人房间需要安全的浏览器。',
   notAuthorized: '未获准加入房间。',
   roomDeleted: '房主已删除此房间。',
