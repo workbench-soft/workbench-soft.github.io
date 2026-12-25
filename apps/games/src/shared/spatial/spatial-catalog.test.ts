@@ -3,7 +3,7 @@ import { bodyDepth } from '../../kinetic/gpu-model-geometry.ts';
 import { PARTS, type Blueprint, type Kind } from '../machine.ts';
 import { chooseCompatRapier } from './rapier-compat.ts';
 import { loadRapier, rapier } from './rapier-load.ts';
-import { spatialDepth, spatialDesignIssue, spatialShape, spatialSupport } from './spatial-catalog.ts';
+import { spatialDepth, spatialDesignIssue, spatialShape } from './spatial-catalog.ts';
 import { spatialColliders } from './spatial-shape.ts';
 
 const kinds = Object.keys(PARTS) as Kind[];
@@ -48,29 +48,7 @@ describe('spatial catalogue registry (S3D03)', () => {
     expect(spatialShape(PARTS.crate)).toBe('box');
   });
 
-  it('marks kinds with planar-only mechanisms as planned, with a reason', () => {
-    const ready = ['ball', 'crate', 'domino', 'beam', 'seesaw', 'gearDrive', 'fan', 'softSpring'] as Kind[];
-    expect(ready.filter((kind) => spatialSupport(kind).state !== 'ready')).toEqual([]);
-    expect(spatialSupport('oneWayShelf')).toEqual({ state: 'ready' });
-    expect(spatialSupport('sensor')).toEqual({ state: 'ready' });
-    expect(spatialSupport('andGate')).toEqual({ state: 'ready' });
-    expect(spatialSupport('timer')).toEqual({ state: 'ready' });
-    expect(spatialSupport('setResetLatch')).toEqual({ state: 'ready' });
-    expect(spatialSupport('manualButton')).toEqual({ state: 'ready' });
-    expect(spatialSupport('tickRegister')).toEqual({ state: 'ready' });
-    for (const sensor of ['contactSensor', 'limitSwitch', 'pressureSwitch'] as const)
-      expect(spatialSupport(sensor)).toEqual({ state: 'ready' });
-  });
-
-  it('keeps parts out while their own behaviour is missing in 3D', () => {
-    const inert = ['drumTreadmill', 'toyRoadster'] as const;
-    for (const kind of inert) expect(spatialSupport(kind)).toEqual({ state: 'planned', reason: 'device' });
-    const working =
-      'nail plank candle brickPanel cannon toaster wallSocket bellows mouse curtain kettle scissors pipeBend basket goalBox vase beltFan airValve pneumaticLift rackRail ratchetPulley chainBead liftingBlock slackRatioLift';
-    for (const kind of working.split(' ') as Kind[]) expect(spatialSupport(kind)).toEqual({ state: 'ready' });
-  });
-
-  it('names the first planned part or link of a design', () => {
+  it('names a drive whose parts do not mesh', () => {
     const base: Blueprint = {
       space: 'spatial',
       parts: [
@@ -80,8 +58,6 @@ describe('spatial catalogue registry (S3D03)', () => {
       links: [],
     };
     expect(spatialDesignIssue(base)).toBeUndefined();
-    const parts = [...base.parts, { id: 'c', kind: 'toyRoadster' as const, x: 0, y: 90, a: 0 }];
-    expect(spatialDesignIssue({ ...base, parts })).toEqual({ part: 'c', reason: 'device' });
     const links = [{ id: 'g', from: 'a', to: 'b', length: 100, type: 'gear' as const }];
     expect(spatialDesignIssue({ ...base, links })).toEqual({ link: 'g', reason: 'link' });
   });

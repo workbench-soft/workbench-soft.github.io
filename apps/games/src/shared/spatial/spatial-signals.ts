@@ -7,7 +7,6 @@ import { registerSignalInspection } from '../machine-signal-inspection.ts';
 import { activeInputs, orderedSignalNodes } from '../machine-signal-order.ts';
 import { PARTS, type Body, type Link } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
-import { spatialSupport } from './spatial-catalog.ts';
 import { spatialRegisterSamples } from './spatial-register-state.ts';
 import { spatialStatefulRun } from './spatial-stateful-state.ts';
 import { spatialSensorState } from './spatial-sensor-state.ts';
@@ -19,9 +18,7 @@ const byId = (a: Link, b: Link) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 /** Same signal order as Planck. Sensors sample after physics, circuits before it. */
 export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], links: Link[]) {
-  const supported = entries.filter(({ model }) => {
-    return !!PARTS[model.kind].signal && spatialSupport(model.kind).state === 'ready';
-  });
+  const supported = entries.filter(({ model }) => PARTS[model.kind].signal);
   const nodes = orderedSignalNodes(supported, links.toSorted(byId));
   if (!nodes.length) return () => {};
   const { active, history, provenance } = spatialSensorState(items);

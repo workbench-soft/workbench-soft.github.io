@@ -6,6 +6,7 @@ import { bodyDesc, type SpatialEntry } from './spatial-body.ts';
 import { connectSpatialHoists } from './spatial-hoist-links.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
 import { connectSpatialLinks } from './spatial-links.ts';
+import { balanceToy } from './spatial-toys.ts';
 import { connectSpatialNails } from './spatial-nails.ts';
 import { spatialColliders } from './spatial-shape.ts';
 import { loadShots } from './spatial-shots.ts';
@@ -31,6 +32,7 @@ export function createSpatialEntries(
     return { model, body, ...joints };
   });
   connectSpatialLinks(R, world, bodies, items, links);
+  for (const entry of entries) balanceToy(R, world, entry);
   connectSpatialHoists(R, world, entries, items, links);
   connectSpatialNails(R, world, entries);
   entries.push(...loadShots(R, world, entries, colliders));

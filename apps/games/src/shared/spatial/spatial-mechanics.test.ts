@@ -3,7 +3,6 @@ import { ropeEndpoints } from '../machine-rope-rules.ts';
 import { bodies, PARTS, type Body, type Kind, type Link, type Part } from '../machine.ts';
 import { loadRapier } from './rapier-load.ts';
 import { chooseCompatRapier } from './rapier-compat.ts';
-import { spatialSupport } from './spatial-catalog.ts';
 import { stepSpatial } from './spatial-world.ts';
 
 beforeAll(() => {
@@ -53,10 +52,7 @@ describe('spatial joints and links (S3D03)', () => {
   it('hangs a load on a rope no longer than the link', () => {
     const ball = at('b', 'ball', 340, 300);
     const anchor = (Object.keys(PARTS) as Kind[]).find(
-      (kind) =>
-        PARTS[kind].fixed &&
-        spatialSupport(kind).state === 'ready' &&
-        ropeEndpoints(at('a', kind, 300, 300), ball)?.[0].id === 'a',
+      (kind) => PARTS[kind].fixed && ropeEndpoints(at('a', kind, 300, 300), ball)?.[0].id === 'a',
     )!;
     const links: Link[] = [{ id: 'r', from: 'a', to: 'b', length: 120, type: 'rope' }];
     const out = run([at('a', anchor, 300, 300), ball], links, 240);
