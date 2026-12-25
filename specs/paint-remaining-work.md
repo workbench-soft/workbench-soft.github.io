@@ -52,8 +52,12 @@ after an interrupted request, in the authenticated local Worker test.
 Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 `paint-upscale-real.yml` and their docs.
 
-- [ ] Q01: the Smart select photo check runs on main and covers more pictures,
+- [x] Q01: the Smart select photo check runs on main and covers more pictures,
       drawings with separate parts included (P06.1, P06.3).
+      Evidence: [12 photos and 10 drawings](../docs/paint-smart-select-quality.md)
+      on main. 2 misses of Fast and AI mode fixed in
+      [#2831](https://github.com/workbench-soft/workbench-soft.github.io/pull/2831) and
+      [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
 - [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
 - [ ] Q03: local repair on licensed photographs, with exact pixels outside the
