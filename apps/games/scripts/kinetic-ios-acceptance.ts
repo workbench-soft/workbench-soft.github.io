@@ -12,6 +12,8 @@ export async function iphoneAcceptance(device: Device, origin: string) {
   const step = async (name: string, run: () => Promise<void>) => {
     const started = performance.now();
     try {
+      // A failed step can leave the keyboard open.
+      await device.read(() => (document.activeElement as HTMLElement | null)?.blur());
       await page.calibrate();
       await run();
       console.log(`PASS ${name} ${Math.round(performance.now() - started)}ms`);
@@ -26,7 +28,10 @@ export async function iphoneAcceptance(device: Device, origin: string) {
     await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
   };
   await menu();
+  await device.shot('menu');
+  await device.rotate(true);
   await step('browser bars', () => browserBars(page));
+  await device.rotate(false);
   await step('launch', () => launchMission(page, false));
   for (const name of ['portrait', 'landscape']) {
     await device.rotate(name === 'landscape');

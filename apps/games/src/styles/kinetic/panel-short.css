@@ -33,3 +33,10 @@
     }
   }
 }
+
+/* A phone on its side keeps about 116px above its keyboard: room for the field and Close, not for the tool row. */
+@container studio (max-height: 160px) {
+  .studio-layout:has(.editor-panel :is(input, textarea):focus) > .panel-controls {
+    display: none;
+  }
+}

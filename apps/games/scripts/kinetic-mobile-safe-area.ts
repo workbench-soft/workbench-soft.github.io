@@ -53,6 +53,12 @@ export async function mobileSafeArea(browser: Browser, origin: string) {
       const search = page.locator('#parts-search');
       if (!(await search.isVisible())) await page.locator('#expand-library').click();
       if (!(await search.isVisible())) await page.locator('#library-panel summary:visible').first().click();
+      const small = await page
+        .locator('input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea')
+        .evaluateAll((nodes) =>
+          nodes.filter((node) => parseFloat(getComputedStyle(node).fontSize) < 16).map((n) => n.id),
+        );
+      assert.deepEqual(small, [], 'Safari zooms into a field with text under 16px');
       await search.focus();
       await page.setViewportSize({ width, height: Math.round(height * 0.6) });
       await paint(page);
