@@ -66,8 +66,9 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [ ] Q04: a written choice of upscale models, SeedVR2 included: quality, speed,
       memory, license and platform (P09.1).
 - [ ] Q05: more photographs and drawings in the upscale quality check (P09.3).
-- [ ] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
+- [x] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
+      Evidence: [2 portraits](../docs/paint-retouch.md#liquify-and-smudge-on-portraits-2026-12-25).
 - [ ] Q07: emulated pen input on the retouch tools (R06).
 - [x] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
       refusal in rooms (paint-tilt-shift).
