@@ -516,6 +516,35 @@ with a 44 px brush at 60%. Smudge pulls the hair 18 px onto the forehead with a
 - **Defect found** Smudge printed copies of the hair along its trail. The fix
   is under "Smudge trail" above.
 
+### Portrait review fixes (2026-12-25)
+
+An independent review used the retouch tools on real skin at native size, a
+1600 x 2200 crop of the pinned Jemison portrait, and on the same photo at
+2482 x 3102. Baseline: main `0447c629`. Jira: WBS-34. Each task is one PR.
+
+- [ ] R03b: Spot Healing keeps skin texture. Depends on: none. Paths:
+      `src/paint/engine/spot-healing*.ts`,
+      `scripts/paint-browser-spot-skin*.mjs`, `.github/workflows/paint-pictures.yml`.
+      Cause: real pores differ by more than the donor limit of 100, so the
+      donor search refuses each patch and a smooth fill replaces the skin.
+      Acceptance: at the 8 places and 13 sizes of the review the fill keeps the
+      fine texture of the skin around it, the mark is gone, no eye, lash or hair
+      detail is copied, and the present spot checks pass. A check on main fails
+      on the old kernel. State: planned. Evidence: none.
+- [ ] R05e: Even end of a Dodge or Burn stroke. Depends on: none. Paths:
+      `src/paint/engine/retouch-stroke*.ts`, `retouch-session.ts`.
+      Acceptance: the end of a stroke is no stronger than its middle, and a
+      short last movement still counts. State: planned. Evidence: none.
+- [ ] R05f: Gentle first strength for Dodge and Burn. Depends on: none. Paths:
+      `src/paint/editor/tool-settings.ts` and its callers. Acceptance: both
+      tools start at about 15%, the other tools at 50%, and a value the person
+      set stays. State: planned. Evidence: none.
+- [ ] R05g: Smoothing evens blotches and keeps pores. Depends on: none. Paths:
+      `src/paint/engine/retouch-smoothing*.ts`, `retouch-session.ts`.
+      Acceptance: on the 2482 x 3102 portrait broad blotches drop more than the
+      fine texture does, edges stay, and a dab stays inside the time measured
+      under "Large canvas evidence". State: planned. Evidence: none.
+
 ### Portrait evidence (2026-12-23)
 
 The [runner](../scripts/paint-browser-healing-portrait.mjs) reads the same
