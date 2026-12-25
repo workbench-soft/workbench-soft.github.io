@@ -5,7 +5,7 @@ import { nearest4x } from './upscale-tile-fixture';
 const width = 6;
 const height = 4;
 /** One color, clear on the left, solid on the right and a column of half alpha between. */
-function cutout(alpha = (x: number) => (x < 2 ? 0 : x === 2 ? 128 : 255)) {
+function cutout(alpha = (x: number): number => (x < 2 ? 0 : x === 2 ? 128 : 255)) {
   const rgba = new Uint8ClampedArray(width * height * 4);
   for (let p = 0; p < width * height; p++) rgba.set([10, 20, 200, alpha(p % width)], p * 4);
   return rgba;
