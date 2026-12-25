@@ -54,11 +54,12 @@ jobs:
           "$PAINT_BROWSER_TOOLS/node_modules/.bin/playwright" install chromium
       - name: Build the compiled editor
         run: mise x -- pnpm paint:build
+      # A saved cache does not change, so each file that picks a picture is part of its key.
       - name: Keep the pinned pictures between runs
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ env.PAINT_PICTURES }}
-          key: paint-pictures-${{ hashFiles('scripts/paint-browser-auto-photography-fixtures.mjs', 'scripts/paint-browser-picture-*.mjs') }}
+          key: paint-pictures-${{ hashFiles('scripts/paint-browser-auto-photography-fixtures.mjs', 'scripts/paint-browser-picture-*.mjs', 'scripts/paint-browser-repair-photos.mjs', 'scripts/paint-browser-tilt-shift.mjs', '.github/workflows/paint-pictures.yml') }}
           restore-keys: paint-pictures-
       - name: Tilt Shift on a landscape photo
         run: mise x -- node scripts/paint-browser-tilt-shift.mjs

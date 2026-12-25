@@ -17,7 +17,8 @@ export async function loadPicture({ url, sha256 }) {
   return bytes;
 }
 
-async function download(url, attempts = 3) {
+/** The file host can fail for a while. The waits of 3, 6, 12 and 24 seconds outlast a short outage. */
+async function download(url, waits = [3, 6, 12, 24]) {
   try {
     const response = await fetch(url, {
       headers: { 'User-Agent': 'paint-quality-check/1.0' },
@@ -26,8 +27,9 @@ async function download(url, attempts = 3) {
     if (!response.ok) throw new Error(url + ' returned HTTP ' + response.status);
     return Buffer.from(await response.arrayBuffer());
   } catch (error) {
-    if (attempts <= 1) throw error;
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-    return download(url, attempts - 1);
+    const [wait, ...rest] = waits;
+    if (!wait) throw error;
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    return download(url, rest);
   }
 }
