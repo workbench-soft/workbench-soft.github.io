@@ -3,7 +3,7 @@ import { levelBlueprint } from './machine-levels.ts';
 import { currentMissionProgressIdentity } from './machine-mission-progress.ts';
 import type { RoomRecord } from './machine-room-record.ts';
 import { ROOM_ROUND_SCHEMA, ROUND_MODE, type RoomRound, type RoundLevel } from './machine-room-round.ts';
-import { isV2Level, v2Seed } from './machine-v2-id.ts';
+import { levelSeed } from './machine-seeded-id.ts';
 
 // Injected so tests and replays get stable IDs and times.
 export type RoundClock = { newId: () => string; now: () => number };
@@ -16,7 +16,7 @@ export const roundClock: RoundClock = {
 export async function roundLevel(id: number): Promise<RoundLevel> {
   const identity = id === -1 ? undefined : await currentMissionProgressIdentity(id);
   if (id !== -1 && !identity) throw new Error('round-level-unknown');
-  return { id, seed: isV2Level(id) ? v2Seed(id) : null, identity: identity ?? null };
+  return { id, seed: levelSeed(id), identity: identity ?? null };
 }
 
 // The same starting blueprint a level command loads.

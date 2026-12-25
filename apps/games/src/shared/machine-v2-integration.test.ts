@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { V2_START, V2_END, v2LevelId } from './machine-v2-id.ts';
+import { V3_END } from './machine-v3-id.ts';
 import { generateV2 } from './machine-v2-generator.ts';
 import { getLevel, isLevel, levelBlueprint } from './machine-levels.ts';
 import { generatedReference, verifyGeneratedReference } from './machine-generated-reference.ts';
@@ -20,11 +21,13 @@ describe('W06 separate generated namespace integration', () => {
       expect(reference?.namespace).toBe('v2');
       expect(reference?.puzzle.level).toEqual(getLevel(id));
     }
-    for (const id of [V2_START + 1, V2_END - 1, V2_START - 0.5]) {
+    for (const id of [V2_START + 1, V3_END - 1, V2_START - 0.5]) {
       expect(isLevel(id)).toBe(false);
       expect(getLevel(id)).toBeUndefined();
       expect(generatedReference(id)).toBeUndefined();
     }
+    // The next number is the first wall board, never another V2 seed.
+    expect(generatedReference(V2_END - 1)?.namespace).toBe('v3');
   });
 
   it('reports generator version and user seed independently of the internal numeric ID', async () => {
