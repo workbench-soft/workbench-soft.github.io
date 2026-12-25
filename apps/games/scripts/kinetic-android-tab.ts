@@ -46,6 +46,7 @@ export async function chromeTab(port: number) {
     async open(url: string) {
       await send('Page.navigate', { url }, sessionId);
     },
+    cdp: (method: string, params: object) => send(method, params, sessionId),
     async picture() {
       const { data } = await send<{ data: string }>('Page.captureScreenshot', { format: 'png' }, sessionId);
       return Buffer.from(data, 'base64');

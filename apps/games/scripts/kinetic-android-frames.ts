@@ -1,4 +1,5 @@
 // oxlint-disable unicorn/consistent-function-scoping -- each function is sent to the page as text, so its helpers must be inside.
+import { dragResponse } from './kinetic-android-speed.ts';
 import type { IphonePage } from './kinetic-ios-page.ts';
 
 const COUNT = 240;
@@ -58,6 +59,7 @@ export async function busyRun(page: IphonePage, mode: 'workshop' | 'workshop3d')
   const label = `${COUNT} / ${COUNT}`;
   await page.until('240 parts', (want) => document.getElementById('count')?.textContent === want, label);
   await page.device.shot(mode + '-busy');
+  await dragResponse(page, mode);
   const idle = await page.device.read(sampleFrames);
   await page.tap('#play');
   await page.until('running', () => document.getElementById('mode')?.textContent === 'RUNNING');

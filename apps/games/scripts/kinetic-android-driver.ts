@@ -9,7 +9,11 @@ const run = promisify(execFile);
 const CHROME = 'com.android.chrome/com.google.android.apps.chrome.Main';
 const ROTATION = ['accelerometer_rotation', 'user_rotation'];
 
-export type AndroidDevice = Device & { back(): Promise<void>; front(): Promise<void> };
+export type AndroidDevice = Device & {
+  back(): Promise<void>;
+  front(): Promise<void>;
+  cdp(method: string, params: object): Promise<unknown>;
+};
 
 /** Chrome on a connected Android phone. Touches, keys and app switches go through the system, not the page. */
 export async function openAndroid(serial: string, shots: string, program = 'adb'): Promise<AndroidDevice> {
@@ -29,6 +33,7 @@ export async function openAndroid(serial: string, shots: string, program = 'adb'
   return {
     read,
     open: (url) => tab.open(url),
+    cdp: tab.cdp,
     async touch(points) {
       const path = await pixels(points.length > 1 ? [points[0], points.at(-1)!] : points);
       if (points.length > 1) await shell('input', 'swipe', ...path, '700');
