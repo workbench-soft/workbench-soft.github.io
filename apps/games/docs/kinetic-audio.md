@@ -61,6 +61,8 @@ The simulation, goal labels and signal status work with sound off.
 The sound palette groups catalogue parts by audible material. For a contact
 between different materials, the dynamic participant supplies the timbre.
 Stable part IDs break ties. This is a stylized palette, not acoustic physics.
+2D and 3D runs share one threshold and palette. A hit on a wall of the mission
+sounds like the part, and a pair sounds again only after it has come apart.
 
 Local projects use the same mixer and device sounds, including offline runs
 after the workshop has been prepared for offline use. Restoring a checkpoint
