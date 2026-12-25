@@ -1,9 +1,10 @@
-// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
 import type { EditorState } from './state.ts';
 import { rememberRecords, roomRecords } from './room-records-state.ts';
 import { receiveMemberUpdate } from './room-member-update.ts';
 import { receiveSnapshotMessage, sendSnapshot, snapshotProgress } from './room-snapshot-actions.ts';
+
+vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 
 const member = { participantId: '11111111-1111-4111-8111-111111111111', role: 'editor' as const };
 const id = '22222222-2222-4222-8222-222222222222';

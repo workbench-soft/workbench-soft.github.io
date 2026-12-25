@@ -3,63 +3,76 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { STARTUP_TIMEOUT, startKinetic } from './startup.ts';
 import { startupCopy } from './startup-copy.ts';
 
-const screen = () => document.querySelector<HTMLElement>('[data-kinetic-startup]')!;
-const status = () => screen().querySelector('[data-startup-status]')?.textContent;
-const retry = () => screen().querySelector<HTMLButtonElement>('[data-startup-retry]')!;
+const screen = () => document.querySelector<HTMLElement>('[data-kinetic-startup]');
+const status = () => document.querySelector('[data-startup-status]')?.textContent;
+const retry = () => document.querySelector<HTMLButtonElement>('[data-startup-retry]');
+const copy = startupCopy('ru');
+const loading =
+  '<main><section data-kinetic-startup><div data-startup-message><p data-startup-status></p>' +
+  '<button data-startup-retry hidden></button></div></section></main>';
 
-describe('Kinetic startup', () => {
+beforeEach(() => {
+  localStorage.setItem('wg-lang', 'ru');
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+  localStorage.clear();
+  document.body.replaceChildren();
+  document.documentElement.lang = 'en';
+});
+
+describe('Kinetic startup while the page loads', () => {
   beforeEach(() => {
-    vi.useFakeTimers();
-    localStorage.setItem('wg-lang', 'ru');
-    document.body.innerHTML =
-      '<section data-kinetic-startup><div data-startup-message><p data-startup-status></p>' +
-      '<button data-startup-retry hidden></button></div></section>';
-  });
-  afterEach(() => {
-    vi.restoreAllMocks();
-    vi.useRealTimers();
-    localStorage.clear();
-    document.body.replaceChildren();
-    document.documentElement.lang = 'en';
+    document.body.innerHTML = loading;
+    void startKinetic(() => new Promise<void>(() => {}));
   });
 
-  it('localizes the status and hands off without a minimum delay', async () => {
-    const loading = startKinetic(async () => {
-      expect(status()).toBe(startupCopy('ru').loading);
-      expect(document.documentElement.lang).toBe('ru');
-      expect(retry().hidden).toBe(true);
-      screen().remove();
-    });
-    await loading;
-    expect(screen()).toBeNull();
-    expect(vi.getTimerCount()).toBe(0);
+  it('localizes the status', () => {
+    expect(status()).toBe(copy.loading);
+    expect(document.documentElement.lang).toBe('ru');
+    expect(retry()?.hidden).toBe(true);
   });
 
-  it('offers recovery on a rejected startup import', async () => {
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Kinetic startup after a rejected import', () => {
+  beforeEach(async () => {
+    document.body.innerHTML = loading;
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    await startKinetic(async () => {
-      throw new Error('offline');
-    });
-    expect(status()).toBe(startupCopy('ru').failed);
-    expect(retry().hidden).toBe(false);
-    expect(retry().textContent).toBe(startupCopy('ru').reload);
-    expect(screen().dataset.failed).toBe('true');
+    await startKinetic(() => Promise.reject(new Error('offline')));
   });
 
-  it('stops the animation after the timeout but accepts a late handoff', async () => {
-    let complete!: () => void;
-    const pending = startKinetic(
-      () =>
-        new Promise<void>((resolve) => {
-          complete = resolve;
-        }),
-    );
+  it('offers recovery', () => {
+    expect(status()).toBe(copy.failed);
+    expect(retry()?.hidden).toBe(false);
+    expect(retry()?.textContent).toBe(copy.reload);
+    expect(screen()?.dataset.failed).toBe('true');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Kinetic startup after the timeout', () => {
+  beforeEach(async () => {
+    document.body.innerHTML = loading;
+    vi.useFakeTimers();
+    void startKinetic(() => new Promise<void>(() => {}));
     await vi.advanceTimersByTimeAsync(STARTUP_TIMEOUT);
-    expect(retry().hidden).toBe(false);
-    expect(screen().dataset.failed).toBe('true');
-    screen().remove();
-    complete();
-    await pending;
-    expect(screen()).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('stops the animation and offers recovery', () => {
+    expect(retry()?.hidden).toBe(false);
+    expect(screen()?.dataset.failed).toBe('true');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

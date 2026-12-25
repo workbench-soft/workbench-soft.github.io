@@ -1,23 +1,35 @@
-// @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
 import { bindHeldTools } from './held-tools.ts';
 import type { EditorState } from './state.ts';
 
+vi.mock('./pointer-edit.ts', () => ({ cancelPointers: vi.fn<() => void>() }));
+
+const keyEvent = (type: string, key: string, modifiers: KeyboardEventInit = {}) =>
+  Object.assign(new Event(type, { cancelable: true }), { key, ...modifiers }) as unknown as KeyboardEvent;
+
 function fixture() {
-  const frame = document.body.appendChild(document.createElement('iframe'));
-  const view = frame.contentWindow!;
-  const board = view.document.createElement('canvas');
-  const s = { board, tool: 'select', heldTool: null, activePointer: null, touch: { points: new Map() } } as EditorState;
+  const view = new EventTarget();
+  const dataset: DOMStringMap = {};
+  const board = Object.assign(new EventTarget(), {
+    dataset,
+    parentElement: null,
+    ownerDocument: { defaultView: view },
+  });
+  const s = {
+    board,
+    tool: 'select',
+    heldTool: null,
+    activePointer: null,
+    touch: { points: new Map() },
+  } as unknown as EditorState;
   const run = vi.fn<() => void>();
   const keydown = bindHeldTools(s, run);
-  const down = (key: string, modifiers: KeyboardEventInit = {}) =>
-    keydown(new KeyboardEvent('keydown', { key, ...modifiers, cancelable: true }));
-  const up = (key: string) => view.dispatchEvent(new KeyboardEvent('keyup', { key, cancelable: true }));
+  const down = (key: string, modifiers: KeyboardEventInit = {}) => keydown(keyEvent('keydown', key, modifiers));
+  const up = (key: string) => view.dispatchEvent(keyEvent('keyup', key));
   return { s, board, run, down, up };
 }
 
 afterEach(() => {
-  document.body.replaceChildren();
   vi.restoreAllMocks();
 });
 
