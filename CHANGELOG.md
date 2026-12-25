@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint color correction:** the preview follows a moving slider at 41 to 60 frames per second on a laptop. Before, it skipped most frames at times and flashed the uncorrected picture between them.
 - **Paint on touch screens:** each button, slider, field and checkbox is at least 44 px in both directions, in the editor and its dialogs. Layer buttons were 30 px and sliders 16 px high.
 - **Paint in a narrow window:** Export stays on the screen. Between 851 and 1120 px, or with large text, it was past the right edge and could not be reached.
 - **Phones at 320 px:** the language button stays on the screen in Russian and German, and long words break at 200% text. Before, the page scrolled sideways by up to 138 px.

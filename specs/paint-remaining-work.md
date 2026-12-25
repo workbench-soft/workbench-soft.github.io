@@ -71,9 +71,11 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
 `paint-browser.yml`, `paint-endurance.yml` and their docs.
 
-- [ ] M01: correction preview latency for a layer, a selection and the
+- [x] M01: correction preview latency for a layer, a selection and the
       composition, against 100 ms p95 and 30 frames per second (P25.8). A miss
-      gets a measured fix.
+      gets a measured fix. Evidence: 41 to 60 frames per second and a p95 of at
+      most 54.2 ms on a laptop, in the
+      [preview benchmark](../docs/paint-color-correction-panel.md#8-mp-interactive-preview-benchmark).
 - [ ] M02: shared traffic, awareness rate and replay time against the local
       Worker, with budgets (P20.3).
 - [ ] M03: memory budgets from measured main runs (P20.3).
