@@ -1,0 +1,30 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="status"><span class="dot" aria-hidden="true"></span>{text}</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 500 12px var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--soft);
+    padding: 7px 14px 7px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--wbs-radius-pill);
+    background: rgb(var(--panel) / 0.7);
+    backdrop-filter: blur(6px);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: ping 2s infinite; }
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 60%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 10px transparent; }
+  }
+</style>
