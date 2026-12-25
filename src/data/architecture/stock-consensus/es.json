@@ -1,5 +1,5 @@
 {
-  "summary": "Un Worker en Rust guarda los clientes y envía los informes. Un pequeño recolector lee las opiniones de los brókeres fuera de Cloudflare y las pasa al Worker.",
+  "summary": "Un Worker en Rust guarda los clientes y envía los informes. Un pequeño recolector lee las ideas de las casas de inversión y las pasa al Worker.",
   "parts": [
     {
       "name": "Rust",
@@ -22,8 +22,8 @@
   ],
   "links": [
     {
-      "to": "T-Bank",
-      "text": "La página pública de previsiones de cada acción, con las opiniones de los brókeres."
+      "to": "AZRI",
+      "text": "Ideas públicas de unas 30 casas de inversión rusas, con el objetivo, la fecha y el plazo de cada una."
     },
     {
       "to": "TradingView",
@@ -41,14 +41,14 @@
     ],
     "data": [
       "La base guarda los clientes, sus acciones, las últimas opiniones y los informes enviados.",
-      "Las opiniones de más de 180 días no votan."
+      "Las ideas de más de un año no votan, y cada casa tiene un voto por plazo."
     ],
     "interfaces": [
       "Telegram pasa cada orden al Worker por webhook.",
       "El recolector envía sus resultados a una dirección protegida del Worker."
     ],
     "reliability": [
-      "El recolector vuelve a leer una página incompleta hasta 6 veces y conserva las últimas opiniones.",
+      "El recolector vuelve a leer una página con error hasta 3 veces y conserva las últimas ideas.",
       "Un registro de cada envío evita que el mismo informe llegue dos veces."
     ],
     "security": [
@@ -69,7 +69,7 @@
     ]
   },
   "features": {
-    "Daily report": "Los votos del día y del mes salen de los gráficos y del índice. El año cuenta una opinión por bróker o, si no hay, el gráfico mensual. Un empate significa mantener, y el informe lo dice.",
+    "Daily report": "El día cuenta los gráficos y el índice. El mes añade las ideas de hasta 3 meses, y el año cuenta una idea más larga por casa. Un objetivo cercano al precio significa mantener, y un empate también.",
     "Own portfolio": "Las órdenes añaden y quitan valores en la base. El bot busca antes cada valor nuevo en la lista de la bolsa.",
     "Report by email": "El Worker envía la carta con Cloudflare Email Routing, que solo acepta direcciones confirmadas.",
     "Invite links": "El Worker guarda un código aleatorio por enlace y lo anula cuando una persona abre el bot."

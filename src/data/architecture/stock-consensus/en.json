@@ -1,5 +1,5 @@
 {
-  "summary": "A Rust Worker keeps the clients and sends the reports. A small collector reads broker calls outside Cloudflare and posts them to the Worker.",
+  "summary": "A Rust Worker keeps the clients and sends the reports. A small collector reads the ideas of investment houses and posts them to the Worker.",
   "parts": [
     {
       "name": "Rust",
@@ -22,8 +22,8 @@
   ],
   "links": [
     {
-      "to": "T-Bank",
-      "text": "The public forecast page of each share, with the calls of the brokers."
+      "to": "AZRI",
+      "text": "Public ideas of about 30 Russian investment houses, with the target, the date and the horizon of each."
     },
     {
       "to": "TradingView",
@@ -41,14 +41,14 @@
     ],
     "data": [
       "The database holds the clients, their shares, the latest broker calls and the sent reports.",
-      "Broker calls older than 180 days don't vote."
+      "Ideas older than a year don't vote, and each house votes once per horizon."
     ],
     "interfaces": [
       "Telegram posts each command to the Worker as a webhook.",
       "The collector sends its results to a protected address of the Worker."
     ],
     "reliability": [
-      "The collector reads an incomplete page again, up to 6 times, and keeps the last saved calls.",
+      "The collector reads a failed page again, up to 3 times, and keeps the last saved ideas.",
       "A record of each send stops the same report from arriving twice."
     ],
     "security": [
@@ -69,7 +69,7 @@
     ]
   },
   "features": {
-    "Daily report": "The month and day votes come from chart ratings and the index. The year counts one call per broker, and falls back to the monthly chart. A tie means hold, and the report says so.",
+    "Daily report": "The day counts chart ratings and the index. The month adds ideas of up to 3 months, and the year counts one longer idea per house. A target near the price means hold, and so does a tie.",
     "Own portfolio": "Commands add and remove tickers in the database. The bot checks each new ticker against the exchange list first.",
     "Report by email": "The Worker sends the letter through Cloudflare Email Routing, which accepts only confirmed addresses.",
     "Invite links": "The Worker stores a random code for each link and marks the code as used when a person opens the bot."
