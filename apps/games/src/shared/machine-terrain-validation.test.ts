@@ -80,7 +80,7 @@ describe('W17 CH01 terrain schema', () => {
       goals: [{ id: 'challenge-ball', kind: 'deliver', x: 1, y: 1 }],
     };
     expect(migrateLevelTerrain(old)).toBe(old);
-    expect(resolveTerrain(old)).toEqual({ terrain: [], zones: [], sockets: [] });
+    expect(resolveTerrain(old)).toEqual({ terrain: [], breakable: [], zones: [], sockets: [] });
   });
 
   it('resolves tunnels and hole cups into one terrain list', () => {

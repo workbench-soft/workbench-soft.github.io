@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic: a blast knocks a hole in the brick walls of a mission and takes down wooden ones. Stone, metal, dirt, doors and pipes stay whole.
 - Kinetic: a screen reader hears when an edit waits, fails, conflicts or is saved again, also with the inspector closed.
 - Kinetic custom missions: the author can name a part that the payload must touch on its way. Players see the rule beside the goal.
 - Kinetic custom missions: the author and player forms have full-size buttons with a clear gap on a phone.

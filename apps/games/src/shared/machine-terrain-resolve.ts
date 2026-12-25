@@ -1,6 +1,7 @@
 import type { Goal, Level } from './machine-level-types.ts';
 import type { Socket, TerrainPiece, Zone } from './machine-terrain-types.ts';
 import { compileTunnel } from './machine-tunnel.ts';
+import { breakableWall } from './machine-terrain-blocks.ts';
 import { spaceOf } from './machine-space.ts';
 
 export const HOLE_RADIUS = 30;
@@ -9,8 +10,9 @@ export const HOLE_SETTLE_TICKS = 30;
 export const HOLE_MAX_SPEED = 30;
 const RIM = 8;
 
-export type ResolvedTerrain = { terrain: TerrainPiece[]; zones: Zone[]; sockets: Socket[] };
-const EMPTY: ResolvedTerrain = Object.freeze({ terrain: [], zones: [], sockets: [] }) as ResolvedTerrain;
+/** `breakable` holds the authored walls a blast can break; tunnels and cups never do. */
+export type ResolvedTerrain = { terrain: TerrainPiece[]; breakable: TerrainPiece[]; zones: Zone[]; sockets: Socket[] };
+const EMPTY: ResolvedTerrain = Object.freeze({ terrain: [], breakable: [], zones: [], sockets: [] }) as ResolvedTerrain;
 const cache = new WeakMap<Level, ResolvedTerrain>();
 
 export function isSpatialLevel(level: Level): boolean {
@@ -71,6 +73,7 @@ export function resolveTerrain(level: Level): ResolvedTerrain {
   const spatial = isSpatialLevel(level);
   const out: ResolvedTerrain = {
     terrain: [...(level.terrain ?? [])],
+    breakable: (level.terrain ?? []).filter(breakableWall),
     zones: [...(level.zones ?? [])],
     sockets: [...(level.sockets ?? [])],
   };
