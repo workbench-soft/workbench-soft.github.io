@@ -1,0 +1,16 @@
+title: Foldwell
+description: >-
+  A file explorer for phones, flash drives and a home NAS. Your files stay on
+  your devices.
+url: https://workbench-soft.com
+baseurl: /foldwell
+lang: en
+author: Oleg Chibikov
+theme: jekyll-theme-primer
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Counts site visits without cookies. The token is public on every page.
+cloudflare_analytics_token: 4dd25be2f0c940afbcb9dd447dc41154

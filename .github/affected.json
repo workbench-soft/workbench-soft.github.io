@@ -6,6 +6,7 @@
         "src/**",
         "public/**",
         "scripts/**",
+        "foldwell/**",
         "langflip/**",
         "lumiere/**",
         "media-organizer/**",

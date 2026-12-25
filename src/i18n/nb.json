@@ -2282,7 +2282,7 @@
     "foldwell": {
       "tagline": "En enkel filutforsker som husker filen du åpnet sist.",
       "lede": "Foldwell viser filene på en telefon, en minnepinne eller en NAS i én liste. Filen du åpnet sist forblir merket, også etter at systemet har lukket appen.",
-      "links": [],
+      "links": ["Nedlastinger"],
       "groups": [
         {
           "features": [

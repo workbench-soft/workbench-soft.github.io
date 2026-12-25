@@ -1745,7 +1745,7 @@
     "foldwell": {
       "tagline": "简单的文件管理器，记得您上次打开的文件。",
       "lede": "Foldwell 把手机、U 盘和家用 NAS 的文件放在一个列表中。即使系统关闭了应用，上次打开的文件仍保持标记。",
-      "links": [],
+      "links": ["下载"],
       "groups": [
         {
           "features": [

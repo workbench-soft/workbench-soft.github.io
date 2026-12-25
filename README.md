@@ -42,6 +42,7 @@ full Xcode/iOS provisioning and Linux container jobs are outside this installer.
 - **Tripforge privacy policy** sits in [tripforge/](tripforge/), a Jekyll folder like the Sky Altar one. It serves <https://workbench-soft.com/tripforge/privacy-policy>.
 - **Lumiere Player privacy policy** sits in [lumiere/](lumiere/), a Jekyll folder like the Tripforge one. It serves <https://workbench-soft.com/lumiere/privacy-policy>.
 - **Memoire privacy policy** sits in [memoire/](memoire/), a Jekyll folder like the Lumiere one. It serves <https://workbench-soft.com/memoire/privacy-policy>.
+- **Foldwell privacy policy** sits in [foldwell/](foldwell/), a Jekyll folder like the Memoire one. It serves <https://workbench-soft.com/foldwell/privacy-policy>.
 - **SongCatcher privacy policy** sits in [songcatcher/](songcatcher/), a Jekyll folder like the Memoire one. It serves <https://workbench-soft.com/songcatcher/privacy-policy>.
 - **Property Trends** its web build and data sit at <https://workbench-soft.com/property-trends/>. The private repo publishes them as a `property-trends-web-v*` release here. That release starts `pages.yml`, which unpacks the newest one.
 - **Sky Altar sky** the web build of the Sky Altar sky sits at <https://workbench-soft.com/skyaltar/sky/>. The `skyaltar` Release workflow publishes it as a `skyaltar-web-v*` release here, and `pages.yml` unpacks the newest one the same way.
