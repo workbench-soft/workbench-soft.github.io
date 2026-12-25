@@ -25,6 +25,17 @@ export async function openAndroid(serial: string, shots: string, program = 'adb'
   const port = await adb('forward', 'tcp:0', 'localabstract:chrome_devtools_remote');
   const rotation = await Promise.all(ROTATION.map((name) => shell('settings', 'get', 'system', name)));
   const tab = await chromeTab(Number(port));
+  /** Bring Chrome back when something else is on the screen. A hidden page does not answer. */
+  async function front() {
+    for (let turn = 0; turn < 5; turn++) {
+      const focus = (await shell('dumpsys', 'window')).match(/mCurrentFocus=.*/)?.[0] ?? '';
+      if (focus.includes('com.android.chrome')) return;
+      console.log('ANDROID in front:', focus.split(' ').at(-1));
+      await shell('am', 'start', '-n', CHROME);
+      await delay(1500);
+    }
+    throw new Error('Chrome does not come to the front');
+  }
   const read: Device['read'] = (fn, ...args) => tab.evaluate(`(${fn})(...${JSON.stringify(args)})`);
   const pixels = async (points: { x: number; y: number }[]) => {
     const ratio = await read(() => devicePixelRatio / window.visualViewport!.scale);
@@ -47,16 +58,9 @@ export async function openAndroid(serial: string, shots: string, program = 'adb'
     async leaveAndReturn() {
       await shell('input', 'keyevent', 'KEYCODE_HOME');
       await delay(4000);
-      await shell('am', 'start', '-n', CHROME);
-      await delay(1500);
+      await front();
     },
-    /** Bring Chrome back when something else is on the screen. A hidden page does not answer. */
-    async front() {
-      if ((await shell('dumpsys', 'window')).match(/mCurrentFocus=.*com\.android\.chrome/)) return;
-      console.log('ANDROID Chrome was not in front');
-      await shell('am', 'start', '-n', CHROME);
-      await delay(1500);
-    },
+    front,
     async back() {
       await shell('input', 'keyevent', 'KEYCODE_BACK');
       await delay(1200);
