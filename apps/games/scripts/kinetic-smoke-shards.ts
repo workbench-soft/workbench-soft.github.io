@@ -23,6 +23,7 @@ import { walledSmoke } from './kinetic-walled-smoke.ts';
 import { mobileUxSmoke } from './kinetic-mobile-ux-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { reconnectStorm } from './kinetic-reconnect-storm.ts';
+import { scriptTextSmoke } from './kinetic-script-text-smoke.ts';
 import { modesSmoke } from './kinetic-modes-smoke.ts';
 import { drawnChuteSmoke } from './kinetic-drawn-chute-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
@@ -41,6 +42,7 @@ export const smokeShards: Record<string, Shard> = {
   async journeys(browser, origin) {
     await modePanelSmoke(browser, origin);
     await customMissionSmoke(browser, origin);
+    await scriptTextSmoke(browser, origin);
     await saveAnnounceSmoke(browser, origin);
     await roomDeleteSmoke(browser, origin);
   },
