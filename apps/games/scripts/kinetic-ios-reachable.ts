@@ -6,6 +6,8 @@ export function reachable(selector: string) {
   if (!node || !box?.width) return null;
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   const top = document.elementFromPoint(point.x, point.y);
-  const inside = point.y > view.offsetTop && point.y < view.offsetTop + view.height;
+  // Safari counts a scroll for its keyboard in offsetTop and in the rectangle, so compare page coordinates.
+  const y = point.y + scrollY - view.pageTop;
+  const inside = y > 0 && y < view.height;
   return inside && top && node.contains(top) ? point : null;
 }
