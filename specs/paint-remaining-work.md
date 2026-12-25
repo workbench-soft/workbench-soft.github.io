@@ -104,6 +104,11 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
 - [x] M04: startup of the published React editor (P20.1). Evidence: 20 starts each of
       the build and the live page in
       [Published React editor](../docs/paint-editor-performance.md#published-react-editor).
+- [x] M07: a reopened project keeps the pixels of a see-through picture with a
+      color profile in Chrome and Edge 159 (P10, P25.7). Found in the Windows
+      dry run. Evidence, 2026-12-25: `verifyTaggedProfileCorrection`, the layer
+      and the container checks pass in Edge 159 and Chromium 134, and
+      `project-retained-png.test.ts` keeps the canvas setting.
 - [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
       engine can't run is named with its reason.
 - [ ] M06: a long mixed retouch session on an 8 MP photo (R08).
