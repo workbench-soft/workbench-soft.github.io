@@ -2,7 +2,7 @@ import { SharedRoomFailure } from './room-api';
 import { correctionFields } from '../engine/color-correction-schema';
 import { v2Uuid } from './document-v2-object';
 import { layerFields, type LayerField } from './document-v3-layer-items';
-import type { LayerValue } from './document-v3-layer-transition';
+import type { LayerValue } from './document-v3-layer-fields';
 import {
   emptyLayerHistory,
   maxLayerHistorySteps,
@@ -13,6 +13,7 @@ import {
 
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 const token = (value: unknown): value is string => typeof value === 'string' && /^(\d{1,16}:\d{1,16})?$/.test(value);
+const isObject = (value: unknown): value is object => typeof value === 'object' && value !== null;
 const scalar = (value: unknown): value is LayerValue => ['string', 'number', 'boolean'].includes(typeof value);
 
 function requireStored(valid: boolean): asserts valid {
@@ -27,12 +28,15 @@ function readHead(raw: unknown): LayerHistoryHead {
 }
 
 function readChange(raw: unknown): LayerHistoryChange {
-  requireStored(correctionFields(raw, ['layerId', 'field', 'before', 'after', 'from', 'to']));
-  const { layerId, field, before, after, from, to } = raw;
+  const fields = ['layerId', 'field', 'before', 'after', 'from', 'to'];
+  requireStored(correctionFields(raw, isObject(raw) && 'peer' in raw ? [...fields, 'peer'] : fields));
+  const { layerId, field, before, after, from, to, peer } = raw;
   requireStored(typeof layerId === 'string' && /^[a-f0-9]{32}$/.test(layerId));
   requireStored(layerFields.includes(field as LayerField) && scalar(before) && scalar(after) && before !== after);
   requireStored(token(from) && token(to) && from !== to);
-  return { layerId, field: field as LayerField, before, after, from, to };
+  requireStored(field === 'deleted' ? typeof peer === 'string' && peer.length < 80 : peer === undefined);
+  const change = { layerId, field: field as LayerField, before, after, from, to };
+  return peer === undefined ? change : { ...change, peer: peer as string };
 }
 
 export function readLayerHistory(raw: unknown, epoch: number): LayerHistory {

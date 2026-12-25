@@ -13,6 +13,7 @@ correction, raster and layer histories. The layer history sits in its
 own store since database version six. It holds up to 32 steps, each
 with the old value, the new value and the Yjs identity of the field.
 A peer write of that field, even with the same value, blocks the step.
+Undo of an added layer also waits when a peer has painted on it.
 Each raster inverse is a fresh
 authenticated append with guarded epoch, revision and operation
 identity. The controller checks exact current pixels before applying
@@ -23,10 +24,11 @@ raster edit does not consume a history slot.
 The retained raster history is bounded to 32 steps and eight million
 bytes of sparse inverse data and run overhead. Unknown historical
 raster drafts create a safe history boundary instead of inventing
-undo data. A peer write on the same layer, even with identical
-pixels, invalidates its older local raster chain. Other layers and
-correction targets remain independent. This conservative conflict
-policy intentionally does not yet merge disjoint same-layer strokes.
+undo data. Ownership goes by pixel. A peer write on a pixel of an
+own stroke, even with the same value, ends Undo and Redo of that
+stroke. It also ends Undo of the own strokes under it. Own strokes on
+other pixels of the same layer keep their Undo and Redo. A peer
+result counts with its whole rectangle.
 
 Tests exercise interleaving, overlapping local strokes, exact retry
 and history after reopen, peer write protection and cross-domain redo

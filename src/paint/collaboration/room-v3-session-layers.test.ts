@@ -4,7 +4,7 @@ import { v3SessionServiceFixture } from './room-v3-session-service-fixture';
 import { openRoomV3Journal } from './room-v3-journal';
 import { readDocumentV3 } from './document-v3-read';
 import { v2Layer } from './document-v2-fixture';
-import type { LayerFieldEdit } from './document-v3-layer-transition';
+import type { LayerFieldEdit } from './document-v3-layer-fields';
 
 async function setup() {
   const f = await v3SessionServiceFixture();

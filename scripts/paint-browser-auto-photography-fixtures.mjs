@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { loadPicture } from './paint-browser-picture-asset.mjs';
 
 const scikit = 'https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/';
 const assets = {
@@ -34,14 +35,10 @@ function srgb(value) {
 }
 export async function loadPhotographyAsset(name, directory) {
   const [url, expected] = assets[name];
-  const bytes = directory ? await readFile(join(directory, name)) : await fetchImage(url);
+  if (!directory) return loadPicture({ url, sha256: expected });
+  const bytes = await readFile(join(directory, name));
   assert.equal(hash(bytes), expected, name + ' source SHA-256');
   return bytes;
-}
-async function fetchImage(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-  assert.ok(response.ok, url + ' returned HTTP ' + response.status);
-  return Buffer.from(await response.arrayBuffer());
 }
 
 export async function photographyFixtures(sharp, output, directory) {

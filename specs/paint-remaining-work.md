@@ -34,16 +34,17 @@ after an interrupted request, in the authenticated local Worker test.
 
 - [x] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
-- [ ] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
-      Depends on: C01.
+- [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
+      Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
 - [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
 - [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a
       stated refusal where a result can't be made safe (P16.3). Depends on: C02.
 - [ ] C06: peers see a live preview of a retouch stroke (P14.2).
-- [ ] C07: Undo of an own stroke survives a peer stroke on another part of the
+- [x] C07: Undo of an own stroke survives a peer stroke on another part of the
       same layer (P17.2). An overlap still refuses.
+      Evidence: `scripts/paint-browser-v3-service-disjoint.mjs`, #2842.
 - [ ] C08: room backup and restore tool, with a drill against the local Worker
       (P12.3).
 
@@ -52,8 +53,12 @@ after an interrupted request, in the authenticated local Worker test.
 Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 `paint-upscale-real.yml` and their docs.
 
-- [ ] Q01: the Smart select photo check runs on main and covers more pictures,
+- [x] Q01: the Smart select photo check runs on main and covers more pictures,
       drawings with separate parts included (P06.1, P06.3).
+      Evidence: [12 photos and 10 drawings](../docs/paint-smart-select-quality.md)
+      on main. 2 misses of Fast and AI mode fixed in
+      [#2831](https://github.com/workbench-soft/workbench-soft.github.io/pull/2831) and
+      [#2834](https://github.com/workbench-soft/workbench-soft.github.io/pull/2834).
 - [ ] Q02: text layers keep exact pixels through Undo, Redo, save and reopen in 3
       engines (P05.1).
 - [ ] Q03: local repair on licensed photographs, with exact pixels outside the
@@ -64,8 +69,9 @@ Paths: new `scripts/paint-browser-*` files, `paint-ai-real.yml`,
 - [ ] Q06: Liquify and Smudge on licensed portraits, with an unchanged background
       (R02, R01).
 - [ ] Q07: emulated pen input on the retouch tools (R06).
-- [ ] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
+- [x] Q08: Tilt Shift in the browser: sharp band, alpha, Cancel, Undo, Redo and
       refusal in rooms (paint-tilt-shift).
+      Evidence: [browser evidence](paint-tilt-shift.md#browser-evidence), 4 settings.
 
 ## Performance and browsers
 
@@ -82,7 +88,9 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
       [Paint room traffic](../docs/paint-room-traffic.md).
 - [x] M03: memory budgets from measured main runs (P20.3). Evidence: 60 green runs
       set the limits in [Memory budgets](../docs/paint-editor-endurance.md#memory-budgets).
-- [ ] M04: startup of the published React editor (P20.1).
+- [x] M04: startup of the published React editor (P20.1). Evidence: 20 starts each of
+      the build and the live page in
+      [Published React editor](../docs/paint-editor-performance.md#published-react-editor).
 - [ ] M05: the functional suite in Firefox, WebKit and Edge (P22.3). A step an
       engine can't run is named with its reason.
 - [ ] M06: a long mixed retouch session on an 8 MP photo (R08).
