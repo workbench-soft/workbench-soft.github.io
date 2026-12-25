@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic 3D: ropes, springs and wires show between their parts. Before, only belts and gears did.
+- Kinetic 3D: nails, planks and loose wheels work. A nail pins the part it goes through, and the part turns about the nail in any direction.
 - Kinetic: a blast knocks a hole in the brick walls of a mission and takes down wooden ones. Stone, metal, dirt, doors and pipes stay whole.
 - Kinetic: a screen reader hears when an edit waits, fails, conflicts or is saved again, also with the inspector closed.
 - Kinetic custom missions: the author can name a part that the payload must touch on its way. Players see the rule beside the goal.

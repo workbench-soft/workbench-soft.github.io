@@ -42,6 +42,10 @@ In a local 3D workshop, **Play** and **Step** wait for the spatial engine on the
 
 Place a counterweighted lever from **Structure** and drop a load on its light arm to lift the marked end. A pendulum hangs from one end and pushes what it meets. Turn either part to swing it into depth. The blocks with a heavy end in **Payload** tip towards their mark.
 
+## Pin a plank or a wheel
+
+Place a **Nail** inside a plank, a loose wheel or a gear without a motor. The nail holds the first part it goes through, and that part turns about the length of the nail. Turn the nail to swing the part into depth. A rope ties to the end of a plank or seesaw nearer the anchor.
+
 ## Trigger and launch
 
 Wire a button or sensor to a trapdoor, latch, catapult or spring glove. A trapdoor and a latch hold until the first signal. A catapult and a glove follow their input. Cycling pushers and lifts need no wire. Turn any of them to act into depth. A balloon always rises, whatever its rotation. A rush pipe pushes loose parts along its arrow.

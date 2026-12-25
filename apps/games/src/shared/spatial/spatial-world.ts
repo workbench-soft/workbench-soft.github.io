@@ -12,6 +12,7 @@ import { recordSpatialContacts } from './spatial-contacts.ts';
 import { spatialUpdater } from './spatial-updater.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
 import { connectSpatialLinks } from './spatial-links.ts';
+import { connectSpatialNails } from './spatial-nails.ts';
 import { spatialColliders } from './spatial-shape.ts';
 import { createSpatialTerrain, type SpatialDoor } from './spatial-terrain.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
@@ -45,7 +46,7 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
   world.timestep = STEP;
   const colliders = new Map<number, Body>();
   const bodies = new Map<string, RigidBody>();
-  const entries = items.toSorted(byId).map((model) => {
+  const entries = items.toSorted(byId).map((model): SpatialEntry => {
     const spec = shapedSpec(model);
     const body = world.createRigidBody(bodyDesc(R, model, spec));
     for (const desc of spatialColliders(R, model.kind, spec))
@@ -55,6 +56,7 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
     return { model, body, ...joints };
   });
   connectSpatialLinks(R, world, bodies, items, links);
+  connectSpatialNails(R, world, entries);
   const doors = createSpatialTerrain(R, world, items);
   startContactHistory(items);
   const update = spatialUpdater(world, entries, items, colliders, links);
