@@ -29,7 +29,14 @@ export async function screenReader(name: string | undefined, page: Page): Promis
   await delay(3000);
   let heard = 0;
   return {
-    press: (key, wait = 1000) => reader.press(key, { capture: true, captureOptions: { initialTimeout: wait } }),
+    async press(key, wait = 1000) {
+      const send = () => reader.press(key, { capture: true, captureOptions: { initialTimeout: wait } });
+      // macOS sometimes drops its key service. The key was not sent then, so it is safe to send it again.
+      await send().catch((error: Error) => {
+        if (!String(error.cause).includes('(-609)')) throw error;
+        return delay(2000).then(send);
+      });
+    },
     async said() {
       const log = await reader.spokenPhraseLog();
       const fresh = log.slice(heard);
