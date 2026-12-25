@@ -8,6 +8,7 @@ import { installUpscaleDialog } from './mount-upscale-dialog';
 import { installRecentDialog } from './mount-recent-dialog';
 import { installInpaintDialog } from './mount-inpaint-dialog';
 import { installKeepFocus } from './keep-focus';
+import { initializeFocusParity } from '../editor/focus-parity';
 import { installCanvasKeys } from './install-canvas-keys';
 import { installSharedRooms } from '../collaboration/install-shared-rooms';
 
@@ -28,5 +29,6 @@ export function installPaintEditor() {
   installFileToolbar();
   installViewportControls();
   installKeepFocus(document);
+  initializeFocusParity(document);
   installCanvasKeys(document);
 }

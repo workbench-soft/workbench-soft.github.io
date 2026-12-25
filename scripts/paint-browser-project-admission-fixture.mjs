@@ -1,3 +1,5 @@
+import { engine } from './paint-browser-engine-steps.mjs';
+
 // The PNGs come from Paint's own writer, so an unchanged layer is saved as the same bytes.
 export async function projectAdmissionFixture(page) {
   return page.evaluate(async () => {
@@ -54,29 +56,34 @@ export function invalidAdmissionProjects(fixture) {
 }
 
 export async function writeAdmissionDrafts(page, projects) {
-  await page.evaluate(async (candidates) => {
-    const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
-      await import('/paint/modules/recovery-store.js');
-    const db = await openRecoveryDatabase();
-    try {
-      for (const [index, project] of candidates.entries()) {
-        for (const layer of project.layers) {
-          layer.png = await (await fetch(layer.png)).blob();
-          if (layer.originalRaster) {
-            layer.originalRaster.png = await (await fetch(layer.originalRaster.png)).blob();
+  // A private WebKit window can't store a Blob. The editor stores an ArrayBuffer there.
+  const read = engine === 'webkit' ? 'arrayBuffer' : 'blob';
+  await page.evaluate(
+    async ([candidates, read]) => {
+      const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
+        await import('/paint/modules/recovery-store.js');
+      const db = await openRecoveryDatabase();
+      try {
+        for (const [index, project] of candidates.entries()) {
+          for (const layer of project.layers) {
+            layer.png = await (await fetch(layer.png))[read]();
+            if (layer.originalRaster) {
+              layer.originalRaster.png = await (await fetch(layer.originalRaster.png))[read]();
+            }
           }
+          await runRecoveryTransaction(db, 'readwrite', (store) =>
+            writeRecoveryProject(store, {
+              id: 'png-admission-' + index,
+              name: 'Invalid PNG ' + index,
+              updated: Date.now() + index,
+              project,
+            }),
+          );
         }
-        await runRecoveryTransaction(db, 'readwrite', (store) =>
-          writeRecoveryProject(store, {
-            id: 'png-admission-' + index,
-            name: 'Invalid PNG ' + index,
-            updated: Date.now() + index,
-            project,
-          }),
-        );
+      } finally {
+        db.close();
       }
-    } finally {
-      db.close();
-    }
-  }, projects);
+    },
+    [projects, read],
+  );
 }

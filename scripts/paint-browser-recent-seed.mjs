@@ -1,5 +1,6 @@
-// Both functions run in the page.
-export async function seedRecentProjects() {
+// Both functions run in the page. A private WebKit window can't store a Blob, so it gets
+// the ArrayBuffer that the editor falls back to.
+export async function seedRecentProjects(asBuffer) {
   const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
     await import('/paint/modules/recovery-store.js');
   const db = await openRecoveryDatabase();
@@ -7,8 +8,8 @@ export async function seedRecentProjects() {
     const canvas = document.createElement('canvas');
     canvas.width = 32;
     canvas.height = 24;
-    // A private WebKit window can't store a Blob. The editor falls back to other data there too.
-    const png = canvas.toDataURL('image/png');
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    const png = asBuffer ? await blob.arrayBuffer() : blob;
     const project = {
       format: 'workbench-paint',
       version: 1,

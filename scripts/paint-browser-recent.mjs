@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { engine } from './paint-browser-engine-steps.mjs';
 import { seedManyProjects, seedRecentProjects } from './paint-browser-recent-seed.mjs';
 
 export async function verifyRecentDialog(browser, url) {
@@ -11,7 +12,7 @@ export async function verifyRecentDialog(browser, url) {
       assert.equal(await page.locator('[data-paint-dialog-root="recent"]').count(), 1);
       assert.equal(await page.locator('[data-paint-recent-body]').count(), 1);
     }
-    await page.evaluate(seedRecentProjects);
+    await page.evaluate(seedRecentProjects, engine === 'webkit');
     await page.locator('#recentFiles').click();
     const dialog = page.locator('#recoveryPanel');
     if (process.env.PAINT_BROWSER_DIST === '1') {
