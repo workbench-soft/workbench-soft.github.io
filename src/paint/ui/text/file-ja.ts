@@ -42,6 +42,11 @@ export const ja: FileCopy = {
   sharedLayerFailed: '共有レイヤーを変更できません。',
   sharedWait: '共有の保存を待つか、表示中でロックされていない画像レイヤーを選んでください。',
   sharedStrokeFailed: '共有の線を記録できません。もう一度描いてください。',
+  sharedStrokeSaving: '共有の線を保存中…',
+  sharedStrokeSaved: '共有の線を保存しました。',
+  sharedStrokeKept: '線をこの端末に保存しました。接続が戻ると送信されます。',
+  sharedStrokeSame: '変更されたピクセルはありません。',
+  sharedStrokeUnsaved: '線を保存できませんでした。続ける前に共有プロジェクトの状態を確認してください。',
   sharedUnsupported: 'この共有プロジェクトはこの操作に対応していません。',
   tooLarge: '画像が大きすぎます。上限は {0} メガピクセル、1 辺 {1} px です。',
 };

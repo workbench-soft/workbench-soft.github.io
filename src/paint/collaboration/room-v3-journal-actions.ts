@@ -6,6 +6,8 @@ import { historyStores, type CorrectionJournalSchema, type JournalEntry } from '
 import type { CorrectionHistoryMode } from './room-v3-history-types';
 import type { RasterHistoryPatch } from './room-v3-raster-history-types';
 import { advanceCombinedHistory } from './room-v3-combined-history-advance';
+import { queueRange, type QueuedStroke } from './room-v3-queue-types';
+import { releaseQueued } from './room-v3-queue-journal';
 import { createJournalCompletion } from './room-v3-journal-complete';
 
 export function createCorrectionJournalActions(
@@ -24,15 +26,25 @@ export function createCorrectionJournalActions(
       await tx.done;
       return { correction, raster, layers };
     },
-    async enqueue(raw: RoomV3CommandDraft, mode?: CorrectionHistoryMode, rasterBefore?: RasterHistoryPatch) {
+    /** Saves the exact request before it is sent. A queued stroke leaves the queue in the same step. */
+    async enqueue(
+      raw: RoomV3CommandDraft,
+      mode?: CorrectionHistoryMode,
+      rasterBefore?: RasterHistoryPatch,
+      queued?: QueuedStroke,
+    ) {
       const admission = admitRoomV3Command(raw, identity);
-      const tx = database.transaction(['pending', 'generation', 'checkpoint', ...historyStores], 'readwrite');
+      const tx = database.transaction(
+        ['pending', 'generation', 'checkpoint', 'queue', 'queueBase', ...historyStores],
+        'readwrite',
+      );
       const pending = tx.objectStore('pending');
       try {
         const checkpoint = await tx.objectStore('checkpoint').get(key);
         if (
           (await pending.get(key)) ||
           (await tx.objectStore('generation').get(key)) ||
+          (!queued && (await tx.objectStore('queue').count(queueRange(key)))) ||
           (checkpoint && checkpoint.epoch !== admission.value.draft.commit.epoch)
         )
           throw new SharedRoomFailure('conflict');
@@ -46,6 +58,7 @@ export function createCorrectionJournalActions(
         if (mode !== undefined) entry.mode = mode;
         if (rasterBefore !== undefined) entry.rasterBefore = structuredClone(rasterBefore);
         await pending.add(entry);
+        if (queued) await releaseQueued(tx, queued);
         await tx.done;
       } catch (error) {
         try {

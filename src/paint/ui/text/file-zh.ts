@@ -42,6 +42,11 @@ export const zh: FileCopy = {
   sharedLayerFailed: '无法更改共享图层。',
   sharedWait: '请等待共享更改保存，或选择可见且未锁定的像素图层。',
   sharedStrokeFailed: '无法记录共享笔触。请重新绘制。',
+  sharedStrokeSaving: '正在保存共享笔触…',
+  sharedStrokeSaved: '共享笔触已保存。',
+  sharedStrokeKept: '笔触已保存在此设备上，恢复连接后会发送。',
+  sharedStrokeSame: '没有像素发生变化。',
+  sharedStrokeUnsaved: '无法保存笔触。请先查看共享项目的状态再继续。',
   sharedUnsupported: '此共享项目不支持该操作。',
   tooLarge: '图像过大。最多 {0} 兆像素，每边 {1} px。',
 };

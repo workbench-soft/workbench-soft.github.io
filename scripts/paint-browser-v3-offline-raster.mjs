@@ -32,11 +32,14 @@ export async function verifyV3OfflineRaster({
   const raw = await digest(peer);
   const requests = [];
   const acknowledgements = [];
+  let cut = true;
   const context = editor.context();
   const commits = serviceOrigin + '/v1/rooms/*/commits';
   await context.route(commits, async (route) => {
     if (route.request().method() !== 'POST') return route.continue();
-    if (requests.push(route.request().postData()) === 1) return route.abort('failed');
+    requests.push(route.request().postData());
+    // The room connects again by itself, so the service stays away until the tab is closed.
+    if (cut) return route.abort('failed');
     const response = await route.fetch();
     acknowledgements.push(await response.json());
     return route.fulfill({ response });
@@ -48,12 +51,14 @@ export async function verifyV3OfflineRaster({
       const state = window.paintAuthorized.status();
       return state?.connection === 'offline' && state.pendingOperations === 1 && !state.durable;
     });
-    assert.equal(requests.length, 1);
     assert.equal((await waitV3Generation(peer, 1)).revision, before.revision);
     assert.equal(await digest(peer), raw);
-    if (expectedPixels) assert.equal(await digest(editor), raw, 'Liquify keeps confirmed pixels while offline');
+    // The waiting edit already shows on this device.
+    if (expectedPixels) await waitRoomPixels(editor, expectedPixels);
 
     await editor.close();
+    cut = false;
+    const [first, ...attempts] = requests;
     const reopened = await authorizedPage(context, url, content, serviceOrigin, errors, 'join-only');
     await reopened.getByRole('button', { name: 'Saved shared projects' }).click();
     const saved = reopened.getByRole('dialog', { name: 'Saved shared projects' });
@@ -63,12 +68,13 @@ export async function verifyV3OfflineRaster({
     const after = await waitV3Generation(reopened, 1);
     assert.equal(after.revision, before.revision + 1);
     assert.equal(after.operations, before.operations + operations);
-    assert.deepEqual(requests, [requests[0], requests[0]], 'The saved edit retries the exact request once');
+    assert.deepEqual(requests, [first, ...attempts, first], 'The saved edit retries the exact request once');
+    assert.ok(attempts.every((attempt) => attempt === first));
     assert.deepEqual(acknowledgements, [
       {
         v: 1,
         type: 'ack',
-        id: JSON.parse(requests[0]).id,
+        id: JSON.parse(first).id,
         revision: after.revision,
         epoch: 1,
         durable: true,

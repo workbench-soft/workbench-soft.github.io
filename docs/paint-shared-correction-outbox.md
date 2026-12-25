@@ -47,6 +47,23 @@ The cached copy shows and exports the queue. A new generation refuses to start
 while strokes wait. The design is in the
 [remaining work](../specs/paint-remaining-work.md#design-of-c10).
 
+Each finished stroke goes through this queue, with or without a connection:
+
+- **Draw** the raster tools stay on in the offline and connecting states. The
+  editor shows the confirmed document with the waiting strokes on top.
+- **Send** a connected room sends the oldest stroke first, one request at a
+  time, encoded against the newest confirmed document. A lost reply repeats the
+  exact request.
+- **Overlap** a peer edit on the same pixels turns the stroke into the rejected
+  draft. The later strokes stay queued and count as waiting.
+- **Refused** commands that need a confirmed revision wait for the connection.
+  A revoked or expired member can't draw, and the cached copy still exports the
+  waiting strokes.
+- **Full** a full queue or disk shows the storage error. Drawing opens again
+  after an older stroke is sent.
+
+The room goes offline as soon as the browser reports that the network is gone.
+
 ## Verification checkpoint
 
 [Branch CI 47784319105](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47784319105)

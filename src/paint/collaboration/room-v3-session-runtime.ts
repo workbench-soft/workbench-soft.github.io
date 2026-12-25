@@ -11,7 +11,7 @@ export function createV3SessionRuntime(
   owner: AbortController,
   disconnect: () => void,
 ) {
-  const status = createV3SessionStatus(options, state.revision);
+  const status = createV3SessionStatus(options, state.revision, ports.queue.status);
   const { snapshot, emit, setPhase } = status;
   let tail = Promise.resolve();
   function assertActive() {
@@ -37,8 +37,9 @@ export function createV3SessionRuntime(
     const generation = await ports.journal.readGeneration();
     status.flags(
       !!entry || !!generation,
-      entry || generation ? { canUndo: false, canRedo: false } : await state.availability(),
+      entry || generation || ports.queue.first() ? { canUndo: false, canRedo: false } : await state.availability(),
       entry?.rejected === true,
+      !!generation || entry?.draft.version === 3,
     );
   }
   function queue<T>(task: () => Promise<T>) {
