@@ -8,6 +8,7 @@ import { closeRoomPeer } from './machine-room-peer-close.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
 import { dispatchRoomMessage, publishRoomState, roomModes, type RoomModes } from './machine-room-dispatch.ts';
+import { runtimeOf } from './machine-mode-context.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 import { loadMachineRoom, roomSaveFailedNotice } from './machine-room-load.ts';
@@ -31,9 +32,11 @@ export class MachineRoom extends DurableObject<Env> {
   }
   async fetch(request: Request): Promise<Response> {
     const send = (ws: WebSocket) => this.sendState(ws);
-    return this.queue.run(() =>
-      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session),
-    );
+    return this.queue.run(async () => {
+      // The first snapshot depends on the game mode, so its record loads before admission.
+      await runtimeOf(this.modes).catch(() => {});
+      return fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session);
+    });
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer): Promise<void> {

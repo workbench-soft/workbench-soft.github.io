@@ -7,10 +7,12 @@ import type { RoomStorage } from './machine-room-storage.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import type { MachineInspection } from './machine-inspection-session.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
+import { isResumeMessage } from '../src/shared/machine-resume.ts';
+import { resumeInMode } from './machine-mode-resume.ts';
 import { roomCommand } from './machine-room-command.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { runtimeOf, type ModeContext } from './machine-mode-context.ts';
-import { publishMode } from './machine-mode-publish.ts';
+import { ownWorldSnapshot, publishMode } from './machine-mode-publish.ts';
 import { handleRoundCommand, ROUND_COMMANDS } from './machine-mode-round-handler.ts';
 import { handlePlayCommand } from './machine-mode-play-handler.ts';
 import { gateRoomCommand } from './machine-mode-gate.ts';
@@ -44,12 +46,16 @@ export function roomModes(
 // A targeted snapshot (a new connection or a rejection) also carries the mode
 // view, so viewers see roles, turns and results without sending anything.
 export function publishRoomState(modes: RoomModes, target?: WebSocket) {
-  sendRoomSnapshot(modes.session, modes.peers, target);
+  // A returning competitor already saw a higher world revision: the shared snapshot would read as
+  // stale and make the editor reconnect again and again.
+  const own = target && ownWorldSnapshot(modes, target);
+  if (own) modes.peers.send(own, target);
+  else sendRoomSnapshot(modes.session, modes.peers, target);
   modes.inspection.capture(modes.session, modes.peers, true, target);
   if (target) void publishMode(modes, target).catch(() => {});
 }
 
-// The room's mode extension point. Inspection, then mode commands, then the
+// The room's mode extension point. Inspection, resume, then mode commands, then the
 // mode gate, then the N01–N05 command pipeline, then turn reconciliation.
 export async function dispatchRoomMessage(modes: RoomModes, ws: WebSocket, msg: Command | RunCommand, hooks: RunHooks) {
   const { session, peers, inspection } = modes;
@@ -59,6 +65,7 @@ export async function dispatchRoomMessage(modes: RoomModes, ws: WebSocket, msg: 
   // Repair that revision before a rematch can discard the old world metadata.
   await leaveWorlds(modes, runtime);
   resumeAttempts(modes, runtime);
+  if (isResumeMessage(msg)) return resumeInMode(modes, runtime, ws, msg, modes.sendState);
   const mode = parseModeCommand(msg);
   if (mode) {
     if (ROUND_COMMANDS.has(mode.t)) await handleRoundCommand(modes, runtime, ws, mode);

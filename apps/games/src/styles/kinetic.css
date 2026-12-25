@@ -76,6 +76,7 @@
 @import './kinetic/library-dock.css';
 @import './kinetic/offscreen.css';
 @import './kinetic/run-outcome.css';
+@import './kinetic/run-outcome-short.css';
 @import './kinetic/mission-attempt.css';
 @import './kinetic/editor-cues.css';
 @import './kinetic/language.css';

@@ -4,6 +4,10 @@
 
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
+- Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.
+- Kinetic on phones: after a failed run, Fix the design, Retry and Show hint stay in reach, also with the phone on its side.
+- Kinetic on phones: the board fills the screen again after you search for a part and close the panel. Before, an empty band stayed under it.
+- Kinetic Competition works in the editor: each player builds in their own machine, and a lost connection or a server restart brings them back to it. A round also stops a run that is still going.
 - Kinetic on phones with a notch: buttons, panels and dialogs stay clear of the status bar, the camera cutout and the home indicator in portrait and landscape.
 - Kinetic part details match in 2D and 3D: dominoes show their groove and marks, tracks their bolts, logic gates their terminals, and the 2D lever its stand.
 - Android app: the launcher and the start screen show the Workbench Games logo, also as a themed icon.

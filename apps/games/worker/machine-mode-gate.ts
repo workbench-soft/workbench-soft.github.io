@@ -45,6 +45,17 @@ function reject(ctx: ModeContext, ws: WebSocket, msg: Message, code: string) {
   modeNotice(ctx, ws, code);
 }
 
+// A lost answer makes the client replay the exact command. The command pipeline
+// returns its stored receipt and changes nothing, even after the turn has passed.
+function committed(ctx: ModeContext, actor: string, { commandId }: Message) {
+  if (typeof commandId !== 'string') return false;
+  const { receipts, controls } = ctx.session;
+  return (
+    receipts.some((entry) => entry.actorId === actor && entry.commandId === commandId) ||
+    !!controls.match(actor, commandId)
+  );
+}
+
 // Returns true when the mode consumed the command: rejected it, or applied it
 // to a competitor's own world. Free cooperation never consumes anything.
 export async function gateRoomCommand(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, msg: Message) {
@@ -64,7 +75,7 @@ export async function gateRoomCommand(ctx: ModeContext, runtime: ModeRuntime, ws
     return true;
   }
   const code = authorizeAction(state, actor, action, msg.turnId);
-  if (!code) return false;
+  if (!code || (actor && committed(ctx, actor, msg))) return false;
   reject(ctx, ws, msg, code);
   return true;
 }
