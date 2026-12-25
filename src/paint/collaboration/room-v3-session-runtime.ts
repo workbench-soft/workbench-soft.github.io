@@ -32,12 +32,18 @@ export function createV3SessionRuntime(
     }
     emit();
   }
+  let turn = 0;
   async function flags() {
+    const current = ++turn;
     const entry = await ports.journal.read();
     const generation = await ports.journal.readGeneration();
+    const none = { canUndo: false, canRedo: false };
+    const availability = generation || entry?.rejected ? { ...none, local: none } : await state.history.availability();
+    // A later reading saw more than this one.
+    if (current !== turn) return;
     status.flags(
       !!entry || !!generation,
-      entry || generation || ports.queue.first() ? { canUndo: false, canRedo: false } : await state.availability(),
+      availability,
       entry?.rejected === true,
       !!generation || entry?.draft.version === 3,
     );

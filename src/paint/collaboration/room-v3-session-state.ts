@@ -4,12 +4,13 @@ import { createRoomV3Receiver } from './room-v3-receiver';
 import { createV3SessionView } from './room-v3-session-view';
 import type { V3SessionOptions } from './room-v3-session-types';
 import type { V3SessionResources } from './room-v3-session-resources';
-import { planCombinedHistory } from './room-v3-combined-history-plan';
+import { createV3LocalHistory } from './room-v3-session-local-history';
 
 export function createV3SessionState(options: V3SessionOptions, ports: V3SessionResources, assertActive: () => void) {
   const { identity, credential, api, cache, journal, queue } = ports;
   const view = createV3SessionView(options.publish, queue.unsent, assertActive);
   const { current } = view;
+  const history = createV3LocalHistory(ports, view);
   const receiver = createRoomV3Receiver({
     identity: { ...identity, epoch: options.epoch, revision: options.minimumRevision ?? 0 },
     ensureAssets: cache.ensure,
@@ -55,17 +56,7 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
       if (raw.revision !== revision + 1) await refresh(raw.revision);
       else await receiver.update(raw);
     },
-    async availability() {
-      const accepted = view.confirmed();
-      if (!accepted || accepted.state.member.role === 'viewer') return { canUndo: false, canRedo: false };
-      const { snapshot } = accepted.projection;
-      const history = await journal.histories();
-      const revision = accepted.state.revision;
-      return {
-        canUndo: !!planCombinedHistory(history, snapshot, identity.memberId, revision, 'undo'),
-        canRedo: !!planCombinedHistory(history, snapshot, identity.memberId, revision, 'redo'),
-      };
-    },
+    history,
     dispose() {
       receiver.dispose();
       view.dispose();

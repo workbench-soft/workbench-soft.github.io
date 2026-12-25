@@ -69,3 +69,15 @@ export async function reopenRoom(context, url, { content, serviceOrigin, errors 
   await saved.waitFor({ state: 'hidden' });
   return page;
 }
+
+/** Undo and Redo of the last own stroke wait on the device like a stroke. */
+export async function undoOffline(page, shown, waiting) {
+  const count = (expected) =>
+    page.waitForFunction((value) => window.paintAuthorized.status().pendingOperations === value, expected);
+  await page.locator('#undo').click();
+  await count(waiting + 1);
+  await waitRoomPixels(page, shown, { changed: true });
+  await page.locator('#redo').click();
+  await count(waiting + 2);
+  await waitRoomPixels(page, shown);
+}

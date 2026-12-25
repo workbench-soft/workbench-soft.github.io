@@ -80,8 +80,8 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       const captured = structuredClone(input);
       return replaceGeneration(() => generation.restore(captured));
     },
-    undo: () => runtime.action(() => commands.inverse('undo')),
-    redo: () => runtime.action(() => commands.inverse('redo')),
+    undo: () => draw.step('undo', commands.inverse),
+    redo: () => draw.step('redo', commands.inverse),
     retry: () => runtime.action(() => state.refresh().then(() => commands.send())),
     close() {
       if (closing) return closing;

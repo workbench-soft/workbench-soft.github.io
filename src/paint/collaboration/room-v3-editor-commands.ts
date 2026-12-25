@@ -26,24 +26,21 @@ export function createV3EditorCommands(options: {
   layers?: () => readonly DocumentV2Layer[];
   restore?: () => Promise<void>;
 }): SharedEditorCommands {
+  /** The session itself knows whether the connection allows the step. */
+  function idle() {
+    if (options.busy()) return false;
+    options.released?.();
+    return options.role() !== 'viewer';
+  }
   function capture() {
-    if (!options.busy()) options.released?.();
     const status = options.session().status();
-    if (
-      options.role() === 'viewer' ||
-      status.phase !== 'ready' ||
-      status.busy ||
-      status.pending ||
-      status.revision === null ||
-      options.busy()
-    )
-      return null;
+    if (!idle() || status.phase !== 'ready' || status.busy || status.pending || status.revision === null) return null;
     return { epoch: options.epoch, revision: status.revision };
   }
   const raster = options.rasterTarget ? createV3RasterEditorCommands(options, options.rasterTarget) : undefined;
   const { layers, restore } = options;
   const move = (direction: 'undo' | 'redo') => {
-    if (!capture()) return;
+    if (!idle()) return;
     const session = options.session();
     if (direction === 'undo' ? !session.status().canUndo : !session.status().canRedo) return;
     void session[direction]().catch(options.failed);
@@ -67,8 +64,8 @@ export function createV3EditorCommands(options: {
         reason: 'This tool is unavailable in the current shared room or connection state.',
       };
     },
-    canUndo: () => !!capture() && options.session().status().canUndo,
-    canRedo: () => !!capture() && options.session().status().canRedo,
+    canUndo: () => idle() && options.session().status().canUndo,
+    canRedo: () => idle() && options.session().status().canRedo,
     undo: () => move('undo'),
     redo: () => move('redo'),
     flush: () => {},

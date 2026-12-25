@@ -10,9 +10,9 @@ Work list for the open requirements of the
   Their documents mixed work that code can close with work that needs a person.
 - **Outcome** each item below is merged with evidence. What is left then needs a
   device, an account, a payment or an independent reviewer.
-- **Current state** each ticked item below is merged as of 2026-12-25. C10 is
-  open. The audit started at main `eb45f833`.
-- **Next** C10, then the list under [Needs a person](#needs-a-person).
+- **Current state** each ticked item below is merged as of 2026-12-26.
+  The audit started at main `eb45f833`.
+- **Next** the list under [Needs a person](#needs-a-person).
 
 ## Scope and non-goals
 
@@ -60,13 +60,12 @@ after an interrupted request, in the authenticated local Worker test.
       does (P18.1). Found with a real phone. The waits go from 1 to 30 s, and a
       network report of the browser connects at once.
       Evidence: `room-v3-session-retry.test.ts`.
-- [ ] C10: draw on in a version 3 room without connection (P18.1). Version 2 keeps
-      a queue of strokes. Version 3 keeps 1 unsent change and then refuses each
-      tool until the room is connected. Depends on: C09. Acceptance: 3 strokes
+- [x] C10: draw on in a version 3 room without connection (P18.1). Version 2 keeps
+      a queue of strokes. Version 3 kept 1 unsent change and then refused each
+      tool until the room was connected. Depends on: C09. Acceptance: 3 strokes
       without connection, a killed tab and a peer stroke end in equal pixels, and
-      a stroke that is under way when the network drops stays. State: in progress,
-      see [the design](#design-of-c10).
-      It has to land before version 3 rooms open in production.
+      a stroke that is under way when the network drops stays. See
+      [the design](#design-of-c10).
   - [x] C10a: a bounded stroke queue in the journal, counted and exported by the
         recovery copy. Evidence: `room-v3-queue-journal.test.ts`,
         `room-v3-queue-recovery.test.ts`.
@@ -80,7 +79,9 @@ after an interrupted request, in the authenticated local Worker test.
   - [x] C10d: an incoming change waits for the stroke under way. Depends on: C10b.
         Evidence: `room-v3-editor-gesture.test.ts` and
         `scripts/paint-browser-v3-offline-gesture.mjs`.
-  - [ ] C10e: Undo and Redo of own strokes without connection. Depends on: C10b.
+  - [x] C10e: Undo and Redo of own strokes without connection. Depends on: C10b.
+        Evidence: `room-v3-session-offline-history.test.ts` and the Undo part of
+        `scripts/paint-browser-v3-offline-queue.mjs`.
 
 ### Design of C10
 
@@ -251,7 +252,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
   `scripts/person-steps/paint-gemini-real.ps1`.
 - **W06** SeedVR2 and a separate graphics card, see
   [not measured](../docs/paint-upscale-real.md#not-measured).
-- **W09** the owner's choice to turn version 3 rooms on, after C10 and the
+- **W09** the owner's choice to turn version 3 rooms on, after the
   check with 2 devices.
 - **W13** the owner's yes to a full production smoke, which writes test rooms to
   the live service.
@@ -266,8 +267,8 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 ## Continuation
 
 - Updated: 2026-12-26. Baseline: `eb98be43`.
-- Active ownership: C10, branches `wbs-34-v3-offline-*`.
-- Next: C10e. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+- Active ownership: none.
+- Next: the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
