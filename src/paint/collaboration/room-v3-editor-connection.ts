@@ -4,6 +4,7 @@ import type { V3SessionOptions } from './room-v3-session-types';
 import type { SharedEditorPort, SharedEditorV3Lease, SharedRole } from './editor-port';
 import type { RoomV3State } from './room-v3-state';
 import { createV3EditorCommands } from './room-v3-editor-commands';
+import { createV3EditorLeave } from './room-v3-editor-leave';
 import { publishEditorStatus } from './editor-status';
 import { v3EditorStatus } from './room-v3-editor-status';
 import { attachV3EditorPresence } from './room-v3-editor-presence';
@@ -25,32 +26,19 @@ export async function connectRoomV3Editor(
   let lease: SharedEditorV3Lease | undefined, state: RoomV3State | undefined;
   let presentation: ReturnType<typeof publishEditorStatus> | undefined;
   let presence: ReturnType<typeof attachV3EditorPresence>;
-  let session: RoomV3Session;
+  let session!: RoomV3Session;
   const raster = createV3EditorRasterTarget();
-  let closing: Promise<void> | undefined;
+  const { closing, leave } = createV3EditorLeave(
+    () => ({ session, presence, lease, presentation }),
+    () => options.onLeave?.(),
+  );
   const guard = () => {
-    if (closing) throw new Error('Shared editor attachment has ended.');
+    if (closing()) throw new Error('Shared editor attachment has ended.');
     options.assertActive();
   };
-  function leave() {
-    return (closing ??= Promise.resolve().then(async () => {
-      const cleanup = session?.close();
-      try {
-        try {
-          presence?.dispose();
-        } finally {
-          lease?.detach();
-        }
-      } finally {
-        presentation?.dispose();
-        try {
-          await cleanup;
-        } finally {
-          await options.onLeave?.();
-        }
-      }
-    }));
-  }
+  const restore = async () => {
+    if (!closing()) await lease?.restore?.(guard).catch(options.onError);
+  };
   const commands = createV3EditorCommands({
     session: () => session,
     role: (): SharedRole => (state && state.member.expiresAt > Date.now() ? state.member.role : 'viewer'),
@@ -58,7 +46,7 @@ export async function connectRoomV3Editor(
     busy: port.busy,
     resize: options.enableCheckpoints,
     failed: options.onError,
-    rasterTarget: port.rasterV3 ? raster.allowed : undefined,
+    ...(port.rasterV3 ? { rasterTarget: raster.allowed, layers: raster.layers, restore } : {}),
   });
   session = await openRoomV3Session({
     ...options,
@@ -82,7 +70,7 @@ export async function connectRoomV3Editor(
       lease.refresh();
     },
     changed(status) {
-      if (closing) return;
+      if (closing()) return;
       if (state) presentation?.update(v3EditorStatus(status, state));
       lease?.refresh();
       options.changed?.(status);

@@ -21,8 +21,10 @@ const fixedGroups: readonly (readonly [string, readonly Shortcut[]])[] = [
     [
       ['Space + drag', 'Pan canvas'],
       ['Middle mouse + drag', 'Pan canvas'],
-      ['Arrows', 'Pan canvas (drawing tools)'],
-      ['Shift + arrows', 'Pan faster (drawing tools)'],
+      ['Space + arrows', 'Pan canvas'],
+      ['Arrows', 'Aim (drawing, retouch and selection tools)'],
+      ['Enter', 'Click, or start and finish a drag at the target'],
+      ['Shift + arrows', 'Aim by one pixel'],
       ['Ctrl / ⌘ + 0', 'Fit image'],
       ['Ctrl / ⌘ + 1', 'Actual size'],
       ['Ctrl / ⌘ + = / −', 'Zoom in / out'],

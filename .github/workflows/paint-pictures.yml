@@ -1,0 +1,74 @@
+name: Paint picture quality
+# Edits licensed photos in the compiled editor. Each picture is pinned by its SHA-256.
+on:
+  pull_request:
+    paths: &paths
+      - 'src/paint/engine/**'
+      - 'src/paint/editor/**'
+      - 'src/paint/ui/*Tilt*'
+      - 'src/paint/ui/*tilt*'
+      - 'scripts/paint-browser-auto-photography-fixtures.mjs'
+      - 'scripts/paint-browser-picture-*.mjs'
+      - 'scripts/paint-browser-portrait-run.mjs'
+      - 'scripts/paint-browser-healing-portrait*.mjs'
+      - 'scripts/paint-browser-spot-portrait*.mjs'
+      - 'scripts/paint-browser-retouch-raster.mjs'
+      - 'scripts/paint-browser-tilt-shift*.mjs'
+      - '.github/workflows/paint-pictures.yml'
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  pictures:
+    if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PAINT_BROWSER_ROOT: dist-paint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - uses: ./.github/actions/astro-assets
+      - name: Install pinned browser tools
+        run: |
+          {
+            echo "PAINT_BROWSER_TOOLS=$RUNNER_TEMP/paint-browser"
+            echo "PAINT_PICTURES=$RUNNER_TEMP/paint-pictures"
+            echo "PAINT_SPOT_OUTPUT=$RUNNER_TEMP/paint-picture-results"
+          } >> "$GITHUB_ENV"
+          PAINT_BROWSER_TOOLS="$RUNNER_TEMP/paint-browser"
+          npm install --prefix "$PAINT_BROWSER_TOOLS" --no-audit --no-fund playwright@1.51.1 sharp@0.35.5
+          "$PAINT_BROWSER_TOOLS/node_modules/.bin/playwright" install chromium
+      - name: Build the compiled editor
+        run: mise x -- pnpm paint:build
+      - name: Keep the pinned pictures between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.PAINT_PICTURES }}
+          key: paint-pictures-${{ hashFiles('scripts/paint-browser-auto-photography-fixtures.mjs', 'scripts/paint-browser-picture-*.mjs') }}
+          restore-keys: paint-pictures-
+      - name: Tilt Shift on a landscape photo
+        run: mise x -- node scripts/paint-browser-tilt-shift.mjs
+      - name: Healing, Smoothing, Dodge and Burn on portraits
+        if: ${{ !cancelled() }}
+        run: mise x -- node scripts/paint-browser-healing-portrait.mjs
+      - name: Spot healing on portraits
+        if: ${{ !cancelled() }}
+        run: mise x -- node scripts/paint-browser-spot-portrait.mjs
+      - name: Keep the pictures of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paint-picture-results
+          path: ${{ env.PAINT_SPOT_OUTPUT }}
+          if-no-files-found: ignore
+          retention-days: 3
