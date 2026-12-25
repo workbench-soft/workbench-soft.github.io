@@ -3,19 +3,19 @@ import { softRectCoverage, strokeCoverage } from './paint-browser-exact-coverage
 import { size } from './paint-browser-exact-expected.mjs';
 import { blendPixel, erasePixel } from './paint-browser-exact-formulas.mjs';
 
-const a = { x: 15, y: 25 };
-const b = { x: 100, y: 75 };
+export const a = { x: 15, y: 25 };
+export const b = { x: 100, y: 75 };
 const box = [
   { x: 30, y: 20 },
   { x: 90, y: 80 },
 ];
 // Firefox and WebKit cut a pointer position to whole pixels. In 5 steps each point of the line is whole.
-const steps = 5;
-const color = '#d02050';
-const paint = [0xd0, 0x20, 0x50, 255];
+export const steps = 5;
+export const color = '#d02050';
+export const paint = [0xd0, 0x20, 0x50, 255];
 const soft = softRectCoverage(...box, 8);
 
-async function use(page, tool, options) {
+export async function use(page, tool, options) {
   await page.locator(`[data-tool="${tool}"]`).click();
   for (const [id, value] of Object.entries(options)) await page.locator('#' + id).fill(String(value));
 }
@@ -26,9 +26,9 @@ async function select(page, feather) {
 }
 
 const at = (coverage, i) => coverage(i % size.width, Math.floor(i / size.width));
-const over = (coverage) => (pixel, i) => blendPixel(pixel, paint, 'source-over', at(coverage, i));
+export const over = (coverage) => (pixel, i) => blendPixel(pixel, paint, 'source-over', at(coverage, i));
 const erase = (coverage) => (pixel, i) => erasePixel(pixel, at(coverage, i));
-const scaled = (coverage, opacity) => (x, y) => coverage(x, y) * opacity;
+export const scaled = (coverage, opacity) => (x, y) => coverage(x, y) * opacity;
 
 const line = strokeCoverage(a, b, 14, 0.4);
 const wide = strokeCoverage(a, b, 30);
