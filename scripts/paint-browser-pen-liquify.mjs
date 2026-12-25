@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { openLiquifyDialog } from './paint-browser-portrait-liquify-dialog.mjs';
 import { createPointerInput, takePointers } from './paint-browser-pen-input.mjs';
 import { readRaster } from './paint-browser-retouch-raster.mjs';
 
@@ -14,10 +15,7 @@ export async function verifyPenLiquify(page) {
     ['pen', 0.1],
     ['pen', 1],
   ]) {
-    await page.locator('#liquify').click();
-    const dialog = page.getByRole('dialog', { name: 'Liquify' });
-    const canvas = dialog.getByRole('application', { name: 'Image to reshape' }).locator('canvas').first();
-    await canvas.waitFor();
+    const { dialog, canvas } = await openLiquifyDialog(page);
     const stroke = await createPointerInput(page, canvas);
     await takePointers(page);
     await stroke(pointerType, path, [force]);
