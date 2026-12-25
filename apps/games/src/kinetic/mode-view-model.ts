@@ -34,25 +34,40 @@ export function playerRows(view: ModeView, text: ModeText): PlayerRow[] {
   });
 }
 
-export function turnLines(view: ModeView, text: ModeText, now = Date.now()) {
+export function turnLines(view: ModeView, text: ModeText) {
   const turn = view.state.turn;
   if (!turn || view.state.phase !== 'playing') return [];
   const next = turn.order[(turn.order.indexOf(turn.active) + 1) % turn.order.length];
-  const lines = [
+  return [
     turn.active === view.you ? text.yourTurn : fill(text.turnOf, { name: playerName(view.state, turn.active, text) }),
     fill(text.next, { name: playerName(view.state, next, text) }),
   ];
-  if (turn.deadline !== undefined) {
-    const left = Math.max(0, Math.ceil((turn.deadline + view.skew - now) / 1000));
-    lines.push(fill(text.timeLeft, { n: left }));
-  }
-  return lines;
+}
+
+/** What the server measured in one attempt, or that the machine did not solve the mission. */
+export const attemptText = ({ won, parts = 0, ticks = 0 }: Pick<Standing, 'won' | 'parts' | 'ticks'>, text: ModeText) =>
+  won ? fill(text.best, { parts, ticks }) : text.noWin;
+
+/** What a player needs to hear when their own part of the round changes, wherever they look. */
+export function modeNews(before: ModeState | undefined, view: ModeView, text: ModeText): string | undefined {
+  const { state, you } = view;
+  if (!before || state.mode === 'free') return;
+  if (state.phase === 'playing' && state.turn?.active === you && before.turn?.turnId !== state.turn?.turnId)
+    return text.yourTurn;
+  if (before.phase !== state.phase || before.mode !== state.mode) return `${text[state.mode]}: ${text[state.phase]}`;
+  const mine = (mode: ModeState) => mode.competition?.competitors.find((c) => c.participantId === you);
+  const last = mine(state)?.last;
+  if (last && last.runId !== mine(before)?.last?.runId) return attemptText(last, text);
 }
 
 export function standingLine(state: ModeState, row: Standing, text: ModeText) {
-  const result = row.won ? fill(text.best, { parts: row.parts ?? 0, ticks: row.ticks ?? 0 }) : text.noWin;
   const attempts = fill(text.attempts, { n: row.attempts });
-  return [fill(text.place, { n: row.place }), playerName(state, row.participantId, text), result, attempts].join(' · ');
+  return [
+    fill(text.place, { n: row.place }),
+    playerName(state, row.participantId, text),
+    attemptText(row, text),
+    attempts,
+  ].join(' · ');
 }
 
 export const isHost = (view?: ModeView) => !!view?.you && view.you === view.state.host;
