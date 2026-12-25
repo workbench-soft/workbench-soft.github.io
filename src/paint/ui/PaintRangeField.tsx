@@ -1,5 +1,5 @@
 import { rangeSettings } from '../../../public/paint/modules/tool-settings.js';
-import { settingLabel } from './retouch-copy';
+import { settingLabel, settingLanguage } from './retouch-copy';
 import type { PropertyPanelControls } from './property-panel-types';
 
 type Props = { id: string; hidden?: boolean; option?: boolean; controls?: PropertyPanelControls };
@@ -9,6 +9,7 @@ export function PaintRangeField({ id, hidden = false, option = true, controls }:
   if (!setting) throw new Error('Unknown Paint range field: ' + id);
   return (
     <label
+      lang={settingLanguage(id)}
       id={option ? id + 'Option' : undefined}
       hidden={option ? (controls?.hidden[id + 'Option'] ?? hidden) : hidden}
     >
