@@ -1,4 +1,4 @@
-import { ball, cup, floorAround, piece, pocket, rampUnder, slab } from '../spatial-missions/geometry.ts';
+import { ball, cup, floorAround, piece, pocket, ramp, rampUnder, slab } from '../spatial-missions/geometry.ts';
 import { walled3d } from './builder.ts';
 import { cupFor, door, floorTwo, pocketFor, tilted } from './geometry.ts';
 import { WALLED3D_TEXT_05 } from './text-05.ts';
@@ -29,7 +29,7 @@ export const WALLED3D_B = [
       goals: [cup(650, -182)],
       terrain: [...floorAround(650, -182), ...pocket(650, -182, 0.58)],
       zones: [gate('ring-up', 1, 303, 195, 0, 20, 90, 90), gate('ring-flat', 2, 475, 450, -64, 70, 20, 70)],
-      solution: [rampUnder('solution-ramp-1', 375, 350, 20, 90 * D, SLOPE)],
+      solution: [ramp('solution-ramp-1', [397, 432, -17, 71, 15])],
     },
   ),
   walled3d(
@@ -55,7 +55,7 @@ export const WALLED3D_B = [
         tilted('bed', 300, 612, 0, 190, 16, 100, 0.08),
         slab('bed-far', 300, 575, -56, 200, 80, 12),
       ],
-      solution: [rampUnder('solution-ramp-1', 240, 520, 120, 90 * D, SLOPE)],
+      solution: [ramp('solution-ramp-1', [233, 555, 124, 63, 27])],
     },
   ),
   walled3d(
@@ -68,10 +68,7 @@ export const WALLED3D_B = [
       goals: [cupFor('challenge-ball', 509, -279), cupFor('challenge-bearing', 509, 281)],
       terrain: [...floorTwo(509, -279, 281), ...pocketFor('brass', 509, -279, 0.53), ...pocketFor('steel', 509, 281, -0.53)], // prettier-ignore
       level: { completion: 'accumulate' },
-      solution: [
-        rampUnder('solution-ramp-1', 200, 460, -100, 30 * D, SLOPE),
-        rampUnder('solution-ramp-2', 200, 460, 100, -30 * D, SLOPE, 50),
-      ],
+      solution: [ramp('solution-ramp-1', [194, 539, -95, 30, 30]), ramp('solution-ramp-2', [193, 451, 96, -29, 29])],
     },
   ),
   walled3d(
@@ -84,7 +81,7 @@ export const WALLED3D_B = [
       goals: [cup(530, -133)],
       terrain: [...floorAround(530, -133), ...pocket(530, -133, 0.68)],
       level: { budget: 3, inventory: { ramp: 3 } },
-      solution: [rampUnder('solution-ramp-1', 180, 420, 160, 40 * D, SLOPE)],
+      solution: [ramp('solution-ramp-1', [207, 461, 142, 37, 37])],
     },
   ),
 ];

@@ -81,10 +81,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -3,
+    "id": -408,
     "version": 1,
+    "replaces": -3,
     "title": "Against gravity",
-    "fingerprint": "3c85cbcec4b61dccb6738255b11f2d69ce7e5dce016956f2c5cac4ac7ccfe3b8",
+    "fingerprint": "0792a4a85acbceef60f6e2c8afd1fbd1798fe8baddcf66332ca65cb63a7b1eb3",
     "par": 1
   },
   {
@@ -103,10 +104,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -6,
+    "id": -102,
     "version": 1,
+    "replaces": -6,
     "title": "Feather landing",
-    "fingerprint": "a9a5bda4c38cac16c917e614aa08045476222a7d4d26143a15d3ebd4a30cdde1",
+    "fingerprint": "6dfbd35ce66938c603d23beaaf170e250771a10ff10487d179cd1c0cdb4b8ee5",
     "par": 1
   },
   {
@@ -122,10 +124,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -4,
+    "id": -409,
     "version": 1,
+    "replaces": -4,
     "title": "Bank shot",
-    "fingerprint": "5183cda20c3386b6929ec7337e0e7403897081079d47f6e1dc7d27e7ef4e3708",
+    "fingerprint": "33376cbad16b798ea68ed5dbd4d946d287c1f367c57bd38c7810be8068f890ad",
     "par": 1
   },
   {
@@ -141,10 +144,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -5,
+    "id": -469,
     "version": 1,
+    "replaces": -5,
     "title": "The twins",
-    "fingerprint": "f270ce61d3a0432736128c85ebd6a3a72ea5233262da96b0accd65456979655e",
+    "fingerprint": "be632cd0e7d78470e2521e1cba81180abc4a4eb1fa17254e1dbb3ec5325b0d4b",
     "par": 2
   },
   {
@@ -229,10 +233,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -9,
+    "id": -105,
     "version": 1,
+    "replaces": -9,
     "title": "Opposite intentions",
-    "fingerprint": "f1980284e8ecbf80e1398298b3c4d3bb7c1dd67868bf4a9a938a66b7402d8c32",
+    "fingerprint": "5cca55fea393d378d219a944cbac18f00d756d7adb8a98ee80dc573d1b9738a5",
     "par": 2
   },
   {
@@ -270,10 +275,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -28,
+    "id": -203,
     "version": 1,
+    "replaces": -28,
     "title": "Catch at the hinge",
-    "fingerprint": "f38f42bb932e1c5636896a54b202d3036f2611431e23bdf7c0fcda09f0bd2e79",
+    "fingerprint": "7801e125cebc3314d3865e3760dbaed623314878a5dfce342d312e85f0e9a082",
     "par": 1
   },
   {
@@ -292,10 +298,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -8,
+    "id": -104,
     "version": 1,
+    "replaces": -8,
     "title": "The last domino",
-    "fingerprint": "f0b783b99108a4626b57f451be441087f09ba860b03e7aba1ed9b83fae0d6c7b",
+    "fingerprint": "130d66c1dcb66ef4394c339ad30e9e0c427684efc2734999bec5670631a755c4",
     "par": 1
   },
   {
@@ -311,10 +318,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -32,
+    "id": -202,
     "version": 1,
+    "replaces": -32,
     "title": "Lift against gravity",
-    "fingerprint": "b2be4a16b4ac074e8c35f1a1df5a7147b1b61b7ee43e1e7eabeb3f3fd0b32bfb",
+    "fingerprint": "ea4ecddb0c7dc309b92ccdde96c53e8f0b90e105e56a31b8c6c6875162f98551",
     "par": 1
   },
   {
@@ -465,10 +473,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -29,
+    "id": -204,
     "version": 1,
+    "replaces": -29,
     "title": "Opposite hinges",
-    "fingerprint": "8f1eef8179d492b127fa586625b5bc59700b8ae24dcb01d4a9afe11f3a69c8c3",
+    "fingerprint": "1585a1ad781499af992452598f80803c941f4857a2f71f76b72e3df229e421bb",
     "par": 2
   },
   {
@@ -484,10 +493,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -2,
+    "id": -407,
     "version": 1,
+    "replaces": -2,
     "title": "Hamster express",
-    "fingerprint": "febeaed2f1040803f8085838222172a8ebf0fe91f281e8ff4518f1245ced7654",
+    "fingerprint": "aef5b75ef041f1b367d663c27415232f60e3bcab38ede0a8801f88a45cba49d0",
     "par": 1
   },
   {
@@ -506,10 +516,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -36,
+    "id": -114,
     "version": 1,
+    "replaces": -36,
     "title": "Wake the hamster",
-    "fingerprint": "05015189eef537b3d97f52d8db0f7c681bda4c3faf5c9a2d1904225974b261ad",
+    "fingerprint": "afd8667a1bc6b38f91a0b05b50f221ced8be8c4d57768daaf8b7929cf081fa50",
     "par": 1
   },
   {
@@ -525,10 +536,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -49,
+    "id": -412,
     "version": 1,
+    "replaces": -49,
     "title": "Manual permission",
-    "fingerprint": "f4b9b03c276441dee8866946d272780c803c39af9a2a0562877e906e0212761a",
+    "fingerprint": "345a712430a79acb63678f951f90da6c8e89ea4d748861be0da5e7e82720751a",
     "par": 2
   },
   {
@@ -613,10 +625,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -7,
+    "id": -103,
     "version": 1,
+    "replaces": -7,
     "title": "The relay",
-    "fingerprint": "584c94befe03be05117ae2a6f8754470a3eeafad98e7d7246088c3e75427d1b8",
+    "fingerprint": "ed66430f7bc5aab9613907b9d316d033e648b14e2c9bf4d6e52a286e6d4ea782",
     "par": 2
   },
   {
@@ -635,10 +648,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -37,
+    "id": -115,
     "version": 1,
+    "replaces": -37,
     "title": "Hamster on schedule",
-    "fingerprint": "946270702993d92a4e54efd81677f4e3178c2f8de1e3070a34c176f3fd574344",
+    "fingerprint": "3d71923086cf0421f255edb8af7c36bd9ca9229f2127db0d63a96750682f038a",
     "par": 2
   },
   {
@@ -701,10 +715,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -10,
+    "id": -106,
     "version": 1,
+    "replaces": -10,
     "title": "Factory shift",
-    "fingerprint": "d97095435f590b30761442e9549a07b25f77444c4c1f366587b3037e1a14be6c",
+    "fingerprint": "43d66c63f0a4f75542b77a5297e771cfef612f8ceeed997004e0771722b220ab",
     "par": 1
   },
   {
@@ -723,10 +738,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -11,
+    "id": -107,
     "version": 1,
+    "replaces": -11,
     "title": "Magnetic rescue",
-    "fingerprint": "798ca0e460f60cd44ef061adb7b99ef4d8a629b74c42e946d35d4a536a09823a",
+    "fingerprint": "cf734f249dd8526dd1f689e53844dabf412d3723f16adb200435baf756b65017",
     "par": 1
   },
   {
@@ -742,10 +758,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -12,
+    "id": -108,
     "version": 1,
+    "replaces": -12,
     "title": "A breath of air",
-    "fingerprint": "df872f35efc462c04315f84bdc24454b68ed6479438fd02654e3e0e0331f94f2",
+    "fingerprint": "4a30cbef164ab7aaf2b3bca5ff5a83a60fbbafe802f310be5f65c4e7a4408ef2",
     "par": 1
   },
   {
@@ -764,10 +781,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -42,
+    "id": -110,
     "version": 1,
+    "replaces": -42,
     "title": "Selective attraction",
-    "fingerprint": "e0b5988c5fc24c959282d2da0bcd52810946ef9b07e4ac1721c73bf67853f8fe",
+    "fingerprint": "0aedc8f8ff849cf293d6c0c287738f0f0385de8a6f64ca2319ebe2ab98514ab8",
     "par": 1
   },
   {
@@ -786,10 +804,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -43,
+    "id": -111,
     "version": 1,
+    "replaces": -43,
     "title": "Focused airflow",
-    "fingerprint": "51abb87eb2b6324579d3c85849b23325e5d71349586ecd17a5d56deb50c51f84",
+    "fingerprint": "eb694d05e2e13aa4d97e9a31257175a9ac1baf4f2c1cdb4a2527858b78362359",
     "par": 1
   },
   {
@@ -1179,10 +1198,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -39,
+    "id": -199,
     "version": 1,
+    "replaces": -39,
     "title": "Overcome a competing gear motor",
-    "fingerprint": "c779921bcc9f2e5ddfb4c49ebb8dbbc61e5b224f84eeeb1a7e594d8a6f817814",
+    "fingerprint": "32cf1408fa3a016639dccb6e3267fdc43ce1dfc8f45b49517176adb6b5319d28",
     "par": 1
   },
   {
@@ -1198,10 +1218,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -40,
+    "id": -200,
     "version": 1,
+    "replaces": -40,
     "title": "Overcome a competing belt motor",
-    "fingerprint": "a09177edc9897c45a4e7a4553cc1ee5061cfdf5f8a51c7dddfe3f60d049ed9ab",
+    "fingerprint": "7fb821f44701af9a9d0f89cb0f7b0315b74758f3a852c55a93e6a7ac176ab829",
     "par": 1
   },
   {
@@ -1547,10 +1568,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -15,
+    "id": -117,
     "version": 1,
+    "replaces": -15,
     "title": "Factory automation",
-    "fingerprint": "0d273ffddc708d457e01e2343fbcfcdffc509f4414929a0ea294486391d56e7d",
+    "fingerprint": "9fb2446ea750b902302a7d3695ed4d7485ad8ccc69c58c537f55bcd27653982d",
     "par": 2
   },
   {
@@ -1569,10 +1591,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -16,
+    "id": -118,
     "version": 1,
+    "replaces": -16,
     "title": "Delayed attraction",
-    "fingerprint": "da7d0cb292bf10f46ff653da2a6230d0b9553225004ac8824a4171b0912d4ecb",
+    "fingerprint": "3c2ae4868a1697e2f4f6724b04d1950b119caa46eed91143d7a71f4e2d28d64f",
     "par": 2
   },
   {
@@ -1591,10 +1614,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -47,
+    "id": -410,
     "version": 1,
+    "replaces": -47,
     "title": "Set your delay",
-    "fingerprint": "b0c77a673ad4e4f455baaa175794c46199f691361a799574281bc2a3c7036e23",
+    "fingerprint": "a9db5542a8e9da8c327cad14e8b3685a94e4ae442c32965334075de349bc4d16",
     "par": 2
   },
   {
@@ -1610,10 +1634,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -48,
+    "id": -411,
     "version": 1,
+    "replaces": -48,
     "title": "Remember the trigger",
-    "fingerprint": "edb2dd3eb0677e22b6adfbeb0fd0d05039de770bd915467ef65eafef2de18a4c",
+    "fingerprint": "b80be876415b69e037061dc6869d2dc2ea901d424ee133ddca8561d99d5936cc",
     "par": 2
   },
   {
@@ -1927,10 +1952,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -17,
+    "id": -197,
     "version": 1,
+    "replaces": -17,
     "title": "Double permission",
-    "fingerprint": "b87e67e466fab0f576eb1e17672632a6048a6df1c943ca609b1363d88d9b4efd",
+    "fingerprint": "693962b6d7a8a01441561537729de4d2d73cbf364ec6ed36b7151887eba0869b",
     "par": 2
   },
   {
@@ -2101,10 +2127,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -44,
+    "id": -112,
     "version": 1,
+    "replaces": -44,
     "title": "Magnetic permission",
-    "fingerprint": "324526400d36e6d9fe525d4fe74040ab779d5c7261adf2ec02f1aa94f5d99b08",
+    "fingerprint": "047c50edd394a3f9d2d005822dc24e3dcb2c2ba19e5588a73064d09bf7203c98",
     "par": 1
   },
   {
@@ -2123,10 +2150,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -45,
+    "id": -113,
     "version": 1,
+    "replaces": -45,
     "title": "Air on demand",
-    "fingerprint": "99bb84c8a02c3f4375a8935e9800d41274e47f55fd1c5fefac5efc1a3c9f2f65",
+    "fingerprint": "119be203652d02272243137fdd038e2cdf15c1803a5ebd9e5eca5b07a9198a77",
     "par": 1
   },
   {
@@ -2145,10 +2173,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -23,
+    "id": -119,
     "version": 1,
+    "replaces": -23,
     "title": "Signal to steel",
-    "fingerprint": "e7cf3e7d7d13cd597245e91e28fdd75440f773a90d63547eef5d70bf45fa93fd",
+    "fingerprint": "130de19457c886271238bf125972c3e2c054ca8d4c22c5ef41a1ea7a15218cd1",
     "par": 1
   },
   {
@@ -2335,10 +2364,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -24,
+    "id": -120,
     "version": 1,
+    "replaces": -24,
     "title": "Two keys, one engine",
-    "fingerprint": "116c9204c96ce20e8643c74547f5f95b14318f8e5e4f485a78246b215f59ae5b",
+    "fingerprint": "c59ec41a03a6722428a5ae31734c036f710861914bf8e3fbdc6b5f6bf673aa7a",
     "par": 2
   },
   {
@@ -2357,10 +2387,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -25,
+    "id": -121,
     "version": 1,
+    "replaces": -25,
     "title": "Slow start",
-    "fingerprint": "6b71eee6f8e5509ae14d62252d6b0c59ecfee49dd4d596ff67a031a1a52f9e1e",
+    "fingerprint": "1c870c53057b7a578e2feb0d3d86b5651062bed7c16fc07763271cf1cbce8293",
     "par": 3
   },
   {
@@ -2379,10 +2410,11 @@
       "position": 4,
       "angle": 0.03
     },
-    "id": -41,
+    "id": -205,
     "version": 1,
+    "replaces": -41,
     "title": "Engage the clutch",
-    "fingerprint": "d8e9e12bd9276ec7a85bc7db7d6fb316eb99cf3553e4a3f4bb9ee1272f989d4a",
+    "fingerprint": "d1728cddbac131bf2bfd09454cf342a43ca72fea25520efb43f54a4140e4c140",
     "par": 1
   },
   {
@@ -2603,8 +2635,8 @@
     "alternatives": ["two ramps in an L-turn"],
     "forbidden": ["a fourth ramp"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2691,8 +2723,8 @@
     "alternatives": ["a ramp turned 25° placed a little lower"],
     "forbidden": ["a part inside the tunnel"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2710,11 +2742,11 @@
     "concepts": ["fork", "yaw", "build zone"],
     "estimateMinutes": 4,
     "twist": "Both shafts sit under the same box; only the ramp’s turn decides which one the ball takes.",
-    "alternatives": ["a ramp turned 80° to 100°"],
+    "alternatives": ["a ramp turned 85° to 95°"],
     "forbidden": ["a ramp outside the marked box"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2735,8 +2767,8 @@
     "alternatives": ["either ramp nudged 4 px along any axis"],
     "forbidden": ["both balls in one cup"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2779,8 +2811,8 @@
     "alternatives": ["the chute nudged 4 px along any axis"],
     "forbidden": ["a straight chute through the block"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2867,8 +2899,8 @@
     "alternatives": ["the fan nudged 4 px, which snaps back into its niche"],
     "forbidden": ["a fan outside a niche", "the niche past the hill"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2889,8 +2921,8 @@
     "alternatives": ["a ramp 10 px lower"],
     "forbidden": ["a part behind the wall"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2911,8 +2943,8 @@
     "alternatives": ["the ramp nudged 4 px along any axis"],
     "forbidden": ["a ramp that skips the flat gate"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2974,8 +3006,8 @@
     "alternatives": ["either chute on top"],
     "forbidden": ["both chutes at one height"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2996,8 +3028,8 @@
     "alternatives": ["a ramp 10 px lower"],
     "forbidden": ["a part touching the door"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -3018,8 +3050,8 @@
     "alternatives": ["the wheel anywhere in the plane of the generator"],
     "forbidden": ["a wheel in front of the wall"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -3268,10 +3300,11 @@
       "A light sensor sends a signal while light reaches it, and a flashlight switches on when pressed.",
       "Put a flashlight under the weight facing the eye, and wire the eye to dynamite at the brick panel."
     ],
-    "id": -388,
+    "id": -461,
     "version": 1,
+    "replaces": -388,
     "title": "Torch and blast",
-    "fingerprint": "42c000faad69e3a8086b325c761b9bc595b41eb4051735db3e0addd03ab928f5",
+    "fingerprint": "5fc6f95e04b0c1d299b4cb8c098a5557b594ffc335494484868947e226dad71d",
     "par": 2
   },
   {
@@ -3400,10 +3433,11 @@
       "A magnifier gathers sunlight into one hot spot that can light a fuse.",
       "Focus the sun on the fuse with a magnifier, and put dynamite at the far end of the fuse."
     ],
-    "id": -393,
+    "id": -462,
     "version": 1,
+    "replaces": -393,
     "title": "Sunlit fuse",
-    "fingerprint": "6d0a8138413552870cc83fcc7d2c3bd8308f910fe41cb9e05ecb50c4c5a62bec",
+    "fingerprint": "80be0801aac57c03ad71827f463011c2bc6eb037ff8128c4082686111436f0d2",
     "par": 2
   },
   {

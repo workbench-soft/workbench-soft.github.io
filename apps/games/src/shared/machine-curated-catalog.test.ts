@@ -17,7 +17,7 @@ describe('W05 curated campaign acceptance', () => {
     }
     for (const mission of CURATED_CAMPAIGN) {
       const level = authoredLevelAt(mission.id)!;
-      expect(level.title).toBe(mission.title);
+      expect(level.title).toBe(mission.title + (mission.replaces === undefined ? '' : ' — exact route'));
       expect(level.goals.length).toBeGreaterThan(0);
       expect(mission.version).toBe(1);
       expect(mission.estimateMinutes).toBeGreaterThan(0);
