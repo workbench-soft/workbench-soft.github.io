@@ -73,7 +73,7 @@ describe('Smudge stroke', () => {
 
   it('flushes the final short movement once', () => {
     const raster = testRaster();
-    const stroke = createSmudgeStroke(raster, { x: 23.5, y: 16.5 }, settings);
+    const stroke = createSmudgeStroke(raster, { x: 23.9, y: 16.5 }, settings);
     stroke.move({ x: 24.5, y: 16.5 });
     expect(stroke.finish()).not.toBeNull();
     expect(raster.at(24, 16)[0]).toBeGreaterThan(0);
