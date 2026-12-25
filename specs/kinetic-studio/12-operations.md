@@ -256,9 +256,10 @@ room reconnects. Each distinct one goes to `POST /api/kinetic/client-event` by
 
 ### W01/Q03 — alert thresholds and E04 drift check (2026-12-11)
 
-`src/shared/kinetic-alert-thresholds.ts` turns one window of `KINETIC_EVENT`
-and `KINETIC_RUN_METRICS` counts into alerts. It triggers an investigation;
-it does not claim an SLO.
+These limits start an investigation when a person reads Workers Logs. They do
+not claim an SLO, and no job checks them: that needs Observability query access
+to the Cloudflare account. The code that computed them had no caller and was
+removed on 2026-12-25.
 
 | Alert           | Fires when                                     | Level |
 | --------------- | ---------------------------------------------- | ----- |
@@ -275,5 +276,8 @@ it does not claim an SLO.
   callbacks on seeds 1, 7 and 42: 1x and 0.5x end within one tick of the wall
   clock, catch-up stays under the 60-tick overload line, 2x reaches the tick
   cap with no debt.
-- **Not wired** no scheduled job reads Workers Logs yet; the account's
-  Observability query access and a dashboard remain to set up.
+- **What runs without a person** each deployment checks the live release. The
+  daily `kinetic-production-sweep.yml` starts the live suites, whose failed
+  runs show in GitHub Actions, and `do-quota-alert.yml` watches the daily
+  write budget. None of them sees `save_failed`, `run_overload`, join
+  success or client errors of real players.
