@@ -3,6 +3,10 @@
   min-width: 0;
   max-width: 100%;
 }
+/* Safari adds the full text of a long option to the width of the panel. */
+.options select {
+  contain: paint;
+}
 .options label:has(select),
 .options label:has(input[type='text']) {
   flex-wrap: wrap;
