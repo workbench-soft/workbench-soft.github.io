@@ -83,6 +83,12 @@ after an interrupted request, in the authenticated local Worker test.
         Evidence: `room-v3-session-offline-history.test.ts` and the Undo part of
         `scripts/paint-browser-v3-offline-queue.mjs`.
 
+- [x] C11: a reopened tab gets its room back while the browser still frees the lock
+      of the closed or crashed tab. It waits up to 5 s, then says that another tab has
+      the room. Depends on: none. Paths: `src/paint/collaboration/room-lock.ts`.
+      Tests: `room-lock-wait.test.ts`. Found by the two-device check: 1 of 4 runs that
+      got as far as the killed tab opened a local project.
+
 ### Design of C10
 
 Baseline: main `eb98be43`. The journal holds 1 `pending` entry with the exact
