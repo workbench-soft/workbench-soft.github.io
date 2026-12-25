@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { step } from './paint-browser-engine-steps.mjs';
 import { pixel } from './paint-browser-move.mjs';
 import {
   applyEncoded,
@@ -18,7 +19,11 @@ export async function verifySharedInteractions(first, second) {
   assert.equal(await first.locator('#exportDialog').isVisible(), true, 'Remote projection preserves the dialog');
   await first.keyboard.press('Escape');
   await exchange(first, second);
+  await step(verifySharedTouch, first, second);
+  await verifyRoleDowngrade(first);
+}
 
+async function verifySharedTouch(first, second) {
   await first.locator('[data-tool="brush"]').click();
   const client = await first.context().newCDPSession(first);
   const box = await first.locator('#stage').boundingBox();
@@ -42,7 +47,9 @@ export async function verifySharedInteractions(first, second) {
     if (touching) await client.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
     await client.detach();
   }
+}
 
+async function verifyRoleDowngrade(first) {
   const before = await digest(first);
   const operations = await exportEncoded(first);
   await first.locator('[data-tool="brush"]').click();

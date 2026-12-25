@@ -38,7 +38,8 @@ export async function verifyPhotoStyles(browser, url) {
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.75, y, { steps: 4 });
     await page.mouse.up();
-    assert.equal(await split.inputValue(), '75');
+    // WebKit can deliver the last pointer move after the driver's call returns.
+    await page.waitForFunction((input) => input.value === '75', await split.elementHandle(), { timeout: 5000 });
     await split.press('ArrowLeft');
     assert.equal(await split.inputValue(), '74');
     await action('After').click();

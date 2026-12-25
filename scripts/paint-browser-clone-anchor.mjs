@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { tapOrClick } from './paint-browser-engine-steps.mjs';
 import {
   expectTemporaryArtwork,
   expectTemporaryTool,
@@ -26,7 +27,7 @@ export async function verifyCloneAnchor(page, original) {
   await sample.click();
   assert.equal(await sample.getAttribute('aria-pressed'), 'true');
   const next = await temporaryPoint(page, 420, 200);
-  await page.touchscreen.tap(next.x, next.y);
+  await tapOrClick(page, next.x, next.y);
   await page.waitForFunction(() => document.getElementById('sample').getAttribute('aria-pressed') === 'false');
   assert.notEqual(await anchor.evaluate((node) => node.style.left), first, 'Touch replaces the clone anchor');
   await expectTemporaryArtwork(page, original, 'Touch anchor placement does not edit artwork');

@@ -59,6 +59,7 @@ export async function verifyBlendModes(page) {
         partial,
         { w: 12, h: 10, mime: 'image/png', transparent: true, quality: 1 },
         make,
+        { loadRgbaPng: () => import('/paint/modules/export-rgba-png.js') },
       );
       const bitmap = await createImageBitmap(blob);
       const decoded = canvas();

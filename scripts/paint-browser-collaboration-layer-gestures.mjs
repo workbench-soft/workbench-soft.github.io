@@ -41,7 +41,8 @@ export async function verifySharedLayerGestures(first, second) {
     await first.locator('#color').fill('#ff6600');
     await startStroke(first, { x: 200, y: 200 }, { x: 400, y: 200 });
     const label = kind === 'lock' ? 'Lock Shared top' : 'Visibility of Shared top';
-    await activeRow(second).getByRole('button', { name: label, exact: true }).click();
+    // Firefox has one mouse for all windows, and the first editor holds it.
+    await activeRow(second).getByRole('button', { name: label, exact: true }).press('Space');
     await applyEncoded(first, await exportEncoded(second));
     assert.equal(
       await first.evaluate(() => window.paintCollaboration.invoke('collaboration-editor', 'busy')),

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mousePointerId } from './paint-browser-engine-steps.mjs';
 import { digest, exportEncoded, startStroke } from './paint-browser-collaboration-utils.mjs';
 import {
   assertEmptyPresence,
@@ -22,7 +23,7 @@ export async function verifyPresenceLifecycle(first, second) {
   assert.deepEqual(await exportEncoded(second), targetDocument, 'Presence delivery never appends raster operations');
   await first
     .locator('#viewport')
-    .dispatchEvent('pointercancel', { pointerId: 1, pointerType: 'mouse', bubbles: true });
+    .dispatchEvent('pointercancel', { pointerId: mousePointerId, pointerType: 'mouse', bubbles: true });
   assert.equal(
     await first.evaluate(() => window.paintCollaboration.presence.local().stroke),
     null,
