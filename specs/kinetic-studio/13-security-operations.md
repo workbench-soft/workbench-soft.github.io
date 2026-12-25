@@ -107,7 +107,7 @@ charges its budget. A message passes in this order:
 | Unauthorized delete, run, revoke | Role and owner checks in the room                              | `machine-private-invitations`, run-control tests |
 | Viewer escalation                | Viewer role rejected before the edit bucket                    | `machine-peer-quota`, `machine-member-socket`    |
 | Guessing a private room id       | 96-bit random id, cookie path-scoped, no listing               | Private body and invitation tests                |
-| XSS in names and levels          | React text rendering, no `innerHTML` with user text            | Component tests; `nosniff` and frame headers     |
+| XSS in names and levels          | React text rendering, no `innerHTML` with user text            | `kinetic-script-text-smoke`; frame headers       |
 | Oversized or recursive frames    | Byte limits before `JSON.parse`; parsers bound depth and count | `machine-protocol-fuzz`, `machine-body-fuzz`     |
 | Malformed or fuzzed messages     | Typed parsers return nothing; invalid budget closes the socket | `machine-protocol-fuzz`, `machine-peer-junk`     |
 | Rate abuse on one socket         | Edit, cursor, read and invalid buckets                         | `machine-peer-quota`, `machine-peer-junk`        |
