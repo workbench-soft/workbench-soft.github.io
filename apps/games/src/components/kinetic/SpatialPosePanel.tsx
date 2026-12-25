@@ -8,6 +8,7 @@ import {
   type Pose,
   type PoseField,
 } from '../../kinetic/spatial/inspector-fields.ts';
+import { PoseInput } from './PoseInput.tsx';
 import { spatialCopy } from '../../kinetic/spatial/spatial-copy.ts';
 
 type Props = {
@@ -53,14 +54,11 @@ export function SpatialPosePanel(props: Props) {
         {POSE_FIELDS.map((field) => (
           <label key={field} class="precise-field">
             <span>{copy.fields[field]}</span>
-            <input
+            <PoseInput
               id={`spatial-${field}`}
-              key={pose ? `${field}:${readField(pose, field)}` : field}
-              type="text"
-              inputMode="decimal"
-              defaultValue={pose ? String(readField(pose, field)) : ''}
-              disabled={!enabled || !pose}
-              readOnly={!!saveBlocked}
+              value={pose ? String(readField(pose, field)) : ''}
+              disabled={!pose}
+              readOnly={!enabled || !!saveBlocked}
               aria-keyshortcuts="ArrowUp ArrowDown"
               aria-describedby={saveBlocked ? 'spatial-pose-save-status' : undefined}
               onChange={(event) => {
