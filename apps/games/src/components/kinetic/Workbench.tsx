@@ -1,5 +1,4 @@
 import { Component } from 'preact';
-import { srOnly } from './sr-only.ts';
 import { workbenchControlsCopy } from './workbench-controls-copy.ts';
 
 // Keep the canvas, GPU sibling and independently rendered controls mounted.
@@ -28,7 +27,7 @@ export class Workbench extends Component {
         <div id="context-part-tools-panel"></div>
         <div id="group-context-menu-panel"></div>
         <div id="notice-panel"></div>
-        <output id="save-announcement" style={srOnly}></output>
+        <div id="save-announcement-panel"></div>
       </section>
     );
   }

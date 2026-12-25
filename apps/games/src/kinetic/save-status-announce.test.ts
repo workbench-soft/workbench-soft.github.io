@@ -7,7 +7,7 @@ const region = () => document.getElementById('save-announcement')!.textContent;
 
 beforeEach(() => {
   vi.useFakeTimers();
-  document.body.innerHTML = '<output id="save-announcement"></output>';
+  document.body.innerHTML = '<div id="save-announcement-panel"></div>';
 });
 afterEach(() => vi.useRealTimers());
 
