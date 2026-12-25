@@ -5,9 +5,11 @@ export function bindPanelViewport(root: HTMLElement, state: PanelController, can
   const resize = () => {
     const viewport = window.visualViewport;
     const width = root.clientWidth;
-    const rootTop = root.getBoundingClientRect().top;
-    const top = Math.round(Math.max(0, (viewport?.offsetTop ?? 0) - rootTop));
-    const bottom = (viewport?.height ?? innerHeight) + (viewport?.offsetTop ?? 0);
+    // Page coordinates: with its keyboard open, iPhone Safari counts the scroll in both offsetTop and the rectangle.
+    const rootTop = root.getBoundingClientRect().top + scrollY;
+    const viewTop = viewport?.pageTop ?? scrollY;
+    const top = Math.round(Math.max(0, viewTop - rootTop));
+    const bottom = (viewport?.height ?? innerHeight) + viewTop;
     const footer = document.querySelector('footer')?.getBoundingClientRect().height ?? 0;
     const height = Math.round(Math.max(1, Math.min(root.clientHeight - top, bottom - rootTop - top - footer)));
     if (state.width === width && state.height === height && state.top === top) return;

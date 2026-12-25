@@ -14,7 +14,16 @@ export async function partsSearch(page: IphonePage, name: string) {
   assert.ok(await page.device.keyboardShown(), 'The on-screen keyboard is open');
   const open = await viewport(page);
   await page.device.shot(name + '-keyboard');
-  console.log('IOS keyboard', name, { before, open });
+  const geometry = await page.device.read(() => {
+    const [root, search] = ['editor-layout', 'parts-search'].map(
+      (id) => document.getElementById(id)?.getBoundingClientRect().top,
+    );
+    const { pageTop, offsetTop } = window.visualViewport!;
+    const layout = document.querySelector<HTMLElement>('.studio-layout')?.style;
+    const style = `top ${layout?.top} height ${layout?.height}`;
+    return { pageTop, offsetTop, scrollY, root, search, style };
+  });
+  console.log('IOS keyboard', name, JSON.stringify({ before, open, geometry }));
   assert.equal(open.scale, 1, 'Safari does not zoom into the search field');
   assert.ok(open.height < before.height, 'The keyboard takes part of the screen');
   for (const id of ['parts-search', 'close-library'])

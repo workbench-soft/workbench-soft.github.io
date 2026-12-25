@@ -81,6 +81,8 @@ export async function openIphone(server: string, udid: string, shots: string): P
       await delay(1500);
     },
     async leaveAndReturn() {
+      // Home leaves Safari at once. Another app can take longer to open than the run lasts.
+      await mobile('pressButton', { name: 'home' });
       await mobile('activateApp', { bundleId: 'com.apple.Preferences' });
       await delay(4000);
       await mobile('activateApp', { bundleId: 'com.apple.mobilesafari' });

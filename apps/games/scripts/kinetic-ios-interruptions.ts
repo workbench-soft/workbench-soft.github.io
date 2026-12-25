@@ -64,7 +64,6 @@ export async function appSwitch(page: IphonePage, name: string, local: boolean) 
     );
   });
   await page.tap('#play');
-  await phaseIs(page, 'RUNNING');
   await page.device.leaveAndReturn();
   const left = await page.device.read(() => document.documentElement.dataset.iosLeft);
   console.log('IOS app switch', name, { left });
