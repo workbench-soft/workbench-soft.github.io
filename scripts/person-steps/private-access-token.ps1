@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $repo = Join-Path $env:WBS_ROOT 'workbench-soft.github.io\apps\private'
 $env:BWS_ACCESS_TOKEN = [Environment]::GetEnvironmentVariable('BWS_ACCESS_TOKEN', 'User')
-$project = (mise x -- bws project list -o json | ConvertFrom-Json | Where-Object { $_.name -eq 'workbench-soft' }).id
+$project = ((mise x -- bws project list -o json | ConvertFrom-Json) | Where-Object { $_.name -eq 'workbench-soft' }).id
 
 function Test-Access {
   Push-Location $repo
