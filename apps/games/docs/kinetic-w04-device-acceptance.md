@@ -37,7 +37,8 @@ must not be presented as a physical-device or screen-reader pass.
 with USB debugging. Set `ANDROID_SERIAL` to its number from `adb devices`. It
 taps, swipes, rotates, opens the keyboard, leaves the browser and presses Back
 through Android, then measures the start on a 4G profile, the answer to a dragging finger and the
-frame rate of 240 parts in 2D and 3D. It opens one tab of its own. Saved Kinetic projects and settings are copied first
+frame rate and the run timer of 240 parts in 2D and 3D. `KINETIC_STEPS` picks steps by name, such as
+`launch|keyboard` or `240 parts`, so a part of the run fits into a minute. It opens one tab of its own. Saved Kinetic projects and settings are copied first
 and put back at the end. If a run is cut off, the next run puts them back.
 
 ## Checks on each applicable device
@@ -95,9 +96,12 @@ behavior and readable settings, without relying on a human stopwatch.
 
 ## Result record
 
-| Release                                  | Device / OS           | Browser / assistive technology | Checks     | Measurements / issues | Tester |
-| ---------------------------------------- | --------------------- | ------------------------------ | ---------- | --------------------- | ------ |
-| d9264afe154ac3ac30bfbb2c3c902b21105a8c7b | Pending actual device | —                              | Unverified | —                     | —      |
+| Release                                           | Device / OS                                            | Browser / assistive technology | Checks                                                                                                                                                             | Measurements / issues                                                                                                                                  | Tester        |
+| ------------------------------------------------- | ------------------------------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `0447c629`, 2026-12-25                            | Pixel 11 Pro XL, Android 17                            | Chrome 159, no screen reader   | First mission by touch in a live room, upright and sideways: place, move, rotate, undo, controls, app switch, browser bars. Upright parts search with the keyboard | All pass. Menu usable on Chrome's Fast 4G profile, nothing cached: 1.21, 1.19, 1.17 s; warm 0.19, 0.09, 0.15 s                                         | Automated run |
+| `7279796d`, 2026-12-25 (went live during the run) | Same phone                                             | Same                           | Local project, app switch, Back, 240 parts in 2D and 3D, dragging                                                                                                  | All pass. 59 to 60 FPS in 2D and 60 FPS in 3D while running, p95 16.8 ms. Finger to painted frame p95 13 ms in 2D and 11 ms in 3D. Battery 29 to 30 °C | Automated run |
+| Pending                                           | Same phone                                             | TalkBack                       | Unverified                                                                                                                                                         | Also pending: sideways keyboard, cold start of a local workshop on 4G, two fingers in 3D                                                               | —             |
+| Pending                                           | iPhone or iPad, lower-powered Android, NVDA, VoiceOver | —                              | Unverified                                                                                                                                                         | No such device was available                                                                                                                           | —             |
 
 Record the exact device model, OS, browser and assistive-technology
 versions. Include the tested release, scene or mission and expected
