@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Paint speaks your language in the side panel:** the settings, tool guides, layer controls and status messages follow the browser in 9 languages. A visitor loads only their own language.
+- **Paint dialogs speak your language too:** New, Export, Inpaint, Upscale, Recent and the list of shortcuts follow the browser, and so do the header and the status bar.
 - **Memories:** the page and the guides use the new tab names, Memories, Months and Trips. They describe Share in the photo view, the frame on the last opened photo and the slider for the time on the phone. The privacy policy says when the phone copy goes.
 - **Paint says what a command did:** Undo, Redo and the selection commands show their result in the status bar, and a screen reader also hears the zoom and the new place of a layer. In 9 languages.
 - **Paint texture repair:** Local repair (texture) no longer copies a nearby object, such as teeth onto a cheek. It looks over the whole area for a patch that fits, and uses the smooth repair when there is none.

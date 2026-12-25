@@ -2,20 +2,21 @@ import { Select } from '@workbench-soft/web-ui/select';
 import { ExportFormatFields } from './ExportFormatFields';
 import { ExportSizeFields } from './ExportSizeFields';
 import type { ExportFieldProps } from './export-types';
+import { uiText } from './ui-text';
 
 type Props = ExportFieldProps & { scale: (factor: number) => void };
 
-const formatOptions = [
-  { value: 'image/png', label: 'PNG · lossless' },
-  { value: 'image/jpeg', label: 'JPEG · smaller file' },
-  { value: 'image/webp', label: 'WebP · efficient' },
-];
-
 export function ExportFields({ values, change, scale }: Props) {
+  const text = uiText().dialog;
+  const formats = [
+    { value: 'image/png', label: 'PNG · ' + text.lossless },
+    { value: 'image/jpeg', label: text.jpeg },
+    { value: 'image/webp', label: text.webp },
+  ];
   return (
     <>
       <label>
-        Filename
+        {text.filename}
         <input
           id="exportName"
           value={values.name}
@@ -26,11 +27,11 @@ export function ExportFields({ values, change, scale }: Props) {
       </label>
       <Select
         id="exportFormat"
-        label="Format"
-        options={formatOptions}
+        label={text.format}
+        options={formats}
         value={values.mime}
-        placeholder="Choose format"
-        unavailableLabel="Format unavailable"
+        placeholder={text.chooseFormat}
+        unavailableLabel={text.noFormat}
         onValueChange={(mime) => change('mime', mime)}
       />
       <ExportSizeFields values={values} change={change} scale={scale} />

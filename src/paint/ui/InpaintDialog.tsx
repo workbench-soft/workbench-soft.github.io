@@ -4,6 +4,7 @@ import { useCallback, useRef } from 'react';
 import type { RefObject } from 'react';
 import { attachInpaintDrag } from '../../../public/paint/modules/inpaint-popover.js';
 import type { InpaintMode } from './inpaint-dialog-types';
+import { uiText } from './ui-text';
 
 type Props = {
   open: boolean;
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }: Props) {
+  const copy = uiText().inpaint;
   const floating = mode.mode === 'floating';
   const title = useRef<HTMLDivElement>(null);
   const dispose = useRef<(() => void) | null>(null);
@@ -55,9 +57,9 @@ export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }
             next?.focus({ preventScroll: true });
           }}
         >
-          <div className="eyebrow">Intelligent retouching</div>
+          <div className="eyebrow">{copy.eyebrow}</div>
           <div id="aiTitle" ref={title}>
-            <Dialog.Title>Inpaint selection</Dialog.Title>
+            <Dialog.Title>{copy.title}</Dialog.Title>
           </div>
           <div ref={attach} />
         </PaintModalContent>

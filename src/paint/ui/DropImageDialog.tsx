@@ -4,8 +4,10 @@ import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import type { DropChoiceRequest, DropMode } from '../engine/file-drop-policy';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function DropImageDialog() {
+  const text = uiText().dialog;
   const [request, setRequest] = useState<DropChoiceRequest | null>(null);
   const pending = useRef<DropChoiceRequest | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -48,22 +50,22 @@ export function DropImageDialog() {
             else document.getElementById('stage')?.focus({ preventScroll: true });
           }}
         >
-          <Dialog.Title>Import {multiple ? 'dropped images' : 'dropped image'}</Dialog.Title>
+          <Dialog.Title>{multiple ? text.dropMany : text.dropOne}</Dialog.Title>
           <Dialog.Description className="guide">
-            Add to the current artwork or replace it. Undo restores the previous artwork.
-            {multiple && ' When replacing, the first image sets the canvas and the rest become layers.'}
+            {text.dropHelp}
+            {multiple && ' ' + text.dropManyHelp}
           </Dialog.Description>
           <div className="dialog-actions">
             <Dialog.Close asChild>
               <Button variant="secondary" type="button">
-                Cancel
+                {text.cancel}
               </Button>
             </Dialog.Close>
             <Button variant="secondary" type="button" onClick={() => finish('replace')}>
-              Replace all
+              {text.replaceAll}
             </Button>
             <Button variant="primary" type="button" onClick={() => finish('layer')}>
-              {multiple ? 'New layers' : 'New layer'}
+              {multiple ? text.newLayers : text.newLayer}
             </Button>
           </div>
         </PaintModalContent>

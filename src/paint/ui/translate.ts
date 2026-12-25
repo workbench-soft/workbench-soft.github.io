@@ -1,5 +1,6 @@
 import type { PaintLanguage } from './paint-language';
 import { resultCopy, resultLocales } from './result-copy';
+import { engineFaults } from './engine-faults';
 import { en, type UiText } from './text/en';
 import { fill, uiLanguage, uiText } from './ui-text';
 
@@ -26,23 +27,40 @@ function learn(english: string, find: Find) {
     ]);
 }
 
-// The panel comes first, since "Color" is a setting there and a blend mode among the layers.
-for (const area of ['panel', 'guide', 'action', 'file', 'layer'] as const)
+// The engine says these. The panel comes first, since "Color" is a setting there and a blend mode among the layers.
+const spoken = ['panel', 'guide', 'action', 'file', 'inpaint', 'job'] as const;
+const labels = ['layer', 'dialog', 'keys', 'upscale'] as const;
+for (const area of [...spoken, ...labels])
   for (const [key, english] of Object.entries(en[area]))
-    // A layer label such as "Select {0}" would swallow each sentence that starts the same way.
-    if (area !== 'layer' || !english.includes('{0}'))
+    // A label such as "Select {0}" would swallow each sentence that starts the same way.
+    if (!labels.some((label) => label === area) || !english.includes('{0}'))
       learn(english, (text) => (text[area] as Record<string, string>)[key]);
 for (const [key, english] of Object.entries(resultLocales.en))
   learn(english, () => resultCopy(uiLanguage())[key as keyof typeof resultLocales.en]);
 
-// A sentence inside a message is a reason of the engine. Any other part is a number or a name of the person.
-const reason = (part: string) => (part.endsWith('.') ? translate(part).text : part);
+for (const [english, find] of Object.entries(engineFaults)) learn(english, find);
+
+const models = [en.job.photo, en.job.general, en.job.runtime, en.job.disk];
+// A sentence or a model inside a message comes from the engine. Any other part is a number or a name of the person.
+const reason = (part: string) => (part.endsWith('.') || models.includes(part) ? translate(part).text : part);
+
+// "models 12 MB · runtime 3 MB ready" is a list. Each part is a known text or a size.
+function translateList(message: string) {
+  const parts = message.split(' · ').map((part) => ({ part, ...translate(part) }));
+  const known = parts.every(
+    ({ part, lang }) => lang !== 'en' || /^[\d\s.,×→/%]+(px|[KMG]?i?B)?( \/ [\d.]+ [KMG]?i?B)?$/.test(part),
+  );
+  return known && parts.map(({ text }) => text).join(' · ');
+}
 
 /** The engine writes in English. A known text comes back in the language of the editor, with its `lang`. */
 export function translate(message: string): { text: string; lang: PaintLanguage } {
   const lang = uiLanguage();
+  if (lang === 'en') return { text: message, lang };
   const known = exact.get(message);
   if (known) return { text: known(uiText()), lang };
+  const list = message.includes(' · ') && translateList(message);
+  if (list) return { text: list, lang };
   for (const [pattern, find] of patterns) {
     const found = pattern.exec(message);
     if (found) return { text: fill(find(uiText()), ...found.slice(1).map(reason)), lang };

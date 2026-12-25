@@ -108,9 +108,10 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       `ui-text.test.ts` knows each engine message, and `verifyPanelLanguage`
       finds no English in the Russian and Japanese panel. The list of shortcuts
       moves to U02.
-- [ ] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
-      the list of shortcuts in 9 languages
-      (P21). Depends on: U01.
+- [x] U02: the header, the New, Export, Inpaint, Upscale and Recent dialogs and
+      the list of shortcuts in 9 languages (P21). Depends on: U01. Evidence,
+      2026-12-25: `verifyDialogLanguage` opens each of them in Russian and
+      Japanese at 1280 and 390 px. It fails when the texts do not load.
 - [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
 - [ ] U04: Liquify opens from the Retouch group too (R06).
 - [ ] D01: the acceptance table, architecture, collaboration and correction docs
