@@ -42,6 +42,8 @@ export async function verifyV3ServiceDisjoint(harness, url) {
     await move(owner, [editor, viewer], '#undo', await digestWithout(owner, peerOnly));
     await paint(editor, [owner, viewer], '#2b9bd0', own);
     const both = await paint(owner, [editor, viewer], '#d64135', apart);
+    for (const id of ['#undo', '#redo'])
+      assert.equal(await viewer.locator(id).isDisabled(), true, `A viewer has no ${id}`);
     await move(editor, [owner, viewer], '#undo', peerOnly);
     await move(editor, [owner, viewer], '#redo', both);
     const before = await waitV3Generation(editor, 1);
