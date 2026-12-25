@@ -43,6 +43,17 @@ competition modes keep their own mode record with the round and the turn, and
 refuse a command for an ended round before the room rules run. The room rules
 then check the role and what the owner left to editors.
 
+- **Host** a public room has no owner, so the host role stays with its player
+  through a reload or a server restart. After 30 seconds away it passes on.
+- **Next round** Rematch repeats a competition. New round opens the campaign,
+  and the host may pick another mission until the round starts.
+- **Competition** each player builds in their own machine and tests it with
+  Submit attempt. The panel draws the plan of a machine that a rival shared,
+  and of every machine after the round.
+- **Checks** the `catalogue` browser shard plays all four modes to the end.
+  `scripts/kinetic-modes-acceptance.ts` repeats the matches with a Worker
+  restart, and `scripts/kinetic-modes-load.ts` runs 12 members in each mode.
+
 ## Reconnect and stale messages
 
 A reconnect never lets the old connection change the room on screen. Each

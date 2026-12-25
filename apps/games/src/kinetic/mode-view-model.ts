@@ -3,9 +3,6 @@ import { fill } from './i18n/define.ts';
 import type { ModeText } from './mode-copy.ts';
 import type { ModeView } from './mode-client.ts';
 
-export const modeHeading = ({ mode, phase }: ModeState, text: ModeText) =>
-  mode === 'free' ? text.free : `${text[mode]} · ${text[phase]}`;
-
 export type PlayerRow = { id: string; label: string; detail: string; current: boolean };
 
 export function playerName(state: ModeState, id: string, text: ModeText) {
@@ -37,12 +34,6 @@ export function playerRows(view: ModeView, text: ModeText): PlayerRow[] {
   });
 }
 
-/** Seconds to the end of the turn or the build time, on the server clock; undefined without a limit. */
-export function secondsLeft({ state, skew }: ModeView, now = Date.now()) {
-  const deadline = state.phase === 'playing' ? (state.turn?.deadline ?? state.competition?.deadline) : undefined;
-  return deadline === undefined ? undefined : Math.max(0, Math.ceil((deadline + skew - now) / 1000));
-}
-
 export function turnLines(view: ModeView, text: ModeText) {
   const turn = view.state.turn;
   if (!turn || view.state.phase !== 'playing') return [];
@@ -53,10 +44,30 @@ export function turnLines(view: ModeView, text: ModeText) {
   ];
 }
 
+/** What the server measured in one attempt, or that the machine did not solve the mission. */
+export const attemptText = ({ won, parts = 0, ticks = 0 }: Pick<Standing, 'won' | 'parts' | 'ticks'>, text: ModeText) =>
+  won ? fill(text.best, { parts, ticks }) : text.noWin;
+
+/** What a player needs to hear when their own part of the round changes, wherever they look. */
+export function modeNews(before: ModeState | undefined, view: ModeView, text: ModeText): string | undefined {
+  const { state, you } = view;
+  if (!before || state.mode === 'free') return;
+  if (state.phase === 'playing' && state.turn?.active === you && before.turn?.turnId !== state.turn?.turnId)
+    return text.yourTurn;
+  if (before.phase !== state.phase || before.mode !== state.mode) return `${text[state.mode]}: ${text[state.phase]}`;
+  const mine = (mode: ModeState) => mode.competition?.competitors.find((c) => c.participantId === you);
+  const last = mine(state)?.last;
+  if (last && last.runId !== mine(before)?.last?.runId) return attemptText(last, text);
+}
+
 export function standingLine(state: ModeState, row: Standing, text: ModeText) {
-  const result = row.won ? fill(text.best, { parts: row.parts ?? 0, ticks: row.ticks ?? 0 }) : text.noWin;
   const attempts = fill(text.attempts, { n: row.attempts });
-  return [fill(text.place, { n: row.place }), playerName(state, row.participantId, text), result, attempts].join(' · ');
+  return [
+    fill(text.place, { n: row.place }),
+    playerName(state, row.participantId, text),
+    attemptText(row, text),
+    attempts,
+  ].join(' · ');
 }
 
 export const isHost = (view?: ModeView) => !!view?.you && view.you === view.state.host;
