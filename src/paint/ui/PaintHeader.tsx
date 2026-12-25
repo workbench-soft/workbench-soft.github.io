@@ -1,6 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { FileActionButton } from './FileActionButton';
 import type { FileActionId } from './file-toolbar-types';
+import { uiLanguage, uiText } from './ui-text';
 
 type Props = {
   renderAction?: (id: FileActionId) => ReactNode;
@@ -21,9 +22,10 @@ export function PaintHeaderContents({
   filePicker,
   sharedProject,
 }: Props) {
+  const text = uiText().dialog;
   return (
     <>
-      <a className="brand" href="/" aria-label="Workbench Soft home">
+      <a className="brand" href="/" aria-label={text.home}>
         <img src="/paint/icon.svg" alt="" width={34} height={34} />
         <span>
           <small>WORKBENCH SOFT</small>
@@ -32,21 +34,21 @@ export function PaintHeaderContents({
           </strong>
         </span>
       </a>
-      <div className="commands" role="group" aria-label="File actions">
+      <div className="commands" lang={uiLanguage()} role="group" aria-label={text.files}>
         {renderAction('new')}
         {renderAction('open')}
         <button
           id="recentFiles"
           type="button"
           data-paint-react={toggleRecent ? '' : undefined}
-          aria-label="Recent files"
+          aria-label={text.recentFiles}
           aria-controls={recentOpen || !toggleRecent ? 'recoveryPanel' : undefined}
           aria-haspopup="dialog"
           aria-expanded={recentOpen}
-          title="Recent files"
+          title={text.recentFiles}
           onClick={toggleRecent}
         >
-          Recent
+          {text.recent}
         </button>
         <input
           ref={filePicker}
@@ -65,7 +67,7 @@ export function PaintHeaderContents({
           }
         />
       </div>
-      <div className="commands history" role="group" aria-label="History">
+      <div className="commands history" lang={uiLanguage()} role="group" aria-label={text.history}>
         {renderAction('undo')}
         {renderAction('redo')}
       </div>

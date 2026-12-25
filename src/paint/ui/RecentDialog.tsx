@@ -3,6 +3,7 @@ import { PaintModalContent } from './PaintModalContent';
 import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { positionRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
 import type { RecentDialogPort } from './recent-dialog-types';
+import { uiText } from './ui-text';
 
 type Props = {
   open: boolean;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export function RecentDialog({ open, port, body, parking }: Props) {
+  const text = uiText().dialog;
   const content = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const canDismiss = useSyncExternalStore(port.subscribe, port.canDismiss);
@@ -63,17 +65,17 @@ export function RecentDialog({ open, port, body, parking }: Props) {
           }}
         >
           <div className="recent-heading">
-            <Dialog.Title>Recent files</Dialog.Title>
+            <Dialog.Title>{text.recentFiles}</Dialog.Title>
             <button
               ref={close}
               id="recentClose"
               type="button"
-              aria-label="Close recent files"
+              aria-label={text.recentClose}
               aria-disabled={!canDismiss}
               data-paint-react=""
               onClick={port.requestClose}
             >
-              Close
+              {text.close}
             </button>
           </div>
           <div ref={attachBody} />

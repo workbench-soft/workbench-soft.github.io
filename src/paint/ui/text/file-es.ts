@@ -17,7 +17,6 @@ export const es: FileCopy = {
   newDialogFailed: 'No se pudo abrir la ventana de imagen nueva.',
   recentSaveFailed: 'No se pudo guardar el proyecto actual. Guárdalo antes de reemplazarlo.',
   alreadyLoading: 'Ya se está cargando una imagen.',
-  tooLarge: 'Imagen demasiado grande. Máximo: {0}.',
   noLayerMemory: 'No hay memoria de capas para conservar la imagen original.',
   opened: 'Imagen abierta en este dispositivo.',
   invalidSize: 'Escribe un tamaño válido, hasta 8 megapíxeles.',
@@ -44,4 +43,5 @@ export const es: FileCopy = {
   sharedWait: 'Espera a que se guarde, o elige una capa de píxeles visible y desbloqueada.',
   sharedStrokeFailed: 'No se pudo capturar el trazo compartido. Dibújalo de nuevo.',
   sharedUnsupported: 'Este proyecto compartido no admite esta acción.',
+  tooLarge: 'Imagen demasiado grande. Máximo {0} megapíxeles y {1} px por lado.',
 };

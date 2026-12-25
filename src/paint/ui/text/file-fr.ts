@@ -17,7 +17,6 @@ export const fr: FileCopy = {
   newDialogFailed: 'Impossible d’ouvrir la fenêtre de nouvelle image.',
   recentSaveFailed: 'Impossible d’enregistrer le projet actuel. Enregistrez-le avant de le remplacer.',
   alreadyLoading: 'Une image est déjà en cours de chargement.',
-  tooLarge: 'Image trop grande. Maximum : {0}.',
   noLayerMemory: 'Mémoire des calques insuffisante pour garder l’image d’origine.',
   opened: 'Image ouverte localement.',
   invalidSize: 'Saisissez une taille valide, jusqu’à 8 mégapixels.',
@@ -44,4 +43,5 @@ export const fr: FileCopy = {
   sharedWait: 'Attendez l’enregistrement, ou choisissez un calque pixels visible et déverrouillé.',
   sharedStrokeFailed: 'Le trait partagé n’a pas été capté. Dessinez-le à nouveau.',
   sharedUnsupported: 'Ce projet partagé ne permet pas cette action.',
+  tooLarge: 'Image trop grande. Maximum {0} mégapixels et {1} px par côté.',
 };

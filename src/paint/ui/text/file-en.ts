@@ -15,7 +15,6 @@ export const en = {
   newDialogFailed: 'Could not open the new image dialog.',
   recentSaveFailed: 'Could not save the current Recent project. Save it before replacing.',
   alreadyLoading: 'An image is already loading.',
-  tooLarge: 'Image too large. Maximum {0}.',
   noLayerMemory: 'Not enough layer memory to preserve the original image.',
   opened: 'Image opened locally.',
   invalidSize: 'Enter a valid size, up to 8 megapixels.',
@@ -42,6 +41,7 @@ export const en = {
   sharedWait: 'Wait for shared changes to save, or select a visible unlocked raster layer.',
   sharedStrokeFailed: 'The shared stroke could not be captured. Draw it again.',
   sharedUnsupported: 'This shared project does not support this action.',
+  tooLarge: 'Image too large. Maximum {0} megapixels and {1} px per side.',
 };
 
 export type FileCopy = Record<keyof typeof en, string>;

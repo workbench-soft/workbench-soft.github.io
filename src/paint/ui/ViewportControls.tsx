@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { resultCopy } from './result-copy';
 import { SpokenResult } from './SpokenResult';
-import { fill } from './ui-text';
+import { fill, uiText } from './ui-text';
 import type { ViewportPort, ViewportState } from './viewport-types';
 import { viewportPresentation } from '../../../public/paint/modules/viewport-command-port.js';
 
@@ -26,20 +26,18 @@ type ButtonProps = { state?: ViewportState; commands?: ViewportPort['commands'] 
 
 // The static shell and live React root share markup; only the live root owns React events.
 export function ViewportButtons({ state = viewportPresentation(1, 'zoom'), commands }: ButtonProps) {
+  const text = uiText().dialog;
   const { percent, canZoomIn, canZoomOut, wheelMode } = state;
   const reactOwner = commands ? '' : undefined;
-  const wheelLabel = wheelMode === 'zoom' ? 'Wheel: Zoom' : 'Wheel: Pan';
-  const wheelTitle =
-    wheelMode === 'zoom'
-      ? 'Mouse wheel zooms. Click for trackpad-style scrolling.'
-      : 'Scroll to pan; Ctrl/Command + scroll zooms. Click for mouse wheel zoom.';
+  const wheelLabel = wheelMode === 'zoom' ? text.wheelZoom : text.wheelPan;
+  const wheelTitle = wheelMode === 'zoom' ? text.wheelZoomHint : text.wheelPanHint;
   return (
     <>
       <button
         id="minus"
         type="button"
         data-paint-react={reactOwner}
-        aria-label="Zoom out"
+        aria-label={text.zoomOut}
         disabled={!canZoomOut}
         onClick={commands?.zoomOut}
       >
@@ -49,8 +47,8 @@ export function ViewportButtons({ state = viewportPresentation(1, 'zoom'), comma
         id="zoom"
         type="button"
         data-paint-react={reactOwner}
-        aria-label={`${percent}%, actual size`}
-        title="Actual size (100%)"
+        aria-label={fill(text.actual, percent)}
+        title={text.actualHint}
         onClick={commands?.actualSize}
       >
         {percent}%
@@ -59,7 +57,7 @@ export function ViewportButtons({ state = viewportPresentation(1, 'zoom'), comma
         id="plus"
         type="button"
         data-paint-react={reactOwner}
-        aria-label="Zoom in"
+        aria-label={text.zoomIn}
         disabled={!canZoomIn}
         onClick={commands?.zoomIn}
       >
@@ -69,7 +67,7 @@ export function ViewportButtons({ state = viewportPresentation(1, 'zoom'), comma
         id="wheelMode"
         type="button"
         data-paint-react={reactOwner}
-        aria-label={wheelLabel + '. Click to change mode.'}
+        aria-label={fill(text.wheelChange, wheelLabel)}
         title={wheelTitle}
         onClick={commands?.toggleWheelMode}
       >
@@ -79,12 +77,12 @@ export function ViewportButtons({ state = viewportPresentation(1, 'zoom'), comma
         id="fit"
         type="button"
         data-paint-react={reactOwner}
-        aria-label="Fit"
-        title="Fit canvas to workspace"
+        aria-label={text.fit}
+        title={text.fitHint}
         onClick={commands?.fit}
       >
         <Maximize aria-hidden="true" />
-        <span>Fit</span>
+        <span>{text.fit}</span>
       </button>
     </>
   );

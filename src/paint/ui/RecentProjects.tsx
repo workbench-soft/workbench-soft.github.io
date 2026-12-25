@@ -2,14 +2,16 @@ import { memo, useLayoutEffect, useRef } from 'react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import type { RecentAction, RecentEntry, RecentRowsState } from './recent-projects-types';
+import { fill, uiText } from './ui-text';
 
 const RecentProject = memo(function RecentProject({
   id,
-  name = 'Recovered artwork',
+  name = uiText().dialog.recovered,
   updated,
   busy,
   runAction,
 }: RecentEntry & { busy: boolean; runAction: RecentAction }) {
+  const text = uiText().dialog;
   const row = useRef<HTMLLIElement>(null);
   useLayoutEffect(() => {
     const element = row.current;
@@ -29,7 +31,7 @@ const RecentProject = memo(function RecentProject({
         className="recent-open"
         data-project={id}
         data-action="open"
-        aria-label={'Open ' + name}
+        aria-label={fill(text.openNamed, name)}
         aria-disabled={busy}
         onClick={() => {
           if (!busy) void runAction('open', id);
@@ -42,23 +44,24 @@ const RecentProject = memo(function RecentProject({
         type="button"
         data-project={id}
         data-action="remove"
-        aria-label={'Remove ' + name}
+        aria-label={fill(text.removeNamed, name)}
         aria-disabled={busy}
         onClick={() => {
           if (!busy) void runAction('remove', id);
         }}
       >
-        Remove
+        {text.remove}
       </button>
     </li>
   );
 });
 
 export function RecentProjects({ store, runAction }: { store: StoreApi<RecentRowsState>; runAction: RecentAction }) {
+  const text = uiText().dialog;
   const entries = useStore(store, (state) => state.entries);
   const busy = useStore(store, (state) => state.busy);
   return (
-    <ul id="recentList" aria-label="Recent projects" aria-busy={busy} data-paint-react="">
+    <ul id="recentList" aria-label={text.recentList} aria-busy={busy} data-paint-react="">
       {entries.map((entry) => (
         <RecentProject key={entry.id} {...entry} busy={busy} runAction={runAction} />
       ))}
