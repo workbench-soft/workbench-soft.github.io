@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Консенсус акций among the client programs:** a Telegram bot that sends one daily answer per Moscow share. The Engineering catalog lists the Telegram Bot API.
 - **Smoothing in Paint keeps the pores:** a large brush evens out blotches on skin. Before, it blurred the pores and left the blotches.
 - **Paint shared rooms, version 3 test:** a room connects again by itself after the network was away. Before, it waited for a press on Reconnect.
 - **Dodge and Burn in Paint start gently:** Strength starts at 15%, so the first stroke looks natural on skin. A strength you set stays.

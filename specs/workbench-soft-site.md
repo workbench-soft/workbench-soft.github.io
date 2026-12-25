@@ -65,6 +65,15 @@ None written down yet.
   - **`src/i18n/`** the SongCatcher text in the 8 other catalogs.
 - **Docs** `CHANGELOG.md`.
 
+### 2026-12-26 Консенсус акций in clients
+
+- **Why** the owner asked for the stock consensus bot among the client programs.
+- **What the visitor gets** a panel after МедПоиск in Development for clients, in all 9 languages, with a link to the bot. The Clients menu holds the same link.
+- **Private** the code sits in the private `stock-consensus` repo, so the panel has no Source link. The text names no client.
+- **Limit** the bot answers only invited people, and the panel says so.
+- **Changes** `src/data/projects.json`, `src/data/architecture/stock-consensus/`, `src/i18n/`, `src/data/studio.ts` and the Engineering catalog.
+- **Docs** `CHANGELOG.md`.
+
 ### 2026-11-23 МедПоиск in clients
 
 - **Why** the owner wants МедПоиск, a private Android app made for a client, shown the same way as Aspiration Style.

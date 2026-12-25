@@ -1,0 +1,77 @@
+{
+  "summary": "En Worker i Rust holder på kundene og sender rapportene. En liten innsamler leser meglersyn utenfor Cloudflare og gir dem til Workeren.",
+  "parts": [
+    {
+      "name": "Rust",
+      "role": "har stemmereglene, tolkingen av kildene og rapportteksten, uten nettverkskode."
+    },
+    {
+      "name": "Cloudflare Workers, D1",
+      "role": "svarer i boten, leser grafvurderinger, lagrer kundene og sender dagsrapporten."
+    },
+    {
+      "name": "GitHub Actions",
+      "role": "kjører innsamleren av meglersyn, sjekker Workeren og ruller den ut."
+    }
+  ],
+  "flow": [
+    "Innsamleren lagrer de nyeste meglersynene for hver aksje før rapporten.",
+    "Kl. 09:30 Moskva-tid henter Workeren grafvurderinger og kurser.",
+    "Reglene teller én stemme per signal eller megler og velger rådet med flest stemmer.",
+    "Workeren sender rapporten til Telegram og e-post. En ny kjøring gjentar bare mislykkede sendinger."
+  ],
+  "links": [
+    {
+      "to": "T-Bank",
+      "text": "Den åpne prognosesiden for hver aksje, med meglernes syn."
+    },
+    {
+      "to": "TradingView",
+      "text": "Kurser, glidende snitt, oscillatorer og indeksvurdering, omtrent 15 minutter forsinket."
+    },
+    {
+      "to": "Telegram Bot API",
+      "text": "Tar imot kommandoene og leverer rapporten."
+    }
+  ],
+  "design": {
+    "scale": [
+      "Noen få inviterte lesere med opptil 40 aksjer hver.",
+      "Gratis i drift: én Worker, én liten database og ingen betalte data."
+    ],
+    "data": [
+      "Databasen har kundene, aksjene deres, de nyeste meglersynene og sendte rapporter.",
+      "Meglersyn eldre enn 180 dager stemmer ikke."
+    ],
+    "interfaces": [
+      "Telegram gir hver kommando til Workeren med en webhook.",
+      "Innsamleren sender resultatet til en beskyttet adresse i Workeren."
+    ],
+    "reliability": [
+      "Innsamleren leser en ufullstendig side opptil 6 ganger og beholder de siste synene.",
+      "En logg over hver sending hindrer at samme rapport kommer to ganger."
+    ],
+    "security": [
+      "Bare inviterte samtaler får data, og hver lenke virker én gang.",
+      "Webhooken og innsamlerens adresse sjekker hver sin hemmelighet."
+    ],
+    "performance": [
+      "Meglersynene er lastet på forhånd, så rapporten venter bare på grafvurderingene.",
+      "Én forespørsel leser vurderingene for hele porteføljen."
+    ],
+    "operations": [
+      "Enhetstester dekker stemmer og tolking. Ende-til-ende-tester kjører boten mot stedfortredere for tjenestene.",
+      "Hver push til main starter sjekkene og en egen utgivelse."
+    ],
+    "tradeoffs": [
+      "Telegram og e-post fremfor WhatsApp, som krever en bedriftskonto og tar betalt for meldinger.",
+      "Like stemmer fremfor vekter, så leseren kan telle selv."
+    ]
+  },
+  "features": {
+    "Daily report": "Stemmene for dag og måned kommer fra grafer og indeks. Året teller ett syn per megler, eller månedsgrafen når syn mangler. Likt antall betyr hold, og rapporten sier det.",
+    "Own portfolio": "Kommandoer legger til og fjerner aksjer i databasen. Boten sjekker først hver ny aksje mot børslisten.",
+    "Report by email": "Workeren sender brevet gjennom Cloudflare Email Routing, som bare godtar bekreftede adresser.",
+    "Invite links": "Workeren lagrer en tilfeldig kode per lenke og gjør den ugyldig når noen åpner boten."
+  }
+}

@@ -71,6 +71,7 @@
     "docker": "Eine frühere Memories-Synchronisierung lief in Docker beim NAS-Fotoarchiv. Der Container bündelte Laufzeit und Abhängigkeiten.",
     "service-worker": "Consdr speichert den Rechner mit einem Service Worker zwischen. Der Browser kann eine geladene Version ohne Netz erneut öffnen.",
     "opendata": "МедПоиск übernimmt Koordinaten von Vierteln und Stationen aus Wikidata. Kartenkacheln auf Basis von OpenStreetMap zeigen Apotheken bei diesen Orientierungspunkten.",
-    "smbj": "Foldwell listet, kopiert und streamt mit smbj Dateien auf einem NAS. Die Bibliothek spricht SMB2 und SMB3 in reinem Java, daher braucht die Android-App dafür keinen nativen Code."
+    "smbj": "Foldwell listet, kopiert und streamt mit smbj Dateien auf einem NAS. Die Bibliothek spricht SMB2 und SMB3 in reinem Java, daher braucht die Android-App dafür keinen nativen Code.",
+    "telegram-bot": "Der Aktienkonsens-Bot nimmt Befehle an und verschickt den Tagesbericht über die Telegram Bot API. Leser brauchen keine neue App, und die Zustellung kostet nichts."
   }
 }

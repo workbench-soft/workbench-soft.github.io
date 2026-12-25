@@ -2320,6 +2320,33 @@
           ]
         }
       ]
+    },
+    "stock-consensus": {
+      "tagline": "Ett daglig svar per Moskva-aksje: kjøp, hold eller selg.",
+      "lede": "En Telegram-bot for en privat investor. Hver hverdagsmorgen teller den meglersyn og grafsignaler for 20 til 30 russiske aksjer og sender en kort rapport til Telegram og e-post. Rapporten oppsummerer åpne data og er ikke investeringsråd.",
+      "links": ["@moex_consensus_bot"],
+      "groups": [
+        {
+          "features": [
+            [
+              "Daglig rapport",
+              "Hver aksje får et råd for dagen, måneden og året, med styrken, for eksempel 13 av 14 analytikere. Rapporten kommer på hverdager kl. 09:30 Moskva-tid."
+            ],
+            [
+              "Egen portefølje",
+              "Listen starter med 25 store Moskva-aksjer. En melding til boten legger til eller fjerner en aksje, opptil 40."
+            ],
+            [
+              "Rapport på e-post",
+              "Den samme rapporten går også til en e-postadresse. Eieren bekrefter adressen én gang."
+            ],
+            [
+              "Invitasjonslenker",
+              "Boten er stengt for fremmede. Administratoren får en lenke som slipper inn én person."
+            ]
+          ]
+        }
+      ]
     }
   }
 }
