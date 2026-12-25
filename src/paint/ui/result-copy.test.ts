@@ -3,7 +3,8 @@ import { movedPlace } from './LayerOrderResult';
 import type { LayerListState, LayerRowState } from './layer-types';
 import { paintLanguages } from './paint-language';
 import { resultLocales } from './result-copy';
-import { statusText } from './status-text';
+import { translate } from './translate';
+import { loadUiText } from './ui-text';
 
 const marks = (text: string) => (text.match(/\{\d\}/g) ?? []).sort();
 const layers = (activeId: number, ...ids: number[]): LayerListState => ({
@@ -23,14 +24,17 @@ it('translates each result with the same numbers', () => {
   }
 });
 
-it('reads the numbers out of a report of the engine', () => {
-  expect(statusText('Undone. Steps left: 3', 'ru-RU')).toEqual({ text: 'Отменено. Осталось шагов: 3', lang: 'ru' });
-  expect(statusText('Selection: 12 × 40 px', 'de').text).toBe('Auswahl: 12 × 40 px');
-  expect(statusText('Selection cleared.', 'en-GB')).toEqual({ text: 'Selection cleared.', lang: 'en' });
+it('reads the numbers out of a report of the engine', async () => {
+  await loadUiText('ru');
+  expect(translate('Undone. Steps left: 3')).toEqual({ text: 'Отменено. Осталось шагов: 3', lang: 'ru' });
+  await loadUiText('de');
+  expect(translate('Selection: 12 × 40 px').text).toBe('Auswahl: 12 × 40 px');
+  await loadUiText('en');
+  expect(translate('Selection cleared.')).toEqual({ text: 'Selection cleared.', lang: 'en' });
 });
 
 it('marks a message it has no translation for as English', () => {
-  expect(statusText('A text no catalog has.', 'ja')).toEqual({ text: 'A text no catalog has.', lang: 'en' });
+  expect(translate('A text no catalog has.')).toEqual({ text: 'A text no catalog has.', lang: 'en' });
 });
 
 it('reports a layer only when the same layers change their order', () => {

@@ -1,10 +1,10 @@
 import { PARTS, type Part } from '../shared/machine.ts';
-import { hoistPort, isHoist } from '../shared/machine-hoist-rules.ts';
+import { hoistPort, isHoist, strandLength } from '../shared/machine-hoist-rules.ts';
 import { MAX_BELT_LENGTH, transmissionType } from '../shared/machine-transmission-rules.ts';
 import { rackPose } from '../shared/machine-rack-rules.ts';
 import { MAX_HOSE_LENGTH } from '../shared/machine-pneumatic-profile.ts';
 import { isRopeAnchor } from '../shared/machine-rope-rules.ts';
-import type { Space } from '../shared/machine-space.ts';
+import { partDistance, type Space } from '../shared/machine-space.ts';
 import { wireDirection } from '../shared/machine-wires.ts';
 import { portDistance, portName } from './port-authoring-labels.ts';
 import { fill } from './i18n/define.ts';
@@ -25,13 +25,12 @@ export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: Port
       chosen === 'hoistLeft' || chosen === 'hoistRight' ? chosen : load.x < hoist.x ? 'hoistLeft' : 'hoistRight';
     const point = hoistPort(hoist, side);
     return {
-      distance: Math.hypot(load.x - point.x, load.y - point.y),
+      distance: strandLength(load, point),
       rule: fill(copy.hoistRange, { port: portName(side) }),
     };
   }
   const type = transmissionType(a, b);
-  const dz = type && space === 'spatial' ? (a.z ?? 0) - (b.z ?? 0) : 0;
-  const distance = dz ? Math.hypot(a.x - b.x, a.y - b.y, dz) : Math.hypot(a.x - b.x, a.y - b.y);
+  const distance = space === 'spatial' ? partDistance(a, b) : Math.hypot(a.x - b.x, a.y - b.y);
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
   if (type === 'gear')
     return { distance, rule: fill(copy.gearRange, { min: portDistance(sum - 5), max: portDistance(sum + 5) }) };

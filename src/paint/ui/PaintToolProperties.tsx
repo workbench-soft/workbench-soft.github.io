@@ -8,14 +8,16 @@ import { PaintTextOptions } from './PaintTextOptions';
 import { PaintInpaintOptions } from './PaintInpaintOptions';
 import { paintLanguage } from './paint-language';
 import { retouchCopy, settingLabel, settingLanguage } from './retouch-copy';
+import { uiText } from './ui-text';
 
 export function PaintToolProperties({ controls }: { controls?: PropertyPanelControls }) {
+  const { panel } = uiText();
   return (
     <>
       <label id="colorOption" hidden={controls?.hidden.colorOption}>
         {controls?.tool('color') ?? (
           <>
-            {colorSetting.label} <input id="color" type="color" defaultValue={colorSetting.initial} />
+            {panel.color} <input id="color" type="color" defaultValue={colorSetting.initial} />
           </>
         )}
       </label>
@@ -23,11 +25,11 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       <PaintRangeField id="opacity" controls={controls} />
       <PaintTextOptions controls={controls} />
       <label id="selectionModeOption" hidden={controls?.hidden.selectionModeOption ?? true}>
-        Mode
+        {panel.mode}
         {controls?.advanced('selectionMode') ?? <InitialAdvancedSetting id="selectionMode" />}
       </label>
       <label id="selectionFeatherOption" hidden={controls?.hidden.selectionFeatherOption ?? true}>
-        Selection feather (px)
+        {panel.selectionFeather}
         {controls?.advanced('selectionFeather') ?? <InitialAdvancedSetting id="selectionFeather" />}
       </label>
       <PaintInpaintOptions controls={controls} />
@@ -40,7 +42,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       </label>
       <PaintRangeField id="tolerance" hidden controls={controls} />
       <label id="moveAutoSelectOption" hidden={controls?.hidden.moveAutoSelectOption ?? true}>
-        {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />} Auto-select layer
+        {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />} {panel.autoSelect}
       </label>
       {controls?.action('centerMoveLayer') ?? <InitialPropertyAction id="centerMoveLayer" />}
       <PaintSmartControls controls={controls} />

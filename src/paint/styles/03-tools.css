@@ -23,6 +23,12 @@ main {
   text-transform: uppercase;
   color: var(--gold);
 }
+/* The longest Russian words are wider than the names of the other languages. */
+@media (min-width: 851px) {
+  .tools:lang(ru) {
+    width: 192px;
+  }
+}
 .tools small {
   margin: 12px 6px 4px;
 }

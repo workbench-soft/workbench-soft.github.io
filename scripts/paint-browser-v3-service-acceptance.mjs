@@ -7,6 +7,7 @@ import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
 import { verifyV3AutomaticStartup } from './paint-browser-v3-auto-startup.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { verifyV3OpenedProject } from './paint-browser-v3-opened-project.mjs';
+import { verifyV3PeerUndo } from './paint-browser-v3-peer-undo.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
 import { verifyV3ServiceLiquify } from './paint-browser-v3-service-liquify.mjs';
 import { verifyV3ServiceSmudge } from './paint-browser-v3-service-smudge.mjs';
@@ -55,7 +56,7 @@ export async function verifyV3ServiceBrowser(browser, url) {
     assert.equal(before.entries.length, 1);
     assert.equal(before.entries[0][1].author, before.memberId);
     assert.equal(before.entries[0][1].stack.records[0].recipe.values.exposure, 0.5);
-    assert.equal(await peer.locator('#undo').isDisabled(), true, 'Peer cannot undo the owner’s correction');
+    await verifyV3PeerUndo(peer, owner, corrected, before.entries);
     phase = 'owner checkpoint and peer reopen';
     await replaceV3Generation(owner, 'Save a checkpoint', 'Save checkpoint and reset undo history');
     const checkpoint = await waitV3Generation(owner, 2);

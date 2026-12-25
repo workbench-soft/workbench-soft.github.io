@@ -5,6 +5,7 @@ import { verifyForcedColors } from './paint-browser-a11y-forced-colors.mjs';
 import { verifyPaletteLanguage } from './paint-browser-a11y-language.mjs';
 import { verifyNames } from './paint-browser-a11y-names.mjs';
 import { verifyReflow } from './paint-browser-a11y-reflow.mjs';
+import { verifyPanelLanguage } from './paint-browser-panel-language.mjs';
 import { verifySpokenResults } from './paint-browser-a11y-results.mjs';
 import { verifyTouchTargets } from './paint-browser-a11y-touch.mjs';
 
@@ -23,5 +24,6 @@ export async function verifyPaintAccessibility(browser, url) {
     await verifyKeptFocus(browser, url);
     await verifyCanvasKeys(browser, url);
     await verifySpokenResults(browser, url);
+    await verifyPanelLanguage(browser, url);
   }
 }

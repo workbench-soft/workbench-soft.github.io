@@ -1,6 +1,7 @@
 import type { ChangeEvent } from 'react';
 import type { AdvancedField, AdvancedFieldState } from './advanced-settings-types';
 import { optionLabel } from './retouch-copy';
+import { translate } from './translate';
 
 type Props = {
   field: AdvancedField;
@@ -44,7 +45,7 @@ export function AdvancedFieldControl({ field, state, apply }: Props) {
       />
     );
   if (field.kind === 'textarea')
-    return <textarea {...props} {...text} rows={field.rows} placeholder={field.placeholder} />;
+    return <textarea {...props} {...text} rows={field.rows} placeholder={translate(field.placeholder ?? '').text} />;
   if (field.kind === 'number')
     return <input {...props} type="number" {...text} min={field.min} max={max} step={field.step} />;
   return <input {...props} type="text" {...text} list={field.list} />;

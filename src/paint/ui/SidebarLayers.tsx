@@ -11,6 +11,7 @@ import { PropertyAction } from './PropertyAction';
 import type { LayerPort, LayerListState } from './layer-types';
 import type { LayerControlsPort, LayerControlsState } from './layer-controls-types';
 import type { PropertyActionsPort, PropertyActionsState } from './property-actions-types';
+import { uiText } from './ui-text';
 
 type Props = {
   list: LayerPort;
@@ -35,7 +36,7 @@ export const SidebarLayers = memo(function SidebarLayers({
   const projectPicker = useRef<HTMLInputElement>(null);
   const action = { port: actions, store: buttons };
   return (
-    <section className="layer-panel" aria-label="Layers">
+    <section className="layer-panel" aria-label={uiText().layer.layers}>
       <PaintLayersContents
         properties={<LayerProperties port={controls} store={properties} />}
         list={<LayerList port={list} store={rows} />}
