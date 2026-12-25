@@ -10,7 +10,7 @@ import type { RoomQueue } from './machine-room-queue.ts';
 import { roomCommand } from './machine-room-command.ts';
 import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { runtimeOf, type ModeContext } from './machine-mode-context.ts';
-import { publishMode } from './machine-mode-publish.ts';
+import { ownWorldSnapshot, publishMode } from './machine-mode-publish.ts';
 import { handleRoundCommand, ROUND_COMMANDS } from './machine-mode-round-handler.ts';
 import { handlePlayCommand } from './machine-mode-play-handler.ts';
 import { gateRoomCommand } from './machine-mode-gate.ts';
@@ -44,7 +44,11 @@ export function roomModes(
 // A targeted snapshot (a new connection or a rejection) also carries the mode
 // view, so viewers see roles, turns and results without sending anything.
 export function publishRoomState(modes: RoomModes, target?: WebSocket) {
-  sendRoomSnapshot(modes.session, modes.peers, target);
+  // A returning competitor already saw a higher world revision: the shared snapshot would read as
+  // stale and make the editor reconnect again and again.
+  const own = target && ownWorldSnapshot(modes, target);
+  if (own) modes.peers.send(own, target);
+  else sendRoomSnapshot(modes.session, modes.peers, target);
   modes.inspection.capture(modes.session, modes.peers, true, target);
   if (target) void publishMode(modes, target).catch(() => {});
 }
