@@ -2160,7 +2160,7 @@
   "campaign.-401.twist": "Beide Schächte liegen unter derselben Box, nur die Drehung der Rampe entscheidet, welchen die Kugel nimmt.",
   "campaign.-401.hints.0": "Eine Rampe schickt die Kugel dorthin, wohin ihr tiefes Ende zeigt, ihre Drehung wählt also den Schacht.",
   "campaign.-401.hints.1": "Dreh die Rampe so, dass ihr tiefes Ende von dir weg zeigt.",
-  "campaign.-401.alternatives.0": "eine um 80° bis 100° gedrehte Rampe",
+  "campaign.-401.alternatives.0": "eine um 85° bis 95° gedrehte Rampe",
   "campaign.-401.forbidden.0": "eine Rampe außerhalb der markierten Box",
   "campaign.-405.title": "Kugelsortierer",
   "campaign.-405.twist": "Jeder Becher nimmt nur seine eigene Kugel, vertauschte Drehungen verlieren also beide.",

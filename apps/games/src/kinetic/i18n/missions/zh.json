@@ -2160,7 +2160,7 @@
   "campaign.-401.twist": "两个竖井都在同一个框下面；只有斜坡的转向决定球走哪一个。",
   "campaign.-401.hints.0": "斜坡把球送向它低端所指的方向，所以它的朝向决定走哪个竖井。",
   "campaign.-401.hints.1": "转动斜坡，让它的低端背向你。",
-  "campaign.-401.alternatives.0": "转了 80° 到 100° 的斜坡",
+  "campaign.-401.alternatives.0": "转了 85° 到 95° 的斜坡",
   "campaign.-401.forbidden.0": "标记框之外的斜坡",
   "campaign.-405.title": "分球器",
   "campaign.-405.twist": "每个杯子只接自己的那颗球，所以把转向调换会两个都输。",

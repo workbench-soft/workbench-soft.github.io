@@ -2160,7 +2160,7 @@
   "campaign.-401.twist": "Les deux puits sont sous la même boîte ; seule la rotation de la rampe décide lequel la bille prend.",
   "campaign.-401.hints.0": "Une rampe envoie la bille là où pointe son extrémité basse, donc sa rotation choisit le puits.",
   "campaign.-401.hints.1": "Tourne la rampe pour que son extrémité basse s’éloigne de toi.",
-  "campaign.-401.alternatives.0": "une rampe tournée de 80° à 100°",
+  "campaign.-401.alternatives.0": "une rampe tournée de 85° à 95°",
   "campaign.-401.forbidden.0": "une rampe hors de la boîte marquée",
   "campaign.-405.title": "Trieur de billes",
   "campaign.-405.twist": "Chaque coupelle ne prend que sa propre bille, donc inverser les rotations perd les deux.",

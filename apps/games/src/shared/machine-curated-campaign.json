@@ -2635,8 +2635,8 @@
     "alternatives": ["two ramps in an L-turn"],
     "forbidden": ["a fourth ramp"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2723,8 +2723,8 @@
     "alternatives": ["a ramp turned 25° placed a little lower"],
     "forbidden": ["a part inside the tunnel"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2742,11 +2742,11 @@
     "concepts": ["fork", "yaw", "build zone"],
     "estimateMinutes": 4,
     "twist": "Both shafts sit under the same box; only the ramp’s turn decides which one the ball takes.",
-    "alternatives": ["a ramp turned 80° to 100°"],
+    "alternatives": ["a ramp turned 85° to 95°"],
     "forbidden": ["a ramp outside the marked box"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2767,8 +2767,8 @@
     "alternatives": ["either ramp nudged 4 px along any axis"],
     "forbidden": ["both balls in one cup"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2811,8 +2811,8 @@
     "alternatives": ["the chute nudged 4 px along any axis"],
     "forbidden": ["a straight chute through the block"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2899,8 +2899,8 @@
     "alternatives": ["the fan nudged 4 px, which snaps back into its niche"],
     "forbidden": ["a fan outside a niche", "the niche past the hill"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2921,8 +2921,8 @@
     "alternatives": ["a ramp 10 px lower"],
     "forbidden": ["a part behind the wall"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -2943,8 +2943,8 @@
     "alternatives": ["the ramp nudged 4 px along any axis"],
     "forbidden": ["a ramp that skips the flat gate"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -3006,8 +3006,8 @@
     "alternatives": ["either chute on top"],
     "forbidden": ["both chutes at one height"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -3028,8 +3028,8 @@
     "alternatives": ["a ramp 10 px lower"],
     "forbidden": ["a part touching the door"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
@@ -3050,8 +3050,8 @@
     "alternatives": ["the wheel anywhere in the plane of the generator"],
     "forbidden": ["a wheel in front of the wall"],
     "perturbation": {
-      "position": 4,
-      "angle": 0.03
+      "position": 8,
+      "angle": 0.0873
     },
     "chapter": 11,
     "hints": [
