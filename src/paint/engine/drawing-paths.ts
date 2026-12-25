@@ -47,6 +47,12 @@ export function shape(
   c.lineWidth = g.width;
   c.lineCap = 'round';
   c.lineJoin = 'round';
+  if (t === 'ellipse' && !g.filled) {
+    // Browsers leave pale spots where many short lines meet, so the outline is one curve.
+    selectionPath(c, 'ellipseSelect', a, b, []);
+    c.stroke();
+    return;
+  }
   const kind = t === 'rect' ? 'rectangle' : t === 'ellipse' ? 'circle' : t;
   if (kind !== 'rectangle' && kind !== 'circle' && kind !== 'line' && kind !== 'arrow') return;
   const normalize = (p: Point) => ({ x: p.x / w, y: p.y / h });
