@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { Button } from '@workbench-soft/web-ui/button';
 import { PaintModalContent } from './PaintModalContent';
 import type { EditorLiquifySession } from '../editor/liquify-local-session';
+import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
 import { liquifyCopy } from './liquify-copy';
 import { LiquifyControls } from './LiquifyControls';
@@ -22,6 +23,7 @@ export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
         <PaintModalContent
+          lang={paintLanguage(locale)}
           className="paint-modal-content liquify-dialog"
           data-wbs-theme="paint-dark"
           onCloseAutoFocus={(event) => {

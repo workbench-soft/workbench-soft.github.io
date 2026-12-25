@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint tools in 9 languages:** each tool and group in the palette follows the browser language, and a screen reader hears the right language.
 - **Paint with a screen reader:** Layers, Properties, Alignment and Selection are headings, the canvas has a role, and the zoom button tells its level.
 - **Paint keyboard focus:** a dialog scrolls to the control that Tab reaches. When Undo, Redo or a layer button turns itself off, the next button takes the focus. Before, the keyboard went back to the start of the page.
 - **Paint on touch screens:** each button, slider, field and checkbox is at least 44 px in both directions, in the editor and its dialogs. Layer buttons were 30 px and sliders 16 px high.

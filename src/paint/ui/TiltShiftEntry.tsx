@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { awaitEditorPort } from './paint-mount-lifecycle';
 import type { TiltShiftPort, TiltShiftSession } from '../editor/tilt-shift-port';
+import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
 import { tiltShiftCopy } from './tilt-shift-copy';
 import { TiltShiftDialog } from './TiltShiftDialog';
@@ -30,7 +31,7 @@ export function TiltShiftEntry() {
   }
 
   return (
-    <section aria-label={labels.title} style={{ display: 'grid', gap: 8, paddingBlockEnd: 8 }}>
+    <section lang={paintLanguage()} aria-label={labels.title} style={{ display: 'grid', gap: 8, paddingBlockEnd: 8 }}>
       <button id="tiltShift" ref={button} type="button" disabled={!port} onClick={open} style={{ minHeight: 44 }}>
         {labels.title}
       </button>
