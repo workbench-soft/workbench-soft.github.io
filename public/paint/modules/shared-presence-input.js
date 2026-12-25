@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/shared-presence-input.ts. Do not edit directly.
 const empty = { tool: null, cursor: null, selection: null, stroke: null };
-const freehand = new Set(['brush', 'pencil', 'eraser', 'clone', 'inpaint']);
+const shapes = new Set(['rect', 'ellipse', 'line', 'arrow']);
 export function createPresenceInput(size) {
   let sample = empty;
   let strokeId = 0;
@@ -44,7 +44,7 @@ export function createPresenceInput(size) {
           width: Math.max(1, Math.min(200, options.width ?? 1)),
           color: options.color ?? '#20232a',
           opacity: Math.max(0, Math.min(1, options.opacity ?? 1)),
-          points: !freehand.has(options.tool) && previous ? [previous.points[0], bounded] : points,
+          points: shapes.has(options.tool) && previous ? [previous.points[0], bounded] : points,
         };
       }
       publish({ tool: options.tool, cursor, stroke, selection: clipSelection(options.selection) }, false);
