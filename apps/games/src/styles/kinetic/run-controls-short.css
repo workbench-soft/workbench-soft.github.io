@@ -35,8 +35,12 @@
 .workbench-overlays:has(.run-options[open]) {
   z-index: 7;
 }
+/* The run menu opens where the paused message sits. The transport says Paused too, so the message waits. */
+.workbench-overlays:has(.run-options[open]) .run-outcome-wrap:has(> .run-outcome-paused) {
+  visibility: hidden;
+}
 @container workbench (max-height: 220px) {
-  /* No room for both: the paused message returns when the run menu closes. */
+  /* No room for a result either: it returns when the run menu closes. */
   .workbench-overlays:has(.run-options[open]) .run-outcome-wrap {
     visibility: hidden;
   }
