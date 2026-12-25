@@ -7,7 +7,7 @@ import { startPaintServer } from './paint-browser-server.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 import { verifyExactExport } from './paint-browser-soak-photo-export.mjs';
 import { verifyExactHistory, verifyRecovered, waitForAutosave } from './paint-browser-soak-photo-history.mjs';
-import { retouchRound } from './paint-browser-soak-photo-round.mjs';
+import { loadRetouchTools, retouchRound } from './paint-browser-soak-photo-round.mjs';
 import { digest, openPhoto, size } from './paint-browser-soak-photo-source.mjs';
 import { checkPhotoSession } from './paint-browser-soak-photo-limits.mjs';
 import { summarizeSession } from './paint-browser-soak-photo-summary.mjs';
@@ -29,6 +29,7 @@ try {
   await page.reload();
   await page.locator('#layerList .layer-row').first().waitFor();
   await openPhoto(page);
+  await loadRetouchTools(page);
   await page.evaluate(observeRetouchStrokes);
   const session = await page.context().newCDPSession(page);
   const browserSession = await browser.newBrowserCDPSession();

@@ -41,6 +41,12 @@ async function sampleFrom(page, [x, y]) {
   await page.mouse.click(box.x + (x * box.width) / size.width, box.y + (y * box.height) / size.height);
 }
 
+/** Paint ignores a press until the code of the retouch tools has loaded. */
+export async function loadRetouchTools(page) {
+  await chooseRetouchTool(page, brushes[0].tool);
+  await page.locator('#status', { hasText: 'Retouch tools ready.' }).waitFor();
+}
+
 async function push(page, round) {
   const start = performance.now();
   await page.locator('#liquifyTool').click();
