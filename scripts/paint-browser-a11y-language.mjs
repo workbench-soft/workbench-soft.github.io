@@ -19,6 +19,8 @@ export async function verifyPaletteLanguage(browser, url) {
       const stamp = tools.locator('[data-tool="clone"]');
       assert.match(await stamp.getAttribute('aria-label'), clone, 'Clone stamp keeps its translated name');
       assert.match(await stamp.getAttribute('title'), clone);
+      // Wider letters stand in for the fonts of another system (WCAG 1.4.12).
+      await page.addStyleTag({ content: '.tools span { letter-spacing: 0.12em !important }' });
       const gaps = await tools.locator('button').evaluateAll((buttons) =>
         buttons.flatMap((button) => {
           const label = button.querySelector('span').textContent;
