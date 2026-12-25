@@ -17,13 +17,21 @@
   "flow": [
     "Avant le rapport, le collecteur enregistre les derniers avis des courtiers pour chaque action.",
     "À 09:30, heure de Moscou, le Worker demande les notes graphiques et les cours.",
-    "Les règles comptent une voix par signal ou par courtier et retiennent la consigne majoritaire.",
-    "Le Worker envoie le rapport par Telegram et par e-mail. Un second passage ne répète que les envois échoués."
+    "Chaque source reçoit une note selon ses voix. Les règles pondèrent les sources et les horizons en un seul total.",
+    "Le Worker envoie le rapport par Telegram et par e-mail. Un passage toutes les heures ne répète que les envois échoués."
   ],
   "links": [
     {
       "to": "AZRI",
       "text": "Les idées publiques d’environ 30 maisons d’investissement russes, avec l’objectif, la date et l’horizon de chacune."
+    },
+    {
+      "to": "Invest-idei",
+      "text": "Pages ouvertes d’idées de maisons d’investissement, avec l’objectif et la date. Les traders particuliers sont écartés."
+    },
+    {
+      "to": "T-Bank",
+      "text": "Avis à 12 mois d’environ 14 courtiers. Cette source pèse un peu moins."
     },
     {
       "to": "TradingView",
@@ -65,11 +73,11 @@
     ],
     "tradeoffs": [
       "Telegram et l’e-mail plutôt que WhatsApp, qui exige un compte professionnel et facture les messages.",
-      "Des voix égales plutôt que pondérées, pour que le lecteur puisse recompter."
+      "Un total pondéré plutôt qu’un simple décompte. Chaque source figure dessous, pour que le lecteur compare."
     ]
   },
   "features": {
-    "Daily report": "Le jour compte les notes graphiques et l’indice. Le mois ajoute les idées de 3 mois au plus, et l’année compte une idée plus longue par maison. Un objectif proche du cours signifie garder, une égalité aussi.",
+    "Daily report": "La semaine compte les notes graphiques et l’indice. Le mois ajoute les idées de 3 mois au plus. Les six mois prennent dans chaque source une idée plus longue par maison. Dans le total, la semaine pèse 20 %, le mois 40 % et les six mois 40 %.",
     "Own portfolio": "Les commandes ajoutent et retirent des titres dans la base. Le bot cherche d’abord chaque nouveau titre dans la liste de la bourse.",
     "Report by email": "Le Worker envoie la lettre par Cloudflare Email Routing, qui n’accepte que les adresses confirmées.",
     "Invite links": "Le Worker garde un code aléatoire par lien et l’annule quand une personne ouvre le bot."

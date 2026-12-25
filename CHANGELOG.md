@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Консенсус акций gives one weighted answer:** its page describes the week, the month and half a year, the three sources and up to 5 addresses.
 - **Консенсус акций counts about 30 investment houses:** its page names AZRI as the source of the forecasts.
 - **Консенсус акций among the client programs:** a Telegram bot that sends one daily answer per Moscow share. The Engineering catalog lists the Telegram Bot API.
 - **Smoothing in Paint keeps the pores:** a large brush evens out blotches on skin. Before, it blurred the pores and left the blotches.
