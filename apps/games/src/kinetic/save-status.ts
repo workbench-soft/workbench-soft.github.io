@@ -1,4 +1,6 @@
 import { runTextCopy } from './run-text-copy.ts';
+import { outboxQueueCopy } from './outbox-queue-copy.ts';
+import { countText } from './i18n/count-text.ts';
 import type { EditFlight, FlightStatus } from './outbox-flight.ts';
 import { supportsVersionedEdits } from './revision-sync.ts';
 
@@ -40,3 +42,9 @@ export function outboxSaveStatus(flags: SaveFlags, online: boolean, flight: Edit
 
 // Read once by the status line; the page reloads when the language changes.
 export const saveLabels: Record<SaveStatus, string> = runTextCopy().labels;
+
+/** The status in words, with the number of edits that still wait to be sent. */
+export function saveStatusText(status: SaveStatus, queued: number) {
+  const copy = outboxQueueCopy();
+  return saveLabels[status] + (queued > 0 ? ' ' + countText(copy.lang, copy.queued, queued) : '');
+}
