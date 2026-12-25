@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [collaboration, editor, authoring, catalogue, mobile-ux]
+        shard: [collaboration, editor, authoring, catalogue, mobile-ux, journeys]
     defaults:
       run: { working-directory: apps/games }
     steps:

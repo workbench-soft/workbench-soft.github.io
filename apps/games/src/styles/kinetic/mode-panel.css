@@ -1,0 +1,39 @@
+/* Room game mode (N05–N08): one choice per row, and actions that wrap with a clear gap. */
+.mode-panel :is(summary, button, select, .mode-setup label) {
+  min-height: var(--wbs-size-control-minimum);
+}
+.mode-panel summary {
+  align-content: center;
+  cursor: pointer;
+}
+.mode-panel ul,
+.mode-panel ol {
+  margin: var(--wbs-layout-control-gap) 0;
+  padding: 0;
+  list-style: none;
+}
+.mode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wbs-layout-control-gap);
+  margin-block: var(--wbs-layout-control-gap);
+}
+.mode-setup {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  min-width: 0;
+  margin: var(--wbs-layout-group-gap) 0 0;
+  padding: var(--wbs-layout-panel-padding-minimum);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-radius-control);
+}
+.mode-setup label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: var(--wbs-layout-control-gap);
+}
+.mode-setup small {
+  grid-column: 2;
+}

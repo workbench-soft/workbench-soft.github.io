@@ -16,14 +16,14 @@ export function ModeResults({ view, text, onCommand }: Props) {
         ))}
       </ol>
       {isHost(view) && (
-        <p>
+        <div class="mode-actions">
           <button type="button" onClick={() => onCommand({ t: 'mode-round', rematch: true })}>
             {text.rematch}
           </button>
           <button type="button" onClick={() => onCommand({ t: 'mode-round', rematch: false })}>
             {text.newRound}
           </button>
-        </p>
+        </div>
       )}
     </section>
   );

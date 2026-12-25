@@ -4,6 +4,7 @@ import { NOTICE_CODES, type ModeCommand, type ModeNoticeCode } from '../shared/m
 import { turnWake } from '../shared/machine-mode-turns.ts';
 import type { Blueprint } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { modeAnnouncement } from './mode-announce.ts';
 import { modeCopy } from './mode-copy.ts';
 
 export type ModeView = {
@@ -62,7 +63,9 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     worlds: msg.worlds as ModeView['worlds'],
     skew: Date.now() - msg.now,
   };
+  const announcement = modeAnnouncement(views.get(s), view, modeCopy());
   views.set(s, view);
+  if (announcement) updateFeedback('notice', announcement);
   scheduleWake(s, view);
   for (const listener of listeners) listener(s);
   return true;

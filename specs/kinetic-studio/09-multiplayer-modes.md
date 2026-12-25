@@ -158,6 +158,9 @@ rematch проверяются сервером. Проверить 2/4/12 уч�
   with names, roles, ready, invite and leave, a per-mode status line and the
   results table. All strings ship in the 9 languages; server notices travel
   as codes and are translated on the client.
+  The message line announces a new mode or phase and the start of your own
+  turn, so a phone with a closed inspector and a screen reader get both. The
+  time left counts down in the panel and is not announced every second.
 - **Recovery (PRG-S09)** mode, roles, turn, timers (absolute server
   deadlines), competitor worlds, pending evaluations and results reload from
   storage after a reconnect or room restart; pending evaluations restart

@@ -3,6 +3,9 @@ import { fill } from './i18n/define.ts';
 import type { ModeText } from './mode-copy.ts';
 import type { ModeView } from './mode-client.ts';
 
+export const modeHeading = ({ mode, phase }: ModeState, text: ModeText) =>
+  mode === 'free' ? text.free : `${text[mode]} · ${text[phase]}`;
+
 export type PlayerRow = { id: string; label: string; detail: string; current: boolean };
 
 export function playerName(state: ModeState, id: string, text: ModeText) {
@@ -34,19 +37,20 @@ export function playerRows(view: ModeView, text: ModeText): PlayerRow[] {
   });
 }
 
-export function turnLines(view: ModeView, text: ModeText, now = Date.now()) {
+/** Seconds to the end of the turn or the build time, on the server clock; undefined without a limit. */
+export function secondsLeft({ state, skew }: ModeView, now = Date.now()) {
+  const deadline = state.phase === 'playing' ? (state.turn?.deadline ?? state.competition?.deadline) : undefined;
+  return deadline === undefined ? undefined : Math.max(0, Math.ceil((deadline + skew - now) / 1000));
+}
+
+export function turnLines(view: ModeView, text: ModeText) {
   const turn = view.state.turn;
   if (!turn || view.state.phase !== 'playing') return [];
   const next = turn.order[(turn.order.indexOf(turn.active) + 1) % turn.order.length];
-  const lines = [
+  return [
     turn.active === view.you ? text.yourTurn : fill(text.turnOf, { name: playerName(view.state, turn.active, text) }),
     fill(text.next, { name: playerName(view.state, next, text) }),
   ];
-  if (turn.deadline !== undefined) {
-    const left = Math.max(0, Math.ceil((turn.deadline + view.skew - now) / 1000));
-    lines.push(fill(text.timeLeft, { n: left }));
-  }
-  return lines;
 }
 
 export function standingLine(state: ModeState, row: Standing, text: ModeText) {

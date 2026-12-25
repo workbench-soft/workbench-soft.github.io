@@ -22,8 +22,7 @@ export function ModeSetup({ state, text, onCommand }: Props) {
       {MODE_IDS.map((id) => (
         <label key={id}>
           <input type="radio" name="room-mode" checked={mode === id} onChange={() => setMode(id)} />
-          <span>{text[id]}</span>
-          <small>{text[`${id}Info`]}</small>
+          <span>{text[id]}</span> <small>{text[`${id}Info`]}</small>
         </label>
       ))}
       {mode === 'turns' && (
@@ -40,7 +39,7 @@ export function ModeSetup({ state, text, onCommand }: Props) {
           </label>
           <label>
             <input type="checkbox" checked={hostRuns} onChange={(e) => setHostRuns(e.currentTarget.checked)} />
-            {text.hostRuns}
+            <span>{text.hostRuns}</span>
           </label>
         </>
       )}
