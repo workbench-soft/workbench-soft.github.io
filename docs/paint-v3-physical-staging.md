@@ -9,7 +9,9 @@ candidate SHA. The public editor and Worker stay outside this run.
 One command starts an empty room service and the test editor on the PC. The
 phone reaches both over the USB cable, so no traffic leaves the 2 devices.
 
-Unlock the phone, leave it alone for 5 minutes and run in PowerShell:
+`scripts/person-steps/paint-two-devices.ps1` does the steps below on Windows and
+keeps the screen of the phone on meanwhile. To run them one by one, unlock the
+phone, leave it alone for 5 minutes and run in PowerShell:
 
 ```powershell
 $env:PUBLIC_PAINT_STAGING_EDITOR_ORIGIN = 'https://localhost:8443'
