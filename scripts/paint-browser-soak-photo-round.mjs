@@ -57,7 +57,11 @@ export async function retouchRound(page, round, onEdit) {
     await chooseRetouchTool(page, entry.tool);
     await setRetouchBrush(page, entry.brush);
     if (entry.sample) await sampleFrom(page, clean);
-    await page.evaluate(() => window.retouchStrokes.reset());
+    await page.evaluate(() => {
+      window.retouchStrokes.reset();
+      // The test page lists each draw. Without this the list would count as growth of the editor.
+      window.paintWrites.length = 0;
+    });
     await stroke(page, [x + shift, y + index * 8], entry);
     timings[entry.tool] = await page.evaluate(() => {
       const { down, move, up, frames } = window.retouchStrokes.read();

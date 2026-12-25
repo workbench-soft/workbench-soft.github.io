@@ -113,7 +113,9 @@ Paths: `scripts/paint-browser-*benchmark*`, `scripts/paint-browser-soak*`,
       engine can't run is named with its reason. Evidence: 3 jobs on main, 5
       skipped steps and 5 fixed defects in
       [Paint in Firefox, Safari and Edge](../docs/paint-browser-engines.md).
-- [ ] M06: a long mixed retouch session on an 8 MP photo (R08).
+- [x] M06: a long mixed retouch session on an 8 MP photo (R08). Evidence: 3 sessions
+      of 320 edits on a real portrait with exact history and flat memory in
+      [Long retouch session](../docs/paint-editor-endurance.md#long-retouch-session-on-a-real-photo).
 
 ## Interface and docs
 

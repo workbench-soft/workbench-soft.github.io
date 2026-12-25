@@ -27,7 +27,7 @@ test('a lost 8 MP picture per round is growth', () => {
 });
 
 test('kept page objects and slower frames are misses', () => {
-  assert.deepEqual(missed({ heapMB: rounds((round) => 6 + round * 0.12) }), ['heapGrowthMB']);
+  assert.deepEqual(missed({ heapMB: rounds((round) => 5 + round * 0.06) }), ['heapGrowthMB']);
   assert.deepEqual(missed({ listeners: rounds((round) => 2200 + round * 4) }), ['listenerGrowth']);
   assert.deepEqual(missed({ lastFrames: { p95: 3 * 4 } }), ['frameRatio']);
   assert.ok(missed({ lastFrames: { p95: limits.frameP95Ms + 1 } }).includes('frameP95Ms'));

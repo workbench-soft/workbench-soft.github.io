@@ -24,6 +24,7 @@ let browser;
 try {
   browser = await chromium.launch();
   report.browser = browser.version();
+  console.log(JSON.stringify({ browser: report.browser, ...report.environment }));
   const { page, errors } = await bootstrapPaintPage(browser, url);
   await page.addInitScript(hookFrames);
   await page.reload();

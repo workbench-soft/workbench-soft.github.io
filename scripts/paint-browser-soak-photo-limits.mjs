@@ -6,11 +6,13 @@ function growth(values) {
   return middle(values.slice(-5)) - middle(values.slice(3, 8));
 }
 
+// Highest process memory of 3 sessions on the GitHub ubuntu-24.04 runner (1,012 MB) plus 15%.
+// The growth limit is 2 of the jumps.
 export const limits = {
-  pssMB: 2000,
-  pssGrowthMB: 300,
-  heapMB: 12,
-  heapGrowthMB: 3,
+  pssMB: 1170,
+  pssGrowthMB: 130,
+  heapMB: 10,
+  heapGrowthMB: 1.5,
   nodeGrowth: 60,
   listenerGrowth: 60,
   frameP95Ms: 50,
