@@ -3,6 +3,7 @@ import { householdFixture } from './spatial-household-fixture.ts';
 import { airFixture } from './spatial-air-fixture.ts';
 import { ballastFixture } from './spatial-ballast-fixture.ts';
 import { pneumaticsFixture } from './spatial-pneumatics-fixture.ts';
+import { hoistsFixture } from './spatial-hoists-fixture.ts';
 import { drivesFixture } from './spatial-drives-fixture.ts';
 import { mechanismsFixture } from './spatial-mechanisms-fixture.ts';
 import { fireFixture } from './spatial-fire-fixture.ts';
@@ -62,5 +63,6 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-household': fixtureHashes(householdFixture),
     'fixture-pneumatics': fixtureHashes(pneumaticsFixture),
     'fixture-drives': fixtureHashes(drivesFixture),
+    'fixture-hoists': fixtureHashes(hoistsFixture),
   };
 }

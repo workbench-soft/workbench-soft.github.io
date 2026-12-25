@@ -3,7 +3,7 @@ import { bodies, type Blueprint, type Kind } from '../machine.ts';
 import { makeConnection } from '../machine-wires.ts';
 import { chooseCompatRapier } from './rapier-compat.ts';
 import { loadRapier } from './rapier-load.ts';
-import { spatialDesignIssue, spatialSupport } from './spatial-catalog.ts';
+import { spatialDesignIssue } from './spatial-catalog.ts';
 import { at, bothWorlds, intoDepth, wire } from './spatial-parity.ts';
 import { positionHash } from './spatial-snapshot.ts';
 import { winchesFixture } from './spatial-winches-fixture.ts';
@@ -45,11 +45,6 @@ describe('spatial winches', () => {
     expect(y(true)).toBeLessThan(220);
     expect(Math.abs(y() - 300)).toBeLessThan(40);
     expect(y(false)).toBeGreaterThan(400);
-  });
-
-  it('keeps hoists out of 3D, because their two loads need a planar link', () => {
-    for (const kind of ['liftingBlock', 'ratioLift'] as const)
-      expect(spatialSupport(kind)).toEqual({ state: 'planned', reason: 'winch' });
   });
 
   it('gives the same run whatever the order of the parts', () => {
