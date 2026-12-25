@@ -24745,5 +24745,70 @@
       }
     ],
     "transmissions": 1
+  },
+  {
+    "title": "The twins — exact route",
+    "description": "Bounce both balls back up into their individual receivers at the same time. Only two trampolines are available.",
+    "hint": "Each ball needs its own return path.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball-b",
+        "kind": "ball",
+        "x": 660,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 300,
+        "y": 175,
+        "kind": "deliver",
+        "via": "trampoline",
+        "motion": "up",
+        "viaIds": ["role-left"]
+      },
+      {
+        "id": "challenge-ball-b",
+        "x": 660,
+        "y": 175,
+        "kind": "deliver",
+        "via": "trampoline",
+        "motion": "up",
+        "viaIds": ["role-right"]
+      }
+    ],
+    "inventory": {
+      "trampoline": 2
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-left",
+        "kind": "trampoline",
+        "zone": {
+          "x": 300,
+          "y": 350,
+          "radius": 170
+        }
+      },
+      {
+        "id": "role-right",
+        "kind": "trampoline",
+        "zone": {
+          "x": 660,
+          "y": 350,
+          "radius": 170
+        }
+      }
+    ]
   }
 ]

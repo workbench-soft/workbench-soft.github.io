@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic campaign: 34 missions now check the exact part you placed, not only its kind. Your completions, stars, open workshops and old links still count.
 - Kinetic: the 3D missions Spiral descent, Fork in the depth and Two-plane gates open again as a new online workshop. Before, the server refused them.
 - Kinetic Competition: an attempt submitted after the build time has run out no longer counts.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
