@@ -1,3 +1,4 @@
+import { verifyCanvasKeys } from './paint-browser-a11y-canvas-keys.mjs';
 import { verifyCanvasRing, verifyFieldContrast } from './paint-browser-a11y-contrast.mjs';
 import { verifyDialogFocus, verifyKeptFocus } from './paint-browser-a11y-focus.mjs';
 import { verifyForcedColors } from './paint-browser-a11y-forced-colors.mjs';
@@ -19,5 +20,6 @@ export async function verifyPaintAccessibility(browser, url) {
     await verifyPaletteLanguage(browser, url);
     await verifyDialogFocus(browser, url);
     await verifyKeptFocus(browser, url);
+    await verifyCanvasKeys(browser, url);
   }
 }
