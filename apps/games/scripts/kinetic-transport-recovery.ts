@@ -6,6 +6,7 @@ import { runPending } from './kinetic-run-storage-support.ts';
 import { runState, runView, type RunWatch } from './kinetic-run-observer.ts';
 import type { TransportFaults } from './kinetic-transport-fault-route.ts';
 import { closePanels } from './kinetic-panel-smoke-support.ts';
+import { campaignId } from '../src/shared/machine-curated-campaign.ts';
 
 type Action = 'play' | 'pause' | 'reset' | 'level';
 export async function transportGesture(page: Page, action: Action) {
@@ -16,7 +17,7 @@ export async function transportGesture(page: Page, action: Action) {
     const campaign = page.getByRole('dialog');
     await campaign.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
     await campaign.getByLabel('Search campaign', { exact: true }).fill('Hamster express');
-    await campaign.locator('[data-campaign-mission="-2"]').click();
+    await campaign.locator(`[data-campaign-mission="${campaignId(-2)}"]`).click();
   } else await page.locator('#' + action).click();
 }
 

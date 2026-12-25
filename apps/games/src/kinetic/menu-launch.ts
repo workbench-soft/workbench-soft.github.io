@@ -1,6 +1,7 @@
 import type { Space } from '../shared/machine-space.ts';
 import { dimensionOf } from './mission-dimension.ts';
 import { campaignSeriesFor } from '../shared/machine-campaign-series.ts';
+import { campaignId } from '../shared/machine-curated-campaign.ts';
 import { levelBlueprint } from '../shared/machine-levels.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { browserStorage } from './library-preferences.ts';
@@ -43,15 +44,17 @@ export async function launchMenuMission(editor: URL, level: number, data: MenuDa
   const store = browserStorage();
   if (series && !store) throw Error('campaign-storage-unavailable');
   if (series && store) {
+    // A workshop of the replaced mission opens again with its design.
+    const same = (saved?: number) => saved !== undefined && campaignId(saved) === campaignId(level);
     const local = readCampaignSession(store, series.id, true);
     const online = readCampaignSession(store, series.id, false);
     const draft = local && data.drafts.find((entry) => entry.id === local.room.slice(6));
     const project = online && data.recent.find((entry) => entry.room === online.room);
     const preferDraft = menuUsesLocal() || !online || draft?.id === lastDraft();
-    if (draft?.backup.level === level && preferDraft) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
-    if (online && !menuUsesLocal() && (project?.level ?? online.level) === level)
+    if (draft && same(draft.backup.level) && preferDraft) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
+    if (online && !menuUsesLocal() && same(project?.level ?? online.level))
       return menuEditorUrl(editor, { kind: 'room', id: online.room });
-    if (draft?.backup.level === level) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
+    if (draft && same(draft.backup.level)) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
   }
   const destination = await createWorkshop({
     schemaVersion: 1,
