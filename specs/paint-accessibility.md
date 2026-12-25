@@ -11,8 +11,8 @@ Work record for W11 and requirement P21 of the
   borders are too faint and forced colors hide the active tool.
 - **Outcome** the editor works from the keyboard, at 400% zoom and in phone
   portrait and landscape, checked by browser scripts.
-- **Current state** the audit, A01 and A02 are done.
-- **Next** A03.
+- **Current state** the audit and A01 to A03 are done.
+- **Next** A04.
 - **Stays open** screen readers, real touch and stylus, and the manual WCAG 2.2
   AA sign-off need a person and devices.
 
@@ -84,7 +84,7 @@ emulation. Each gap below was reproduced.
       shared border token, the canvas ring has two tones, and pressed tools and
       the active layer show in forced colors. Acceptance: measured ratios of 3:1
       and a computed style difference.
-- [ ] A03: Touch targets. Depends on: A01. Each control of the editor and its
+- [x] A03: Touch targets. Depends on: A01. Each control of the editor and its
       dialogs is at least 44 px in both axes with a coarse pointer.
 - [ ] A04: Focus. Depends on: none. Dialogs scroll the focused control into view.
       A button that disables itself hands focus to its neighbor.
@@ -111,7 +111,7 @@ emulation. Each gap below was reproduced.
 
 ## Ownership
 
-- Active ownership: `paint-w11-accessibility` on the feature queue.
+- Active ownership: `paint-spec-100` on the feature queue.
 
 ## Evidence
 
@@ -127,3 +127,10 @@ emulation. Each gap below was reproduced.
   compiled and the standalone editor. Each one fails with the old styles, where a
   field edge measures 1.55:1. The field check covers the property panel and the
   New, Export and Upscale dialogs. The standalone page has no New dialog.
+- **A03, 2026-12-25** `scripts/paint-browser-a11y-touch.mjs` passes in Chromium
+  134 on the compiled and the standalone editor at 390x844 and 844x390. It covers
+  the editor with 13 dialogs in the compiled build and 4 in the standalone one,
+  with each closed group opened. A checkbox counts
+  with its label, since a tap on the label reaches it. Before the change it
+  lists the layer buttons, sliders, fields and most of Color correction. Up to
+  400 px the header shows the icon without the name, so it keeps two rows.
