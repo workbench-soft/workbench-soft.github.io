@@ -10,6 +10,8 @@
 - Kinetic 3D: ropes, springs and wires show between their parts. Before, only belts and gears did.
 - Kinetic 3D: nails, planks and loose wheels work. A nail pins the part it goes through, and the part turns about the nail in any direction.
 - Kinetic: a blast knocks a hole in the brick walls of a mission and takes down wooden ones. Stone, metal, dirt, doors and pipes stay whole.
+- Kinetic: a screen reader hears when an edit waits, fails, conflicts or is saved again, also with the inspector closed.
+- Kinetic custom missions: the author can name a part that the payload must touch on its way. Players see the rule beside the goal.
 - Kinetic custom missions: the author and player forms have full-size buttons with a clear gap on a phone.
 - Kinetic game modes: the mode panel is easy to read and tap on a phone, the time left counts down, and the keyboard stays in the panel after each action. The message line says when a round starts or ends and when it is your turn, also with the inspector closed.
 - Kinetic game modes: the keyboard stays in the mode panel after Start, Pass turn and End round, and every choice in it is easy to tap on a phone.

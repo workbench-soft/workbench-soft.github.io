@@ -3,6 +3,9 @@ import type { ObjectiveLangText } from '../custom-objective-copy.ts';
 /** Korean and Norwegian Bokmål text for `custom-objective-copy.ts`. */
 export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
   ko: {
+    must: '화물이 닿아야 하는 부품',
+    mustNone: '아무 경로나 가능',
+    mustLine: '화물이 닿아야 하는 부품: {part}',
     legend: '추가 목표',
     help: '최대 세 개까지. 각 목표의 부품은 고정된 시작 부품이 됩니다. 모든 목표를 동시에 달성해야 합니다.',
     add: '목표 추가',
@@ -18,6 +21,7 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
     deliverLine: '{part}을(를) ({x}, {y})에 배달',
     toppleLine: '({x}, {y})의 {part} 넘어뜨리기',
     errors: {
+      required: '화물이 닿아야 하는 부품은 플레이어 재고에 있어야 합니다.',
       part: '목표마다 고정되지 않은 다른 시작 부품을 고르세요.',
       payload: '배달 목표에는 고정되지 않은 화물을 고르세요.',
       destination: '작업대 범위 안의 도착 위치를 입력하세요.',
@@ -35,6 +39,9 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
     },
   },
   nb: {
+    must: 'Del lasten må berøre',
+    mustNone: 'Hvilken som helst vei',
+    mustLine: 'Lasten må berøre: {part}',
     legend: 'Flere mål',
     help: 'Opptil tre. Delen i hvert mål blir en låst startdel. Alle mål må nås samtidig.',
     add: 'Legg til mål',
@@ -50,6 +57,7 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
     deliverLine: 'Lever {part} til ({x}, {y})',
     toppleLine: 'Velt {part} ved ({x}, {y})',
     errors: {
+      required: 'Delen lasten må berøre, må være i spillerens lager.',
       part: 'Velg en annen løs startdel for hvert mål.',
       payload: 'Velg en løs last for hvert leveringsmål.',
       destination: 'Oppgi en destinasjon innenfor verkstedet.',
