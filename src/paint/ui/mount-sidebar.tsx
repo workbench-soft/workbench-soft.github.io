@@ -11,6 +11,7 @@ import { bindSidebarLayers } from './sidebar-layer-store';
 import type { LayerPort } from './layer-types';
 import type { LayerControlsPort } from './layer-controls-types';
 import type { EditorStatusPort } from './editor-status-types';
+import { uiLanguage, uiText } from './ui-text';
 
 type Ports = PropertyPanelPorts & { list: LayerPort; controls: LayerControlsPort; status: EditorStatusPort };
 
@@ -38,6 +39,8 @@ function mount(ports: Ports) {
   ports.actions.claimReact?.();
   const root = createRoot(host);
   host.setAttribute('data-paint-react', '');
+  host.lang = uiLanguage();
+  host.ariaLabel = uiText().panel.toolOptions;
   flushSync(() =>
     root.render(
       <>
