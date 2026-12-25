@@ -14,7 +14,7 @@ export function createV3DocumentEditorCommands(options: {
 }): DocumentV2EditorCommands {
   let held: Reservation | undefined;
   function requireSupported({ add, remove, results }: DocumentV2Edit) {
-    if (results?.length) throw new Error('This action is not available in this shared project yet.');
+    if ((results?.length ?? 0) > 1) throw new Error('This action is not available in this shared project yet.');
     const layers = options.layers();
     if (layers.some((layer) => layer.locked && remove?.includes(layer.id)))
       throw new Error('Unlock the layer before deleting it.');

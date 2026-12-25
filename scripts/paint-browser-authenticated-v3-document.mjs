@@ -27,6 +27,8 @@ export async function authorizedV3ServerDocument() {
       operations: raster.operations.length,
       layers: raster.layers.map((layer) => layer.id),
       properties: raster.layers,
+      objects: Object.fromEntries(raster.objects),
+      results: raster.operations.flatMap((op) => (op.kind === 'result' ? [op] : [])),
       entries: [...entries].sort(([a], [b]) => a.localeCompare(b)),
     };
   } finally {

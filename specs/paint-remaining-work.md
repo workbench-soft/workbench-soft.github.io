@@ -36,7 +36,8 @@ after an interrupted request, in the authenticated local Worker test.
       Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [x] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Evidence: `scripts/paint-browser-v3-service-lifecycle.mjs`, #2835.
-- [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+- [x] C03: image import and text in V3 rooms (P16.1). Depends on: C02.
+      Evidence: `scripts/paint-browser-v3-service-text.mjs`, #2852.
 - [ ] C04: move, rotate, resize and selection to layer in V3 rooms (P16.1).
       Depends on: C02.
 - [ ] C05: Inpaint, Smart select, Upscale and Tilt Shift results in V3 rooms, or a

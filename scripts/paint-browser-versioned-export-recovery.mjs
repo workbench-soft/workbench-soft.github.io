@@ -9,7 +9,7 @@ export async function verifyVersionedExportRecovery({ owner, editor, content, se
   const saved = JSON.parse(await readFile(await (await downloaded).path(), 'utf8'));
   assert.ok(saved.layers[0].originalRaster, 'Export retains the completed result original for later re-edit');
   await owner.reload();
-  await owner.locator('#layerList .layer-row').waitFor();
+  await owner.locator('#layerList .layer-row').first().waitFor();
   await owner.addScriptTag({ content });
   await owner.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
   await owner.getByRole('button', { name: 'Saved shared projects' }).click();
