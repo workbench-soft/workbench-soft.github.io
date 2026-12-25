@@ -152,7 +152,7 @@ emulation. Each gap below was reproduced.
   missing from its name. The palette, Color correction, Tilt Shift, Liquify and
   the localized retouch settings carry a `lang` mark. `verifyPaletteLanguage` passes
   in Chromium 134 for Russian, German, Japanese and a language Paint lacks. The
-  rest of the page stays English until U01 to U03.
+  rest of the page followed with U01 to U03.
 - **A07, 2026-12-25** `src/paint/ui/install-canvas-keys.ts` sends the keys to the
   editor as pointer events. `verifyCanvasKeys` passes in Chromium 134: a brush
   stroke and a rectangle match the pixels of the same mouse path, each is one
@@ -165,4 +165,4 @@ emulation. Each gap below was reproduced.
   hidden live regions tell the zoom and the new place of a layer. The texts are in
   `result-copy.ts` in nine languages. A message without a translation is marked
   as English until U01. In a shared room Undo reports through the room status, so
-  its text belongs to U03.
+  its text came with U03.

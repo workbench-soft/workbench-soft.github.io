@@ -6,6 +6,7 @@ import { verifyPaletteLanguage } from './paint-browser-a11y-language.mjs';
 import { verifyNames } from './paint-browser-a11y-names.mjs';
 import { verifyReflow } from './paint-browser-a11y-reflow.mjs';
 import { verifyDialogLanguage } from './paint-browser-dialog-language.mjs';
+import { verifyRoomLanguage } from './paint-browser-room-language.mjs';
 import { verifyPanelLanguage } from './paint-browser-panel-language.mjs';
 import { verifySpokenResults } from './paint-browser-a11y-results.mjs';
 import { verifyTouchTargets } from './paint-browser-a11y-touch.mjs';
@@ -27,5 +28,6 @@ export async function verifyPaintAccessibility(browser, url) {
     await verifySpokenResults(browser, url);
     await verifyPanelLanguage(browser, url);
     await verifyDialogLanguage(browser, url);
+    await verifyRoomLanguage(browser);
   }
 }

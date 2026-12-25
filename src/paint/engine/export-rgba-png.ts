@@ -65,3 +65,10 @@ export async function encodeRgbaPng(
     { type: 'image/png' },
   );
 }
+
+// The PNG writer of Firefox and WebKit changes translucent colors, so it comes second.
+export async function encode(canvas: HTMLCanvasElement) {
+  const context = canvas.getContext('2d');
+  const png = context && (await encodeRgbaPng(context, canvas.width, canvas.height));
+  return png || new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+}

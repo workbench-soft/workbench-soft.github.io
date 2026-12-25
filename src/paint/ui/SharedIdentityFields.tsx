@@ -1,4 +1,5 @@
 import type { PresenceIdentity } from '../collaboration/presence-types';
+import { uiText } from './ui-text';
 
 export function SharedIdentityFields({
   value,
@@ -9,11 +10,12 @@ export function SharedIdentityFields({
   change: (identity: PresenceIdentity) => void;
   disabled: boolean;
 }) {
+  const { room } = uiText();
   return (
     <fieldset className="shared-identity" disabled={disabled}>
-      <legend>Your presence</legend>
+      <legend>{room.presence}</legend>
       <label>
-        Display name
+        {room.displayName}
         <input
           type="text"
           value={value.name}
@@ -24,14 +26,14 @@ export function SharedIdentityFields({
         />
       </label>
       <label>
-        Cursor color
+        {room.cursorColor}
         <input
           type="color"
           value={value.color}
           onChange={(event) => change({ ...value, color: event.currentTarget.value })}
         />
       </label>
-      <p className="guide">Other participants see this name, color, cursor and live drawing preview.</p>
+      <p className="guide">{room.presenceHelp}</p>
     </fieldset>
   );
 }

@@ -5,6 +5,7 @@ import type { SharedRoomControlsPort } from '../collaboration/shared-room-types'
 import { SharedRoomDialog, type SharedRoomDialogKind } from './SharedRoomDialog';
 import { SharedRoomButtons } from './SharedRoomButtons';
 import { useSharedRoomAction } from './use-shared-room-action';
+import { translate } from './translate';
 
 function SharedRoomToolbar({ port }: { port: SharedRoomControlsPort }) {
   const state = useSyncExternalStore(port.subscribe, port.getSnapshot, () => null);
@@ -39,7 +40,7 @@ function SharedRoomToolbar({ port }: { port: SharedRoomControlsPort }) {
       />
       {!current && (state.error || action.error) && (
         <p role="alert" className="shared-room-error">
-          {action.error || sharedRoomErrorMessage(state.error)}
+          {translate(action.error || sharedRoomErrorMessage(state.error)).text}
         </p>
       )}
       <SharedRoomDialog

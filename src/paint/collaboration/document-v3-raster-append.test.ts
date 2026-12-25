@@ -36,14 +36,15 @@ it('treats an empty object record from an opened or merged layer as plain pixels
     expect(admitted(object), JSON.stringify(object)).toEqual([true, true, true]);
 });
 
-it('still refuses text, extracted and retained objects, and an unknown layer', () => {
+it('treats a lifted object and its source layer as plain pixels', () => {
   for (const object of [
-    undefined,
-    { text },
-    { objectLayer: true },
-    { text: null, objectSourceKey: 'source' },
-    { objectOrigin: 'origin' },
-    { originalRaster },
+    { objectLayer: true, objectOrigin: 'origin' },
+    { text: null, objectSourceKey: 'origin' },
   ])
+    expect(admitted(object), JSON.stringify(object)).toEqual([true, true, true]);
+});
+
+it('still refuses text, a retained original, and an unknown layer', () => {
+  for (const object of [undefined, { text }, { originalRaster }])
     expect(admitted(object), JSON.stringify(object)).toEqual([false, false, false]);
 });
