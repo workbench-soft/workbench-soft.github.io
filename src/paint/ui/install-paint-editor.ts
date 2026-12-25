@@ -7,6 +7,7 @@ import { installExportDialog } from './mount-export-dialog';
 import { installUpscaleDialog } from './mount-upscale-dialog';
 import { installRecentDialog } from './mount-recent-dialog';
 import { installInpaintDialog } from './mount-inpaint-dialog';
+import { installKeepFocus } from './keep-focus';
 import { installSharedRooms } from '../collaboration/install-shared-rooms';
 
 const installed = new WeakSet<Document>();
@@ -25,4 +26,5 @@ export function installPaintEditor() {
   installSidebar();
   installFileToolbar();
   installViewportControls();
+  installKeepFocus(document);
 }

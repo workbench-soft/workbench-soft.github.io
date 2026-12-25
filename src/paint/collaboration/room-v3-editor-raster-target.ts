@@ -6,6 +6,7 @@ export function createV3EditorRasterTarget() {
   let current: { projection: CorrectionProjection; state: RoomV3State } | undefined;
   let projecting = false;
   return {
+    layers: () => current?.projection.snapshot.raster.layers ?? [],
     allowed(layerId: string, revision: number) {
       if (projecting || !current || current.state.revision !== revision) return false;
       const raster = current.projection.snapshot.raster;

@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { PaintModalContent } from './PaintModalContent';
 import type { TiltShiftSession } from '../editor/tilt-shift-port';
 import { tiltShiftFields, type TiltShiftSettings } from '../engine/tilt-shift';
+import { paintLanguage } from './paint-language';
 import { correctionCopy } from './color-correction-copy';
 import { tiltShiftCopy } from './tilt-shift-copy';
 import { CorrectionField } from './CorrectionField';
@@ -51,6 +52,7 @@ export function TiltShiftDialog({
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
         <PaintModalContent
+          lang={paintLanguage(locale)}
           className="paint-modal-content"
           onCloseAutoFocus={(event) => {
             event.preventDefault();

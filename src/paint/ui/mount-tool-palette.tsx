@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createStore } from 'zustand/vanilla';
 import { ToolPalette } from './ToolPalette';
+import { paletteCopy } from './palette-copy';
+import { paintLanguage } from './paint-language';
 import type { ToolPalettePort } from './tool-palette-types';
 
 function mount(port: ToolPalettePort) {
@@ -16,6 +18,8 @@ function mount(port: ToolPalettePort) {
   const root = createRoot(container);
   const unsubscribe = port.subscribe((state) => store.setState(state));
   container.setAttribute('data-paint-react', '');
+  container.lang = paintLanguage();
+  container.ariaLabel = paletteCopy().palette;
   flushSync(() => root.render(<ToolPalette port={port} store={store} />));
   port.claimReact?.();
   const next = tool

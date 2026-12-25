@@ -3,63 +3,59 @@ import { createRequire } from 'node:module';
 import { cpus, platform, release } from 'node:os';
 import { join } from 'node:path';
 import { openCorrectionAnalysisFixture } from './paint-browser-correction-analysis-fixture.mjs';
-import { corrected } from './paint-browser-correction-preview-pixels.mjs';
+import { corrected, original } from './paint-browser-correction-preview-pixels.mjs';
+import { previewMisses, summarizePreview } from './paint-browser-correction-preview-report.mjs';
+import { previewTargets, verifyPreviewTarget } from './paint-browser-correction-preview-target.mjs';
 import { measureCorrectionPreview } from './paint-browser-correction-preview-timing.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
 
-const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
-const { chromium } = require('playwright');
-const axe = require.resolve('axe-core/axe.min.js');
+const { chromium } = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'))('playwright');
 const size = { width: 4000, height: 2000 };
 const samples = (values) => values.map((value) => ({ value, pixel: corrected(value) }));
 const separated = samples(Array.from({ length: 24 }, (_, i) => (i % 2 ? -1 : 1) * (0.1 + Math.floor(i / 2) / 10)));
-const continuous = samples(Array.from({ length: 35 }, (_, i) => (i - 18) / 10).filter(Boolean));
-const round = (value) => Number(value.toFixed(2));
-function percentiles(frames) {
-  const ms = frames.map((frame) => round(frame.canvas - frame.input)).sort((a, b) => a - b);
-  return { p50Ms: ms[Math.ceil(ms.length * 0.5) - 1], p95Ms: ms[Math.ceil(ms.length * 0.95) - 1], maxMs: ms.at(-1) };
+const sweep = samples(Array.from({ length: 35 }, (_, i) => (i - 18) / 10).filter(Boolean));
+const continuous = [...sweep, ...sweep, ...sweep, ...sweep];
+const runs = Number(process.env.PAINT_PREVIEW_RUNS ?? 3);
+// The full Chromium build draws with the graphics card. The headless shell draws on the processor.
+const gpu = process.env.PAINT_PREVIEW_GPU === '1';
+const { server, url } = await startPaintServer();
+const browser = await chromium.launch(gpu ? { headless: true, channel: 'chromium' } : { headless: true });
+
+async function measure(name) {
+  const { label, prepare } = previewTargets[name];
+  const { page, dialog } = await openCorrectionAnalysisFixture(browser, url, '', false, undefined, prepare, size);
+  try {
+    await verifyPreviewTarget(dialog, name);
+    const canvas = dialog.getByRole('img', { name: label });
+    const slider = await dialog.getByRole('slider', { name: 'Exposure (EV)', exact: true }).elementHandle();
+    await page.waitForFunction((label) => {
+      const preview = document.querySelector('canvas[aria-label="' + label + '"]');
+      return preview?.width === 512 && preview.getAttribute('aria-busy') === 'false';
+    }, label);
+    const uncorrected = original.join(',');
+    const result = await canvas.evaluate(measureCorrectionPreview, { slider, separated, continuous, uncorrected });
+    assert.equal(result.isolated.length, separated.length);
+    assert.equal(result.continuous.at(-1).value, continuous.at(-1).value);
+    return summarizePreview(result);
+  } finally {
+    await page.close();
+  }
 }
 
-const { server, url } = await startPaintServer();
-let browser;
 try {
-  browser = await chromium.launch({ headless: true });
-  const { page, dialog } = await openCorrectionAnalysisFixture(browser, url, axe, false, undefined, undefined, size);
-  const canvas = dialog.getByRole('img', { name: 'Layer preview: Before / After' });
-  const slider = await dialog.getByRole('slider', { name: 'Exposure (EV)', exact: true }).elementHandle();
-  await page.waitForFunction(() => {
-    const preview = document.querySelector('canvas[aria-label="Layer preview: Before / After"]');
-    return preview?.getContext('2d').getImageData(Math.floor(preview.width / 2), 0, 1, 1).data[0] === 140;
-  });
-  const result = await canvas.evaluate(measureCorrectionPreview, { slider, separated, continuous });
-  assert.equal(result.isolated.length, separated.length);
-  assert.equal(result.continuous.at(-1).value, continuous.at(-1).value);
-  assert.ok(result.width * result.height < size.width * size.height, 'interactive preview must be downsampled');
-  const elapsed = result.continuous.at(-1).canvas - result.start;
-  const inputElapsed = result.inputTimes.at(-1) - result.inputTimes[0];
   console.log(
-    JSON.stringify(
-      {
-        browser: browser.version(),
-        os: platform() + ' ' + release(),
-        cpu: cpus()[0]?.model,
-        document: size,
-        preview: { width: result.width, height: result.height },
-        isolated: { ...percentiles(result.isolated), frames: result.isolated },
-        continuous: {
-          ...percentiles(result.continuous),
-          inputs: continuous.length,
-          inputFps: round(((continuous.length - 1) * 1000) / inputElapsed),
-          rendered: result.continuous.length,
-          fps: round((result.continuous.length * 1000) / elapsed),
-          frames: result.continuous,
-        },
-      },
-      null,
-      2,
-    ),
+    JSON.stringify({ browser: browser.version(), gpu, os: platform() + ' ' + release(), cpu: cpus()[0]?.model, size }),
   );
+  const misses = [];
+  for (let run = 1; run <= runs; run++) {
+    for (const name of Object.keys(previewTargets)) {
+      const summary = await measure(name);
+      console.log(JSON.stringify({ run, target: name, ...summary }));
+      misses.push(...previewMisses(name + ' run ' + run, summary));
+    }
+  }
+  assert.deepEqual(misses, []);
 } finally {
-  await browser?.close();
+  await browser.close();
   server.close();
 }

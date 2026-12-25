@@ -1,5 +1,8 @@
 # Kinetic independent campaign playtest
 
+> The owner dropped this requirement on 2026-12-25: no other people will take
+> part. No session was run. The guide stays for anyone who wants to run one.
+
 W05/C02 requires at least five people unfamiliar with the implementation for
 each chapter. A person may test several chapters. Keep participant aliases
 anonymous; do not record names, email addresses or account tokens. The same

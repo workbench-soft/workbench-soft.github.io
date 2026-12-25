@@ -6,6 +6,7 @@ import { authenticatedHarness } from './paint-browser-authenticated-harness.mjs'
 import { verifyVersionedPaint } from './paint-browser-versioned.mjs';
 import { verifyV3RetouchPersistence } from './paint-browser-v3-retouch-persistence.mjs';
 import { verifyV3ServiceBrowser } from './paint-browser-v3-service-acceptance.mjs';
+import { verifyV3ServiceEditing } from './paint-browser-v3-service-editing.mjs';
 import { runAuthenticatedScenario } from './paint-browser-authenticated-scenario.mjs';
 
 export async function verifyAuthenticatedPaint(browser, url) {
@@ -34,6 +35,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     await verifyAuthenticatedPaint(browser, url);
     await verifyVersionedPaint(browser, url);
     await verifyV3ServiceBrowser(browser, url);
+    await verifyV3ServiceEditing(browser, url);
     await verifyV3RetouchPersistence(browser, url);
   } finally {
     await browser.close();

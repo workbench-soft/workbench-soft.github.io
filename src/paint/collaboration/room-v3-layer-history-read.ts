@@ -1,0 +1,59 @@
+import { SharedRoomFailure } from './room-api';
+import { correctionFields } from '../engine/color-correction-schema';
+import { v2Uuid } from './document-v2-object';
+import { layerFields, type LayerField } from './document-v3-layer-items';
+import type { LayerValue } from './document-v3-layer-transition';
+import {
+  emptyLayerHistory,
+  maxLayerHistorySteps,
+  type LayerHistory,
+  type LayerHistoryChange,
+  type LayerHistoryHead,
+} from './room-v3-layer-history-types';
+
+const integer = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
+const token = (value: unknown): value is string => typeof value === 'string' && /^(\d{1,16}:\d{1,16})?$/.test(value);
+const scalar = (value: unknown): value is LayerValue => ['string', 'number', 'boolean'].includes(typeof value);
+
+function requireStored(valid: boolean): asserts valid {
+  if (!valid) throw new SharedRoomFailure('storage');
+}
+
+function readHead(raw: unknown): LayerHistoryHead {
+  requireStored(correctionFields(raw, ['key', 'item', 'token']));
+  const { key, item, token: state } = raw;
+  requireStored(typeof key === 'string' && key.length < 64 && token(item) && token(state));
+  return { key, item, token: state };
+}
+
+function readChange(raw: unknown): LayerHistoryChange {
+  requireStored(correctionFields(raw, ['layerId', 'field', 'before', 'after', 'from', 'to']));
+  const { layerId, field, before, after, from, to } = raw;
+  requireStored(typeof layerId === 'string' && /^[a-f0-9]{32}$/.test(layerId));
+  requireStored(layerFields.includes(field as LayerField) && scalar(before) && scalar(after) && before !== after);
+  requireStored(token(from) && token(to) && from !== to);
+  return { layerId, field: field as LayerField, before, after, from, to };
+}
+
+export function readLayerHistory(raw: unknown, epoch: number): LayerHistory {
+  if (raw === undefined) return emptyLayerHistory(epoch);
+  requireStored(correctionFields(raw, ['version', 'epoch', 'revision', 'heads', 'steps']));
+  requireStored(raw.version === 1 && integer(raw.epoch) && raw.epoch > 0 && integer(raw.revision));
+  requireStored(Array.isArray(raw.heads) && Array.isArray(raw.steps) && raw.steps.length <= maxLayerHistorySteps);
+  if (raw.epoch !== epoch) return emptyLayerHistory(epoch);
+  const { revision } = raw;
+  let previous = 0;
+  const steps = raw.steps.map((step: unknown) => {
+    const fields = ['id', 'revision', 'changes'];
+    const undone = correctionFields(step, [...fields, 'undoneAt']);
+    requireStored(undone || correctionFields(step, fields));
+    requireStored(v2Uuid(step.id) && integer(step.revision) && Array.isArray(step.changes) && !!step.changes.length);
+    requireStored(step.revision > previous && step.revision <= revision && step.changes.length <= 256);
+    previous = step.revision;
+    const value = { id: step.id, revision: step.revision, changes: step.changes.map(readChange) };
+    if (!undone) return value;
+    requireStored(integer(step.undoneAt) && step.undoneAt > step.revision && step.undoneAt <= revision);
+    return { ...value, undoneAt: step.undoneAt };
+  });
+  return { version: 1, epoch, revision, heads: raw.heads.map(readHead), steps };
+}

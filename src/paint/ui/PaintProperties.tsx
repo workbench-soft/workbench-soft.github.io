@@ -17,7 +17,7 @@ export function PaintPropertyContents({
       <p id="toolGuide" className="guide">
         {presentation?.guide ?? ''}
       </p>
-      <div className="eyebrow section-label">Properties</div>
+      <h3 className="eyebrow section-label">Properties</h3>
       <PaintToolProperties controls={controls} />
       <PaintAlignmentSelection controls={controls} />
       <div id="cloneState" hidden={presentation?.tool !== 'clone'} role="status">

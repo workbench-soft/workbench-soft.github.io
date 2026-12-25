@@ -9,10 +9,15 @@ function sameFields(a: Y.Map<unknown>, b: Y.Map<unknown>) {
   return [...keys].every((key) => itemIdentity(a._map.get(key)) === itemIdentity(b._map.get(key)));
 }
 
+export function requireSameMetadata(before: Y.Doc, after: Y.Doc, reason: string) {
+  if (!sameFields(before.getMap(roots.metadata), after.getMap(roots.metadata))) fail(409, reason);
+}
+
 export function requireUnchangedRasterStructure(before: Y.Doc, after: Y.Doc, reason: string) {
   const a = before.getMap<Y.Map<unknown>>(roots.layers);
   const b = after.getMap<Y.Map<unknown>>(roots.layers);
-  if (!sameFields(before.getMap(roots.metadata), after.getMap(roots.metadata)) || a.size !== b.size) fail(409, reason);
+  requireSameMetadata(before, after, reason);
+  if (a.size !== b.size) fail(409, reason);
   for (const [key, fields] of a) {
     const other = b.get(key);
     if (!other || itemIdentity(fields._item) !== itemIdentity(other._item) || !sameFields(fields, other))
