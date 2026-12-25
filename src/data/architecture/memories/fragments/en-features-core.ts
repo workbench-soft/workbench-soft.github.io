@@ -3,7 +3,7 @@ import type { Arch } from '../../types';
 const core: Arch['features'] = {
   'Daily reminder':
     'expo-notifications holds one-off reminders for the next 7 days, planned from the index by the background task. A trip abroad on that day wins the year.',
-  Today:
+  Memories:
     'A query over a table of photo counts per day finds each year with photos on this date. Triggers keep that table counted, so it skips the file rows.',
   Trips:
     'The app cuts runs of days abroad out of the counts per day. The trip link opens the photos from the first day to the last. In Settings, Home, add a place and the dates you lived there. Memories uses that home when it finds trips during those dates. The app searches its offline place database and applies the home for each photo date. Phones using the same NAS gallery share the settings in one WebDAV document.',
@@ -22,6 +22,8 @@ const core: Arch['features'] = {
     'A Node server on the NAS serves the web build and passes WebDAV on the same address. Tailscale Serve keeps it inside the tailnet.',
   Organize:
     'Each card runs one job: the camera sort, the upload or the free up. The Rust folder rules plan each folder and name before a file moves. On Android, a shared phone writer queue prevents sorting and transfer from changing the same files simultaneously. Each card shows counted stage progress or an indeterminate indicator, and keeps the outcome. Stop cuts open reads at once, and a change already sent to the NAS finishes in the background. When the NAS stops answering, the job pauses on its file.',
+  'Synced photos stay for a chosen time':
+    'The index notes when each upload ended. Once the chosen time is over, a background task checks the NAS copy again and only then deletes the phone file.',
   'Import from Google Photos':
     'The Google Photos Picker API shows only the items the person picks. The app downloads them into the camera folder, and the upload takes them on.',
   'Sort picked photos on the NAS':

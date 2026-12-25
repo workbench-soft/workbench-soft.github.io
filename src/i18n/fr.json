@@ -210,7 +210,7 @@
               "Une notification à l’heure choisie donne l’année et le lieu, par exemple « Il y a 3 ans au Japon ». Les voyages à l’étranger passent en premier."
             ],
             [
-              "Aujourd’hui",
+              "Souvenirs",
               "Ce mois et ce jour dans chaque année de la bibliothèque. Un appui sur la date choisit un autre jour."
             ],
             [
@@ -219,7 +219,7 @@
             ],
             [
               "Photos",
-              "Chaque photo et vidéo, les plus récentes d’abord, sous un titre par jour. Les archives listent chaque année et chaque mois avec un total."
+              "Chaque photo et vidéo, les plus récentes d’abord, sous un titre par jour. L’app s’ouvre ici. Un cadre marque la dernière photo ouverte, dans chaque vue."
             ],
             [
               "Filtrer par lieu",
@@ -250,6 +250,10 @@
               "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone. Sur Android, les cartes de tri et de transfert affichent l’étape en cours, le nombre de fichiers et le résultat. Le téléphone est vérifié à nouveau avant le transfert. L’arrêt est immédiat. Reprendre continue avec les fichiers restants, même après une coupure du NAS."
             ],
             [
+              "Les photos envoyées restent le temps choisi",
+              "Un curseur dans les réglages garde les photos envoyées sur le téléphone de 1 jour à 1 an, ou toujours. Ensuite, l’app revérifie la copie sur le NAS et supprime le fichier du téléphone."
+            ],
+            [
               "Import depuis Google Photos",
               "Choisissez des photos dans Google Photos, et l’app les télécharge dans DCIM pour qu’elles partent sur le NAS."
             ],
@@ -259,7 +263,7 @@
             ],
             [
               "Visionneuse",
-              "Photos et vidéos en plein écran, avec un balayage vers la suivante. Les vidéos se lisent directement depuis le NAS."
+              "Photos et vidéos en plein écran, avec un balayage vers la suivante. Partager reste toujours visible et envoie la photo ou la vidéo affichée vers n’importe quelle app. Les vidéos se lisent directement depuis le NAS."
             ],
             ["Connexion au NAS", "L’app trouve le NAS sur le Wi-Fi. Une connexion ouvre le dossier photos en WebDAV."],
             ["Loin de chez soi", "Une deuxième adresse via Tailscale atteint le NAS sans l’ouvrir à internet."],
@@ -293,10 +297,10 @@
               "Tri sur ordinateur",
               "L'app de bureau range un dossier dans les mêmes dossiers par année, lieu et jours que le téléphone."
             ],
-            ["Archives", "Chaque année et chaque mois avec le nombre de photos. Un appui ouvre tout le mois."],
+            ["Mois", "Chaque année et chaque mois avec le nombre de photos. Un appui ouvre tout le mois."],
             [
               "Liste des voyages et carte des lieux",
-              "L’archive liste les voyages à l’étranger et les road trips, et place chaque photo GPS sur une carte, par année. Les voyages à l’étranger s’affichent sur des cartes distinctes par pays, même lorsque les dates se chevauchent."
+              "L’onglet Voyages liste les voyages à l’étranger et les road trips. Mois ouvre une carte avec chaque photo GPS, par année. Les voyages à l’étranger s’affichent sur des cartes distinctes par pays, même lorsque les dates se chevauchent."
             ],
             [
               "Personnes",
