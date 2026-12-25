@@ -77,7 +77,7 @@ describe('PRG-S02/S09 receipts survive the game mode', () => {
     expect(room.last(b, 'receipts')).toMatchObject({ receipts: [{ status: 'unknown' }] });
   });
 
-  it('keeps the turn deadline and the away grace across a restart', async () => {
+  it('keeps the turn deadline across a restart', async () => {
     const room = await startedRoom('turns', 2, { turnSeconds: 60 });
     const [a, b] = room.clients;
     const { deadline } = (await room.state()).turn!;
