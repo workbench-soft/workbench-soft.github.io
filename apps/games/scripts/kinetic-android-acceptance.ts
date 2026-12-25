@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { openAndroid } from './kinetic-android-driver.ts';
 import { busyRun } from './kinetic-android-frames.ts';
+import { recordSpeed, startup } from './kinetic-android-speed.ts';
 import { clearUserData, restoreUserData, saveUserData } from './kinetic-android-user-data.ts';
 import { iphoneAcceptance } from './kinetic-ios-acceptance.ts';
 import { iphonePage } from './kinetic-ios-page.ts';
@@ -45,6 +46,14 @@ try {
   await device.read(clearUserData);
   await step('touch, rotation, keyboard and app switch', () => iphoneAcceptance(device, origin));
   await device.rotate(false);
+  await recordSpeed(device);
+  await step('start on 4G', async () => {
+    await startup(page, device, 'menu', origin + '/games/kinetic/?lang=en');
+    await device.read(() => void Object.defineProperty(navigator, 'onLine', { get: () => false }));
+    await page.tap('[data-menu-mode="workshop"]');
+    await page.until('project', () => new URL(location.href).searchParams.has('draft'));
+    await startup(page, device, 'local workshop', await device.read(() => location.href));
+  });
   await step('Back', async () => {
     await menu();
     await page.tap('[data-menu-mode="campaigns"]');
