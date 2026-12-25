@@ -1,17 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { WALLED3D_LATE_MISSIONS } from './missions.ts';
+import { WALLED3D_BLAST_MISSIONS } from './missions.ts';
 import { idOf, outcome } from './outcome.ts';
+import { refusedOffsets } from './tolerance.ts';
 
-const brick = WALLED3D_LATE_MISSIONS.at(-1)!;
+const brick = WALLED3D_BLAST_MISSIONS[0]!;
 const [nitro] = brick.solution;
 
 describe('Through the brick: a gap in the lane of the ball', () => {
-  it('wins with the reference, nudged 4 px along any axis, and from another height', async () => {
-    expect(idOf(brick)).toBe(-469);
+  it('wins with the reference, also 8 units or 5 degrees off, and from another height', async () => {
+    expect(idOf(brick)).toBe(-470);
     expect(await outcome(brick, brick.solution)).toBe('won');
-    for (const key of ['x', 'y', 'z'] as const)
-      for (const by of [4, -4])
-        expect([key, by, await outcome(brick, [{ ...nitro!, [key]: nitro![key]! + by }])]).toEqual([key, by, 'won']);
+    expect(await refusedOffsets(brick)).toEqual([]);
     expect(await outcome(brick, [{ ...nitro!, y: 420 }])).toBe('won');
   });
 

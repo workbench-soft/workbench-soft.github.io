@@ -10,13 +10,14 @@ import { clipboardHeld, releaseClipboard, setClipboardFault } from './kinetic-fr
 import { openClipboardText } from './kinetic-fragment-fallback-smoke.ts';
 import { fragmentPlace } from './kinetic-fragment-fixture-support.ts';
 import { fragmentShot, fragmentText } from './kinetic-fragment-support.ts';
+import { campaignId } from '../src/shared/machine-curated-campaign.ts';
 
 export async function fragmentMissionSmoke(a: Page, b: Page, watches: HistoryWatch[]) {
   console.log(
     'Fragments guards: changing missions cancels delayed Paste; locked fixtures and inventory stay protected',
   );
   const source = historyState(watches[0]).design;
-  const mission = authoredId(0);
+  const mission = campaignId(authoredId(0));
   assert.equal(getLevel(mission)?.budget, 1, 'The guard fixture has one editable part');
   assert.deepEqual(getLevel(mission)?.inventory, { hamster: 1 });
   await a.bringToFront();
@@ -33,7 +34,7 @@ export async function fragmentMissionSmoke(a: Page, b: Page, watches: HistoryWat
   const campaign = b.getByRole('dialog');
   await campaign.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
   await campaign.getByLabel('Search campaign', { exact: true }).fill('Hamster express');
-  await campaign.locator('[data-campaign-mission="-2"]').click();
+  await campaign.locator(`[data-campaign-mission="${campaignId(-2)}"]`).click();
   await until(
     () => watches.every((watch) => historyState(watch).level === mission),
     'The new mission replaces both room views',

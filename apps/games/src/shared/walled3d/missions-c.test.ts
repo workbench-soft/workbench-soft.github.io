@@ -4,9 +4,9 @@ import { WALLED3D_FINAL } from './builder.ts';
 import { chuteThrough } from './missions-c.ts';
 import { WALLED3D_LATE_MISSIONS } from './missions.ts';
 import { idOf, outcome } from './outcome.ts';
+import { refusedOffsets } from './tolerance.ts';
 
 const [behind] = WALLED3D_LATE_MISSIONS;
-const [chute] = behind.solution;
 
 describe('Behind the block: a mission for the drawn chute', () => {
   it('follows every published mission ID', () => {
@@ -18,10 +18,9 @@ describe('Behind the block: a mission for the drawn chute', () => {
     ]);
   });
 
-  it('wins with the reference, also nudged 4 px along any axis', async () => {
+  it('wins with the reference, also 8 units or 5 degrees off', async () => {
     expect(await outcome(behind, behind.solution)).toBe('won');
-    for (const key of ['x', 'y', 'z'] as const)
-      for (const by of [4, -4]) expect(await outcome(behind, [{ ...chute, [key]: chute[key]! + by }])).toBe('won');
+    expect(await refusedOffsets(behind)).toEqual([]);
   });
 
   it('loses without a chute and with one that never turns', async () => {
@@ -39,6 +38,6 @@ describe('Behind the block: a mission for the drawn chute', () => {
   it('names the points of the reference in the construction hint of every language', () => {
     const finals = WALLED3D_FINAL.get(behind.level)!;
     expect(finals).toHaveLength(LANGS.length);
-    for (const line of finals) expect(line).toContain('X 480, Y 350, Z -260');
+    for (const line of finals) expect(line).toContain('X 485, Y 380, Z -250');
   });
 });
