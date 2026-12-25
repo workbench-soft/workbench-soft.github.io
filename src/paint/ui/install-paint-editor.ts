@@ -9,6 +9,7 @@ import { installRecentDialog } from './mount-recent-dialog';
 import { installInpaintDialog } from './mount-inpaint-dialog';
 import { installKeepFocus } from './keep-focus';
 import { initializeFocusParity } from '../editor/focus-parity';
+import { initializeNativeSelection } from '../editor/native-selection';
 import { installCanvasKeys } from './install-canvas-keys';
 import { installSharedRooms } from '../collaboration/install-shared-rooms';
 import { installShellText } from './shell-text';
@@ -39,5 +40,6 @@ function installParts() {
   installViewportControls();
   installKeepFocus(document);
   initializeFocusParity(document);
+  initializeNativeSelection(document.getElementById('viewport')!);
   installCanvasKeys(document);
 }
