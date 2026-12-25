@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D missions show the number of each gate and the name of the part each niche takes, as the 2D ones do.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
 - Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.
