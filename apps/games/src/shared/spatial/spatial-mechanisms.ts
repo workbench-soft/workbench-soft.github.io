@@ -11,6 +11,7 @@ import { rapier } from './rapier-load.ts';
 import { spatialAirForces } from './spatial-air-forces.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialImpacts } from './spatial-impacts.ts';
+import { spatialPneumatics } from './spatial-pneumatics.ts';
 import { spatialRealm } from './spatial-realm.ts';
 import { spatialRunners } from './spatial-runners.ts';
 import { fireSpatialShot } from './spatial-shots.ts';
@@ -40,6 +41,7 @@ export function spatialMechanisms(
   const updates = [
     latches(entries, items),
     spatialSlides(entries, items),
+    spatialPneumatics(entries, items, links),
     spatialAirForces(entries, items),
     spatialWinches(entries, items, links),
     spatialStrikes(world, entries, items, colliders),

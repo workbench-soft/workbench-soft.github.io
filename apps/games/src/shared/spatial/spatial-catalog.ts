@@ -11,8 +11,8 @@ export type SpatialShape = 'ball' | 'cylinder' | 'box' | 'compound';
 export type SpatialSupport = { state: 'ready' } | { state: 'planned'; reason: PlannedReason };
 export type SpatialIssue = { part: string; reason: PlannedReason } | { link: string; reason: 'link' };
 
-/** Physical joints and the shared signal graph. */
-const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'gear', 'belt']);
+/** Physical joints, the shared signal graph and air hoses. */
+const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'hose', 'gear', 'belt']);
 
 // A treadmill only matters under a running toy, and toys stay planar.
 const activeDevice = ({ runner }: PartSpec) => runner?.mode === 'treadmill';

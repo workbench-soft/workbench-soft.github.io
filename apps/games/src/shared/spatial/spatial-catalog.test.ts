@@ -66,7 +66,7 @@ describe('spatial catalogue registry (S3D03)', () => {
     const inert = ['drumTreadmill', 'toyRoadster'] as const;
     for (const kind of inert) expect(spatialSupport(kind)).toEqual({ state: 'planned', reason: 'device' });
     const working =
-      'nail plank candle brickPanel cannon toaster wallSocket bellows mouse curtain kettle scissors pipeBend basket goalBox vase beltFan';
+      'nail plank candle brickPanel cannon toaster wallSocket bellows mouse curtain kettle scissors pipeBend basket goalBox vase beltFan airValve pneumaticLift';
     for (const kind of working.split(' ') as Kind[]) expect(spatialSupport(kind)).toEqual({ state: 'ready' });
   });
 
@@ -80,8 +80,8 @@ describe('spatial catalogue registry (S3D03)', () => {
       links: [],
     };
     expect(spatialDesignIssue(base)).toBeUndefined();
-    const parts = [...base.parts, { id: 'c', kind: 'airCompressor' as const, x: 0, y: 90, a: 0 }];
-    expect(spatialDesignIssue({ ...base, parts })).toEqual({ part: 'c', reason: 'fluid' });
+    const parts = [...base.parts, { id: 'c', kind: 'liftingBlock' as const, x: 0, y: 90, a: 0 }];
+    expect(spatialDesignIssue({ ...base, parts })).toEqual({ part: 'c', reason: 'winch' });
     const links = [{ id: 'g', from: 'a', to: 'b', length: 100, type: 'gear' as const }];
     expect(spatialDesignIssue({ ...base, links })).toEqual({ link: 'g', reason: 'link' });
   });
