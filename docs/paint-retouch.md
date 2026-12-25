@@ -307,6 +307,26 @@ are point-in-time process samples. The timings measure synchronous kernel
 work and exclude pointer dispatch, composition and presentation. Physical
 desktop and mobile timing remain open.
 
+#### Smudge trail, 2026-12-25
+
+Smudge stamped the brush every eighth of its size, so the trail showed copies
+of what the brush had picked up. A 100 px brush at 30% over a face left 4 pairs
+of eyes. The step is now a 32nd of the size, at least 1 px for brushes over
+8 px. Each step lays down and loses only its share, so the strength keeps its
+meaning.
+
+| Brush | Strength | Ripple before | Ripple now, limit in the test |
+| ----- | -------- | ------------- | ----------------------------- |
+| 16    | 80%      | 208           | 80                            |
+| 40    | 80%      | 1,671         | 240                           |
+| 100   | 30%      | 616           | 60                            |
+| 100   | 80%      | 1,895         | 240                           |
+
+Ripple is the sum of the level changes along 60 px of the trail over even gray,
+in `src/paint/engine/smudge-trail.test.ts`. On the 8 MP workload of R01b, a
+24 px move with a 128 px brush takes 3.4 ms at p95, up from 1.4 ms, in
+Chromium 134 on Windows 11.
+
 ### R02 implementation checkpoint — 2026-12-14
 
 The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. A separate multi-dab session now provides reversible Before/After previews, cancellation and bounded 64-pixel before/after patches for a single future editor transaction. Fully reconstructed or byte-identical results emit no commit patches. The standalone module is registered alongside the kernels. A distance-resampled stroke input adapter now converts pointer positions to per-dab deltas, captures brush settings per stroke, and flushes the final short movement on Apply or comparison. Cancel drops pending input; the original preview remains reversible. Actual editor event routing, tool controls, history transaction integration, portrait quality, performance and production acceptance remain open.
@@ -456,6 +476,28 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       `paint-browser-soak-retouch-tools.mjs` passes in the offline editor,
       Chromium 134, and runs with the endurance check. The numbers are under
       "Large canvas evidence" below.
+
+### Liquify and Smudge on portraits (2026-12-25)
+
+The [check](../scripts/paint-browser-portrait-reshape.mjs) runs on main in the
+[picture workflow](../.github/workflows/paint-pictures.yml). It uses the same
+digest-pinned NASA portraits. Liquify pushes the edge of the jaw 10 px inwards
+with a 44 px brush at 60%. Smudge pulls the hair 18 px onto the forehead with a
+16 px brush.
+
+| Measure                                        | Collins           | Jemison           |
+| ---------------------------------------------- | ----------------- | ----------------- |
+| Liquify, jaw edge moved in the middle          | 6.2 px            | 5.8 px            |
+| Liquify, moved 8 px above and below            | 4.1, 5.1 px       | 5.5, 5.6 px       |
+| Liquify, changed and exact pixels              | 1,389 and 259,933 | 1,380 and 207,197 |
+| Smudge, forehead darker at 30% and 80%, levels | 31, 96            | 53, 146           |
+
+- **Background** each pixel outside the reach of the brush is byte-exact, and
+  so is all alpha. Each action is one step, with exact Undo and Redo.
+- **Own look** the jaw line stays smooth and the wall behind it has no smear.
+  This was the author's look, not an independent review.
+- **Defect found** Smudge printed copies of the hair along its trail. The fix
+  is under "Smudge trail" above.
 
 ### Portrait evidence (2026-12-23)
 
