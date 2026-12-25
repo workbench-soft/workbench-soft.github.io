@@ -26,7 +26,7 @@ const entries = {
   workmanager: ['androidx.work:work-runtime-ktx'],
   tract: ['tract-onnx'],
   camerax: ['androidx.camera:camera-camera2', 'androidx.camera:camera-core', 'androidx.camera:camera-lifecycle'],
-  opencv: ['org.opencv:opencv'],
+  opencv: ['opencv-python-headless', 'org.opencv:opencv'],
   mlkit: ['com.google.mlkit:barcode-scanning'],
   vlc: ['org.videolan.android:libvlc-all'],
   media3: ['androidx.media3:media3-session', 'androidx.media3:media3-ui'],

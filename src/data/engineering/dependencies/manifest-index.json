@@ -1598,6 +1598,7 @@
         "knip",
         "lucide",
         "numpy",
+        "opencv-python-headless",
         "oxlint",
         "oxlint-tsgolint",
         "patchright",
