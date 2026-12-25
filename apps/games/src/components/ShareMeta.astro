@@ -1,0 +1,21 @@
+---
+// The title, text and picture a chat or a social network shows for a shared page.
+import type { SiteLang } from '../shared/protocol.ts';
+import { asset } from '../site/routes.ts';
+
+type Props = { lang: SiteLang; title: string; description: string; canonical: string | null };
+
+const { lang, title, description, canonical } = Astro.props;
+const image = new URL(asset('/og.png'), Astro.site!).href;
+---
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Workbench Games" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta name="twitter:card" content="summary_large_image" />

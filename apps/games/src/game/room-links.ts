@@ -12,9 +12,10 @@ export function roomFromLink(url: string): string | null {
   return code && CODE_RE.test(code.toUpperCase()) ? code.toUpperCase() : null;
 }
 
-const go = (url: string) => {
+/** The address of the room of a link, or null when that room is open already or the link is another one. */
+const roomPage = (url: string) => {
   const code = roomFromLink(url);
-  if (code && code !== codeFromLocation()) location.href = `${BASE}/room/?code=${code}`;
+  return code && code !== codeFromLocation() ? `${BASE}/room/?code=${code}` : null;
 };
 
 /**
@@ -27,7 +28,12 @@ export async function followRoomLinks(): Promise<void> {
   if (!sessionStorage.getItem(FOLLOWED)) {
     const launch = await App.getLaunchUrl();
     sessionStorage.setItem(FOLLOWED, '1');
-    if (launch) go(launch.url);
+    const page = launch && roomPage(launch.url);
+    // The home page that only passed the link on leaves the history, so Back has no hidden step.
+    if (page) location.replace(page);
   }
-  await App.addListener('appUrlOpen', ({ url }) => go(url));
+  await App.addListener('appUrlOpen', ({ url }) => {
+    const page = roomPage(url);
+    if (page) location.assign(page);
+  });
 }

@@ -17,7 +17,8 @@ let address = { pathname: HOME, search: '', href: '' };
 async function load(path: string): Promise<string> {
   const { pathname, search } = new URL(path, 'https://localhost');
   address = { pathname, search, href: '' };
-  vi.stubGlobal('location', address);
+  const goTo = (url: string) => void (address.href = url);
+  vi.stubGlobal('location', { ...address, assign: goTo, replace: goTo });
   app.opened = [];
   await followRoomLinks();
   return address.href;
