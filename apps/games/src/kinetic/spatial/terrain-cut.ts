@@ -2,6 +2,7 @@ import { getLevel } from '../../shared/machine-levels.ts';
 import { resolveTerrain } from '../../shared/machine-terrain-resolve.ts';
 import type { TerrainView } from '../gpu-terrain.ts';
 import { doorPosition } from '../../shared/machine-terrain-door-pose.ts';
+import { brokenWalls } from '../run-marks.ts';
 import type { EditorState } from '../state.ts';
 import { CUT_OPACITY, occluders } from './depth-cues.ts';
 import type { Solid } from './solid.ts';
@@ -29,11 +30,12 @@ export function spatialTerrainSolids(s: Pick<EditorState, 'level' | 'signals'>) 
 
 /** The complete terrain input for one spatial frame, including the live door poses. */
 export function spatialTerrainView(
-  s: Pick<EditorState, 'level' | 'signals'>,
+  s: Pick<EditorState, 'level' | 'signals'> & { phase?: EditorState['phase'] },
   eye: Vec3,
   focus: Solid | null,
 ): TerrainView {
   const walls = focus ? spatialTerrainSolids(s) : [];
   const ids = focus ? occluders(eye, focus.center, walls, new Set()) : [];
-  return { level: s.level, signals: s.signals, terrainCut: { ids: new Set(ids), opacity: CUT_OPACITY } };
+  const cut = { ids: new Set(ids), opacity: CUT_OPACITY };
+  return { level: s.level, signals: s.signals, brokenWalls: brokenWalls(s), terrainCut: cut };
 }

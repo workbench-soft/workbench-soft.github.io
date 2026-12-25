@@ -4,14 +4,24 @@ import { getLevel } from '../shared/machine-levels.ts';
 import type { TerrainMaterial, TerrainPiece } from '../shared/machine-terrain-types.ts';
 import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
 import { doorPosition } from '../shared/machine-terrain-door-pose.ts';
+import { standingWall } from '../shared/machine-terrain-blocks.ts';
+import { brokenWalls } from './run-marks.ts';
 import { terrainMarks } from './gpu-terrain-marks.ts';
 import { disposeTerrainLooks, look, pieceMesh } from './gpu-terrain-mesh.ts';
 
-type Built = { level: Level; group: Group; walls: Map<string, Mesh>; doors: { mesh: Mesh; piece: TerrainPiece }[] };
+type Built = {
+  level: Level;
+  broken: string;
+  group: Group;
+  walls: [string, Mesh][];
+  doors: { mesh: Mesh; piece: TerrainPiece }[];
+};
 const built = new WeakMap<Scene, Built>();
 export type TerrainView = {
   level?: number;
   signals?: ReadonlySet<string>;
+  /** Wall blocks that blasts broke; the board state of a planar view answers for itself. */
+  brokenWalls?: ReadonlySet<string>;
   terrainCut?: { ids: ReadonlySet<string>; opacity: number };
 };
 const NO_CUT = new Set<string>();
@@ -27,13 +37,15 @@ function dispose(entry: Built) {
   for (const material of materials) material.dispose();
 }
 
-// Rebuilds the walls and marks when the level changes and slides doors by the signals.
+// Rebuilds the walls and marks when the level changes or a blast opens a wall, and slides doors by the signals.
 // The board view is the editor state, which also carries the level and signals.
 export function syncTerrainMeshes(scene: Scene, board: object) {
   const view = board as TerrainView;
   const level = view.level === undefined ? undefined : getLevel(view.level);
+  const gone = view.brokenWalls ?? brokenWalls(board);
+  const broken = [...gone].join();
   let entry = built.get(scene);
-  if (entry && entry.level !== level) {
+  if (entry && (entry.level !== level || entry.broken !== broken)) {
     dispose(entry);
     built.delete(scene);
     entry = undefined;
@@ -41,17 +53,19 @@ export function syncTerrainMeshes(scene: Scene, board: object) {
   if (!level) return;
   if (!entry) {
     const group = new Group();
-    const walls = new Map<string, Mesh>();
+    const walls: Built['walls'] = [];
     const doors: Built['doors'] = [];
     for (const piece of resolveTerrain(level).terrain) {
-      const mesh = pieceMesh(scene, piece);
-      group.add(mesh);
-      walls.set(piece.id, mesh);
-      if (piece.door) doors.push({ mesh, piece });
+      for (const run of standingWall(piece, (id) => gone.has(id))) {
+        const mesh = pieceMesh(scene, run);
+        group.add(mesh);
+        walls.push([piece.id, mesh]);
+        if (piece.door) doors.push({ mesh, piece });
+      }
     }
     group.add(terrainMarks(level));
     scene.add(group);
-    built.set(scene, (entry = { level, group, walls, doors }));
+    built.set(scene, (entry = { level, broken, group, walls, doors }));
   }
   for (const { mesh, piece } of entry.doors) {
     const [x, y, z] = doorPosition(piece, view.signals?.has(piece.door!.signalFrom) ? 1 : 0);
