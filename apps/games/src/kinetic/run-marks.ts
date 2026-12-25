@@ -47,6 +47,15 @@ export function runMark(s: EditorState, id: string): FireMark | undefined {
   return s.phase === 'edit' ? undefined : runs.get(s)?.marks.get(id);
 }
 
+const WHOLE: ReadonlySet<string> = new Set();
+/** Blocks of mission walls that blasts broke in the run on screen; edit mode shows the walls whole. */
+export function brokenWalls(s: { phase?: EditorState['phase'] }): ReadonlySet<string> {
+  const marks = s.phase === 'edit' ? undefined : runs.get(s as EditorState)?.marks;
+  if (!marks) return WHOLE;
+  const blocks = [...marks].filter(([id, mark]) => mark === 'broken' && id.includes('#')).map(([id]) => id);
+  return blocks.length ? new Set(blocks) : WHOLE;
+}
+
 /** Milliseconds since this client first saw the part burning. */
 export const burningFor = (s: EditorState, id: string, now: number) => now - (runs.get(s)?.lit.get(id) ?? now);
 
