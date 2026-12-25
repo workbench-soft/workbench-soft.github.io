@@ -1,5 +1,6 @@
 import { h, render } from 'preact';
 import { CampaignBrowser } from '../components/kinetic/CampaignBrowser.tsx';
+import { campaignId, campaignIds } from '../shared/machine-curated-campaign.ts';
 import type { CampaignRecord } from './campaign-notebook.ts';
 import type { RecentProject } from './recent-project-record.ts';
 import type { EditorState } from './state.ts';
@@ -43,10 +44,10 @@ function mount(s: EditorState) {
     lastHistory = history;
     render(
       h(CampaignBrowser, {
-        current: s.level,
+        current: campaignId(s.level),
         room: s.room,
         connected: s.connected && s.member?.role !== 'viewer' && !runBlocked(s),
-        completed,
+        completed: [...campaignIds(completed)],
         roomHistory: history,
         roomConnected: s.connected,
         records,

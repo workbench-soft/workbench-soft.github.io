@@ -4,6 +4,7 @@ import { exactLegacyVariant } from './machine-legacy-exact-variant.ts';
 
 const suffix = ' — exact route';
 const explicitRevisions = new Map([
+  [-5, -469],
   [-165, -463],
   [-314, -464],
   [-315, -465],

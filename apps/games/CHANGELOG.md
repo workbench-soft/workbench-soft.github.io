@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic campaign: 34 missions now check the exact part you placed, not only its kind. Your completions, stars, open workshops and old links still count.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.
 - Kinetic turns, roles and competition: after a lost connection, an edit the room had already saved stays confirmed instead of coming back as a rejected draft.
