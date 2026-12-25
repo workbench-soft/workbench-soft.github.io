@@ -17,13 +17,21 @@
   "flow": [
     "Antes del informe, el recolector guarda las últimas opiniones de los brókeres por acción.",
     "A las 09:30, hora de Moscú, el Worker pide las valoraciones de los gráficos y los precios.",
-    "Las reglas cuentan un voto por señal o bróker y eligen la indicación con más votos.",
-    "El Worker envía el informe por Telegram y correo. Una segunda ejecución repite solo los envíos fallidos."
+    "Cada fuente recibe una nota según sus votos. Las reglas ponderan las fuentes y los plazos en un solo total.",
+    "El Worker envía el informe por Telegram y correo. Una ejecución cada hora repite solo los envíos fallidos."
   ],
   "links": [
     {
       "to": "AZRI",
       "text": "Ideas públicas de unas 30 casas de inversión rusas, con el objetivo, la fecha y el plazo de cada una."
+    },
+    {
+      "to": "Invest-idei",
+      "text": "Páginas abiertas con ideas de casas de inversión, con su objetivo y su fecha. Los operadores particulares no cuentan."
+    },
+    {
+      "to": "T-Bank",
+      "text": "Opiniones a 12 meses de unos 14 brókeres. Esta fuente pesa un poco menos."
     },
     {
       "to": "TradingView",
@@ -65,11 +73,11 @@
     ],
     "tradeoffs": [
       "Telegram y correo en lugar de WhatsApp, que exige una cuenta de empresa y cobra los mensajes.",
-      "Votos iguales en lugar de pesos, para que el lector pueda contarlos."
+      "Un total ponderado en lugar de un simple recuento. Debajo aparece cada fuente para que el lector las compare."
     ]
   },
   "features": {
-    "Daily report": "El día cuenta los gráficos y el índice. El mes añade las ideas de hasta 3 meses, y el año cuenta una idea más larga por casa. Un objetivo cercano al precio significa mantener, y un empate también.",
+    "Daily report": "La semana cuenta los gráficos y el índice. El mes añade las ideas de hasta 3 meses. El semestre toma de cada fuente una idea más larga por casa. En el total, la semana pesa el 20 %, el mes el 40 % y el semestre el 40 %.",
     "Own portfolio": "Las órdenes añaden y quitan valores en la base. El bot busca antes cada valor nuevo en la lista de la bolsa.",
     "Report by email": "El Worker envía la carta con Cloudflare Email Routing, que solo acepta direcciones confirmadas.",
     "Invite links": "El Worker guarda un código aleatorio por enlace y lo anula cuando una persona abre el bot."

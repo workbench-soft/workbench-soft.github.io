@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D: you can type whole numbers into the position and rotation fields again. The field used to take the first digit and close. It also keeps the focus, so you can press the arrow keys several times.
 - Kinetic: after you apply an exact position, the confirmation stays on screen and VoiceOver reads it. Before, it vanished at once.
 - Kinetic: while a part is being saved, the place button gives one reason, that the project is saving. It no longer mentions a simulation to recover.
 - Kinetic with a screen reader: placing or moving a part no longer sets off a stream of counters and saving notes. You hear the result, and each new state of the machine once.
