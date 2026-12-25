@@ -8,7 +8,7 @@ import { newCorrectionAssets } from './room-v3-asset-manifest';
 import { roomKeys, roomObject, roomUuid } from './room-load-values';
 
 export type RoomV3DraftIdentity = { origin: string; room: string; memberId: string };
-export type RoomV3DraftEnvelope<Version extends 1 | 2> = RoomV3DraftIdentity & {
+export type RoomV3DraftEnvelope<Version extends 1 | 2 | 3> = RoomV3DraftIdentity & {
   version: Version;
   base: string;
   commit: { v: 1; type: 'commit'; id: string; epoch: number; expectedRevision: number; update: string };
@@ -20,7 +20,7 @@ export function roomV3DraftKey(identity: RoomV3DraftIdentity) {
   return JSON.stringify([identity.origin, identity.room, identity.memberId]);
 }
 
-export function readRoomV3DraftEnvelope<Version extends 1 | 2>(
+export function readRoomV3DraftEnvelope<Version extends 1 | 2 | 3>(
   raw: unknown,
   identity: RoomV3DraftIdentity,
   version: Version,

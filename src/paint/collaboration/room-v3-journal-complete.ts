@@ -1,7 +1,8 @@
 import type { IDBPDatabase } from 'idb';
 import { SharedRoomFailure } from './room-api';
 import type { RoomV3DraftIdentity } from './room-v3-draft';
-import type { CorrectionJournalSchema } from './room-v3-journal-types';
+import { historyStores, type CorrectionJournalSchema } from './room-v3-journal-types';
+import { requireLayerReceiptCheckpoint } from './room-v3-layer-draft';
 import { admitRoomV3Command } from './room-v3-command-draft';
 import { requireRasterReceiptCheckpoint } from './room-v3-raster-draft';
 import { advanceCombinedHistory } from './room-v3-combined-history-advance';
@@ -13,10 +14,11 @@ export function createJournalCompletion(
   identity: RoomV3DraftIdentity,
 ) {
   return async (id: string, supplied?: { epoch: number; revision: number }) => {
-    const tx = database.transaction(['pending', 'history', 'rasterHistory', 'checkpoint'], 'readwrite');
+    const tx = database.transaction(['pending', 'checkpoint', ...historyStores], 'readwrite');
     const pending = tx.objectStore('pending');
     const store = tx.objectStore('history');
     const raster = tx.objectStore('rasterHistory');
+    const layers = tx.objectStore('layerHistory');
     try {
       const entry = await pending.get(key);
       const saved = supplied ?? (await tx.objectStore('checkpoint').get(key));
@@ -40,18 +42,20 @@ export function createJournalCompletion(
       )
         throw new SharedRoomFailure('operation');
       const admission = admitRoomV3Command(entry.draft, identity);
-      if (admission.kind === 'raster') {
-        if (supplied) throw new SharedRoomFailure('operation');
-        requireRasterReceiptCheckpoint(saved, identity, admission.value.operation, entry.receipt.revision);
-      }
+      const { revision } = entry.receipt;
+      if (admission.kind !== 'correction' && supplied) throw new SharedRoomFailure('operation');
+      if (admission.kind === 'raster')
+        requireRasterReceiptCheckpoint(saved, identity, admission.value.operation, revision);
+      if (admission.kind === 'layer') requireLayerReceiptCheckpoint(saved, identity, admission.value.draft, revision);
       const next = advanceCombinedHistory(
-        { correction: await store.get(key), raster: await raster.get(key) },
+        { correction: await store.get(key), raster: await raster.get(key), layers: await layers.get(key) },
         admission,
         entry.mode,
         entry.rasterBefore,
       );
       if (next.correction) await store.put(next.correction, key);
       if (next.raster) await raster.put(next.raster, key);
+      if (next.layers) await layers.put(next.layers, key);
       await pending.delete(key);
       await tx.done;
     } catch (error) {
