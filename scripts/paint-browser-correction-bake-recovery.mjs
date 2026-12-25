@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
+import { assertSamePng } from './paint-browser-png-pixels.mjs';
 
 async function reloadBakedCheckpoint(page, version) {
   const deadline = Date.now() + 15_000;
@@ -53,7 +54,7 @@ export async function verifyBakeRecovery(browser, url, axe) {
       await f.page.locator('#undo').click();
       const restored = await f.save();
       assert.equal(restored.version, version);
-      assert.equal(restored.layers[0].png, before.layers[0].png);
+      await assertSamePng(f.page, restored.layers[0].png, before.layers[0].png);
       assert.equal(restored.layers[0].layerKey, before.layers[0].layerKey);
       assert.deepEqual(restored.layers[0].colorCorrection, before.layers[0].colorCorrection);
       assert.deepEqual(restored.compositionCorrection, before.compositionCorrection);
@@ -61,7 +62,7 @@ export async function verifyBakeRecovery(browser, url, axe) {
       await f.page.locator('#redo').click();
       const reapplied = await f.save();
       assert.equal(reapplied.version, 1);
-      assert.equal(reapplied.layers[0].png, baked.layers[0].png);
+      await assertSamePng(f.page, reapplied.layers[0].png, baked.layers[0].png);
       assert.deepEqual(await f.pixel(120, 30), adjusted);
     } finally {
       await f.page.close();
