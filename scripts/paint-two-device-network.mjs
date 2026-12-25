@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import { picture, same, saved, sharedText } from './paint-two-device-page.mjs';
 
-/** The network of the phone goes away and comes back. No one taps anything. */
+/** Without a connection each step waits on the device, and the room panel counts it. */
+const waiting = (device, count) =>
+  device.until(
+    (wanted) => {
+      const text = document.querySelector('details.shared-project').textContent;
+      return (
+        text.includes('storage is ready') && new RegExp('(?<!\\d)' + wanted + ' local changes? awaiting').test(text)
+      );
+    },
+    `${count} waiting changes`,
+    count,
+  );
+
+/** The network of the phone goes away, both people draw on, and it comes back. No one taps Reconnect. */
 export async function healPhoneNetwork(owner, phone) {
   phone.connection(false);
   await phone.until(
@@ -10,11 +23,24 @@ export async function healPhoneNetwork(owner, phone) {
   );
   await owner.draw([600, 300], [850, 300]);
   await saved(owner);
+  const before = await picture(phone);
+  await phone.draw([150, 300], [450, 300]);
+  await waiting(phone, 1);
+  const first = await picture(phone);
+  assert.notEqual(first, before, 'the finger draws without a connection');
+  await phone.draw([150, 340], [450, 340]);
+  await waiting(phone, 2);
+  assert.notEqual(await picture(phone), first, 'the second stroke shows too');
+  await phone.history('undo');
+  await waiting(phone, 3);
+  assert.equal(await picture(phone), first, 'Undo without a connection takes back the second stroke');
   await phone.wait(3000);
   assert.doesNotMatch(await sharedText(phone), /Connected/, 'the network is really away');
+  const peer = await picture(owner);
   phone.connection(true);
   await saved(phone);
-  await same(owner, phone, 'after the outage');
+  const joined = await same(owner, phone, 'after the outage');
+  assert.ok(![first, peer].includes(joined), 'the strokes of both people are in the picture');
 }
 
 /** The change of the phone gets lost on its way, the PC goes on, and then the tab on the phone dies. */

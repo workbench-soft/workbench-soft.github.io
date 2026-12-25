@@ -28,7 +28,7 @@ try {
   await steps.editTogether(owner, phone);
   said('both devices draw, the PC corrects, each Undo takes back its own step');
   await healPhoneNetwork(owner, phone);
-  said('the phone connects again by itself after an outage');
+  said('the phone draws and undoes without a connection, and connects again by itself');
   const kept = await surviveLostChange(owner, phone);
   said('a stroke that was lost on its way survives a killed tab and joins the stroke of the PC');
   await steps.replaceVersion(owner, 'Save a checkpoint', 'Save checkpoint and reset undo history');
