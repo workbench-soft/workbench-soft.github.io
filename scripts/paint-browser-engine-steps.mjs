@@ -5,6 +5,8 @@ import { adaptBrowser, launchOptions } from './paint-browser-engine-adapt.mjs';
 export const engine = process.env.PAINT_BROWSER_ENGINE || 'chromium';
 const devTools = 'the check sends touch or pen input through the Chromium DevTools protocol';
 
+// A private WebKit window can't store a Blob, so the editor stores an ArrayBuffer there. Fixtures do the same.
+export const storedPng = engine === 'webkit' ? 'arrayBuffer' : 'blob';
 export const mousePointerId = engine === 'firefox' ? 0 : 1;
 
 // A step that Firefox and WebKit can't run, with its reason. Edge is Chromium and runs each one.

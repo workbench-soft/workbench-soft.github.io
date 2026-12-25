@@ -1,4 +1,4 @@
-import { engine } from './paint-browser-engine-steps.mjs';
+import { storedPng } from './paint-browser-engine-steps.mjs';
 
 // The PNGs come from Paint's own writer, so an unchanged layer is saved as the same bytes.
 export async function projectAdmissionFixture(page) {
@@ -56,8 +56,6 @@ export function invalidAdmissionProjects(fixture) {
 }
 
 export async function writeAdmissionDrafts(page, projects) {
-  // A private WebKit window can't store a Blob. The editor stores an ArrayBuffer there.
-  const read = engine === 'webkit' ? 'arrayBuffer' : 'blob';
   await page.evaluate(
     async ([candidates, read]) => {
       const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
@@ -84,6 +82,6 @@ export async function writeAdmissionDrafts(page, projects) {
         db.close();
       }
     },
-    [projects, read],
+    [projects, storedPng],
   );
 }

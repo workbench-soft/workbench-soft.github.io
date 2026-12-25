@@ -18,6 +18,16 @@ function settleTab(page) {
   return page;
 }
 
+// WebKit reports a picture that a reload stops as an error of the page. Its address is a blob URL.
+const stoppedPicture = /[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12} due to access control checks\.$/;
+
+function ignoreStoppedPictures(page) {
+  const on = page.on.bind(page);
+  page.on = (event, listener) =>
+    on(event, event === 'pageerror' ? (error) => stoppedPicture.test(error.message) || listener(error) : listener);
+  return page;
+}
+
 // browser.newPage opens its own context, so this covers it too.
 export function adaptBrowser(browser, engine) {
   if (!['firefox', 'webkit'].includes(engine)) return browser;
@@ -25,7 +35,7 @@ export function adaptBrowser(browser, engine) {
   browser.newContext = async (settings) => {
     const context = await newContext(engine === 'firefox' ? firefoxOptions(settings) : settings);
     const newPage = context.newPage.bind(context);
-    context.newPage = async () => settleTab(await newPage());
+    context.newPage = async () => ignoreStoppedPictures(settleTab(await newPage()));
     return context;
   };
   return browser;

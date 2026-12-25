@@ -1,16 +1,11 @@
 import assert from 'node:assert/strict';
-import { engine } from './paint-browser-engine-steps.mjs';
 import { verifyLargeRasterStrokes } from './paint-browser-large-strokes.mjs';
 import { drag, pixel } from './paint-browser-move.mjs';
 
 export async function verifyBrushFeather(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
-  page.on('pageerror', (error) => {
-    // WebKit reports a picture that the reload below stops as an error of the page.
-    if (engine === 'webkit' && error.message.endsWith('due to access control checks.')) return;
-    errors.push(error.message);
-  });
+  page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
