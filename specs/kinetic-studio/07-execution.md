@@ -135,7 +135,11 @@ N08 (соревнование). Все четыре режима входят в
       первая миссия от меню до победы без указателя, каждое имя, роль, поле
       и итог озвучены ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51798050691)).
       Проверку повторяет `kinetic-screen-reader.yml`.
-- [ ] A01-VERIFY: VoiceOver на macOS и iOS, TalkBack на Android.
+- [x] A01-VERIFY, компьютер: NVDA на Windows и VoiceOver на macOS озвучивают
+      первую миссию до победы ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51844857128)),
+      провод между двумя деталями и глубину детали в 3D ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51862771720)).
+      В 3D VoiceOver читает поле и введённое число, но не строку с итогом.
+- [ ] A01-VERIFY, телефон: VoiceOver на iOS, TalkBack на Android.
 - [x] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
