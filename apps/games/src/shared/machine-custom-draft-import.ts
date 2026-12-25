@@ -1,5 +1,5 @@
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
-import { LIMIT, type Blueprint } from './machine.ts';
+import { LIMIT, type Blueprint, type Kind } from './machine.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart } from './machine-part-settings.ts';
@@ -72,6 +72,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   const options: CustomDraftOptions = {
     ...(stock ? { stock } : {}),
     ...(extraGoals ? { extraGoals } : {}),
+    ...(goal.via === undefined ? {} : { requiredKind: goal.via as Kind }),
     ...(buildArea ? { buildArea } : {}),
     ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
