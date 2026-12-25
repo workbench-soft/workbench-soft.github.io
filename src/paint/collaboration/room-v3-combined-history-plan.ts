@@ -28,7 +28,7 @@ export function planCombinedHistory(
     return null;
   const a = planCorrectionHistory(correction, snapshot, memberId, direction, raster.floor);
   const b = planRasterHistory(raster, snapshot, memberId, direction);
-  const c = planLayerHistory(layers, snapshot, direction, raster.floor);
+  const c = planLayerHistory(layers, snapshot, memberId, direction, raster.floor);
   const newest = Math.max(a?.priority ?? 0, b?.priority ?? 0, c?.priority ?? 0);
   if (c?.priority === newest) return { kind: 'layer' as const, plan: c };
   if (a?.priority === newest) return { kind: 'correction' as const, plan: a, floor: raster.floor };

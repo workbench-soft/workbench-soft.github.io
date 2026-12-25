@@ -37,6 +37,9 @@ export async function transitionV3(
       if (!entry.stack) fail(400, 'invalid-initial-document');
       await remember(key, entry);
     }
+  } else if (body.type === 'commit' && changesLayers(room.doc, candidate)) {
+    const correction = requireV3LayerEdit(room.doc, candidate, before, next, member, record.revision, body);
+    if (correction) await remember(correction.key, correction.entry);
   } else {
     let edit;
     try {
@@ -57,8 +60,6 @@ export async function transitionV3(
     if (edit) {
       requireUnchangedRaster(room.doc, candidate);
       await remember(edit.key, edit.entry);
-    } else if (body.type === 'commit' && changesLayers(room.doc, candidate)) {
-      requireV3LayerEdit(room.doc, candidate, before, next, member, record.revision, body.expectedRevision);
     } else if (body.type === 'commit') {
       requireV3RasterAppend(room.doc, candidate, before, next, member, record.revision, body);
     }

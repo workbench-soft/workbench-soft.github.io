@@ -3,7 +3,7 @@ import type { admitRoomV3LayerDraft } from './room-v3-layer-draft';
 import type { CorrectionHistoryMode } from './room-v3-history-types';
 import { planLayerHistory } from './room-v3-layer-history-plan';
 import { readLayerHistory } from './room-v3-layer-history-read';
-import { layerFieldToken, maxLayerHistorySteps, type LayerHistory } from './room-v3-layer-history-types';
+import { layerFieldToken, layerPeerWork, maxLayerHistorySteps, type LayerHistory } from './room-v3-layer-history-types';
 import { layerItemKey } from './document-v3-layer-items';
 
 type Admission = ReturnType<typeof admitRoomV3LayerDraft>;
@@ -36,10 +36,11 @@ export function advanceLayerHistory(raw: unknown, admission: Admission, mode: Co
         after,
         from: layerFieldToken(history, basis.items, layerId, field),
         to: newItem,
+        ...(field === 'deleted' ? { peer: layerPeerWork(basis, layerId, draft.memberId) } : {}),
       })),
     });
   } else {
-    const plan = planLayerHistory(history, basis, mode, floor);
+    const plan = planLayerHistory(history, basis, draft.memberId, mode, floor);
     const step = history.steps.find((item) => item.id === plan?.stepId);
     if (!plan || !step || plan.edits.length !== changes.length) throw new SharedRoomFailure('conflict');
     for (const change of step.changes) {

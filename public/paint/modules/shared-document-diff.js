@@ -24,7 +24,8 @@ export function sharedDocumentDiff(before, after, cache) {
       )
         normalize = true;
       ranks[index] = order;
-      edit.add.push(capture(layer, order));
+      const correction = layer.colorCorrection;
+      edit.add.push({ ...capture(layer, order), ...(correction ? { correction } : {}) });
     } else if (
       layer.canvas !== original.canvas ||
       ['text', 'objectLayer', 'objectSourceKey', 'objectOrigin'].some(

@@ -46,6 +46,8 @@ export type SharedCorrectionCommands = {
 };
 export type SharedEditorV3Lease = {
   replace: (projection: CorrectionProjection, assertCurrent: () => void) => Promise<void>;
+  /** Shows the last confirmed document again after a refused edit. */
+  restore?: (assertCurrent: () => void) => Promise<void>;
   refresh: () => void;
   detach: () => void;
 };
