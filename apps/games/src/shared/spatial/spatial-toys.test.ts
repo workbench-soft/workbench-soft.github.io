@@ -23,8 +23,8 @@ describe('wheeled toys in depth', () => {
     'drives %s like in 2D, upright and straight',
     (kind) => {
       const { flat, deep } = bothWorlds(toy(kind), 40)('toy');
-      expect(Math.abs(deep.along - flat.along)).toBeLessThan(8);
-      expect(Math.abs(deep.y - flat.y)).toBeLessThan(4);
+      expect(Math.abs(deep.along - flat.along)).toBeLessThan(5);
+      expect(Math.abs(deep.y - flat.y)).toBeLessThan(2);
       const { parts } = intoDepth(toy(kind));
       const live = bodies({ space: 'spatial', parts, links: [] });
       for (let tick = 0; tick < 60; tick++) stepSpatial(live, []);
@@ -93,5 +93,7 @@ describe('spring jumpers and the treadmill in depth', () => {
     expect(Math.abs(find(live, 'cart').z - 400)).toBeLessThan(60);
     expect(Math.abs(find(live, 'cart').x)).toBeLessThan(4);
     expect(find(live, 'cart').y).toBeLessThan(230);
+    // It stays level: a light cart must not rear up on its tail.
+    expect(find(live, 'cart').y).toBeGreaterThan(212);
   });
 });

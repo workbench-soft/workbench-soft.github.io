@@ -50,17 +50,18 @@ function roll(toy: WheelToy, on: boolean, axle: Vector, up: Vector, body: RigidB
   const along = scale(ahead, 1 / length);
   const aside = cross(along, up);
   return (point: Vector, traction: number) => {
-    const push = (way: Vector, speed: number, limit: number) => {
+    const push = (way: Vector, speed: number, limit: number, at: Vector) => {
       const slip = speed - axleDot(way, subtract(body.velocityAtPoint(point), other.velocityAtPoint(point)));
       const lightness =
-        inverseContactMass(body, point, way) + (other.isDynamic() ? inverseContactMass(other, point, way) : 0);
+        inverseContactMass(body, at, way) + (other.isDynamic() ? inverseContactMass(other, point, way) : 0);
       const impulse = clamp(slip / lightness, limit);
-      body.applyImpulseAtPoint(scale(way, impulse), point, true);
+      body.applyImpulseAtPoint(scale(way, impulse), at, true);
       if (other.isDynamic()) other.applyImpulseAtPoint(scale(way, -impulse), point, true);
     };
     const reach = toy.radius / PPM;
-    if (on) push(along, toy.speed * reach, Math.min(traction, (toy.torque / reach) * STEP));
-    push(aside, 0, traction);
+    // The drive goes through the middle of the toy: at the tread it would rear a light one up.
+    if (on) push(along, toy.speed * reach, Math.min(traction, (toy.torque / reach) * STEP), body.worldCom());
+    push(aside, 0, traction, point);
   };
 }
 
