@@ -1,4 +1,4 @@
-import { limits, type ServerMessage, type State } from '../../../apps/paint/src/protocol';
+import { limits, type Member, type ServerMessage, type State } from '../../../apps/paint/src/protocol';
 import { createRoomAwareness } from './room-awareness';
 import { SharedRoomFailure } from './room-api';
 import { validatePaintPresence } from './presence-validation';
@@ -12,11 +12,10 @@ export function createV3SessionPresence(
   connection: () => RoomConnection | undefined,
   failed: (error: unknown) => void,
 ) {
-  // Raster writing is not enabled in v3 yet. Never display or transmit an
-  // apparently writable stroke while the corresponding command is gated.
-  function withoutStroke(value: unknown) {
+  // A viewer cannot paint, so a stroke under a viewer's name is not shown.
+  function admit(value: unknown, member: Member | null) {
     const valid = validatePaintPresence(value, state.presenceSize());
-    return valid ? { ...valid, stroke: null } : null;
+    return valid && member?.role === 'viewer' ? { ...valid, stroke: null } : valid;
   }
   const channel = createRoomAwareness({
     member: state.member,
@@ -26,7 +25,7 @@ export function createV3SessionPresence(
       const socket = connection();
       const member = state.member();
       if (!socket?.open || socket.buffered > 262_144 || !member || member.expiresAt <= Date.now()) return;
-      const value = { v: 1, type: 'presence', presence: withoutStroke(presence) };
+      const value = { v: 1, type: 'presence', presence: admit(presence, member) };
       if (JSON.stringify(value).length > limits.presenceBytes) return;
       try {
         socket.send(value);
@@ -38,11 +37,11 @@ export function createV3SessionPresence(
   return {
     ...channel,
     replace(participants: State['participants']) {
-      channel.replace(participants.map((peer) => ({ ...peer, presence: withoutStroke(peer.presence) })));
+      channel.replace(participants.map((peer) => ({ ...peer, presence: admit(peer.presence, peer.member) })));
     },
     receive(message: PresenceMessage) {
       if (message.type === 'leave') channel.leave(message.memberId);
-      else channel.receive(message.member, withoutStroke(message.presence));
+      else channel.receive(message.member, admit(message.presence, message.member));
     },
   };
 }

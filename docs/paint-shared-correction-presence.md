@@ -16,8 +16,11 @@ attach presence. Invalid/out-of-bounds samples are rejected; outbound
 frames use the existing byte and buffer limits.
 
 [Guarded raster gestures](paint-shared-raster-gestures.md) are now integrated.
-Stroke previews remain suppressed pending their explicit transient admission
-and live multi-device verification.
+Peers see a stroke while it is drawn, for the drawing and the retouch
+tools. A retouch stroke shows as a path in its author's color, and the
+real pixels come when the stroke ends. The preview is not saved. The
+service takes the stroke out of a viewer's sample. A service that does
+not know a tool refuses the sample, and the room stays connected.
 The existing controller coalesces local motion at 50 ms intervals
 and clears transient geometry when the document becomes hidden.
 

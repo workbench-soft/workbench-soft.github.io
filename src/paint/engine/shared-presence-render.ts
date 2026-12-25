@@ -1,4 +1,5 @@
 import type { PresencePeer } from '../collaboration/presence-types';
+import { isRetouchKind } from './retouch-stroke.js';
 
 export type PresenceView = { x: number; y: number; zoom: number; width: number; height: number };
 
@@ -32,7 +33,9 @@ export function renderSharedPresence(
         y = view.y + first.y * view.zoom;
       const dx = (last.x - first.x) * view.zoom,
         dy = (last.y - first.y) * view.zoom;
-      context.strokeStyle = stroke.tool === 'eraser' ? peer.user.color : stroke.color;
+      // The eraser and the retouch tools have no color of their own.
+      const plain = stroke.tool === 'eraser' || isRetouchKind(stroke.tool);
+      context.strokeStyle = plain ? peer.user.color : stroke.color;
       context.globalAlpha = Math.max(0.2, stroke.opacity) * 0.6;
       context.lineWidth = Math.max(1, stroke.width * view.zoom);
       context.lineCap = context.lineJoin = 'round';

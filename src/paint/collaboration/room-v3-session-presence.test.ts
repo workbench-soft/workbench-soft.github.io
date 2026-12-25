@@ -36,9 +36,13 @@ it('admits ephemeral v3 presence, clears disconnected peers and republishes afte
     await session.connect();
     const { awareness } = session;
     const peer = () => [...awareness.getStates()].find(([id]) => id !== 0)?.[1];
-    expect(peer()).toEqual({ paint: { ...presence, stroke: null } });
+    expect(peer()).toEqual({ paint: presence });
     awareness.setLocalStateField('paint', presence);
-    expect(sockets[0]!.sent.at(-1)).toEqual({ v: 1, type: 'presence', presence: { ...presence, stroke: null } });
+    expect(sockets[0]!.sent.at(-1)).toEqual({ v: 1, type: 'presence', presence });
+    sockets[0]!.receive({ v: 1, type: 'reject', id: '', reason: 'invalid-presence', revision: 1, epoch: 1 });
+    sockets[0]!.receive({ v: 1, type: 'presence', member: { ...member, role: 'viewer' }, presence });
+    await vi.waitFor(() => expect(peer()).toEqual({ paint: { ...presence, stroke: null } }));
+    expect(session.status().phase, 'An older service refuses a sample, not the room').toBe('ready');
     sockets[0]!.receive({ v: 1, type: 'presence', member, presence: { ...presence, cursor: { x: 99, y: 1 } } });
     await vi.waitFor(() => expect(peer()).toBeUndefined());
     sockets[0]!.receive({ v: 1, type: 'presence', member, presence });
@@ -51,7 +55,7 @@ it('admits ephemeral v3 presence, clears disconnected peers and republishes afte
     await vi.waitFor(() => expect(session.status().phase).toBe('offline'));
     expect(peer()).toBeUndefined();
     await session.connect();
-    expect(sockets[1]!.sent.at(-1)).toEqual({ v: 1, type: 'presence', presence: { ...presence, stroke: null } });
+    expect(sockets[1]!.sent.at(-1)).toEqual({ v: 1, type: 'presence', presence });
     expect(peer()).toBeUndefined();
     expect(f.requests).toHaveLength(0);
     const journal = await openRoomV3Journal(
