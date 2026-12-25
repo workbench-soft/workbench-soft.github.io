@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { openAndroid } from './kinetic-android-driver.ts';
 import { busyRun } from './kinetic-android-frames.ts';
-import { restoreUserData, saveUserData } from './kinetic-android-user-data.ts';
+import { clearUserData, restoreUserData, saveUserData } from './kinetic-android-user-data.ts';
 import { iphoneAcceptance } from './kinetic-ios-acceptance.ts';
 import { iphonePage } from './kinetic-ios-page.ts';
 
@@ -27,11 +27,13 @@ async function step(name: string, run: () => Promise<unknown>) {
 
 // A plain page of the same site. No Kinetic code runs there, so nothing writes while the data is copied.
 async function quietPage() {
+  await device.front();
   await device.open(origin + '/robots.txt');
   await page.until('quiet page', () => location.pathname === '/robots.txt' && document.readyState === 'complete');
 }
 
 async function menu() {
+  await device.front();
   await device.open(origin + '/games/kinetic/?lang=en');
   await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
   await page.calibrate();
@@ -40,6 +42,7 @@ async function menu() {
 try {
   await quietPage();
   console.log('ANDROID saved', await device.read(saveUserData));
+  await device.read(clearUserData);
   await step('touch, rotation, keyboard and app switch', () => iphoneAcceptance(device, origin));
   await device.rotate(false);
   await step('Back', async () => {
