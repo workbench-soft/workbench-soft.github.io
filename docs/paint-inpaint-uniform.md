@@ -84,7 +84,7 @@ One script starts Paint with the runner, asks before the 2 paid requests and
 runs the check:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-gemini-real.ps1"
+git -C "$env:WBS_ROOT\workbench-soft.github.io" pull --ff-only; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-gemini-real.ps1"
 ```
 
 By hand, on the authorized Windows workstation, start Paint normally with the existing

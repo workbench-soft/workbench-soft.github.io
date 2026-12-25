@@ -213,7 +213,7 @@ physical assistive-technology verification remain separate.
 One script does this check on a Windows PC, in the installed Chrome and Edge:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-windows-offline.ps1"
+git -C "$env:WBS_ROOT\workbench-soft.github.io" pull --ff-only; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-windows-offline.ps1"
 ```
 
 - **Online** it starts the Paint launcher, opens a layered project and saves it.

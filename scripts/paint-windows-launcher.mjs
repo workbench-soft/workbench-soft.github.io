@@ -12,10 +12,12 @@ const marker = () =>
 export async function startLauncher(workspace, offline) {
   if (await marker()) throw new Error('Close the open Paint server window, then start this script again.');
   const args = ['x', '--', 'node', join(workspace, 'scripts', 'paint-local.ts'), ...(offline ? ['--offline'] : [])];
+  // The checks also remove saved models, so they get a folder of their own.
+  const models = join(process.env.PAINT_WINDOWS_EVIDENCE, 'models');
   let output = '';
   const child = spawn('mise', args, {
     cwd: workspace,
-    env: { ...process.env, PAINT_LOCAL_OPEN: '0' },
+    env: { ...process.env, PAINT_LOCAL_OPEN: '0', WBS_UPSCALE_MODELS_DIR: models },
     windowsHide: true,
   });
   child.stdout.on('data', (data) => (output += data));

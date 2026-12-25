@@ -28,14 +28,17 @@ async function inBrowser(channel, url, exercise) {
     locale: 'en-US',
   });
   try {
-    evidence.browsers[channel] = context.browser()?.version() ?? channel;
     const page = await context.newPage();
+    evidence.browsers[channel] = await page.evaluate(() => navigator.userAgent);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (reply) => {
+      if (reply.status() >= 400) errors.push(`${reply.status()} ${new URL(reply.url()).pathname}`);
+    });
     await page.goto(url);
     await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
     const result = await exercise(page);
-    assert.deepEqual(errors, [], 'no uncaught errors in ' + channel);
+    assert.deepEqual(errors, [], 'no errors or missing files in ' + channel);
     return result;
   } finally {
     await context.close();
