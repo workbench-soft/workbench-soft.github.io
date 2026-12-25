@@ -23,7 +23,8 @@ export function createSmudgeStroke<P extends Patch>(
   const size = clamp(settings.size, 1, 200, 16);
   const strength = clamp(settings.strength, 0, 1, 0.5);
   const feather = clamp(settings.feather, 0, 1, 0.5);
-  const spacing = Math.max(0.5, size / 8);
+  // Steps of an eighth of the brush print copies of its content along the trail.
+  const spacing = Math.max(Math.min(1, Math.max(0.5, size / 8)), size / 32);
   const dab = createSmudgeDab(raster, start, { size, strength, feather }, mask);
   let last = { ...start };
   let remaining = spacing;
