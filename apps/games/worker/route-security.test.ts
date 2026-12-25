@@ -51,7 +51,14 @@ const denied: [string, string, Parameters<typeof send>[1], number][] = [
     { method: 'POST', origin: evil },
     403,
   ],
-  ['private unknown action', `/games/ws/machine-private/${ROOM}/delete`, { method: 'POST' }, 404],
+  [
+    'private delete from another site',
+    `/games/ws/machine-private/${ROOM}/delete`,
+    { method: 'POST', origin: evil },
+    403,
+  ],
+  ['private delete by GET', `/games/ws/machine-private/${ROOM}/delete`, {}, 405],
+  ['private unknown action', `/games/ws/machine-private/${ROOM}/destroy`, { method: 'POST' }, 404],
 ];
 
 describe('Route security matrix', () => {

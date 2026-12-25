@@ -67,7 +67,7 @@ default fetch handler and fails if a denied request reaches a Durable Object.
 | `/games/ws/machine/<id>/membership`, `/credits` | POST       | `sameSite`                                        | Same-origin POST, member cookie, caps          |
 | `/games/ws/machine-private/create`, `/fork`     | POST       | Source limit, exact Origin; random 96-bit room id | Bootstrap issues the owner credential          |
 | `/games/ws/machine-private/<id>`                | WS upgrade | Exact Origin, `Upgrade`                           | Member cookie required, revocation checked     |
-| `/games/ws/machine-private/<id>/<action>`       | POST       | Exact Origin, POST only                           | Owner for invite, roster, revoke; invite token |
+| `/games/ws/machine-private/<id>/<action>`       | POST       | Exact Origin, POST only                           | Owner for invite, roster, revoke, delete; invite token |
 | `/api/kinetic/campaign-hint`                    | GET        | Fixed answers only, no storage                    | None needed                                    |
 | `/games/r/<CODE>`                               | GET        | Code check, canonical redirect                    | Static page only                               |
 | Everything else                                 | GET        | Static assets                                     | None                                           |
