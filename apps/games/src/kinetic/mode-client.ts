@@ -2,7 +2,7 @@ import type { EditorState } from './state.ts';
 import type { ModeState } from '../shared/machine-mode-types.ts';
 import type { ModeCommand } from '../shared/machine-mode-command.ts';
 import { isModeNoticeCode } from '../shared/machine-mode-notice.ts';
-import { turnWake } from '../shared/machine-mode-turns.ts';
+import { hostWake, turnWake } from '../shared/machine-mode-turns.ts';
 import type { Blueprint } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { modeCopy } from './mode-copy.ts';
@@ -31,10 +31,11 @@ export function sendMode(s: EditorState, cmd: ModeCommand) {
 function scheduleWake(s: EditorState, view: ModeView) {
   clearTimeout(wakes.get(s));
   const { state } = view;
-  if (state.phase !== 'playing') return;
+  if (state.mode === 'free') return;
   const away = state.players.find((p) => p.participantId === state.turn?.active)?.awayAt;
-  const due = state.turn ? turnWake(state.turn, away) : state.competition?.deadline;
-  if (due === undefined) return;
+  const round = state.turn ? turnWake(state.turn, away) : state.competition?.deadline;
+  const due = Math.min(hostWake(state) ?? Infinity, (state.phase === 'playing' && round) || Infinity);
+  if (due === Infinity) return;
   const delay = Math.max(0, due + view.skew - Date.now()) + 250;
   wakes.set(
     s,
@@ -53,8 +54,7 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     return true;
   }
   const current = views.get(s)?.state;
-  if (msg.t === 'peers' && current && current.mode !== 'free' && current.phase === 'playing')
-    sendMode(s, { t: 'mode-wake' });
+  if (msg.t === 'peers' && current && current.mode !== 'free') sendMode(s, { t: 'mode-wake' });
   if (msg.t !== 'mode' || !msg.state || typeof msg.now !== 'number') return false;
   const view: ModeView = {
     state: msg.state as ModeState,

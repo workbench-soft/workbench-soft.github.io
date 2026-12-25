@@ -13,8 +13,8 @@ describe('mode reconciliation on peer changes', () => {
     ['roles', 'playing', true],
     ['turns', 'playing', true],
     ['competition', 'playing', true],
-    ['roles', 'lobby', false],
-    ['competition', 'finished', false],
+    ['roles', 'lobby', true],
+    ['competition', 'finished', true],
   ] as const)('wakes %s in %s only when reconciliation is relevant', (mode, phase, wakes) => {
     vi.stubGlobal('WebSocket', { OPEN: 1 });
     const send = vi.fn<(message: string) => void>();
