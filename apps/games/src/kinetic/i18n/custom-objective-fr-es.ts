@@ -3,6 +3,9 @@ import type { ObjectiveLangText } from '../custom-objective-copy.ts';
 /** French and Spanish text for `custom-objective-copy.ts`. */
 export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
   fr: {
+    must: 'Pièce que la charge doit toucher',
+    mustNone: 'N’importe quel trajet',
+    mustLine: 'La charge doit toucher : {part}',
     legend: 'Objectifs supplémentaires',
     help: 'Jusqu’à trois. La pièce de chaque objectif devient une pièce de départ fixe. Tous les objectifs doivent être atteints en même temps.',
     add: 'Ajouter un objectif',
@@ -18,6 +21,7 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
     deliverLine: 'Livrer {part} en ({x}, {y})',
     toppleLine: 'Renverser {part} en ({x}, {y})',
     errors: {
+      required: 'La pièce que la charge doit toucher doit être dans le stock du joueur.',
       part: 'Choisis une autre pièce de départ libre pour chaque objectif.',
       payload: 'Choisis une charge libre pour chaque livraison.',
       destination: 'Indique une destination dans les limites de l’atelier.',
@@ -35,6 +39,9 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
     },
   },
   es: {
+    must: 'Pieza que la carga debe tocar',
+    mustNone: 'Cualquier recorrido',
+    mustLine: 'La carga debe tocar: {part}',
     legend: 'Objetivos adicionales',
     help: 'Hasta tres. La pieza de cada objetivo pasa a ser una pieza inicial fija. Todos los objetivos deben cumplirse a la vez.',
     add: 'Añadir objetivo',
@@ -50,6 +57,7 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
     deliverLine: 'Entregar {part} en ({x}, {y})',
     toppleLine: 'Derribar {part} en ({x}, {y})',
     errors: {
+      required: 'La pieza que la carga debe tocar tiene que estar entre las piezas del jugador.',
       part: 'Elige otra pieza inicial suelta para cada objetivo.',
       payload: 'Elige una carga suelta para cada entrega.',
       destination: 'Indica un destino dentro de los límites del taller.',
