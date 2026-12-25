@@ -44,3 +44,21 @@ describe('mission switches that bypassed the round lock', () => {
     expect(room.last(guest, 'mode-notice')).toEqual({ t: 'mode-notice', code: 'competition-locked' });
   });
 });
+
+describe('mission of the next round', () => {
+  it('lets only the host pick it in the lobby, and the round starts on it', async () => {
+    const room = await startedRoom('turns', 2);
+    const [host, guest] = room.clients;
+    await room.send(host, { t: 'mode-end' });
+    await room.send(host, { t: 'level', level: 0 });
+    expect(room.session.record.level).toBe(-1);
+    await room.send(host, { t: 'mode-round', rematch: false });
+    await room.send(guest, { t: 'level', level: 0 });
+    expect(room.session.record.level).toBe(-1);
+    await room.send(host, { t: 'level', level: 0 });
+    await room.send(guest, { t: 'mode-ready', ready: true });
+    await room.send(host, { t: 'mode-start' });
+    expect(room.session.record.level).toBe(0);
+    expect(await room.state()).toMatchObject({ phase: 'playing', level: 0, seed: 'level:0' });
+  });
+});

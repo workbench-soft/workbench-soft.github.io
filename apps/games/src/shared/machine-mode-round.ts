@@ -1,7 +1,7 @@
 import { autoAssign } from './machine-mode-roles.ts';
 import { startTurns, joinTurnOrder } from './machine-mode-turns.ts';
 import { standings } from './machine-mode-competition.ts';
-import { PLAYER_LIMIT, type ModeState } from './machine-mode-types.ts';
+import { AWAY_GRACE_MS, PLAYER_LIMIT, type ModeState, type Player } from './machine-mode-types.ts';
 import type { ModeCommand } from './machine-mode-command.ts';
 
 type Select = Extract<ModeCommand, { t: 'mode-select' }>;
@@ -16,7 +16,9 @@ export function selectMode(state: ModeState, cmd: Select, level: number): ModeSt
     phase: cmd.mode === 'free' ? 'playing' : 'lobby',
     level,
     seed: 'level:' + level,
-    players: state.players.map((p) => ({ ...p, ready: false })),
+    // Free cooperation has no roster and no host, so anyone may choose the next mode.
+    players: cmd.mode === 'free' ? [] : state.players.map((p) => ({ ...p, ready: false })),
+    host: cmd.mode === 'free' ? undefined : state.host,
     turnSettings: { turnSeconds: cmd.turnSeconds, runPolicy: cmd.runPolicy },
     competitionSettings: { buildSeconds: cmd.buildSeconds },
     roles: undefined,
@@ -56,7 +58,9 @@ export function startRound(
   roomRev: number,
 ): ModeState | undefined {
   if (state.phase !== 'lobby' || state.mode === 'free' || !state.host) return;
-  const players = state.players.filter((p) => connected.has(p.participantId));
+  // A ready player whose connection drops at this very moment keeps their place and returns into the round.
+  const returning = (p: Player) => p.ready && now < (p.awayAt ?? now) + AWAY_GRACE_MS;
+  const players = state.players.filter((p) => connected.has(p.participantId) || returning(p));
   if (!players.length || players.some((p) => !p.ready && p.participantId !== state.host)) return;
   const order = players.map((p) => p.participantId);
   const next: ModeState = { ...state, phase: 'playing', players, results: undefined };

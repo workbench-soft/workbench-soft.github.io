@@ -21,7 +21,7 @@ async function call<T>(url: string, method: string, body?: Json): Promise<T> {
     method,
     headers: { 'content-type': 'application/json' },
     body: body && JSON.stringify(body),
-    signal: AbortSignal.timeout(900_000),
+    signal: AbortSignal.timeout(290_000),
   });
   const { value } = (await response.json()) as { value: T & { error?: string; message?: string } };
   if (!response.ok) throw new Error(`${method} ${new URL(url).pathname}: ${value?.error} ${value?.message}`);
@@ -39,7 +39,9 @@ export async function openIphone(server: string, udid: string, shots: string): P
         browserName: 'Safari',
         'appium:automationName': 'XCUITest',
         'appium:udid': udid,
-        'appium:wdaLaunchTimeout': 600_000,
+        'appium:wdaLaunchTimeout': 240_000,
+        'appium:usePreinstalledWDA': true,
+        'appium:prebuiltWDAPath': process.env.WDA_APP,
         'appium:webviewConnectTimeout': 60_000,
         'appium:newCommandTimeout': 300,
         'appium:noReset': true,
