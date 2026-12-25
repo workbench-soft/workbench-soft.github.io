@@ -28,6 +28,7 @@
 - Kinetic custom missions: the author and player forms have full-size buttons with a clear gap on a phone.
 - Kinetic game modes: the mode panel is easy to read and tap on a phone, the time left counts down, and the keyboard stays in the panel after each action. The message line says when a round starts or ends and when it is your turn, also with the inspector closed.
 - Kinetic game modes: the keyboard stays in the mode panel after Start, Pass turn and End round, and every choice in it is easy to tap on a phone.
+- Kinetic on phones and tablets: the hint under the board names touch gestures. Before, it spoke of Shift-click and the middle mouse button.
 - Kinetic sound: heavy and small dominoes, seesaws, doors, balls, animals and other wooden, rubber, glass or soft parts no longer land with a metal clink.
 - Kinetic 3D missions show the number of each gate and the name of the part each niche takes, as the 2D ones do.
 - Kinetic 3D missions: a part dropped near a niche now snaps into it in depth and turn as well. Before, a wheel a little too far back was refused in Belt behind the wall.

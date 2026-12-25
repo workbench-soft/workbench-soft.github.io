@@ -7,4 +7,6 @@ export default {
   pan: 'Ziehen zum Verschieben. Mit der mittleren Maustaste die 3D-Ansicht drehen.',
   select:
     'Ziehen zum Bewegen oder Aufziehen einer Auswahl. Umschalt+Klick fügt Teile hinzu. Mit der mittleren Maustaste die 3D-Ansicht drehen.',
+  panTouch: 'Ziehen verschiebt die Ansicht. Mit zwei Fingern zoomen.',
+  selectTouch: 'Ein Teil ziehen, um es zu bewegen. Mit zwei Fingern zoomen.',
 } satisfies typeof en;
