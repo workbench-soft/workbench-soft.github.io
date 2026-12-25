@@ -6,7 +6,7 @@ import { placeUnder } from './place-under.ts';
 import { beginPress } from './pointer-begin.ts';
 import { finishSpatialPointer, moveSpatialPointer } from './pointer-motion.ts';
 import type { SpatialRuntime } from './runtime.ts';
-import { spatialSession } from './session.ts';
+import { saveSpatialView, spatialSession } from './session.ts';
 import { twoFingerOrbit } from './touch.ts';
 
 /**
@@ -85,6 +85,7 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
       if (commit && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) <= 12) placeAt(e);
       tap = undefined;
     }
+    if (session.fingers.size === 2) saveSpatialView(session);
     session.fingers.delete(e.pointerId);
     if (session.drag?.pointer === e.pointerId) finishSpatialPointer(s, commit);
     s.invalidate();
