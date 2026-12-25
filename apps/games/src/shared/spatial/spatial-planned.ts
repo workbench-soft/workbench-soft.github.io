@@ -1,13 +1,10 @@
 import type { PartSpec } from '../machine-materials.ts';
 
 /** Why a kind has no spatial physics yet; the 3D library leaves its card out. */
-export type PlannedReason = 'winch' | 'drive' | 'device';
+export type PlannedReason = 'winch' | 'device';
 
 // Each key names a planar mechanism the spatial world doesn't simulate yet.
 export const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['hoistRatio', 'winch'],
-  ['rack', 'drive'],
-  ['ratchet', 'drive'],
-  ['chainLink', 'drive'],
   ['toy', 'device'],
 ];
