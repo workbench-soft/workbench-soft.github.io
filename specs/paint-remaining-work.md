@@ -12,7 +12,7 @@ Work list for the open requirements of the
   device, an account, a payment or an independent reviewer.
 - **Current state** each ticked item below is merged as of 2026-12-25. C10 is
   open. The audit started at main `eb45f833`.
-- **Next** the list under [Needs a person](#needs-a-person).
+- **Next** C10, then the list under [Needs a person](#needs-a-person).
 
 ## Scope and non-goals
 
@@ -64,8 +64,68 @@ after an interrupted request, in the authenticated local Worker test.
       a queue of strokes. Version 3 keeps 1 unsent change and then refuses each
       tool until the room is connected. Depends on: C09. Acceptance: 3 strokes
       without connection, a killed tab and a peer stroke end in equal pixels, and
-      a stroke that is under way when the network drops stays. State: planned.
+      a stroke that is under way when the network drops stays. State: in progress,
+      see [the design](#design-of-c10).
       It has to land before version 3 rooms open in production.
+  - [ ] C10a: a bounded stroke queue in the journal, counted and exported by the
+        recovery copy. Tests: `room-v3-queue-*.test.ts`.
+  - [ ] C10b: the session draws into the queue, shows it and sends it in order.
+        Tests: `room-v3-session-queue*.test.ts` and
+        `scripts/paint-browser-v3-offline-queue.mjs`. Depends on: C10a.
+  - [ ] C10c: a refused request on untouched pixels goes back into the queue, an
+        overlap becomes the rejected draft. Depends on: C10b.
+  - [ ] C10d: an incoming change waits for the stroke under way. Depends on: C10b.
+  - [ ] C10e: Undo and Redo of own strokes without connection. Depends on: C10b.
+
+### Design of C10
+
+Baseline: main `eb98be43`. The journal holds 1 `pending` entry with the exact
+request bytes. A stroke needs phase `ready` and an empty journal.
+
+**Data.** Database version 7 adds 2 stores. The old stores keep their shape, so an
+old journal needs no conversion: its 1 entry is the head and goes out first.
+
+- `queue`, key `[room key, order]`: `{ id, mode, epoch, revision, layerId, patch,
+  before }`. `patch` holds the new pixels, `before` the pixels the author saw.
+- `queueBase`, key `[room key, revision]`: the confirmed document at that
+  revision, stored once for all strokes drawn on it.
+- **Limits** 500 strokes and 64 MB per room member. A full queue or a full disk
+  refuses the next stroke and shows the storage message. Saved strokes stay.
+
+**One way for each stroke.** The session reads `before` in the same tick in which
+the stroke ends. It saves the stroke in the queue, shows it, then sends if it can.
+Structure, checkpoint, resize, restore, corrections and AI results stay outside
+the queue. They need a confirmed revision and an empty queue.
+
+**Local view.** The confirmed document stays as it is. The editor gets a copy with
+the unsent patches on top. A patch whose operation is already in the confirmed
+document isn't drawn twice.
+
+**Sending.** Queue head to `pending` is 1 transaction. The request is encoded
+against the newest confirmed document with the ID from the queue. From then on the
+`pending` rules hold: a lost reply repeats the same bytes and the same ID.
+
+**Failure paths.**
+
+- **A peer painted on the same pixels** `before` differs from the confirmed
+  pixels. The stroke becomes the rejected draft that exists today. The later
+  strokes stay queued, visible, counted and part of the exported copy. They go on
+  after the person discards the draft.
+- **The layer is locked, hidden or gone** same path, with the document of
+  `queueBase` as the base of the draft.
+- **409 for a sent stroke** the service keeps a receipt for each accepted ID, so
+  409 proves that the stroke wasn't accepted. Untouched pixels: the stroke returns
+  to the head of the queue with its ID. Touched pixels: rejected draft.
+- **Access revoked or expired** no new stroke, no request. The queue stays on the
+  device, and the cached copy exports it.
+- **A new generation** (checkpoint, resize or restore by a peer) the old strokes
+  aren't replayed. The cached copy of the old version exports them.
+- **An Undo that no longer applies** is dropped, since it holds no artwork.
+  The peer's pixels stay.
+
+**Stroke under way.** The tool stays allowed when the connection drops, so the
+gesture isn't canceled. An incoming change waits until the gesture ends, unless it
+locks, hides or deletes that layer.
 
 ## Quality evidence
 
@@ -200,9 +260,9 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 ## Continuation
 
-- Updated: 2026-12-25. Baseline: `6113d357`.
-- Active ownership: none.
-- Next: the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+- Updated: 2026-12-26. Baseline: `eb98be43`.
+- Active ownership: C10, branches `wbs-34-v3-offline-*`.
+- Next: C10a. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
