@@ -7,7 +7,7 @@ import { updateRunAvailability } from './run-control-availability.ts';
 import { updateMissionSelector } from './mission-selector-ui.ts';
 import { updateCampaignJump } from './campaign-jump-ui.ts';
 import { updateLinkPicker } from './link-picker.ts';
-import { updateInspection } from './inspection-ui.ts';
+import { projectPanels } from './project-panels-loader.ts';
 import { updateReplayControls } from './replay-ui.ts';
 import { rotationHandle } from './rotation-handle.ts';
 import { beginRotationDrag, moveRotationDrag } from './rotation-drag.ts';
@@ -30,7 +30,7 @@ vi.mock('./precise-edit.ts', () => ({ updatePreciseEdit: vi.fn<() => void>() }))
 vi.mock('./part-settings-ui.ts', () => ({ updatePartSettings: vi.fn<() => void>() }));
 vi.mock('./connection-ui.ts', () => ({ updateConnectionControls: vi.fn<() => void>() }));
 vi.mock('./link-picker.ts', () => ({ updateLinkPicker: vi.fn<() => void>() }));
-vi.mock('./inspection-ui.ts', () => ({ updateInspection: vi.fn<() => void>() }));
+vi.mock('./project-panels-loader.ts', () => ({ projectPanels: { update: vi.fn<() => void>() } }));
 vi.mock('./replay-ui.ts', () => ({ updateReplayControls: vi.fn<() => void>() }));
 const props = () => (vi.mocked(render).mock.calls.at(-1)![0] as VNode<ComponentProps<typeof ArrangePanel>>).props;
 
@@ -44,7 +44,7 @@ describe('Arrangement simulation availability', () => {
     expect(updateMissionSelector).toHaveBeenCalledWith(s);
     expect(updateCampaignJump).toHaveBeenCalledWith(s);
     expect(updateLinkPicker).toHaveBeenCalledWith(s);
-    expect(updateInspection).toHaveBeenCalledWith(s);
+    expect(projectPanels.update).toHaveBeenCalledWith(s);
     expect(updateReplayControls).toHaveBeenCalledWith(s);
     const retained = props();
     beginRotationDrag(s, { clientX: handle.x, clientY: handle.y } as PointerEvent);

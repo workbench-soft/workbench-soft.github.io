@@ -26,11 +26,16 @@ export async function verifyRetouchSettings(browser, url) {
     for (const id of ['strength', 'size', 'feather']) assert.equal(await visible(id), true, id);
     for (const id of ['opacity', 'color']) assert.equal(await visible(id), false, id);
     const strength = page.locator('#strength');
-    assert.equal(await strength.inputValue(), '50');
+    assert.equal(await strength.inputValue(), '15', 'Burn starts gently');
+    await page.locator('.tools[data-paint-react] [data-tool="smoothing"]').click();
+    assert.equal(await strength.inputValue(), '50', 'Smoothing starts in the middle');
+    await strength.fill('40');
+    await page.locator('.tools[data-paint-react] [data-tool="burn"]').click();
+    assert.equal(await strength.inputValue(), '40', 'A chosen strength stays');
     const before = await sum();
     const end = Date.now() + 10000;
     while ((await sum()) === before) {
-      assert.ok(Date.now() < end, 'Burn at 50% darkens the page');
+      assert.ok(Date.now() < end, 'Burn at 40% darkens the page');
       await stroke();
     }
     await page.locator('#undo').click();

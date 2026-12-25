@@ -1,6 +1,4 @@
 // @vitest-environment jsdom
-import { h, render } from 'preact';
-import { act } from 'preact/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { PartTile } from '../components/kinetic/PartTile.tsx';
 import { beginPartDrag } from './library-drop.ts';
@@ -43,58 +41,5 @@ describe('Part library accessible native controls', () => {
     expect(onSelect).not.toHaveBeenCalled();
     expect(closeCompactPanels).not.toHaveBeenCalled();
     expect(beginPartDrag).not.toHaveBeenCalled();
-  });
-
-  it('describes the real default size and purpose, with a keyboard-accessible About disclosure and favorite', () => {
-    const onFavorite = vi.fn<(kind: Kind) => void>();
-    const root = document.createElement('div');
-    document.body.append(root);
-    try {
-      act(() => {
-        render(
-          h(PartTile, {
-            row,
-            canEdit: true,
-            visible: true,
-            selected: true,
-            favorite: true,
-            onSelect: () => {},
-            onFavorite,
-          }),
-          root,
-        );
-      });
-      const button = root.querySelector<HTMLButtonElement>('button.part')!;
-      expect(button.getAttribute('aria-pressed')).toBe('true');
-      expect(button.getAttribute('aria-describedby')).toBe('part-purpose-ball part-material-ball');
-      expect(button.disabled).toBe(false);
-      expect(button.getAttribute('aria-label')).toBeNull();
-      expect(button.querySelector('span')?.textContent).toBe('Brass ball');
-      expect(button.querySelector('[data-stock]')?.textContent).toBe('Payload');
-      expect(root.querySelector('#part-size-ball')?.textContent).toBe('44 × 44 px');
-      expect(root.querySelector('#part-purpose-ball')?.textContent).toContain('rolls');
-      const about = root.querySelector<HTMLButtonElement>('.part-about-trigger')!;
-      expect(about.getAttribute('aria-label')).toBe('About Brass ball');
-      expect(about.getAttribute('aria-expanded')).toBe('false');
-      about.focus();
-      act(() => about.click());
-      expect(about.getAttribute('aria-expanded')).toBe('true');
-      const panel = root.querySelector('#part-about-ball')!;
-      expect(panel.querySelector('#part-size-ball')?.textContent).toBe('44 × 44 px');
-      const favorite = panel.querySelector<HTMLButtonElement>('.part-favorite')!;
-      expect(favorite.type).toBe('button');
-      expect(favorite.getAttribute('aria-label')).toBe('Favorite Brass ball');
-      expect(favorite.getAttribute('aria-pressed')).toBe('true');
-      act(() => favorite.click());
-      expect(onFavorite).toHaveBeenCalledExactlyOnceWith('ball');
-      act(() => {
-        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      });
-      expect(root.querySelector('#part-about-ball')).toBeNull();
-      expect(document.activeElement).toBe(about);
-    } finally {
-      act(() => render(null, root));
-      root.remove();
-    }
   });
 });

@@ -1,3 +1,4 @@
+import { AboutWindow } from '../components/kinetic/part-about-lazy.ts';
 import type { EditorState } from './state.ts';
 
 type Update = (s: EditorState) => void;
@@ -5,6 +6,8 @@ const RETRY_MS = 3000;
 const firstFrame = () => new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done)));
 const load = async () => {
   await firstFrame();
+  // Fetched early, so the About button opens its window at once.
+  void AboutWindow.load().catch(() => {});
   return (await import('./project-panels.ts')).updateProjectPanels;
 };
 

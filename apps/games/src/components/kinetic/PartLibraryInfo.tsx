@@ -3,9 +3,9 @@ import type { Kind } from '../../shared/machine.ts';
 import { partDetail, partName } from '../../kinetic/part-name.ts';
 import { materialName } from '../../kinetic/part-terms-copy.ts';
 import { libraryMetadata } from '../../kinetic/library-metadata.ts';
-import { PartWorksWith } from './PartWorksWith.tsx';
-import { PartExample } from './PartExample.tsx';
-import { PartAboutPanel } from './PartAboutPanel.tsx';
+import { updateFeedback } from '../../kinetic/feedback-ui.ts';
+import { lazyContentCopy } from './lazy-content-copy.ts';
+import { AboutDetail, AboutWindow } from './part-about-lazy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { partsPanelCopy } from './parts-panel-copy.ts';
 
@@ -25,6 +25,12 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);
+  // The window is usually here already; the button waits for it, so focus always has somewhere to go.
+  const show = () =>
+    AboutWindow.load().then(
+      () => setOpen(true),
+      () => updateFeedback('notice', lazyContentCopy().failed),
+    );
   const star = (inPanel = false) => (
     <button
       class="part-favorite"
@@ -49,17 +55,10 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
       </div>
     </>
   );
-  const detail = () => (
-    <>
-      <PartExample key={kind} kind={kind} />
-      {description}
-      <PartWorksWith kind={kind} />
-    </>
-  );
   if (descriptionOnly)
     return (
       <div class="part-about-content" lang={t.lang}>
-        {detail()}
+        <AboutDetail.Content kind={kind} description={description} />
       </div>
     );
   return (
@@ -72,7 +71,7 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
           aria-label={fill(t.aboutNamed, { name })}
           aria-expanded={open}
           aria-controls={open ? 'part-about-' + kind : undefined}
-          onClick={() => setOpen(true)}
+          onClick={() => void show()}
         >
           {t.about}
         </button>
@@ -80,10 +79,9 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
       </div>
       {!open && <div hidden>{description}</div>}
       {open && (
-        <PartAboutPanel kind={kind} trigger={trigger} onClose={close}>
-          {detail()}
+        <AboutWindow.Content kind={kind} trigger={trigger} onClose={close} description={description}>
           {onFavorite && star(true)}
-        </PartAboutPanel>
+        </AboutWindow.Content>
       )}
     </div>
   );

@@ -71,3 +71,9 @@
 .run-outcome-wrap:not(:has(> :not([hidden]))) {
   display: none;
 }
+/* A paused run keeps the notice and Reset mission in reach, so its message sits one row above them. */
+@container studio (min-height: 401px) {
+  .run-outcome-wrap:has(> .run-outcome-paused) {
+    margin-bottom: 60px;
+  }
+}
