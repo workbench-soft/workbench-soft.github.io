@@ -35,43 +35,43 @@ const SmartSelect = createLucideIcon('SmartSelect', [
 
 export const toolGroups = [
   {
-    name: 'Move',
-    items: [{ id: 'transform', label: 'Move', title: 'Move, resize and rotate layer · V', icon: Move }],
+    name: 'move',
+    items: [{ id: 'transform', icon: Move }],
   },
   {
-    name: 'Drawing',
+    name: 'drawing',
     items: [
-      { id: 'brush', label: 'Brush', title: 'Brush · B', icon: Brush },
-      { id: 'pencil', label: 'Pencil', title: 'Pencil · P', icon: Pencil },
-      { id: 'eraser', label: 'Eraser', title: 'Eraser · E', icon: Eraser },
-      { id: 'fill', label: 'Fill', title: 'Fill · G', icon: PaintBucket },
-      { id: 'eyedropper', label: 'Eyedropper', title: 'Eyedropper · O', icon: Pipette },
-      { id: 'text', label: 'Text', title: 'Text · T', icon: Type },
+      { id: 'brush', icon: Brush },
+      { id: 'pencil', icon: Pencil },
+      { id: 'eraser', icon: Eraser },
+      { id: 'fill', icon: PaintBucket },
+      { id: 'eyedropper', icon: Pipette },
+      { id: 'text', icon: Type },
     ],
   },
   retouchGroup,
   {
-    name: 'Selection',
+    name: 'selection',
     items: [
-      { id: 'rectSelect', label: 'Rectangle', title: 'Rectangle selection · M', icon: SquareDashed },
-      { id: 'ellipseSelect', label: 'Ellipse', title: 'Ellipse selection', icon: CircleDashed },
-      { id: 'lasso', label: 'Lasso', title: 'Lasso · L', icon: Lasso },
-      { id: 'wand', label: 'Magic wand', title: 'Magic wand · W', icon: WandSparkles },
-      { id: 'smart', label: 'Smart select', title: 'Smart selection · Q', icon: SmartSelect },
-      { id: 'inpaint', label: 'Inpaint', title: 'Inpaint brush · I', icon: Sparkles },
-      { id: 'upscale', label: 'AI upscale', title: 'AI upscale image', icon: Maximize2 },
+      { id: 'rectSelect', icon: SquareDashed },
+      { id: 'ellipseSelect', icon: CircleDashed },
+      { id: 'lasso', icon: Lasso },
+      { id: 'wand', icon: WandSparkles },
+      { id: 'smart', icon: SmartSelect },
+      { id: 'inpaint', icon: Sparkles },
+      { id: 'upscale', icon: Maximize2 },
     ],
   },
   {
-    name: 'Shapes',
+    name: 'shapes',
     items: [
-      { id: 'rect', label: 'Rectangle', title: 'Rectangle', icon: Square },
-      { id: 'ellipse', label: 'Ellipse', title: 'Ellipse', icon: Circle },
-      { id: 'line', label: 'Line', title: 'Line', icon: Slash },
-      { id: 'arrow', label: 'Arrow', title: 'Arrow', icon: ArrowUpRight },
+      { id: 'rect', icon: Square },
+      { id: 'ellipse', icon: Circle },
+      { id: 'line', icon: Slash },
+      { id: 'arrow', icon: ArrowUpRight },
     ],
   },
-  { name: 'Navigation', items: [{ id: 'hand', label: 'Hand', title: 'Hand · H', icon: Hand }] },
+  { name: 'navigation', items: [{ id: 'hand', icon: Hand }] },
 ] as const;
 
 export type ToolItem = (typeof toolGroups)[number]['items'][number];
