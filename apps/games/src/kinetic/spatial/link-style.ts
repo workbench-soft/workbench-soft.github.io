@@ -5,6 +5,7 @@ import { wireAppearance } from '../wire-highlight.ts';
 
 /** A taut rope gives this much, in px, before it counts as too long. */
 const STRETCH = 4;
+export const chained = (part: Part) => PARTS[part.kind].chainLink !== undefined;
 const winds = (part: Part) => !!PARTS[part.kind].winch;
 type Style = { color: string; width: number; dash: number[] };
 
@@ -24,6 +25,6 @@ export function linkStyle(
   if (link.type !== 'rope') return { color: '#b5d7e6', width: 2, dash: [] };
   // Too long to be real: a warning while editing, a cut rope during a run.
   if (winds(a) || winds(b) || partDistance(a, b) <= link.length + STRETCH)
-    return { color: '#e5c38e', width: 2, dash: [] };
+    return chained(a) ? { color: '#5d6b7c', width: 4, dash: [] } : { color: '#e5c38e', width: 2, dash: [] };
   return s.phase === 'edit' ? { color: '#f08787', width: 2, dash: [5, 4] } : undefined;
 }

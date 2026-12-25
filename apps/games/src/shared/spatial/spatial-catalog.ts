@@ -1,7 +1,7 @@
 import { hasHoistPorts } from '../machine-cable-ports.ts';
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
-import { transmissionType, validSpacing } from '../machine-transmission-rules.ts';
+import { isTransmission, transmissionType, validSpacing } from '../machine-transmission-rules.ts';
 import { PLANNED, type PlannedReason } from './spatial-planned.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
@@ -12,7 +12,7 @@ export type SpatialSupport = { state: 'ready' } | { state: 'planned'; reason: Pl
 export type SpatialIssue = { part: string; reason: PlannedReason } | { link: string; reason: 'link' };
 
 /** Physical joints, the shared signal graph and air hoses. */
-const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'hose', 'gear', 'belt']);
+const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'hose', 'gear', 'belt', 'rack']);
 
 // A treadmill only matters under a running toy, and toys stay planar.
 const activeDevice = ({ runner }: PartSpec) => runner?.mode === 'treadmill';
@@ -44,7 +44,7 @@ export function spatialDesignIssue(design: Blueprint): SpatialIssue | undefined 
   const parts = new Map(design.parts.map((part) => [part.id, part]));
   const link = design.links.find((item) => {
     if (!READY_LINKS.has(item.type)) return true;
-    if (item.type !== 'gear' && item.type !== 'belt') return false;
+    if (!isTransmission(item)) return false;
     const a = parts.get(item.from);
     const b = parts.get(item.to);
     return !a || !b || transmissionType(a, b) !== item.type || !validSpacing(a, b, 'spatial');

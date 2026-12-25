@@ -4,17 +4,17 @@ import { ropeAnchorPoint } from '../../shared/machine-rope-ends.ts';
 import { partDistance } from '../../shared/machine-space.ts';
 import type { Link, Part } from '../../shared/machine.ts';
 import type { EditorState } from '../state.ts';
-import { linkStyle } from './link-style.ts';
+import { chained, linkStyle } from './link-style.ts';
 import { toScreen } from './overlay-2d.ts';
 import type { Vec3 } from './types.ts';
 
 const PAINTED = new Set<Link['type']>([undefined, 'rope', 'wire', 'hose']);
 const at = (part: Part): Vec3 => [part.x, part.y, part.z ?? 0];
 
-// Illustrative sag only, as in the 2D view: the solver holds the ends, not the cord between them.
+// Illustrative sag only, as in the 2D view, where a chain link is a straight bar: the solver holds the ends, not the cord between them.
 function middle(link: Link, a: Part, b: Part, from: Vec3, to: Vec3): Vec3 {
   const slack = link.length ** 2 - partDistance(a, b) ** 2;
-  const sag = link.type === 'rope' ? Math.min(80, Math.sqrt(Math.max(0, slack)) / 2) : 0;
+  const sag = link.type === 'rope' && !chained(a) ? Math.min(80, Math.sqrt(Math.max(0, slack)) / 2) : 0;
   return [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + sag, (from[2] + to[2]) / 2];
 }
 
