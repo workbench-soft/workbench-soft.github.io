@@ -1,5 +1,6 @@
 import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/shared-room-types';
 import type { SharedRoomDialogKind } from './SharedRoomDialog';
+import { uiText } from './ui-text';
 
 type Props = {
   state: SharedRoomState;
@@ -11,20 +12,21 @@ type Props = {
 };
 
 export function SharedRoomButtons({ state, port, busy, dialog, open, reconnect }: Props) {
+  const { room } = uiText();
   const choices: [SharedRoomDialogKind, string][] = [];
   if (state.mode !== 'shared') {
-    choices.push(['share', 'Share'], ['join', 'Join']);
-    if (port.recoveries) choices.push(['recovery', 'Saved shared projects']);
-  } else if (state.role === 'owner') choices.push(['manage', 'Manage sharing']);
+    choices.push(['share', room.share], ['join', room.join]);
+    if (port.recoveries) choices.push(['recovery', room.saved]);
+  } else if (state.role === 'owner') choices.push(['manage', room.manage]);
   if (
     state.mode === 'shared' &&
     ((state.documentVersion === 2 && state.canReadGenerations !== false) ||
       (state.documentVersion === 3 && state.canReadGenerations === true)) &&
     (port.generations || port.checkpoint)
   )
-    choices.push(['versions', 'Project versions']);
+    choices.push(['versions', room.versions]);
   return (
-    <div className="commands" role="group" aria-label="Shared project actions">
+    <div className="commands" role="group" aria-label={room.actions}>
       {choices.map(([kind, label]) => (
         <button
           key={kind}
@@ -40,11 +42,11 @@ export function SharedRoomButtons({ state, port, busy, dialog, open, reconnect }
       ))}
       {state.canReconnect && port.reconnect && (
         <button type="button" disabled={busy} onClick={reconnect}>
-          Reconnect
+          {room.reconnect}
         </button>
       )}
       {(state.mode === 'creating' || state.mode === 'joining') && (
-        <span role="status">{state.mode === 'creating' ? 'Creating shared project…' : 'Joining shared project…'}</span>
+        <span role="status">{state.mode === 'creating' ? room.creating : room.joining}</span>
       )}
     </div>
   );

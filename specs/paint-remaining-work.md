@@ -112,7 +112,12 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       the list of shortcuts in 9 languages (P21). Depends on: U01. Evidence,
       2026-12-25: `verifyDialogLanguage` opens each of them in Russian and
       Japanese at 1280 and 390 px. It fails when the texts do not load.
-- [ ] U03: the shared room interface in 9 languages (P21). Depends on: U01.
+- [x] U03: the shared room interface in 9 languages (P21). Depends on: U01.
+      Evidence, 2026-12-25: `verifyRoomLanguage` opens the sharing buttons, the
+      5 dialogs and the room status in Russian and Japanese at 1280 and 390 px.
+      It uses an injected port in place of a room service. `ui-text-rooms.test.ts`
+      knows each message of the shared editor. The page now carries the language
+      of the editor.
 - [ ] U04: Liquify opens from the Retouch group too (R06).
 - [ ] D01: the acceptance table, architecture, collaboration and correction docs
       match the code (P24.1).

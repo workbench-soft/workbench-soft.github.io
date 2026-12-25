@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 
-const scripts = { 'ru-RU': /[а-яё]/i, 'ja-JP': /[぀-ヿ一-鿿]/ };
+export const scripts = { 'ru-RU': /[а-яё]/i, 'ja-JP': /[぀-ヿ一-鿿]/ };
 // Names of models, formats and keys stay as they are printed.
 const names =
-  /\d px$|WORKBENCH SOFT|Studio|^Paint$|^PNG$|Ctrl|Shift|Enter|Esc|Alt|Delete|^[A-Z]$|Real-ESRGAN|SeedVR2|megapixel/;
+  /\d px$|WORKBENCH SOFT|Studio|^Paint$|^PNG$|Ctrl|Shift|Enter|Esc|Alt|Delete|^[A-Z]$|Real-ESRGAN|SeedVR2|megapixel|^\w+ (artwork|drawing)$|^(owner|editor|viewer)-\w+$|KiB/;
 
 function visibleTexts(root) {
   const nodes = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const texts = [];
   while (nodes.nextNode()) {
     const { parentElement: parent, data } = nodes.currentNode;
-    if (!parent.closest('script, [hidden]') && /\p{L}{2}/u.test(data)) texts.push(data.trim());
+    if (!parent.closest('script, textarea, [hidden]') && /\p{L}{2}/u.test(data)) texts.push(data.trim());
   }
   const labels = [root, ...root.querySelectorAll('[aria-label], [title], [placeholder]')]
     .filter((node) => !node.closest('[hidden]'))
@@ -18,7 +18,7 @@ function visibleTexts(root) {
   return [...texts, ...labels.filter((label) => label && /\p{L}{2}/u.test(label))];
 }
 
-async function assertTranslated(page, selector, script, name) {
+export async function assertTranslated(page, selector, script, name) {
   const root = page.locator(selector);
   const foreign = (await root.evaluate(visibleTexts)).filter((text) => !script.test(text) && !names.test(text));
   assert.deepEqual(foreign, [], `${name}: no English left`);

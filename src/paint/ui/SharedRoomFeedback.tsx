@@ -1,12 +1,13 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { sharedRoomErrorMessage } from '../collaboration/shared-room-errors';
 import type { SharedRoomError } from '../collaboration/shared-room-types';
+import { translate } from './translate';
 
 const ReportedError = createContext<string | null>(null);
 function ErrorMessage({ message }: { message: string }) {
   return (
     <p role="alert" className="paint-form-error">
-      {message}
+      {translate(message).text}
     </p>
   );
 }

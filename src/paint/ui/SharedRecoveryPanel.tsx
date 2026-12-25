@@ -4,6 +4,7 @@ import { SharedRecoveryRows } from './SharedRecoveryRows';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
 import { Button } from '@workbench-soft/web-ui/button';
+import { uiText } from './ui-text';
 
 export function SharedRecoveryPanel({
   port,
@@ -52,12 +53,10 @@ export function SharedRecoveryPanel({
     if (result) await refresh();
   }
   const pending = busy || action.busy;
+  const { room, versions } = uiText();
   return (
-    <section aria-label="Saved shared projects" aria-busy={pending}>
-      <p className="guide">
-        Opening a cached copy is read only and sends no artwork to the service. Reconnecting checks your access and can
-        send pending changes.
-      </p>
+    <section aria-label={room.saved} aria-busy={pending}>
+      <p className="guide">{versions.savedHelp}</p>
       <Button
         variant="secondary"
         type="button"
@@ -65,17 +64,17 @@ export function SharedRecoveryPanel({
         disabled={pending}
         onClick={() => void refresh()}
       >
-        Refresh saved projects
+        {versions.refreshSaved}
       </Button>
-      {!items && !action.error && <p role="status">Loading saved shared projects…</p>}
-      {items?.length === 0 && <p>No shared projects are saved on this device.</p>}
+      {!items && !action.error && <p role="status">{versions.loadingSaved}</p>}
+      {items?.length === 0 && <p>{versions.noSaved}</p>}
       {items && (
         <SharedRecoveryRows items={items} port={port} busy={pending} open={open} forget={forget} discard={discard} />
       )}
       <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">
         <Button variant="secondary" type="button" disabled={pending} onClick={close}>
-          Close
+          {room.close}
         </Button>
       </div>
     </section>
