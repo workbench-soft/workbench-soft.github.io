@@ -1,4 +1,4 @@
-import type { ModeNoticeCode } from './machine-mode-command.ts';
+import type { ModeNoticeCode } from './machine-mode-notice.ts';
 import { holds } from './machine-mode-roles.ts';
 import type { ModeState, Specialty } from './machine-mode-types.ts';
 

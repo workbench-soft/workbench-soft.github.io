@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import type { ModeState } from '../shared/machine-mode-types.ts';
-import { NOTICE_CODES, type ModeCommand, type ModeNoticeCode } from '../shared/machine-mode-command.ts';
+import type { ModeCommand } from '../shared/machine-mode-command.ts';
+import { isModeNoticeCode } from '../shared/machine-mode-notice.ts';
 import { turnWake } from '../shared/machine-mode-turns.ts';
 import type { Blueprint } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -48,8 +49,7 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     socket.send(JSON.stringify({ t: 'mode-sync' }));
   }
   if (msg.t === 'mode-notice') {
-    const code = msg.code as ModeNoticeCode;
-    if (NOTICE_CODES.includes(code)) updateFeedback('notice', modeCopy()[code]);
+    if (isModeNoticeCode(msg.code)) updateFeedback('notice', modeCopy()[msg.code]);
     return true;
   }
   const current = views.get(s)?.state;
