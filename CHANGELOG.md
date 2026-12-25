@@ -10,6 +10,7 @@
 - **Order form in the light theme:** the fields are light and their hints are readable. They were grey, with a hint contrast of 1.4 to 1.
 - **Studio site buttons:** Send the order, Copy and Show all use the shared button. Each is at least 44 px high. Copy was 22 px and Show all 32 px.
 - **Foldwell:** the simple file explorer has its project entry in 9 languages, and smbj is in the technology catalog.
+- **Songfactory accounts** the project tells that each musician posts from their own TikTok, YouTube and RUMEDIA account, in 9 languages.
 - **Songfactory reels** the Reel feature and its architecture note name the 2 kinds of video, a looping background and a full clip with a plot and lip sync, in 9 languages.
 - **Paint contrast:** field borders and the canvas focus ring are easier to see. In the high contrast mode of Windows, the active tool and the active layer stand out.
 - **Paint at 400% zoom and on phones:** the page scrolls when the window is too short, so the canvas and each control stay reachable. On phones the header takes two rows. Before, it took three, and at 400% zoom the canvas had no height.
