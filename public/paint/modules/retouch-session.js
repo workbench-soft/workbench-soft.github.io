@@ -31,14 +31,18 @@ export function createRetouchSession(g, start, ctx, mask, tone = 'all') {
       applyRetouchRasterDab(ctx, brush(point), 1, applySmoothingDab, mask),
     );
   if (g.kind === 'dodge' || g.kind === 'burn')
-    return createRetouchStroke(start, g.width, (point) =>
-      applyRetouchRasterDab(
-        ctx,
-        { ...brush(point), ev: g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: tone },
-        0,
-        applyExposureDab,
-        mask,
-      ),
+    return createRetouchStroke(
+      start,
+      g.width,
+      (point, share) =>
+        applyRetouchRasterDab(
+          ctx,
+          { ...brush(point), ev: share * g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: tone },
+          0,
+          applyExposureDab,
+          mask,
+        ),
+      true,
     );
   throw new Error('Unknown Paint retouch tool: ' + g.kind);
 }
