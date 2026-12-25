@@ -1,5 +1,6 @@
 import type { SharedEditorCommands, SharedRole } from './editor-port';
 import type { RoomV3Session } from './room-v3-session';
+import { editorStatusErrors } from './editor-status-model';
 import { sharedRasterTools } from './tool-access';
 import { createV3RasterEditorCommands } from './room-v3-editor-raster';
 import { createV3LayerEditorCommands } from './room-v3-editor-layers';
@@ -53,7 +54,8 @@ export function createV3EditorCommands(options: {
       const rasterTool = retouchTools.has(tool) || sharedRasterTools.has(tool);
       if (status.rejected && rasterTool)
         return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };
-      if (raster && rasterTool && options.role() !== 'viewer' && status.phase === 'ready')
+      if (rasterTool && status.full && status.queued) return { allowed: false, reason: editorStatusErrors.storage };
+      if (raster && rasterTool && options.role() !== 'viewer' && (status.phase === 'ready' || status.offline))
         return { allowed: true, reason: null };
       const available = localTools.has(tool) || (resultTools.has(tool) && !!layers && !!restore && !status.rejected);
       if (available && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)

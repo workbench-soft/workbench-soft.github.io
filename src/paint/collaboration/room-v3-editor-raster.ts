@@ -11,23 +11,15 @@ export function createV3RasterEditorCommands(
 ): SharedV3RasterCommands {
   function capture(layerId: string) {
     const status = options.session().status();
-    if (
-      options.role() === 'viewer' ||
-      status.phase !== 'ready' ||
-      status.busy ||
-      status.pending ||
-      status.revision === null ||
-      !target(layerId, status.revision)
-    )
+    if (options.role() === 'viewer' || !status.canDraw || status.revision === null || !target(layerId, status.revision))
       return null;
     return { layerId, epoch: options.epoch, revision: status.revision };
   }
   return {
     capture,
     async commit(input) {
-      const current = capture(input.layerId);
-      if (!current || current.epoch !== input.epoch || current.revision !== input.revision)
-        throw new SharedRoomFailure('conflict');
+      // The connection may have dropped or come back since the stroke began.
+      if (options.role() === 'viewer' || input.epoch !== options.epoch) throw new SharedRoomFailure('conflict');
       return options.session().raster(input);
     },
   };

@@ -30,7 +30,7 @@ it('journals a completed raster gesture even when the first network request cann
         layerId: v2Layer,
         patch: { pixelCount: 8, runs: [{ start: 0, rgba: Uint8Array.of(1, 2, 3, 255) }] },
       }),
-    ).rejects.toMatchObject({ code: 'network' });
+    ).resolves.toBe('queued');
     expect(failed).toHaveLength(1);
     expect(failed[0]!.path.endsWith('/commits')).toBe(true);
     const pending = await journal.read();

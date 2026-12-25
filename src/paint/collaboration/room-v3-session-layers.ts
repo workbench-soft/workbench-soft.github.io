@@ -28,7 +28,7 @@ function cropResults(state: V3SessionState, edit: V3DocumentInput['edit']) {
 export function createV3LayerSession({ ports, state, signal, uuid, guard, retry }: V3EditSession) {
   const { journal, identity, writer } = ports;
   async function requireFree() {
-    if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+    if (!(await journal.idle())) throw new SharedRoomFailure('conflict');
   }
   function prepareLayer(current: RoomV3State, input: V3LayerInput) {
     const assertCurrent = () => guard(input.epoch, input.revision);

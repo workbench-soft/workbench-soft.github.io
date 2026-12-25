@@ -38,7 +38,8 @@ export type SharedEditorCommands = {
 };
 export type SharedV3RasterCommands = {
   capture: (layerId: string) => Omit<V3RasterInput, 'patch'> | null;
-  commit: (input: V3RasterInput) => Promise<boolean>;
+  /** `queued` means kept on this device until the room is connected. */
+  commit: (input: V3RasterInput) => Promise<boolean | 'queued'>;
 };
 export type SharedCorrectionCommands = {
   capture: () => Pick<V3CorrectionInput, 'epoch' | 'revision'> | null;

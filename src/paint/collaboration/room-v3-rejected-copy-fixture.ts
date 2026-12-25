@@ -30,7 +30,7 @@ export function peerRaster(f: Fixture) {
     };
   });
 }
-export async function openRejectedCopy(f: Fixture) {
+export async function openRejectedCopy(f: Pick<Fixture, 'options' | 'state'>) {
   const target = new EventTarget() as Document;
   const storage = await openV3MembershipStorage(f.options.journalName + ':memberships');
   const record: V3Membership = {

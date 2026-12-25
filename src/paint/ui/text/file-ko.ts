@@ -42,6 +42,11 @@ export const ko: FileCopy = {
   sharedLayerFailed: '공유 레이어를 변경할 수 없습니다.',
   sharedWait: '공유 변경이 저장될 때까지 기다리거나 보이고 잠기지 않은 픽셀 레이어를 선택하세요.',
   sharedStrokeFailed: '공유 획을 기록할 수 없습니다. 다시 그리세요.',
+  sharedStrokeSaving: '공유 획을 저장하는 중…',
+  sharedStrokeSaved: '공유 획을 저장했습니다.',
+  sharedStrokeKept: '획을 이 기기에 저장했습니다. 다시 연결되면 전송됩니다.',
+  sharedStrokeSame: '변경된 픽셀이 없습니다.',
+  sharedStrokeUnsaved: '획을 저장하지 못했습니다. 계속하기 전에 공유 프로젝트 상태를 확인하세요.',
   sharedUnsupported: '이 공유 프로젝트는 이 작업을 지원하지 않습니다.',
   tooLarge: '이미지가 너무 큽니다. 최대 {0}메가픽셀, 한 변 {1} px입니다.',
 };

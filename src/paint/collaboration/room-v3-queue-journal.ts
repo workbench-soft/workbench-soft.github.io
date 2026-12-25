@@ -1,9 +1,9 @@
-import type { IDBPDatabase, IDBPTransaction } from 'idb';
+import type { IDBPDatabase, IDBPTransaction, StoreNames } from 'idb';
 import { SharedRoomFailure } from './room-api';
 import type { CorrectionJournalSchema } from './room-v3-journal-types';
 import { queueFits, queueRange, type NewQueuedStroke, type QueuedStroke } from './room-v3-queue-types';
 
-type Stores = ('queue' | 'queueBase' | 'pending' | 'generation' | 'checkpoint')[];
+type Stores = StoreNames<CorrectionJournalSchema>[];
 
 /** Removes a stroke, and its document once no other stroke needs it. */
 export async function releaseQueued<Names extends Stores>(
@@ -18,6 +18,16 @@ export async function releaseQueued<Names extends Stores>(
 
 export function createQueueJournal(database: IDBPDatabase<CorrectionJournalSchema>, key: string) {
   return {
+    /** True when a command may take a confirmed revision as its base. */
+    async idle() {
+      const tx = database.transaction(['queue', 'pending', 'generation'], 'readonly');
+      const waiting =
+        (await tx.objectStore('queue').count(queueRange(key))) +
+        (await tx.objectStore('pending').count(key)) +
+        (await tx.objectStore('generation').count(key));
+      await tx.done;
+      return waiting === 0;
+    },
     readQueue: () => database.getAll('queue', queueRange(key)),
     queueBase: (revision: number) => database.get('queueBase', [key, revision]),
     /** Keeps a stroke behind the older ones. The room lock leaves one writing tab per member. */
@@ -29,6 +39,8 @@ export function createQueueJournal(database: IDBPDatabase<CorrectionJournalSchem
         const checkpoint = await tx.objectStore('checkpoint').get(key);
         if (
           pending?.rejected ||
+          // A finished layer result has to land before a stroke on top of it.
+          pending?.draft.version === 3 ||
           checkpoint?.epoch !== stroke.epoch ||
           checkpoint.revision < stroke.revision ||
           (await tx.objectStore('generation').get(key))

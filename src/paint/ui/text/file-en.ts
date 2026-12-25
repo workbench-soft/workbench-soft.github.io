@@ -40,6 +40,11 @@ export const en = {
   sharedLayerFailed: 'The shared layer could not be changed.',
   sharedWait: 'Wait for shared changes to save, or select a visible unlocked raster layer.',
   sharedStrokeFailed: 'The shared stroke could not be captured. Draw it again.',
+  sharedStrokeSaving: 'Saving shared stroke...',
+  sharedStrokeSaved: 'Shared stroke saved.',
+  sharedStrokeKept: 'Stroke kept on this device. It is sent once the connection is back.',
+  sharedStrokeSame: 'No pixels changed.',
+  sharedStrokeUnsaved: 'The stroke could not be saved. Check the shared project status before continuing.',
   sharedUnsupported: 'This shared project does not support this action.',
   tooLarge: 'Image too large. Maximum {0} megapixels and {1} px per side.',
 };

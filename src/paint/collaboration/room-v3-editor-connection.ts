@@ -61,7 +61,7 @@ export async function connectRoomV3Editor(
           leave,
           exportProject: port.exportProject,
         });
-      } else if (next.revision !== state?.revision) {
+      } else if (next.revision !== state?.revision || projection.raster !== raster.shown()) {
         await raster.project(() => lease!.replace(projection, guard));
       }
       guard();

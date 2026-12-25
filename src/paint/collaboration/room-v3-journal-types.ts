@@ -14,6 +14,8 @@ export type JournalEntry = {
   mode?: CorrectionHistoryMode;
   rasterBefore?: RasterHistoryPatch;
   rejected?: true;
+  /** This device refused the stroke itself, so no request with it exists. */
+  unsent?: true;
   receipt?: { id: string; epoch: number; revision: number };
 };
 export type GenerationJournalEntry = {

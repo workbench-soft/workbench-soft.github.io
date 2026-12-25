@@ -69,8 +69,8 @@ after an interrupted request, in the authenticated local Worker test.
       It has to land before version 3 rooms open in production.
   - [x] C10a: a bounded stroke queue in the journal, counted and exported by the
         recovery copy. Evidence: `room-v3-queue-journal.test.ts`,
-        `room-v3-queue-recovery.test.ts`. No code writes to the queue before C10b.
-  - [ ] C10b: the session draws into the queue, shows it and sends it in order.
+        `room-v3-queue-recovery.test.ts`.
+  - [x] C10b: the session draws into the queue, shows it and sends it in order.
         Tests: `room-v3-session-queue*.test.ts` and
         `scripts/paint-browser-v3-offline-queue.mjs`. Depends on: C10a.
   - [ ] C10c: a refused request on untouched pixels goes back into the queue, an
@@ -263,7 +263,7 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 - Updated: 2026-12-26. Baseline: `eb98be43`.
 - Active ownership: C10, branches `wbs-34-v3-offline-*`.
-- Next: C10b. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
+- Next: C10c. Then the owner runs the 2 scripts in `TODO.md`. After a pass, W01 removes the
   standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.

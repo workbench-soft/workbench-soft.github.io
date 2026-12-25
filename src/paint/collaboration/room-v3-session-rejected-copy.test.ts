@@ -22,7 +22,7 @@ it('retains the exact rejected edit across reconnects, recovers its pixels and d
   try {
     await session.connect();
     offline = true;
-    await expect(raster(1)).rejects.toMatchObject({ code: 'network' });
+    await expect(raster(1)).resolves.toBe('queued');
     const original = (await journal.read())!;
     await expect(journal.discardRejected(original.draft.commit.id)).rejects.toMatchObject({ code: 'conflict' });
     await session.close();

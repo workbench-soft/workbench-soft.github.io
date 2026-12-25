@@ -42,6 +42,11 @@ export const fr: FileCopy = {
   sharedLayerFailed: 'Impossible de modifier le calque partagé.',
   sharedWait: 'Attendez l’enregistrement, ou choisissez un calque pixels visible et déverrouillé.',
   sharedStrokeFailed: 'Le trait partagé n’a pas été capté. Dessinez-le à nouveau.',
+  sharedStrokeSaving: 'Enregistrement du trait partagé…',
+  sharedStrokeSaved: 'Trait partagé enregistré.',
+  sharedStrokeKept: 'Le trait est gardé sur cet appareil. Il partira au retour de la connexion.',
+  sharedStrokeSame: 'Aucun pixel modifié.',
+  sharedStrokeUnsaved: 'Impossible d’enregistrer le trait. Vérifiez l’état du projet partagé avant de continuer.',
   sharedUnsupported: 'Ce projet partagé ne permet pas cette action.',
   tooLarge: 'Image trop grande. Maximum {0} mégapixels et {1} px par côté.',
 };

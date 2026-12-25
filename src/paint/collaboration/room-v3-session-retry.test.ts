@@ -1,40 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { openRoomV3Session } from './room-v3-session';
-import { v3SessionServiceFixture } from './room-v3-session-service-fixture';
-import type { TestRoomSocket } from './room-session-socket-fixture';
-
-async function lostNetwork() {
-  const f = await v3SessionServiceFixture();
-  const sockets: TestRoomSocket[] = [];
-  const waits: { run: () => void; delay: number }[] = [];
-  const events = new EventTarget();
-  const { websocket, fetch } = f.options;
-  let down = false;
-  const session = await openRoomV3Session({
-    ...f.options,
-    events,
-    fetch: async (...request) => {
-      if (down) throw new TypeError('Failed to fetch');
-      return fetch!(...request);
-    },
-    websocket(url, protocols) {
-      sockets.push(websocket!(url, protocols) as TestRoomSocket);
-      return sockets.at(-1)!;
-    },
-    scheduler: {
-      schedule: (run, delay) => waits.push({ run, delay }),
-      cancel: (id) => void (waits[Number(id) - 1]!.run = () => {}),
-    },
-  });
-  await session.connect();
-  const cut = async () => {
-    down = true;
-    sockets.at(-1)!.remoteClose();
-    await vi.waitFor(() => expect(session.status().phase).toBe('offline'));
-  };
-  const phase = (expected: string) => vi.waitFor(() => expect(session.status().phase).toBe(expected));
-  return { ...f, session, events, waits, cut, phase, back: () => void (down = false) };
-}
+import { lostNetwork } from './room-v3-session-network-fixture';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -73,4 +38,12 @@ it('leaves a revoked or closed room alone', async () => {
   f.events.dispatchEvent(new Event('online'));
   expect(f.waits).toHaveLength(waits);
   expect(f.session.status().phase).toBe('closed');
+});
+
+it('goes offline at once when the browser reports that the network is gone', async () => {
+  const f = await lostNetwork();
+  f.events.dispatchEvent(new Event('offline'));
+  expect(f.session.status()).toMatchObject({ phase: 'offline', error: 'network', canDraw: true });
+  await f.online();
+  await f.session.close();
 });
