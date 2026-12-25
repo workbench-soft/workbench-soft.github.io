@@ -1,5 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
+import { capabilities } from './kinetic-ios-capabilities.ts';
 
 type Json = Record<string, unknown>;
 
@@ -33,20 +34,7 @@ const move = (point: { x: number; y: number }, duration: number) => ({ type: 'po
 /** Mobile Safari on a booted simulator, through a local Appium server and its XCUITest driver. */
 export async function openIphone(server: string, udid: string, shots: string): Promise<Device> {
   const { sessionId } = await call<{ sessionId: string }>(server + '/session', 'POST', {
-    capabilities: {
-      alwaysMatch: {
-        platformName: 'iOS',
-        browserName: 'Safari',
-        'appium:automationName': 'XCUITest',
-        'appium:udid': udid,
-        'appium:wdaLaunchTimeout': 240_000,
-        'appium:usePreinstalledWDA': true,
-        'appium:prebuiltWDAPath': process.env.WDA_APP,
-        'appium:webviewConnectTimeout': 60_000,
-        'appium:newCommandTimeout': 300,
-        'appium:noReset': true,
-      },
-    },
+    capabilities: { alwaysMatch: capabilities(udid) },
   });
   const base = `${server}/session/${sessionId}`;
   const post = <T>(path: string, body: Json) => call<T>(base + path, 'POST', body);
