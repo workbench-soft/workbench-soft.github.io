@@ -1,0 +1,27 @@
+/* The view picker and depth cut of a 3D mission. The cut shows in the front, top and side views. */
+.spatial-view-controls:not([hidden]) {
+  display: inline-flex;
+  gap: var(--wbs-layout-control-gap);
+}
+
+#spatial-cut {
+  height: var(--wbs-size-control-minimum);
+  margin: 0;
+}
+
+/* On a narrow board the cut takes a second row of tools, so the goals start below it. */
+@container workbench (max-width: 500px) and (min-height: 331px) {
+  .studio-layout .workbench:has(.spatial-view-controls:not([hidden]) > #spatial-cut:not([hidden])) .objective {
+    --objective-top: 116px;
+  }
+}
+
+/* On a short wide board the goals share the row: gestures and Fit all replace these buttons, as on narrow boards. */
+@container studio (760px <= width < 920px) and (max-height: 400px) {
+  .studio-layout[data-open-panel='none']
+    .workbench:has(.spatial-view-controls:not([hidden]) > #spatial-cut:not([hidden]))
+    .tools
+    > :is(#pan, #zoom-out, #zoom-in) {
+    display: none;
+  }
+}
