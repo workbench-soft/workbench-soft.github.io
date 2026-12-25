@@ -15,6 +15,7 @@ on:
       - 'scripts/paint-browser-pen-*.mjs'
       - 'scripts/paint-browser-portrait-*.mjs'
       - 'scripts/paint-browser-repair-photo*.mjs'
+      - 'scripts/paint-browser-smoothing-skin.mjs'
       - 'scripts/paint-browser-spot-portrait*.mjs'
       - 'scripts/paint-browser-spot-skin*.mjs'
       - 'scripts/paint-browser-retouch-raster.mjs'
@@ -73,6 +74,9 @@ jobs:
       - name: Spot healing keeps the pores of real skin
         if: ${{ !cancelled() }}
         run: mise x -- node scripts/paint-browser-spot-skin.mjs
+      - name: Smoothing evens real skin and keeps its pores
+        if: ${{ !cancelled() }}
+        run: mise x -- node scripts/paint-browser-smoothing-skin.mjs
       - name: Liquify and Smudge on portraits
         if: ${{ !cancelled() }}
         run: mise x -- node scripts/paint-browser-portrait-reshape.mjs

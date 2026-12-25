@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { loadPhotographyAsset } from './paint-browser-auto-photography-fixtures.mjs';
 import { openPortrait, output, runPortraits, sharp } from './paint-browser-portrait-run.mjs';
 import { chooseRetouchTool, measureStroke, readRaster } from './paint-browser-retouch-raster.mjs';
-import { markStrength, measureSkin } from './paint-browser-spot-skin-metrics.mjs';
+import { face, loadFace, markStrength, measureSkin } from './paint-browser-spot-skin-metrics.mjs';
 
-// Pores only show at native size, so this check cuts the face out of the full NASA portrait.
-const face = { left: 2800, top: 560, width: 1600, height: 2200 };
 const places = {
   forehead: { x: 935, y: 928 },
   'dark forehead': { x: 560, y: 900 },
@@ -29,9 +26,7 @@ const savedCrop = ({ width, data }, { x, y }, name) =>
     .toFile(join(output, `skin-${name.replaceAll(' ', '-')}.png`));
 
 async function verifySkin(browser, url) {
-  const source = sharp(await loadPhotographyAsset('jemison.jpg', process.env.PAINT_SPOT_ASSETS));
-  const buffer = await source.extract(face).toColourspace('srgb').png().toBuffer();
-  const { page, errors } = await openPortrait(browser, url, 'skin', face, buffer);
+  const { page, errors } = await openPortrait(browser, url, 'skin', face, await loadFace(sharp));
   try {
     await chooseRetouchTool(page, 'spotHealing');
     await page.locator('#status', { hasText: 'Retouch tools ready.' }).waitFor();
