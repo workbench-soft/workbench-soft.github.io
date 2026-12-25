@@ -83,9 +83,30 @@ Paint did not measure these numbers.
 
 ### Not measured
 
-- Any model on a real GPU, and the video memory it takes.
+- Any model on a separate NVIDIA or AMD card, and the video memory it takes.
 - SeedVR2 itself, since no check calls a private host.
 - The opinion of an independent reviewer.
+
+### On the graphics card of a laptop (2026-12-25)
+
+Chrome 159 on Windows 11 with the built-in Intel graphics of a Core Ultra 9
+275HX. Each time is one full run in the editor with a saved model, 4 times
+larger, while other work ran on the PC.
+
+| Picture     | Result       | General v3 | AnimeVideo v3 | Photo x4plus |
+| ----------- | ------------ | ---------- | ------------- | ------------ |
+| 320×240 px  | 1280×960 px  | 4.0 s      | 2.4 s         | 42.8 s       |
+| 640×480 px  | 2560×1920 px | 26.3 s     | 16.2 s        | Not run      |
+| 1024×768 px | 4096×3072 px | 71.3 s     | 30.5 s        | Not run      |
+
+- **Spread** 2 earlier passes gave 4.4 and 6.0 s, 26.3 and 33.4 s, and 35.0 and
+  59.1 s for General v3. The other work on the PC explains it, as a guess.
+- **Which card** this laptop also has an RTX 5090. Chrome took the Intel one,
+  even when a page asked for the fast card. In Windows a person can pick it for
+  Chrome under Settings, System, Display, Graphics, "High performance".
+- **Run it** `PAINT_UPSCALE_EVIDENCE=<folder> node scripts/paint-upscale-gpu.mjs`.
+  `PAINT_UPSCALE_FAST_CARD=1` asks Chrome for the fast card and adds its memory
+  use. That run is open: another program held 23 of the 24 GB.
 
 **Sources** licenses and sizes come from the model cards of
 [General v3](https://huggingface.co/skillsafe-ai/realesr-general-x4v3),
