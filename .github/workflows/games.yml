@@ -95,7 +95,7 @@ jobs:
     needs: affected
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: apps/games

@@ -98,5 +98,7 @@ The browser audit does not replace screen-reader checks on physical platforms. T
 - **Catalogue imports** the sync test and the build name each catalogue folder
   in a template import, so the checker can follow them. A catalogue in a new
   folder fails with a message that names the file.
+- **Left out** the checker skips `src/server` by its name. Its 2 suites test room
+  rules and word lists and draw no page.
 - **CI** the Games workflow has an `accessibility` job on each push to `main`
   that touches the app.

@@ -158,7 +158,7 @@ library details, library filters, part tiles and placement validation with axe.
 Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
 
 The pinned interaction checker reads every authored suite of the app: `src`,
-`worker` and `scripts`. Run it with `mise run a11y-coverage`. The Games workflow
+`worker` and `scripts`. It skips `src/server`, which draws no page. Run it with `mise run a11y-coverage`. The Games workflow
 runs it on each push to `main` that touches the app, and the Kinetic editor
 accessibility workflow runs it before `a11y:focused`. A new rendered interaction
 fails CI until it sits in its own `describe` with a `beforeEach` and one awaited
