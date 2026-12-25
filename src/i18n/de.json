@@ -2146,6 +2146,18 @@
               "Weiter und Zurück über Bluetooth oder das System wechseln bei Musik einmal pro Tastendruck den Titel und spulen in Hörbüchern und Filmen. Vor- und Rückspultasten spulen immer. Automatik springt beim Antippen 5 Sekunden und beschleunigt, wenn das Gerät langes Drücken meldet. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl."
             ],
             [
+              "Kompakte Listen",
+              "Die Taste mit den Zeilen in der Startleiste und in der Warteschlange wechselt zwischen breit und kompakt. Kompakt zeigt kleinere Bilder und engere Zeilen, so passt mehr auf den Bildschirm. Text und Tasten behalten ihre Größe. Die Wahl bleibt nach einem Neustart, auf Android, Google TV, LG webOS, Windows und Mac."
+            ],
+            [
+              "Warteschlange",
+              "Die Taste in der Startleiste und in der Musikleiste öffnet die Warteschlange beim laufenden Titel. Titel davor sind gedimmt, und eine Taste führt zum laufenden zurück. Zurück führt zu der Taste, die die Warteschlange geöffnet hat, und die Musik läuft weiter."
+            ],
+            [
+              "Als Nächstes abspielen und Zur Warteschlange hinzufügen",
+              "„Als Nächstes abspielen“ setzt einen Song direkt hinter den laufenden. „Zur Warteschlange hinzufügen“ setzt ihn hinter die bereits eingereihten Songs, vor den Rest des Albums. Die Zufallswiedergabe lässt eingereihte Songs vorn und mischt nur die anderen."
+            ],
+            [
               "Kontextmenüs für Medieneinträge",
               "Öffne Weitere Aktionen an einer Medienzeile oder nutze Rechtsklick, langes Drücken oder Umschalt+F10. Wiedergabe verwendet dieselbe Aktion wie die Zeile. Eigenschaften zeigen den Speicherort der ausgewählten Datei; der Dateipfad lässt sich kopieren, sofern die Plattform dies unterstützt. Musikzeilen bieten Warteschlangen- und Favoritenaktionen, Ordner behalten Alles abspielen und Zufallswiedergabe, und zuletzt verwendete Einträge lassen sich aus dem Verlauf entfernen, ohne die Datei zu löschen. Unter Windows und macOS öffnet Im Dateimanager anzeigen die ausgewählte Datei im Explorer oder Finder."
             ],

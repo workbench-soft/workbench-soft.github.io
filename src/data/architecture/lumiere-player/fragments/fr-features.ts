@@ -3,6 +3,12 @@ import type { Arch } from '../../types';
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'Les dossiers USB s’ouvrent par le système de fichiers d’Android, et libVLC parcourt les partages SMB. La liste des NAS reste sur l’appareil, hors de la sauvegarde Android. La mise à jour de l’arborescence conserve séparément les identifiants des dossiers ouverts et le focus dans les préférences (Android) ou le stockage local (webOS et ordinateur). Elle restaure uniquement ces branches et ignore les demandes d’ouverture obsolètes liées à la lecture. Si la cible manque dans l’arborescence en cache, la liste est actualisée une fois. Sur iPhone, la ligne de lecture temporaire provient de la file active, sans modifier la bibliothèque.',
+  'Compact lists':
+    'Seules les lignes proches de l’écran existent, sur Android avec ListView et sur la page avec une liste virtuelle. Le changement donne à ces lignes leur nouvelle hauteur sur place, donc aucune image n’est rechargée. La ligne active, ou la première visible, garde sa place.',
+  Queue:
+    'Le bouton de l’accueil actionne celui de la barre de musique, donc la file s’ouvre d’une seule façon. La liste ne dessine que les lignes proches de l’écran, testée avec 100 000 titres. À la fermeture, le focus revient au bouton utilisé.',
+  'Play next and Add to queue':
+    'Chaque titre ajouté porte une marque et sa propre identité, donc un même titre peut figurer deux fois dans la file. Le suivant se place à la fin du groupe marqué, après le titre en cours. La lecture aléatoire ne déplace que les titres sans marque. L’élément du lecteur reste en place, donc la lecture ne redémarre pas.',
   'List item context menus':
     'Android et la page commune webOS/ordinateur construisent les actions à partir de l’identité de la ligne sélectionnée, et non de l’élément en cours de lecture. La lecture, les propriétés et les actions prises en charge de copie, de file d’attente et de favoris restent liées à cette ligne. Seule la version ordinateur utilise le service natif pour afficher le fichier sélectionné dans l’Explorateur ou le Finder.',
   Resume:

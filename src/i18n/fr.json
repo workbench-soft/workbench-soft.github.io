@@ -2185,6 +2185,18 @@
               "Suivant et Précédent via Bluetooth ou le système changent de morceau une fois par appui en musique et déplacent la lecture dans les livres audio et les films. Avance et retour rapides déplacent toujours la lecture. En mode Auto, un appui fait un saut de 5 secondes. Le saut augmente si l’appareil transmet un appui prolongé. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions »."
             ],
             [
+              "Listes compactes",
+              "Le bouton à lignes de la barre d’accueil et de la file d’attente passe de large à compact. En compact, les images sont plus petites et les lignes plus serrées, donc l’écran en montre plus. Le texte et les boutons gardent leur taille. Le choix reste après un redémarrage, sur Android, Google TV, LG webOS, Windows et Mac."
+            ],
+            [
+              "File d’attente",
+              "Le bouton de la barre d’accueil et de la barre de musique ouvre la file d’attente au titre en cours. Les titres précédents sont estompés, et un bouton ramène au titre en cours. Retour revient au bouton qui a ouvert la file, et la musique continue."
+            ],
+            [
+              "Lire ensuite et Ajouter à la file d’attente",
+              "« Lire ensuite » place un titre juste après celui en cours. « Ajouter à la file d’attente » le place après les titres déjà ajoutés, avant le reste de l’album. La lecture aléatoire garde les titres ajoutés en tête et ne mélange que les autres."
+            ],
+            [
               "Menus contextuels des éléments multimédias",
               "Ouvrez Plus d’actions sur une ligne multimédia, ou utilisez le clic droit, un appui long ou Maj+F10. Lire reprend la même action que la ligne. Propriétés affiche l’emplacement du fichier sélectionné ; Copier le chemin est proposé lorsque la plateforme le permet. Les lignes musicales proposent la file d’attente et les favoris ; les dossiers conservent Tout lire et Lecture aléatoire, et les éléments récents peuvent être retirés de l’historique sans supprimer le fichier. Sous Windows et macOS, Afficher dans le gestionnaire de fichiers ouvre le fichier sélectionné dans l’Explorateur ou le Finder."
             ],

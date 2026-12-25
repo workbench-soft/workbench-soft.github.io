@@ -3,6 +3,12 @@ import type { Arch } from '../../types';
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'USB-Ordner öffnen sich über das Dateisystem von Android, und libVLC durchsucht die SMB-Freigaben. Die gespeicherte NAS-Liste bleibt auf dem Gerät und außerhalb der Android-Sicherung. Die Baumaktualisierung speichert die IDs geöffneter Ordner und den Fokus getrennt in den Geräteeinstellungen (Android) oder im lokalen Speicher (webOS und Desktop). Nur diese Zweige werden wieder geöffnet; veraltete automatische Öffnungsvorgänge werden ignoriert. Fehlt das Ziel im zwischengespeicherten Baum, wird die Liste einmal aktualisiert. Die iPhone-Musikansicht erstellt eine temporäre Zeile aus der aktiven Warteschlange, ohne die Mediathek zu verändern.',
+  'Compact lists':
+    'Es gibt nur die Zeilen nahe am Bildschirm, auf Android über ListView und auf der Seite über eine virtuelle Liste. Ein Wechsel gibt diesen Zeilen an Ort und Stelle ihre neue Höhe, daher lädt kein Bild neu. Die Zeile im Fokus oder die erste sichtbare behält ihren Platz.',
+  Queue:
+    'Die Taste auf dem Startbildschirm drückt die Taste der Musikleiste, daher gibt es nur einen Weg in die Warteschlange. Die Liste zeichnet nur Zeilen nahe am Bildschirm, getestet mit 100.000 Songs. Nach dem Schließen liegt der Fokus wieder auf der gedrückten Taste.',
+  'Play next and Add to queue':
+    'Jeder eingereihte Song trägt eine Markierung und eine eigene Kennung, daher kann derselbe Song zweimal in der Warteschlange stehen. Der nächste kommt ans Ende der markierten Gruppe hinter dem laufenden Titel. Die Zufallswiedergabe bewegt nur Songs ohne Markierung. Das Player-Element bleibt, daher startet die Wiedergabe nicht neu.',
   'List item context menus':
     'Android und die gemeinsame webOS-/Desktop-Seite erstellen Aktionen anhand der ausgewählten Zeile, nicht anhand des gerade wiedergegebenen Elements. Wiedergabe, Eigenschaften sowie unterstützte Aktionen zum Kopieren, zur Warteschlange und zu Favoriten bleiben an diese Zeile gebunden. Nur die Desktop-App nutzt den nativen Dienst, um die ausgewählte Datei im Explorer oder Finder anzuzeigen.',
   Resume:

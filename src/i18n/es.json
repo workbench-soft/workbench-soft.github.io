@@ -2134,6 +2134,18 @@
               "Siguiente y Anterior por Bluetooth o desde el sistema cambian de canción una vez por pulsación en música y desplazan la reproducción en audiolibros y películas. Avance rápido y Rebobinar siempre desplazan la reproducción. Auto desplaza 5 segundos por pulsación y acelera si el dispositivo detecta una pulsación larga. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones»."
             ],
             [
+              "Listas compactas",
+              "El botón de filas de la barra de inicio y de la cola cambia entre amplia y compacta. La compacta usa imágenes más pequeñas y filas más juntas, así cabe más en la pantalla. El texto y los botones conservan su tamaño. La elección se guarda tras reiniciar, en Android, Google TV, LG webOS, Windows y Mac."
+            ],
+            [
+              "Cola",
+              "El botón de la barra de inicio y de la barra de música abre la cola en la canción actual. Las anteriores se ven atenuadas, y un botón vuelve a la actual. Atrás regresa al botón que abrió la cola, y la música sigue."
+            ],
+            [
+              "Reproducir a continuación y Añadir a la cola",
+              "«Reproducir a continuación» pone una canción justo después de la actual. «Añadir a la cola» la pone después de las que ya añadiste, antes del resto del álbum. El modo aleatorio deja primero las canciones añadidas y mezcla solo las demás."
+            ],
+            [
               "Menús contextuales de elementos multimedia",
               "Abre Más acciones en una fila multimedia o usa el clic derecho, una pulsación larga o Mayús+F10. Reproducir utiliza la misma acción que la fila. Propiedades muestra la ubicación del archivo seleccionado y Copiar ruta está disponible cuando la plataforma lo admite. Las filas de música ofrecen acciones de cola y favoritos; las carpetas conservan Reproducir todo y Aleatorio, y los elementos recientes pueden quitarse del historial sin borrar el archivo. En Windows y macOS, Mostrar en el administrador de archivos abre el archivo seleccionado en el Explorador o Finder."
             ],

@@ -2015,6 +2015,18 @@
               "Neste og Forrige via Bluetooth eller systemet bytter sang én gang per trykk i musikk og spoler i lydbøker og filmer. Spol frem og tilbake spoler alltid. Auto spoler 5 sekunder per trykk og øker trinnet når enheten støtter hold. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger»."
             ],
             [
+              "Kompakte lister",
+              "Radknappen i startlinjen og i køen bytter mellom bred og kompakt. Kompakt har mindre bilder og tettere rader, så mer får plass på skjermen. Tekst og knapper beholder størrelsen. Valget huskes etter omstart, på Android, Google TV, LG webOS, Windows og Mac."
+            ],
+            [
+              "Kø",
+              "Køknappen i startlinjen og i musikklinjen åpner køen ved sangen som spilles. Sangene før den er dempet, og en knapp går tilbake til den. Tilbake går til knappen som åpnet køen, og musikken fortsetter."
+            ],
+            [
+              "Spill av neste og Legg til i kø",
+              "«Spill av neste» legger en sang rett etter den som spilles. «Legg til i kø» legger den etter sangene du alt har lagt i køen, foran resten av albumet. Tilfeldig rekkefølge holder sangene i køen først og blander bare de andre."
+            ],
+            [
               "Kontekstmenyer for medieelementer",
               "Åpne Flere handlinger på en medierad, eller bruk høyreklikk, langt trykk eller Shift+F10. Spill av bruker samme handling som raden. Egenskaper viser plasseringen til den valgte filen, og Kopier filbane er tilgjengelig der plattformen støtter det. Musikkrader tilbyr kø- og lik-handlinger; mapper beholder Spill av alle og Bland, og nylige elementer kan fjernes fra historikken uten å slette filen. På Windows og macOS åpner Vis i filbehandler den valgte filen i Explorer eller Finder."
             ],

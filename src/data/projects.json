@@ -1522,6 +1522,18 @@
             "text": "Bluetooth and system Next/Previous switch songs once per press during music, and seek within the current audiobook or film. Explicit Fast Forward/Rewind always seek. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
           },
           {
+            "name": "Compact lists",
+            "text": "The rows button in the home bar and in the queue switches between Wide and Compact. Compact makes pictures smaller and rows tighter, so more fits on the screen. Text and buttons keep their size. The choice stays after a restart, on Android, Google TV, LG webOS, Windows and Mac."
+          },
+          {
+            "name": "Queue",
+            "text": "The queue button in the home bar and in the music bar opens the queue at the current song. Songs before it are dimmed, and one button goes back to it. Back returns to the button that opened the queue, and the music plays on."
+          },
+          {
+            "name": "Play next and Add to queue",
+            "text": "Play next puts a song right after the current one. Add to queue puts it after the songs you queued before, ahead of the rest of the album. Shuffle keeps queued songs next and mixes only the others."
+          },
+          {
             "name": "List item context menus",
             "text": "Open More actions on a media row, or use right-click, touch hold or Shift+F10. Play uses the row’s normal playback action. Properties shows the selected file’s location, and Copy file path is available where supported. Music rows add queue and like actions; folder rows keep Play all and Shuffle, and recent entries can be removed from history without deleting the file. On Windows and macOS, Show in file manager opens the selected file in Explorer or Finder."
           },

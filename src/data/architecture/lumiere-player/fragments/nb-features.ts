@@ -3,6 +3,12 @@ import type { Arch } from '../../types';
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'USB-mapper åpnes gjennom filsystemet i Android, og libVLC blar i SMB-delingene. Den lagrede NAS-listen blir på enheten, utenfor Android-sikkerhetskopien. Treoppdateringen lagrer et eget øyeblikksbilde av åpne mappe-ID-er og fokus i enhetsinnstillingene (Android) eller lokal lagring (webOS og datamaskin). Bare disse grenene gjenåpnes, og utdaterte automatiske åpninger ignoreres. Hvis målet mangler i det bufrede treet, oppdateres listen én gang. Musikkvisningen på iPhone oppretter en midlertidig rad fra den aktive køen uten å endre biblioteket.',
+  'Compact lists':
+    'Bare radene nær skjermen finnes, på Android med ListView og på siden med en virtuell liste. Et bytte gir disse radene ny høyde på stedet, så ingen bilder lastes på nytt. Raden i fokus, eller den første synlige, beholder plassen.',
+  Queue:
+    'Knappen på startskjermen trykker på køknappen i musikklinjen, så køen åpnes på én måte. Listen tegner bare rader nær skjermen, testet med 100 000 sanger. Når den lukkes, går fokus tilbake til knappen som ble brukt.',
+  'Play next and Add to queue':
+    'Hver sang i køen har et merke og sin egen identitet, så samme sang kan stå i køen to ganger. Den neste havner sist i den merkede gruppen etter sangen som spilles. Tilfeldig rekkefølge flytter bare sanger uten merke. Elementet i spilleren blir stående, så avspillingen starter ikke på nytt.',
   'List item context menus':
     'Android og den delte webOS-/skrivebordssiden bygger handlingene fra identiteten til den valgte raden, ikke fra elementet som spilles av. Avspilling, egenskaper og støttede handlinger for kopiering, kø og favoritter forblir knyttet til raden. Bare skrivebordsappen bruker den innebygde tjenesten til å vise den valgte filen i Explorer eller Finder.',
   Resume:
