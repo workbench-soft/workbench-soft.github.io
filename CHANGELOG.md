@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint says what a command did:** Undo, Redo and the selection commands show their result in the status bar, and a screen reader also hears the zoom and the new place of a layer. In 9 languages.
 - **Paint Smudge:** the trail is smooth. Before, a big brush left copies of what it had picked up, such as 4 pairs of eyes on a face.
 - **Paint Smart select, AI mode:** a click selects the whole object more often, such as a motorcycle and not only its tank.
 - **Draw in Paint from the keyboard:** on the canvas the arrows move a target, Enter clicks or starts and finishes a stroke, and Escape cancels it. Space with the arrows pans.
