@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import type { Incoming } from './protocol.ts';
 import type { watchSocket } from './socket-liveness.ts';
+import { inMissionOrder } from './mission-data-gate.ts';
 import { receiveRoomMessage } from './connection-message.ts';
 
 type Welcome = Extract<Incoming, { t: 'welcome' }>;
@@ -37,7 +38,11 @@ export function socketMessages(
     if (!welcomed) return;
     if (msg.t === 'pong') return liveness.pong(msg.v);
     receiveRoomMessage(s, msg, socket);
-    if (msg.t === 'state' && s.connected) liveness.synchronized();
+    // A snapshot of a mission waits for the mission data, so ask only after it was applied.
+    if (msg.t === 'state')
+      inMissionOrder(s, undefined, () => {
+        if (s.socket === socket && s.connected) liveness.synchronized();
+      });
     if (frameAck && msg.t === 'frame' && ++frameCount % 4 === 0 && socket.readyState === WebSocket.OPEN)
       socket.send(JSON.stringify({ t: 'frame-ack', count: frameCount }));
   };

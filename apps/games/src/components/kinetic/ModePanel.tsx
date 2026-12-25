@@ -26,7 +26,7 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
     <details class="mode-panel" open={state.mode !== 'free'}>
       <summary>
         {text.title}: {text[state.mode]}
-        {state.mode !== 'free' && ` · ${text[state.phase === 'lobby' ? 'lobby' : state.phase]}`}
+        {state.mode !== 'free' && ` · ${text[state.phase]}`}
       </summary>
       <p>{text[`${state.mode}Info`]}</p>
       {state.players.length > 0 && (
@@ -34,13 +34,13 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
           {playerRows(view, text).map((row) => (
             <li key={row.id} aria-current={row.current ? 'step' : undefined}>
               {row.current && '▶ '}
-              {row.label}: {row.detail}
+              {[row.label, row.detail].filter(Boolean).join(': ')}
             </li>
           ))}
         </ul>
       )}
       {state.mode !== 'free' && state.phase === 'lobby' && canPlay && (
-        <p>
+        <div class="mode-actions">
           {me && !isHost(view) && (
             <button
               type="button"
@@ -55,7 +55,7 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
               {text.start}
             </button>
           )}
-        </p>
+        </div>
       )}
       {state.mode !== 'free' && state.phase !== 'lobby' && (
         <ModePlay view={view} text={text} connected={connected} onCommand={onCommand} />
