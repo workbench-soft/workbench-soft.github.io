@@ -4,7 +4,8 @@ import { EDIT_PROTOCOL } from '../src/shared/machine-edit-envelope.ts';
 import { EDIT_CAPABILITIES } from '../src/shared/machine-translate.ts';
 import { canSeeWorld } from '../src/shared/machine-mode-competition.ts';
 import { nowOf, runtimeOf, type ModeContext } from './machine-mode-context.ts';
-import type { ModeRuntime, ModeWorld } from './machine-mode-store.ts';
+import { runControlView } from './machine-run-control-view.ts';
+import { loadedRuntime, type ModeRuntime, type ModeWorld } from './machine-mode-store.ts';
 
 export const MODE_PROTOCOL = 1;
 
@@ -45,22 +46,33 @@ export function worldSnapshot(ctx: ModeContext, runtime: ModeRuntime, world: Mod
     roomCompleted: ctx.session.campaign.count,
     runProtocol: 1,
     runCapabilities: [],
+    // Without a run view the editor drops the whole snapshot.
+    runControl: runControlView(ctx.session),
     transportProtocol: 1,
     transportCapabilities: [],
     modeWorld: runtime.state.roundId,
   };
 }
 
+/** The world a competitor builds in during a round, in place of the locked shared design. */
+export function ownWorldSnapshot(ctx: ModeContext, ws: WebSocket) {
+  const runtime = loadedRuntime(ctx.session);
+  const viewer = ctx.peers.actorId(ws);
+  if (!viewer || runtime?.state.mode !== 'competition' || runtime.state.phase !== 'playing') return;
+  if (!runtime.state.competition?.competitors.some((c) => c.participantId === viewer)) return;
+  const world = runtime.worlds.get(viewer);
+  return world && worldSnapshot(ctx, runtime, world);
+}
+
 export async function publishMode(ctx: ModeContext, target?: WebSocket) {
   const runtime = await runtimeOf(ctx);
   const now = nowOf(ctx);
-  const playing = runtime.state.mode === 'competition' && runtime.state.phase === 'playing';
   for (const ws of target ? [target] : ctx.peers.sockets()) {
     const viewer = ctx.peers.actorId(ws);
     const worlds = visibleWorlds(runtime, viewer);
     ctx.peers.send({ t: 'mode', v: MODE_PROTOCOL, now, you: viewer, state: runtime.state, worlds }, ws);
-    const own = viewer && playing ? runtime.worlds.get(viewer) : undefined;
-    if (own) ctx.peers.send(worldSnapshot(ctx, runtime, own), ws);
+    const own = ownWorldSnapshot(ctx, ws);
+    if (own) ctx.peers.send(own, ws);
   }
 }
 
