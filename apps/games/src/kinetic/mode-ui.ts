@@ -14,6 +14,8 @@ export function updateModePanel(s: EditorState) {
   updateTransport(s);
   const view = s.connected ? modeView(s) : undefined;
   const connected = new Set(view?.state.players.filter((p) => p.awayAt === undefined).map((p) => p.participantId));
+  const panel = el('room-mode-panel');
+  const focused = panel.contains(document.activeElement);
   render(
     h(ModePanel, {
       view,
@@ -26,8 +28,10 @@ export function updateModePanel(s: EditorState) {
         if (cmd.t === 'mode-round' && !cmd.rematch) document.getElementById('campaign-open')?.click();
       },
     }),
-    el('room-mode-panel'),
+    panel,
   );
+  // Start, Pass and End remove their own button; the keyboard stays in the panel.
+  if (focused && !panel.contains(document.activeElement)) panel.querySelector('summary')?.focus();
 }
 
 onModeView(updateModePanel);
