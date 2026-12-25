@@ -37,6 +37,7 @@ export async function openV3SessionQueue(journal: Journal, identity: RoomV3Draft
         saving--;
       }
     },
+    returned: (stroke: QueuedStroke) => void strokes.unshift(stroke),
     sent(stroke: QueuedStroke) {
       strokes.splice(strokes.indexOf(stroke), 1);
       full = false;

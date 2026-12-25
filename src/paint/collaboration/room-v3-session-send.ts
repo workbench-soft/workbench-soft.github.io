@@ -6,6 +6,9 @@ import type { V3SessionResources } from './room-v3-session-resources';
 import type { V3SessionState } from './room-v3-session-state';
 import type { RoomV3State } from './room-v3-state';
 
+/** Peers that save faster than this device can answer get a pause, like a lost network. */
+const maxRefusals = 5;
+
 /** Turns queued strokes into requests, one at a time and against the newest confirmed document. */
 export function createV3SessionSend(ports: V3SessionResources, state: V3SessionState, retry: () => Promise<boolean>) {
   const { journal, identity, queue } = ports;
@@ -41,15 +44,30 @@ export function createV3SessionSend(ports: V3SessionResources, state: V3SessionS
     await state.show();
     throw new SharedRoomFailure('conflict', 409);
   }
+  /** Undo and Redo hold no artwork, so one that no longer applies goes. */
+  async function drop(stroke: QueuedStroke) {
+    await journal.removeQueued(stroke);
+    queue.sent(stroke);
+    await state.show();
+  }
   return async function send() {
+    let last = '',
+      sends = 0;
     let sent = await retry();
     for (let stroke = queue.first(); stroke; stroke = queue.first()) {
       const { member, epoch } = state.current().state;
       if (member.role === 'viewer') throw new SharedRoomFailure('access');
       if (epoch !== stroke.epoch) throw new SharedRoomFailure('generation');
       const draft = prepareFree(stroke);
-      if (!draft) return reject(stroke);
-      await journal.enqueue(draft, stroke.mode, stroke.before, stroke);
+      if (!draft && stroke.mode === 'edit') return reject(stroke);
+      sends = stroke.id === last ? sends + 1 : 1;
+      if (sends > maxRefusals) throw new SharedRoomFailure('network');
+      last = stroke.id;
+      if (!draft) {
+        await drop(stroke);
+        continue;
+      }
+      await journal.enqueue(draft, stroke.mode, stroke.mode === 'edit' ? stroke.before : undefined, stroke);
       queue.sent(stroke);
       sent = await retry();
     }

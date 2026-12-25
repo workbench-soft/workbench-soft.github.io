@@ -1,10 +1,9 @@
 import { expect, vi } from 'vitest';
-import * as Y from 'yjs';
-import { v2Id, v2Layer, v2Operations, v2Peer } from './document-v2-fixture';
+import { v2Layer } from './document-v2-fixture';
 import { readDocumentV3 } from './document-v3-read';
-import { encodeRoomBytes } from './room-bytes';
 import type { TestRoomSocket } from './room-session-socket-fixture';
 import { openRoomV3Journal } from './room-v3-journal';
+import { peerStroke } from './room-v3-peer-stroke-fixture';
 import { paintedPatch } from './room-v3-queue-fixture';
 import { openRoomV3Session } from './room-v3-session';
 import { v3SessionServiceFixture } from './room-v3-session-service-fixture';
@@ -16,12 +15,21 @@ export async function lostNetwork() {
   const waits: { run: () => void; delay: number }[] = [];
   const events = new EventTarget();
   const { websocket, fetch } = f.options;
-  let down = false;
+  let down = false,
+    dropCommit = false;
+  let beforeCommit: () => boolean | void = () => {};
   const options = {
     ...f.options,
     events,
     fetch: async (...request: Parameters<typeof globalThis.fetch>) => {
       if (down) throw new TypeError('Failed to fetch');
+      if (String(request[0]).endsWith('/commits')) {
+        if (dropCommit) down = true;
+        if (down) throw new TypeError('Failed to fetch');
+        const again = beforeCommit;
+        beforeCommit = () => {};
+        if (again()) beforeCommit = again;
+      }
       return fetch!(...request);
     },
     websocket(url: string, protocols: string[]) {
@@ -50,16 +58,20 @@ export async function lostNetwork() {
       sockets.at(-1)!.remoteClose();
       await phase('offline');
     },
-    back: () => void (down = false),
+    back: () => void (down = dropCommit = false),
+    /** The next commit is lost on its way, and the network goes with it. */
+    drop: () => void (dropCommit = true),
+    /** Runs right before the next commit reaches the service, and again while it returns true. */
+    beforeCommit: (run: typeof beforeCommit) => void (beforeCommit = run),
     async online() {
-      down = false;
+      down = dropCommit = false;
       events.dispatchEvent(new Event('online'));
       await phase('ready');
     },
     /** The same as a killed tab: only what the journal holds comes back. */
     async reopen() {
       await session.close();
-      down = false;
+      down = dropCommit = false;
       session = await openRoomV3Session(options);
       await session.connect();
     },
@@ -71,15 +83,7 @@ export async function lostNetwork() {
         layerId: v2Layer,
         patch: paintedPatch(start, value),
       }),
-    peer(start: number, value: number, id = 80) {
-      f.peerEdit((revision) => {
-        const vector = Y.encodeStateVector(f.doc);
-        const patch = paintedPatch(start, value);
-        v2Operations(f.doc).push([{ id: v2Id(id), author: v2Peer, epoch: 1, layerId: v2Layer, kind: 'patch', patch }]);
-        const update = encodeRoomBytes(Y.encodeStateAsUpdate(f.doc, vector));
-        return { v: 1, type: 'update', id: v2Id(id + 1), epoch: 1, revision: revision + 1, durable: true, update };
-      });
-    },
+    peer: (start: number, value: number, id = 80) => peerStroke(f, start, value, id),
     pixels() {
       const { layers } = vi.mocked(f.options.publish).mock.calls.at(-1)![0].document;
       return Array.from({ length: 8 }, (_, index) => layers.find(({ id }) => id === v2Layer)!.pixels[index * 4]);
