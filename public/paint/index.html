@@ -381,6 +381,7 @@
           class="stage"
           id="stage"
           tabindex="0"
+          role="application"
           aria-label="Image editing area"
           aria-describedby="canvasHelp toolGuide photoDropHint"
         >
@@ -415,7 +416,7 @@
       </div>
       <aside class="options" aria-label="Tool options">
         <section class="layer-panel" aria-label="Layers">
-          <div class="eyebrow">Layers</div>
+          <h2 class="eyebrow">Layers</h2>
           <label
             >Blend
             <select id="layerBlend">
@@ -467,7 +468,7 @@
         <h2 id="toolName">Brush</h2>
         <p id="toolGuide" class="guide"></p>
         <div id="cloneState" hidden role="status"></div>
-        <div class="eyebrow section-label">Properties</div>
+        <h3 class="eyebrow section-label">Properties</h3>
         <label id="colorOption">Color <input id="color" type="color" value="#20232a" /></label>
         <label id="sizeOption"
           >Size <input id="size" type="range" min="1" max="200" value="16" /><output id="sizeValue"
@@ -578,7 +579,7 @@
         <label id="filledOption" hidden><input id="filled" type="checkbox" />Fill shape</label>
         <label id="alignedOption" hidden><input id="aligned" type="checkbox" />Aligned</label>
         <button id="sample" type="button" hidden>Set anchor</button>
-        <div class="eyebrow section-label">Alignment</div>
+        <h3 class="eyebrow section-label">Alignment</h3>
         <label>Smart snapping <input id="snapEnabled" type="checkbox" checked /></label>
         <label>Rulers <input id="rulersEnabled" type="checkbox" checked /></label>
         <label>Smart guides <input id="guidesEnabled" type="checkbox" checked /></label>
@@ -596,7 +597,7 @@
         <label>Guide position (px) <input id="guidePosition" type="number" min="0" step="1" value="100" /></label>
         <button id="addGuide" type="button">Add guide</button>
         <button id="clearGuides" type="button">Clear guides</button>
-        <div class="eyebrow section-label">Selection</div>
+        <h3 class="eyebrow section-label">Selection</h3>
         <button id="liftCopy">Copy selection to layer</button>
         <label>
           Use solid background instead of automatic repair
@@ -632,8 +633,7 @@
       </span>
       <span id="dimensions"></span>
       <div class="zoom-controls">
-        <button id="minus" aria-label="Zoom out">−</button
-        ><button id="zoom" title="Actual size (100%)" aria-label="Actual size">100%</button
+        <button id="minus" aria-label="Zoom out">−</button><button id="zoom" title="Actual size (100%)">100%</button
         ><button id="plus" aria-label="Zoom in">+</button>
         <button id="wheelMode" type="button" title="Change wheel navigation mode">Wheel: Zoom</button>
         <button id="fit" aria-label="Fit" title="Fit">
