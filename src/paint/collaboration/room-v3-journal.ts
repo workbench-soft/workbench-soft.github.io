@@ -3,7 +3,7 @@ import { SharedRoomFailure } from './room-api';
 import { roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
 import { admitRoomV3Command } from './room-v3-command-draft';
 
-import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
+import { historyStores, type CorrectionJournalSchema, type JournalEntry } from './room-v3-journal-types';
 import { createCorrectionJournalActions } from './room-v3-journal-actions';
 import { createCorrectionCheckpoints } from './room-v3-checkpoints';
 import { createGenerationJournal } from './room-v3-generation-journal';
@@ -14,13 +14,14 @@ import { createRejectedDraftActions } from './room-v3-rejected-draft';
 // blocks competing writers across tabs until reconciliation.
 export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'paint:correction-outbox:v3') {
   const key = roomV3DraftKey(identity);
-  const database = await openDB<CorrectionJournalSchema>(name, 5, {
+  const database = await openDB<CorrectionJournalSchema>(name, 6, {
     upgrade(db, previous) {
       if (previous < 1) db.createObjectStore('pending', { keyPath: 'key' });
       if (previous < 2) db.createObjectStore('history');
       if (previous < 3) db.createObjectStore('checkpoint');
       if (previous < 4) db.createObjectStore('rasterHistory');
       if (previous < 5) db.createObjectStore('generation');
+      if (previous < 6) db.createObjectStore('layerHistory');
     },
   });
   return {
@@ -58,9 +59,9 @@ export async function openRoomV3Journal(identity: RoomV3DraftIdentity, name = 'p
       return { pending, checkpoint: checkpoint === 1, rejected: entry?.rejected === true && !entry.receipt };
     },
     async forget() {
-      const tx = database.transaction(['pending', 'history', 'rasterHistory', 'checkpoint', 'generation'], 'readwrite');
-      for (const name of ['pending', 'history', 'rasterHistory', 'checkpoint', 'generation'] as const)
-        await tx.objectStore(name).delete(key);
+      const stores = ['pending', 'checkpoint', 'generation', ...historyStores] as const;
+      const tx = database.transaction(stores, 'readwrite');
+      for (const name of stores) await tx.objectStore(name).delete(key);
       await tx.done;
     },
     close: () => database.close(),

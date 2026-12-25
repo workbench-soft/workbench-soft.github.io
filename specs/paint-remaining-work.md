@@ -32,7 +32,8 @@ Acceptance for each V3 edit: one durable operation, exact peer pixels and layers
 author-local Undo and Redo, viewer and locked-layer refusal, and one replay
 after an interrupted request, in the authenticated local Worker test.
 
-- [ ] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
+- [x] C01: rename, opacity, blend, visibility, lock and order in V3 rooms (P16.1).
+      Evidence: `scripts/paint-browser-v3-service-layers.mjs`, #2819.
 - [ ] C02: add, duplicate, delete and merge in V3 rooms (P16.1, R07).
       Depends on: C01.
 - [ ] C03: image import and text in V3 rooms (P16.1). Depends on: C02.

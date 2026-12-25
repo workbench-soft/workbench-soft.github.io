@@ -1,7 +1,7 @@
 import type { IDBPDatabase } from 'idb';
 import { SharedRoomFailure } from './room-api';
 import type { RoomV3DraftIdentity } from './room-v3-draft';
-import type { CorrectionJournalSchema } from './room-v3-journal-types';
+import { historyStores, type CorrectionJournalSchema } from './room-v3-journal-types';
 import { requireGenerationHandoff } from './room-v3-generation-handoff';
 import { readRoomV3State, type RoomV3State } from './room-v3-state';
 
@@ -29,7 +29,7 @@ export function createCorrectionCheckpoints(
       const state = readRoomV3State(raw, { ...identity, epoch: raw.epoch, revision: 0 });
       // Presence is ephemeral and does not belong in the recovery checkpoint.
       const snapshot = { ...state, participants: [] };
-      const tx = database.transaction(['checkpoint', 'generation', 'pending', 'history', 'rasterHistory'], 'readwrite');
+      const tx = database.transaction(['checkpoint', 'generation', 'pending', ...historyStores], 'readwrite');
       const store = tx.objectStore('checkpoint');
       try {
         const previous = await store.get(key);
