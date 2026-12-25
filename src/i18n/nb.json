@@ -206,14 +206,14 @@
               "Daglig påminnelse",
               "Et varsel til valgt tid nevner året og stedet, for eksempel «For 3 år siden i Japan». Utenlandsturer kommer først."
             ],
-            ["I dag", "Denne måneden og dagen i hvert år av biblioteket. Et trykk på datoen velger en annen dag."],
+            ["Minner", "Denne måneden og dagen i hvert år av biblioteket. Et trykk på datoen velger en annen dag."],
             [
               "Turer",
               "Flere dager med bilder fra utlandet blir en tur. Én lenke åpner bildene fra første til siste dag. Søk etter et tidligere bosted etter by eller tettsted og velg datoene i kalenderen. Telefoner som bruker samme NAS-galleri, deler hjeminnstillinger."
             ],
             [
               "Bilder",
-              "Hvert bilde og hver video, nyeste først, under en overskrift per dag. Arkivet viser hvert år og hver måned med antall."
+              "Hvert bilde og hver video, nyeste først, under en overskrift per dag. Appen åpner her. En ramme viser bildet du åpnet sist, i hver visning."
             ],
             ["Filtrer på sted", "Hver dag viser hvor den var. En filterlinje søker etter steder og velger enheter."],
             [
@@ -241,6 +241,10 @@
               "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen. På Android viser sorterings- og overføringskortene gjeldende trinn, antall filer og resultatet. Telefonen skannes på nytt før overføring. Stopp virker med en gang. Fortsett går videre med filene som er igjen, også etter at NAS-en har falt ut."
             ],
             [
+              "Synkroniserte bilder blir en valgt tid",
+              "En glidebryter i innstillingene beholder opplastede bilder på telefonen fra 1 dag til 1 år, eller alltid. Når tiden er over, sjekker appen kopien på NAS-en på nytt og sletter filen på telefonen."
+            ],
+            [
               "Importer fra Google Foto",
               "Velg bilder i Google Foto, så laster appen dem ned til DCIM, og derfra går de til NAS-en."
             ],
@@ -248,7 +252,10 @@
               "Sorter på NAS-en",
               "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig. Mens sorteringen går, viser kortet mappene som behandles. I gjennomgangen vises gammel bane i rødt og ny bane i grønt. Når du sorterer en måned, samles mapper som 2025/5 og 2025/05 i 2025/05. Når du sorterer gamle reiseeksporter, samles byer og samlinger i én reisemappe. Nummererte albumkopier slås sammen."
             ],
-            ["Visning", "Bilder og videoer i fullskjerm, med sveip til neste. Videoer spilles rett fra NAS-en."],
+            [
+              "Visning",
+              "Bilder og videoer i fullskjerm, med sveip til neste. Del er alltid synlig og sender bildet eller videoen på skjermen til en hvilken som helst app. Videoer spilles rett fra NAS-en."
+            ],
             ["Koble til NAS-en", "Appen finner NAS-en på Wi-Fi. Én pålogging åpner bildemappen over WebDAV."],
             ["Borte fra hjemmet", "En andre adresse gjennom Tailscale når NAS-en uten å åpne den mot internett."],
             [
@@ -278,10 +285,10 @@
               "Sortering på PC",
               "Skrivebordsappen sorterer en mappe i de samme mappene for år, sted og dager som telefonen."
             ],
-            ["Arkiv", "Hvert år og hver måned med antall bilder. Et trykk åpner hele måneden."],
+            ["Måneder", "Hvert år og hver måned med antall bilder. Et trykk åpner hele måneden."],
             [
               "Reiseliste og stedskart",
-              "Arkivet viser utenlandsreiser og bilturer, og tegner hvert bilde med GPS på ett kart, per år. Utenlandsturer vises på egne kort for hvert land, også når datoene overlapper."
+              "Fanen Turer viser utenlandsreiser og bilturer. Måneder åpner et kart med hvert bilde som har GPS, per år. Utenlandsturer vises på egne kort for hvert land, også når datoene overlapper."
             ],
             [
               "Personer",

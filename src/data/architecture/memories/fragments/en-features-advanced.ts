@@ -5,7 +5,7 @@ const advanced: Arch['features'] = {
     'expo-iap sells the product through Google Play and the App Store. One module checks the purchase before each locked feature opens. A counter on the phone keeps the 5 free searches of the calendar month, and the People list marks the 3 people with the most photos as free.',
   'Desktop sorter':
     'A Tauri app with a Rust backend sorts a folder on the computer. It links the same folder rules crate as the phone.',
-  Archive:
+  Months:
     'The month list reads the photo counts per day, which triggers keep up to date. A tap queries the files of that month by capture time.',
   'Trip list and places map':
     'The trip list joins trips abroad with road trips found in the counts per day. Leaflet in a WebView draws the map from photo counts per small grid cell. Trips abroad appear on separate tiles by country, even when their dates overlap.',
