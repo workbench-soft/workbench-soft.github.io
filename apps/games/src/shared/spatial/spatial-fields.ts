@@ -12,25 +12,34 @@ export const forwardOf = ({ body }: SpatialEntry) => rotate(body.rotation(), { x
 
 // A field is symmetric about its axis, so the planar formula runs in the plane of the axis and the
 // target: `along` the axis and `aside` from it. The result turns back into world space.
-export function flowOn(
+export function flowFrom(
   profile: NonNullable<ReturnType<typeof fieldProfile>>,
-  emitter: SpatialEntry,
+  origin: Vector,
   axis: Vector,
-  target: SpatialEntry,
+  { model, body }: SpatialEntry,
+  mass = body.mass(),
+  speed?: number,
 ): Vector | undefined {
-  const origin = emitter.body.translation();
-  const p = target.body.translation();
+  const p = body.translation();
   const d = { x: p.x - origin.x, y: p.y - origin.y, z: p.z - origin.z };
   const along = d.x * axis.x + d.y * axis.y + d.z * axis.z;
   const side = { x: d.x - along * axis.x, y: d.y - along * axis.y, z: d.z - along * axis.z };
   const aside = Math.hypot(side.x, side.y, side.z);
-  const v = target.body.linvel();
-  const speed = v.x * axis.x + v.y * axis.y + v.z * axis.z;
-  const force = fieldForce(profile, target.model.kind, along, aside, 1, 0, { mass: target.body.mass(), speed });
+  const v = body.linvel();
+  const now = speed ?? v.x * axis.x + v.y * axis.y + v.z * axis.z;
+  const force = fieldForce(profile, model.kind, along, aside, 1, 0, { mass, speed: now });
   if (!force) return undefined;
   const k = aside > 0 ? force.y / aside : 0;
   return { x: force.x * axis.x + k * side.x, y: force.x * axis.y + k * side.y, z: force.x * axis.z + k * side.z };
 }
+
+export const flowOn = (
+  profile: NonNullable<ReturnType<typeof fieldProfile>>,
+  emitter: SpatialEntry,
+  axis: Vector,
+  target: SpatialEntry,
+  mass = target.body.mass(),
+) => flowFrom(profile, emitter.body.translation(), axis, target, mass);
 
 function push(emitter: SpatialEntry, target: SpatialEntry) {
   const f = flowOn(fieldProfile(emitter.model.kind)!, emitter, forwardOf(emitter), target);

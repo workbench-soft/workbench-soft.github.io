@@ -1,12 +1,12 @@
 import { PARTS, type Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
+import { flicker, paintBurn, paintPuff, PUFF_MS } from './fire-paint.ts';
 import { burningFor, livePuffs, runMark } from './run-marks.ts';
 
-const PUFF_MS = 700;
 const TICK_MS = 1000 / 60;
 
 /** Where the flame sits on a part, in its own frame. A fuse flame runs along the cord. */
-function flamePoint(p: Part, elapsed: number): [number, number, number] {
+export function flamePoint(p: Part, elapsed: number): [number, number, number] {
   const spec = PARTS[p.kind];
   const fire = spec.fire;
   if (p.kind === 'candle') return [0, -spec.h / 2 - 9, 1];
@@ -18,21 +18,6 @@ function flamePoint(p: Part, elapsed: number): [number, number, number] {
     return [-spec.w / 2 + share * spec.w, -4, 0.7];
   }
   return [0, -spec.h / 2 - 5, 0.6];
-}
-
-function flame(g: CanvasRenderingContext2D, size: number, flicker: number) {
-  const h = 16 * size * flicker;
-  for (const [color, scale] of [
-    ['#f08a2e', 1],
-    ['#ffe27a', 0.55],
-  ] as const) {
-    g.fillStyle = color;
-    g.beginPath();
-    g.moveTo(0, -h * scale);
-    g.quadraticCurveTo(7 * Math.abs(size) * scale, 0, 0, 5 * scale);
-    g.quadraticCurveTo(-7 * Math.abs(size) * scale, 0, 0, -h * scale);
-    g.fill();
-  }
 }
 
 /** Cartoon flames, soot and blast puffs. Reduced motion keeps them still and drops the flash. */
@@ -47,34 +32,10 @@ export function paintFireOverlay(s: EditorState, now = performance.now()) {
     g.translate(p.x, p.y);
     g.rotate(p.a);
     g.translate(x, y);
-    if (mark === 'spent') {
-      g.fillStyle = 'rgba(40, 32, 30, 0.55)';
-      g.beginPath();
-      g.arc(0, 0, 4, 0, Math.PI * 2);
-      g.fill();
-    } else flame(g, size, still ? 1 : 1 + 0.18 * Math.sin(now / 70 + p.x));
+    paintBurn(g, mark, size, still ? 1 : flicker(now, p));
     g.restore();
   }
   const puffs = livePuffs(s, now, PUFF_MS);
-  for (const puff of puffs) {
-    const age = (now - puff.at) / PUFF_MS;
-    g.save();
-    g.globalAlpha = 1 - age;
-    if (!still) {
-      g.fillStyle = '#ffd25a';
-      g.beginPath();
-      g.arc(puff.x, puff.y, puff.r * (0.4 + age), 0, Math.PI * 2);
-      g.fill();
-    }
-    g.fillStyle = '#9aa0a8';
-    for (let i = 0; i < 5; i++) {
-      const turn = (i / 5) * Math.PI * 2;
-      const spread = puff.r * (still ? 0.5 : 0.3 + age * 0.5);
-      g.beginPath();
-      g.arc(puff.x + Math.cos(turn) * spread, puff.y + Math.sin(turn) * spread, puff.r * 0.3, 0, Math.PI * 2);
-      g.fill();
-    }
-    g.restore();
-  }
+  for (const puff of puffs) paintPuff(g, puff, (now - puff.at) / PUFF_MS, still);
   if (puffs.length) s.invalidate();
 }

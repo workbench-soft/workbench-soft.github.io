@@ -32,6 +32,15 @@ export function rememberRoom(room: string) {
   }
 }
 
+/** A deleted room must not be what Continue opens. */
+export function forgetRoom(room: string) {
+  try {
+    if (localStorage.getItem(KEY) === room) localStorage.removeItem(KEY);
+  } catch {
+    // Without storage there is nothing to forget.
+  }
+}
+
 export function newRoomId(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(16).padStart(2, '0')).join('');
 }

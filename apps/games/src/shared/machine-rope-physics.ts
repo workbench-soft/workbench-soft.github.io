@@ -3,6 +3,7 @@ import { PARTS, type Body, type Link } from './machine.ts';
 import { effectiveWinch, winchMaximum } from './machine-winch-settings.ts';
 import { winchUpdater } from './machine-winch-physics.ts';
 import { reversibleWinchUpdater } from './machine-reversible-winch.ts';
+import { hasState } from './machine-part-state.ts';
 import { hasSignal } from './machine-signal-graph.ts';
 import { hasSignalOutput } from './machine-ports.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
@@ -42,11 +43,12 @@ export function connectRopes(world: World, entries: Entry[], links: Link[], item
         return l.type === 'wire' && l.to === anchor.model.id && !!source && hasSignalOutput(source.kind);
       });
       const direction = () => (!connected ? 0 : hasSignal(items, anchor.model.id) ? -1 : 1);
-      update.push(
-        spec.payout
-          ? reversibleWinchUpdater(anchor.body, load.body, settings, link.length, direction)
-          : winchUpdater(anchor.body, load.body, settings, link.length),
-      );
+      const wind = spec.payout
+        ? reversibleWinchUpdater(anchor.body, load.body, settings, link.length, direction)
+        : winchUpdater(anchor.body, load.body, settings, link.length);
+      // Scissors mark both ends of a rope they cut; the winch then turns empty.
+      const cut = () => endpoints.every(({ id }) => hasState(items, id, 'cut'));
+      update.push(() => (cut() ? undefined : wind()));
     }
     used.add(endpoints[0].id);
   }

@@ -14,9 +14,8 @@ export type SpatialIssue = { part: string; reason: PlannedReason } | { link: str
 /** Physical joints and the shared signal graph. */
 const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'gear', 'belt']);
 
-// Motors and mixers are plain rotors, and a treadmill only matters under a running toy.
-const activeDevice = ({ runner, appliance }: PartSpec) =>
-  runner?.mode === 'treadmill' || (!!appliance && appliance.mode !== 'motor' && appliance.mode !== 'mixer');
+// A treadmill only matters under a running toy, and toys stay planar.
+const activeDevice = ({ runner }: PartSpec) => runner?.mode === 'treadmill';
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];

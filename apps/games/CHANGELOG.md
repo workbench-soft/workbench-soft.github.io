@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Kinetic workshop: the game mode panel loads after you join a room, so the workshop opens with less to download.
+- Kinetic: the owner of a private workshop can delete it for everyone, after a confirmation. Results already on a player's device stay.
+- Kinetic 3D: the wall socket, power strip, desk lamp, toaster and vacuum cleaner work at any angle.
+- Kinetic: a toaster with nothing on top pops its own slice of toast once. The slice is also a new light part in the library.
+- Kinetic: a winch no longer pulls a load after scissors cut its rope.
+- Kinetic 3D: animals work. The mouse, the cat and the pedestrian walk across the floor in any direction and turn to face their way. The monkey, its curtain, the lizard and the can opener work at any depth.
+- Kinetic 3D: scissors, needle, jack-in-the-box, delay box, wind-up toy and kettle work. Scissors cut a rope at any depth, sharp things pop balloons, and the whistling kettle blows steam the way its spout points.
+- Kinetic 3D: bellows and the hot-air balloon work. A load on the bellows blows a puff along its spout, a flame under the balloon lifts it, and any draught puts out a candle.
+- Kinetic 3D: the cannon and the toy gun shoot in any direction. A flame or a signal fires the cannon, and a tug on its rope fires the gun.
+- Kinetic 3D: fire and explosives work. Candles, matches, fuses, flint, rockets, dynamite, powder kegs and nitro burn, fly and blast in depth, and brick panels and plank walls break. The new mission Through the brick needs a gap blown in a wall.
+- Kinetic 3D: ropes, springs and wires show between their parts. Before, only belts and gears did.
+- Kinetic 3D: nails, planks and loose wheels work. A nail pins the part it goes through, and the part turns about the nail in any direction.
+- Kinetic: a blast knocks a hole in the brick walls of a mission and takes down wooden ones. Stone, metal, dirt, doors and pipes stay whole.
 - Kinetic: a screen reader hears when an edit waits, fails, conflicts or is saved again, also with the inspector closed.
 - Kinetic custom missions: the author can name a part that the payload must touch on its way. Players see the rule beside the goal.
 - Kinetic custom missions: the author and player forms have full-size buttons with a clear gap on a phone.
@@ -13,7 +26,6 @@
 - Kinetic Tunnels & Niches in 3D: the last hint of eight missions gives a position that still wins when a part is 8 units or 5° off.
 - Kinetic campaign: 34 missions now check the exact part you placed, not only its kind. Your completions, stars, open workshops and old links still count.
 - Kinetic: the 3D missions Spiral descent, Fork in the depth and Two-plane gates open again as a new online workshop. Before, the server refused them.
-- Kinetic workshop: the game mode panel and the invitation controls load after you join a room, so the workshop opens with less to download.
 - Kinetic Competition: an attempt submitted after the build time has run out no longer counts.
 - Kinetic part icons fill their button with centred labels and clear lines, so small parts such as the relay can be told apart on a phone.
 - Kinetic goal captions stay above a tall target such as the wheel.

@@ -24810,5 +24810,187 @@
         }
       }
     ]
+  },
+  {
+    "title": "Through the brick",
+    "description": "A brick wall stands between the ball and the hole. Open a gap in it.",
+    "hint": "A blast knocks out only the bricks next to it. Nitro goes off when it lands hard.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 170,
+        "y": 490,
+        "z": -130,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 700,
+        "y": 620,
+        "z": -130
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "nitro": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 331,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 662,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 849,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 222,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 700,
+        "y": 630,
+        "z": -284,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 232
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 700,
+        "y": 630,
+        "z": 154,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 492
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 749,
+        "y": 600,
+        "z": -130,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "bed",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 560,
+        "z": -130,
+        "size": {
+          "w": 360,
+          "h": 16,
+          "d": 90
+        },
+        "a": 0.16
+      },
+      {
+        "id": "bricks",
+        "shape": "box",
+        "material": "brick",
+        "x": 520,
+        "y": 540,
+        "z": 0,
+        "size": {
+          "w": 24,
+          "h": 160,
+          "d": 480
+        }
+      }
+    ]
+  },
+  {
+    "title": "Toast for two",
+    "description": "Get both slices of toast into the basket.",
+    "hint": "An empty toaster pops its own slice. Tilt it toward the basket and wire the socket to both toasters.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 480,
+        "y": 200,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 480,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-toaster",
+        "kind": "toaster",
+        "x": 350,
+        "y": 420,
+        "a": 0.3
+      },
+      {
+        "id": "challenge-slice",
+        "kind": "toastSlice",
+        "x": 361,
+        "y": 384,
+        "a": 0.3
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "count": 2,
+        "x": 480,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "toaster": 1
+    },
+    "budget": 1,
+    "wires": 2
   }
 ]

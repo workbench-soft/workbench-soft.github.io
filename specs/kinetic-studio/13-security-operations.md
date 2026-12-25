@@ -60,17 +60,17 @@ victory, role, revision, credit or identity.
 Every row is covered by `worker/route-security.test.ts`, which drives the
 default fetch handler and fails if a denied request reaches a Durable Object.
 
-| Route                                           | Method     | Gate before the object                            | Capability in the object                       |
-| ----------------------------------------------- | ---------- | ------------------------------------------------- | ---------------------------------------------- |
-| `/games/ws/<CODE>` (legacy rooms)               | WS upgrade | 6-char code, `Upgrade`, `sameSite`                | Player token per socket                        |
-| `/games/ws/machine/<24 hex>`                    | WS upgrade | `Upgrade`, `sameSite`                             | Member cookie or anonymous viewer              |
-| `/games/ws/machine/<id>/membership`, `/credits` | POST       | `sameSite`                                        | Same-origin POST, member cookie, caps          |
-| `/games/ws/machine-private/create`, `/fork`     | POST       | Source limit, exact Origin; random 96-bit room id | Bootstrap issues the owner credential          |
-| `/games/ws/machine-private/<id>`                | WS upgrade | Exact Origin, `Upgrade`                           | Member cookie required, revocation checked     |
-| `/games/ws/machine-private/<id>/<action>`       | POST       | Exact Origin, POST only                           | Owner for invite, roster, revoke; invite token |
-| `/api/kinetic/campaign-hint`                    | GET        | Fixed answers only, no storage                    | None needed                                    |
-| `/games/r/<CODE>`                               | GET        | Code check, canonical redirect                    | Static page only                               |
-| Everything else                                 | GET        | Static assets                                     | None                                           |
+| Route                                           | Method     | Gate before the object                            | Capability in the object                               |
+| ----------------------------------------------- | ---------- | ------------------------------------------------- | ------------------------------------------------------ |
+| `/games/ws/<CODE>` (legacy rooms)               | WS upgrade | 6-char code, `Upgrade`, `sameSite`                | Player token per socket                                |
+| `/games/ws/machine/<24 hex>`                    | WS upgrade | `Upgrade`, `sameSite`                             | Member cookie or anonymous viewer                      |
+| `/games/ws/machine/<id>/membership`, `/credits` | POST       | `sameSite`                                        | Same-origin POST, member cookie, caps                  |
+| `/games/ws/machine-private/create`, `/fork`     | POST       | Source limit, exact Origin; random 96-bit room id | Bootstrap issues the owner credential                  |
+| `/games/ws/machine-private/<id>`                | WS upgrade | Exact Origin, `Upgrade`                           | Member cookie required, revocation checked             |
+| `/games/ws/machine-private/<id>/<action>`       | POST       | Exact Origin, POST only                           | Owner for invite, roster, revoke, delete; invite token |
+| `/api/kinetic/campaign-hint`                    | GET        | Fixed answers only, no storage                    | None needed                                            |
+| `/games/r/<CODE>`                               | GET        | Code check, canonical redirect                    | Static page only                                       |
+| Everything else                                 | GET        | Static assets                                     | None                                                   |
 
 `sameSite` admits a missing Origin for native apps and the app origins
 `localhost` and `127.0.0.1`; an Origin of `null` is refused. Membership and
@@ -139,6 +139,12 @@ charges its budget. A message passes in this order:
 - **Machine rooms** kept while their link is shared; a room has no automatic
   expiry, so a returning group keeps its work. Default chosen in W14; a
   deletion would itself spend write quota.
+- **Room deletion** (PRG04, owner decision 2026-12-25) only the owner of a
+  private room deletes it, after a confirmation. The room's storage goes,
+  everyone is disconnected, and one marker answers 410 so the link can't
+  start the room again. A public room has no owner and can't be deleted.
+  Results on a player's device stay; a result the player has not collected
+  yet is lost, and the confirmation says so.
 - **Profiles** removed on 2026-12-12; wrangler migration `v4` deleted the
   `MachineProfile` class with every profile, session and community record.
 - **Local projects** 64 projects in IndexedDB on the device.

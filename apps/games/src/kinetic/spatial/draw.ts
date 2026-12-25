@@ -4,6 +4,8 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { paintDrawing } from './chute-overlay.ts';
+import { paintSpatialAir } from './air-overlay.ts';
+import { paintSpatialFire } from './fire-overlay.ts';
 import { cutawayEye, cutOpacity, CUT_FADE_MS, depthRange, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
 import { activeGhost } from './ghost.ts';
@@ -16,6 +18,7 @@ import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
 import { partSolid } from './solids.ts';
 import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
+import { paintSpatialLinks } from './link-overlay.ts';
 import { paintSpatialTerrainLabels } from './terrain-labels.ts';
 import { paintSpatialTransmissions } from './transmission-overlay.ts';
 
@@ -70,8 +73,11 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const skip = new Set([...cut, ...hidden]);
   s.scene.render(parts, view, s.running, now, { camera, skip });
   paintSpatialTransmissions(s, camera, parts, skip);
+  paintSpatialLinks(s, camera, parts, skip);
   paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
+  paintSpatialAir(s, camera, skip, now, reducedMotion);
+  const smoking = paintSpatialFire(s, camera, skip, now, reducedMotion);
   paintSpatialTerrainLabels(s, camera);
   paintSpatialGoals(s, camera);
   const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);
@@ -80,5 +86,5 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSelectionHandles(s, runtime, camera, selected, editable);
   updateSpatialContextTools(s, camera, solids, runtime.knob, runtime.moveHandles);
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
-  if (s.running || fading || refused || pulsing) s.invalidate();
+  if (s.running || fading || refused || pulsing || smoking) s.invalidate();
 }

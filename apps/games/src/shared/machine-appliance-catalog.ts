@@ -1,4 +1,4 @@
-import { structure, type PartSpec } from './machine-materials.ts';
+import { payload, structure, type PartSpec } from './machine-materials.ts';
 import type { ApplianceProfile } from './machine-appliance-profile.ts';
 import { applianceCopy } from '../kinetic/appliance-copy.ts';
 
@@ -36,6 +36,7 @@ export const APPLIANCE_PARTS = {
     ...device('toaster', 72, 48, '#c9ced6', { mode: 'toaster', delay: 60, impulse: 9 }),
     signal: 'actuator',
   },
+  toastSlice: { ...payload(en.toastSlice, 28, 26, '#d9a35f', false, 0.4, 0.15), detail: en.detail.toastSlice },
   vacuumCleaner: {
     ...device('vacuumCleaner', 76, 40, '#d27f86', { mode: 'vacuum', range: 4.5, strength: 55, cone: 0.5 }),
     signal: 'actuator',

@@ -11,6 +11,7 @@ export default {
   seedItem: 'Generator V2 · seed {n}',
   secureBrowser: 'Private rooms require a secure browser.',
   notAuthorized: 'Room membership is not authorized.',
+  roomDeleted: 'The owner deleted this room.',
   limit: 'Room membership limit reached.',
   unavailable: 'Room membership unavailable.',
 };

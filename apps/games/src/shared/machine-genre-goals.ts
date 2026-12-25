@@ -66,7 +66,10 @@ function condition(goal: Goal, items: Run, contacted: Contacted): boolean {
       return !!p && (p.y ?? Infinity) <= goal.y;
     case 'reach': {
       const tolerance = deliveryTolerance(goal);
-      return !!p && Math.abs((p.x ?? 0) - goal.x) <= tolerance.x && Math.abs((p.y ?? 0) - goal.y) <= tolerance.y;
+      const deep = goal.z === undefined || Math.abs((p?.z ?? 0) - goal.z) <= tolerance.x;
+      return (
+        !!p && deep && Math.abs((p.x ?? 0) - goal.x) <= tolerance.x && Math.abs((p.y ?? 0) - goal.y) <= tolerance.y
+      );
     }
     case 'balance':
       return !!p && Math.abs(Math.sin(p.a ?? 0)) <= LEVEL && Math.abs(p.spin ?? 0) < 0.2;

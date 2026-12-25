@@ -13,6 +13,7 @@ export default {
   seedItem: 'Generator V2 · frø {n}',
   secureBrowser: 'Private rom krever en sikker nettleser.',
   notAuthorized: 'Medlemskap i rommet er ikke tillatt.',
+  roomDeleted: 'Eieren har slettet dette rommet.',
   limit: 'Grensen for medlemmer i rommet er nådd.',
   unavailable: 'Medlemskap i rommet er utilgjengelig.',
 } satisfies typeof en;

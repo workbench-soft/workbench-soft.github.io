@@ -1,7 +1,7 @@
-import { Polygon, type World } from 'planck';
+import { Polygon, type Body as PhysicsBody, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import type { Level } from './machine-level-types.ts';
-import type { TerrainMaterial, Zone } from './machine-terrain-types.ts';
+import type { TerrainMaterial, TerrainPiece, Zone } from './machine-terrain-types.ts';
 import { resolveTerrain, type ResolvedTerrain } from './machine-terrain-resolve.ts';
 import {
   partPolygons,
@@ -13,6 +13,7 @@ import {
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { createDoors } from './machine-terrain-doors.ts';
+import { watchWalls } from './machine-wall-breaks.ts';
 import { DIRT, dirtDrag, joinObservers } from './machine-terrain-dirt.ts';
 
 export const TERRAIN_MATERIALS: Record<TerrainMaterial, { friction: number; restitution: number }> = {
@@ -41,17 +42,30 @@ function zoneShapes(zones: readonly Zone[], kind: Zone['kind']) {
 
 const fixture = (piece: { material: TerrainMaterial }) => ({ density: 0, ...TERRAIN_MATERIALS[piece.material] });
 
+function wallBody(world: World, piece: TerrainPiece): PhysicsBody {
+  const body = world.createBody({ type: 'static' });
+  if (piece.material === 'dirt') body.setUserData(DIRT);
+  for (const poly of terrainPolygons(piece))
+    body.createFixture(new Polygon(poly.map(([x, y]) => ({ x: x / PPM, y: y / PPM }))), fixture(piece));
+  return body;
+}
+
 // Walls become static bodies and doors kinematic ones. The returned observer
 // moves the doors and records gate passes and hazard touches after each step.
 export function createTerrain(world: World, items: Body[], entries: Entry[]): (() => void) | undefined {
   const terrain = bound.get(items);
   if (!terrain || (!terrain.terrain.length && !terrain.zones.length)) return undefined;
-  for (const piece of terrain.terrain.filter((item) => !item.door)) {
-    const body = world.createBody({ type: 'static' });
-    if (piece.material === 'dirt') body.setUserData(DIRT);
-    for (const poly of terrainPolygons(piece))
-      body.createFixture(new Polygon(poly.map(([x, y]) => ({ x: x / PPM, y: y / PPM }))), fixture(piece));
-  }
+  const still = terrain.terrain.filter((item) => !item.door);
+  const built = new Map<TerrainPiece, PhysicsBody | PhysicsBody[]>(
+    still.map((piece) => [piece, wallBody(world, piece)]),
+  );
+  watchWalls(items, terrain.breakable, (piece, left) => {
+    for (const body of [built.get(piece) ?? []].flat()) world.destroyBody(body);
+    built.set(
+      piece,
+      left.map((run) => wallBody(world, run)),
+    );
+  });
   const doors = createDoors(
     world,
     items,

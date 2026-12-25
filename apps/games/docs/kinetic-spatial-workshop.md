@@ -42,6 +42,36 @@ In a local 3D workshop, **Play** and **Step** wait for the spatial engine on the
 
 Place a counterweighted lever from **Structure** and drop a load on its light arm to lift the marked end. A pendulum hangs from one end and pushes what it meets. Turn either part to swing it into depth. The blocks with a heavy end in **Payload** tip towards their mark.
 
+## Pin a plank or a wheel
+
+Place a **Nail** inside a plank, a loose wheel or a gear without a motor. The nail holds the first part it goes through, and that part turns about the length of the nail. Turn the nail to swing the part into depth. A rope ties to the end of a plank or seesaw nearer the anchor.
+
+## Plug in the household
+
+Wire a wall socket to an appliance, or through a power strip to several. A moving object that hits the socket flips it. The toaster throws what sits on it, or its own slice, the way its top points. The vacuum cleaner pulls light objects to its nozzle. A jerk on a rope tied to the desk lamp flips its switch.
+
+## Let the animals out
+
+Build a floor from beams side by side. A mouse runs to toy cheese it can see and away from a cat, and a cat runs after a mouse or to open food, across the floor and into depth. Fixed parts block their view. A pedestrian walks the way it faces and turns back at a wall. A monkey pedals its belt while it sees a banana. A tug on its rope opens a curtain for good. A lizard flicks a slow object in front of it up and forward.
+
+## Spring a surprise
+
+Scissors cut each rope at their blades on a high signal or when a moving part hits them. A needle, a flame, a shot or a spinning wheel pops a balloon. Drive a jack-in-the-box or a delay box with a belt: after its turns it throws what is in front of it or on top of it. A wind-up toy drives where it points for five seconds. A kettle over a flame whistles after two seconds, sends a high signal and blows steam along its spout.
+
+## Use hot air and draughts
+
+Drop a load on the bellows to blow a puff the way its spout points. Put a candle straight below a hot-air balloon to lift it. A flame at another depth does not warm it. A puff or a fan that stays on a candle or a match puts it out.
+
+## Fire a cannon
+
+Turn the cannon to aim it into depth and set its speed and elevation in the inspector. A flame at its back or a high signal fires one ball, and the cannon kicks back. Hang a load on the rope of a toy gun: it fires a marble once the rope goes taut.
+
+## Light a fuse
+
+A candle burns from the start. Flames pass by touch, so set a fuse against the wick and dynamite at the far end of the fuse. A match and a flint need a hard hit, and nitro goes off when it lands hard. A detonator wired to a charge sets it off at once. A blast pushes loose parts away in every direction and breaks brick and wood near it. A rocket flies the way its nose points.
+
+The mission **Through the brick** in chapter 11 asks for a gap in a brick wall. Only the bricks near the blast fall.
+
 ## Trigger and launch
 
 Wire a button or sensor to a trapdoor, latch, catapult or spring glove. A trapdoor and a latch hold until the first signal. A catapult and a glove follow their input. Cycling pushers and lifts need no wire. Turn any of them to act into depth. A balloon always rises, whatever its rotation. A rush pipe pushes loose parts along its arrow.

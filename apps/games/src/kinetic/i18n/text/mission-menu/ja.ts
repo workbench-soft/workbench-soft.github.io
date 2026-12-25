@@ -13,6 +13,7 @@ export default {
   seedItem: 'ジェネレーター V2 · シード {n}',
   secureBrowser: 'プライベートルームには安全なブラウザが必要です。',
   notAuthorized: 'ルームへの参加が許可されていません。',
+  roomDeleted: 'オーナーがこのルームを削除しました。',
   limit: 'ルームの参加人数が上限に達しました。',
   unavailable: 'ルームに参加できません。',
 } satisfies typeof en;

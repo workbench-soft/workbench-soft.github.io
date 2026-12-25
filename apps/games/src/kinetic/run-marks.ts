@@ -2,7 +2,7 @@ import type { FireMark } from '../shared/machine-fire-state.ts';
 import { PARTS } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 
-export type Puff = { x: number; y: number; r: number; at: number };
+export type Puff = { x: number; y: number; z?: number; r: number; at: number };
 type RunMarks = { marks: Map<string, FireMark>; lit: Map<string, number>; puffs: Puff[]; air: Set<string> };
 
 const runs = new WeakMap<EditorState, RunMarks>();
@@ -27,7 +27,7 @@ export function applyRunMarks(s: EditorState, marks: readonly (readonly [string,
     if (part && before.get(id) !== 'broken') {
       const spec = PARTS[part.kind];
       const r = spec.fire?.role === 'charge' ? spec.fire.radius / 3 : Math.max(spec.w, spec.h) / 2;
-      run.puffs.push({ x: part.x, y: part.y, r, at: now });
+      run.puffs.push({ x: part.x, y: part.y, z: part.z, r, at: now });
     }
     s.current.delete(id);
     s.targets.delete(id);
@@ -45,6 +45,15 @@ export const runBlowing = (s: EditorState, id: string) => s.phase !== 'edit' && 
 /** The fire mark of a part while a run shows; edit mode draws parts as built. */
 export function runMark(s: EditorState, id: string): FireMark | undefined {
   return s.phase === 'edit' ? undefined : runs.get(s)?.marks.get(id);
+}
+
+const WHOLE: ReadonlySet<string> = new Set();
+/** Blocks of mission walls that blasts broke in the run on screen; edit mode shows the walls whole. */
+export function brokenWalls(s: { phase?: EditorState['phase'] }): ReadonlySet<string> {
+  const marks = s.phase === 'edit' ? undefined : runs.get(s as EditorState)?.marks;
+  if (!marks) return WHOLE;
+  const blocks = [...marks].filter(([id, mark]) => mark === 'broken' && id.includes('#')).map(([id]) => id);
+  return blocks.length ? new Set(blocks) : WHOLE;
 }
 
 /** Milliseconds since this client first saw the part burning. */

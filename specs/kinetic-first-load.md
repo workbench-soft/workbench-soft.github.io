@@ -12,8 +12,8 @@
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
 - **Now** the menu takes 131.9 KB and the workshop 296.2 KB. Both are inside the 300 KB budget. The menu draws before the 85 KB mission download. LOAD5 is live on `744198fd`. Physical devices and screen readers remain unchecked.
-- **Game mode panel and invitation controls** load after a person joins a
-  room, through `LateModePanel.tsx` and `RoomInvitations.tsx`. Projects on the device never need it.
+- **Game mode panel** loads after a person joins a room, through
+  `LateModePanel.tsx`. Projects on the device never need it.
 
 ## Scope and non-goals
 
