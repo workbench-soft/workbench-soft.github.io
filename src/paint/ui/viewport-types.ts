@@ -13,6 +13,7 @@ export type ViewportPort = {
     zoomOut: () => void;
     actualSize: () => void;
     toggleWheelMode: () => void;
+    pan: (x: number, y: number) => void;
   };
   getState: () => ViewportState;
   subscribe: (listener: (state: ViewportState) => void) => () => unknown;
