@@ -54,6 +54,16 @@ after an interrupted request, in the authenticated local Worker test.
       (P12.3).
       Evidence: `apps/paint/test/room-backup.test.mjs`,
       `scripts/paint-browser-v3-service-backup.mjs`, #2877.
+- [x] C09: a version 3 room connects again by itself after an outage, as version 2
+      does (P18.1). Found with a real phone. The waits go from 1 to 30 s, and a
+      network report of the browser connects at once.
+      Evidence: `room-v3-session-retry.test.ts`.
+- [ ] C10: draw on in a version 3 room without connection (P18.1). Version 2 keeps
+      a queue of strokes. Version 3 keeps 1 unsent change and then refuses each
+      tool until the room is connected. Depends on: C09. Acceptance: 3 strokes
+      without connection, a killed tab and a peer stroke end in equal pixels, and
+      a stroke that is under way when the network drops stays. State: planned.
+      It has to land before version 3 rooms open in production.
 
 ## Quality evidence
 
@@ -144,6 +154,25 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
       and P26 of the [acceptance table](../docs/paint-final-acceptance.md) name
       the current checks. The guides name each control as the editor does, and
       `guide-names.test.ts` keeps them equal.
+
+## Android phone (W03, W04, W10, W11)
+
+Paths: `scripts/paint-android-*.mjs`, `docs/paint-phone-check.md`. A phone on USB
+opens a local Paint in one own tab of its Chrome. The check reads no other tab.
+
+- [x] D02: finger and stylus strokes through Android's own input, pinch, Undo and
+      Redo with exact pixels (P05, P21). Acceptance: the events arrive as `touch`
+      and `pen`, and Undo restores each pixel.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D03: a reload, a killed tab, a lost connection and a full storage keep the
+      picture and its history (P10, W04.8). Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D04: stroke time and memory at 8 MP, and Upscale on the phone (P09, P20).
+      Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D05: accessibility rules, touch targets and no sideways scroll at the real
+      size of the phone (P21). Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
 
 ## Needs a person
 
