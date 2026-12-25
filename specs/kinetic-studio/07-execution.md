@@ -121,7 +121,11 @@ N08 (соревнование). Все четыре режима входят в
       с клавиатуры пройдены 2026-12-24 на рабочей версии `f8cb3bd9`
       ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51621584982)).
       Вычитка переводов носителями снята владельцем 2026-12-25.
-      **Осталось:** NVDA, VoiceOver, TalkBack.
+      NVDA на Windows пройден 2026-12-25 на рабочем сайте (`07dae741`):
+      первая миссия от меню до победы без указателя, каждое имя, роль, поле
+      и итог озвучены ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51798050691)).
+      Проверку повторяет `kinetic-screen-reader.yml`.
+      **Осталось:** VoiceOver, TalkBack.
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
