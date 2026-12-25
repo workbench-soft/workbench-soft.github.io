@@ -47,6 +47,25 @@ async function sampleFrames() {
   return { fps, median: at(0.5), p95: at(0.95), p99: at(0.99), worst: at(1) };
 }
 
+/** Times the run timer, which does two physics steps and the page update each time. */
+function timeSteps() {
+  const costs: number[] = ((globalThis as { stepCosts?: number[] }).stepCosts = []);
+  const original = globalThis.setInterval;
+  const timed = (work: () => void, wait?: number) =>
+    original(() => {
+      const start = performance.now();
+      work();
+      if (wait && wait < 50) costs.push(performance.now() - start);
+    }, wait);
+  globalThis.setInterval = timed as typeof setInterval;
+}
+
+function stepCost() {
+  const costs = (globalThis as { stepCosts?: number[] }).stepCosts!.toSorted((a, b) => a - b);
+  const at = (part: number) => Number(costs[Math.floor((costs.length - 1) * part)].toFixed(1));
+  return { calls: costs.length, median: at(0.5), p95: at(0.95), p99: at(0.99), worst: at(1) };
+}
+
 /** Frame rate of a run with 240 parts in the free workshop. */
 export async function busyRun(page: IphonePage, mode: 'workshop' | 'workshop3d') {
   await page.device.read(() => void Object.defineProperty(navigator, 'onLine', { get: () => false }));
@@ -61,11 +80,16 @@ export async function busyRun(page: IphonePage, mode: 'workshop' | 'workshop3d')
   await page.device.shot(mode + '-busy');
   await dragResponse(page, mode);
   const idle = await page.device.read(sampleFrames);
+  await page.device.read(timeSteps);
   await page.tap('#play');
   await page.until('running', () => document.getElementById('mode')?.textContent === 'RUNNING');
   const running = await page.device.read(sampleFrames);
   const phase = await page.device.read(() => document.getElementById('mode')?.textContent);
   await page.device.shot(mode + '-running');
-  console.log('ANDROID frames', mode, JSON.stringify({ idle, running, phase }));
+  console.log(
+    'ANDROID frames',
+    mode,
+    JSON.stringify({ idle, running, phase, steps: await page.device.read(stepCost) }),
+  );
   return running;
 }
