@@ -1,5 +1,5 @@
 import { compileTunnel } from '../machine-tunnel.ts';
-import { ball, cup, floorAround, pocket, rampUnder, slab } from '../spatial-missions/geometry.ts';
+import { ball, cup, floorAround, pocket, ramp, slab } from '../spatial-missions/geometry.ts';
 import { walled3d } from './builder.ts';
 import { seated, tube } from './geometry.ts';
 import { WALLED3D_TEXT_01 } from './text-01.ts';
@@ -7,7 +7,6 @@ import { WALLED3D_FAN_NOTE, WALLED3D_TEXT_02 } from './text-02.ts';
 import { WALLED3D_TEXT_03 } from './text-03.ts';
 import { WALLED3D_TEXT_04 } from './text-04.ts';
 
-const D = Math.PI / 180;
 const fanNiche = (at: number) => ({ at, side: 'left' as const, depth: 50, accepts: ['fan' as const], a: 0.5 });
 const NICHES = tube('niches', [[140, 20, 0], [140, 300, 0], [200, 400, 0], [300, 450, 0], [380, 470, 0], [460, 450, 0], [580, 300, 0], [660, 330, 0], [740, 520, 0], [790, 580, 0]], { niches: [fanNiche(540), fanNiche(908)] }); // prettier-ignore
 const HILL = [[262, 240], [262, 320], [295, 390], [400, 480], [530, 445], [650, 560], [720, 580]] as const; // prettier-ignore
@@ -29,7 +28,7 @@ export const WALLED3D_A = [
           HILL.map(([x, y]) => [x, y, -62] as const),
         ),
       ],
-      solution: [rampUnder('solution-ramp-1', 100, 160, -150, -30 * D, 15 * D)],
+      solution: [ramp('solution-ramp-1', [120, 90, -139, -30, 35])],
     },
   ),
   walled3d(
@@ -50,7 +49,7 @@ export const WALLED3D_A = [
   walled3d(
     { difficulty: 'Apprentice', concepts: ['fork', 'yaw', 'build zone'], estimateMinutes: 4,
       twist: 'Both shafts sit under the same box; only the ramp’s turn decides which one the ball takes.',
-      alternatives: ['a ramp turned 80° to 100°'], forbidden: ['a ramp outside the marked box'] }, // prettier-ignore
+      alternatives: ['a ramp turned 85° to 95°'], forbidden: ['a ramp outside the marked box'] }, // prettier-ignore
     WALLED3D_TEXT_03,
     {
       parts: [ball(300, 60, 0)],
@@ -70,7 +69,7 @@ export const WALLED3D_A = [
         { id: 'spikes', kind: 'hazard', x: 30, y: 590, z: 0, size: { w: 60, h: 60, d: 120 } },
       ],
       buildOnlyInZones: true,
-      solution: [rampUnder('solution-ramp-1', 300, 180, 0, 90 * D, 15 * D)],
+      solution: [ramp('solution-ramp-1', [300, 180, 2, 90, 31])],
     },
   ),
   walled3d(
@@ -90,7 +89,7 @@ export const WALLED3D_A = [
         slab('wall-sill', 430, 580, WALL, 120, 80, 20),
       ],
       zones: [{ id: 'behind', kind: 'noBuild', x: 480, y: 400, z: -400, size: { w: 960, h: 800, d: 480 } }],
-      solution: [rampUnder('solution-ramp-1', 430, 450, -10, 90 * D, 15 * D)],
+      solution: [ramp('solution-ramp-1', [430, 420, -24, 90, 45])],
     },
   ),
 ];

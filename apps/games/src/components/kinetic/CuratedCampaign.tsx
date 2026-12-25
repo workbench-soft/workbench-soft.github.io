@@ -6,6 +6,7 @@ import type { RoomCampaignHistory } from '../../kinetic/room-campaign-history.ts
 import { CampaignMap } from './CampaignMap.tsx';
 import { filteredCampaign, initialCampaignFilters } from '../../kinetic/campaign-browser-model.ts';
 import { recommendedPathMission } from '../../kinetic/campaign-map-model.ts';
+import { campaignIds } from '../../shared/machine-curated-campaign.ts';
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import { useCampaignSkips } from './use-campaign-skips.ts';
 import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
@@ -27,7 +28,7 @@ export function CuratedCampaign(props: Props) {
   const [filters, setFilters] = useState(initialCampaignFilters);
   const [preferShared, setShared] = useState(false);
   const shared = preferShared && !!props.roomHistory;
-  const completed = shared ? new Set(props.roomHistory!.completed) : props.completed;
+  const completed = shared ? campaignIds(props.roomHistory!.completed) : props.completed;
   const missions = filteredCampaign(filters, completed);
   const skips = useCampaignSkips();
   const recommendation = recommendedPathMission(completed, skips);
