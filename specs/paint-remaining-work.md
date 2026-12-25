@@ -150,15 +150,19 @@ Paths: `src/paint/ui/`, `src/paint/styles/`, the engine's text, `docs/`.
 Paths: `scripts/paint-android-*.mjs`, `docs/paint-phone-check.md`. A phone on USB
 opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
-- [ ] D02: finger and stylus strokes through Android's own input, pinch, Undo and
+- [x] D02: finger and stylus strokes through Android's own input, pinch, Undo and
       Redo with exact pixels (P05, P21). Acceptance: the events arrive as `touch`
       and `pen`, and Undo restores each pixel.
-- [ ] D03: a reload, a killed tab, a lost connection and a full storage keep the
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D03: a reload, a killed tab, a lost connection and a full storage keep the
       picture and its history (P10, W04.8). Depends on: D02.
-- [ ] D04: stroke time and memory at 8 MP, and Upscale on the phone (P09, P20).
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D04: stroke time and memory at 8 MP, and Upscale on the phone (P09, P20).
       Depends on: D02.
-- [ ] D05: accessibility rules, touch targets and no sideways scroll at the real
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
+- [x] D05: accessibility rules, touch targets and no sideways scroll at the real
       size of the phone (P21). Depends on: D02.
+      State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
 
 ## Needs a person
 

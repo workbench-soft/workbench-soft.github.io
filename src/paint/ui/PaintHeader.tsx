@@ -29,7 +29,7 @@ export function PaintHeaderContents({
         <img src="/paint/icon.svg" alt="" width={34} height={34} />
         <span>
           <small>WORKBENCH SOFT</small>
-          <strong>
+          <strong role="heading" aria-level={1}>
             Paint<span className="edition"> / Studio</span>
           </strong>
         </span>
