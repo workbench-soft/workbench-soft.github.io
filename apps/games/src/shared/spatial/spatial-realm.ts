@@ -53,7 +53,7 @@ export function spatialRealm(
     axis: ({ body }, local) => rotate(body.rotation(), local),
     spin,
     gravity: () => world.gravity.y,
-    jointed: ({ body }) => jointed(world, body),
+    jointed: (entry) => jointed(world, entry),
     axled: ({ rotor }) => !!rotor,
     turned: (entry) => {
       let angle = 0;

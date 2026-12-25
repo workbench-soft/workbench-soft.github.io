@@ -5,10 +5,15 @@ import { pathToFileURL } from 'node:url';
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
+import { verifyV3ServiceDisjoint } from './paint-browser-v3-service-disjoint.mjs';
 import { verifyV3ServiceLayers } from './paint-browser-v3-service-layers.mjs';
 import { verifyV3ServiceLifecycle } from './paint-browser-v3-service-lifecycle.mjs';
 
-const steps = { layers: verifyV3ServiceLayers, lifecycle: verifyV3ServiceLifecycle };
+const steps = {
+  layers: verifyV3ServiceLayers,
+  lifecycle: verifyV3ServiceLifecycle,
+  disjoint: verifyV3ServiceDisjoint,
+};
 
 /** Editor actions in V3 rooms, each against a room of its own on the local Worker. */
 export async function verifyV3ServiceEditing(browser, url, only = Object.keys(steps)) {

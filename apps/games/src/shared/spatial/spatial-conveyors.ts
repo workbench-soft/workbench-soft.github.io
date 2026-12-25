@@ -5,6 +5,7 @@ import { isPowered } from '../machine-signals.ts';
 import { PARTS, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { driveConveyorContact } from './spatial-conveyor-contact.ts';
+import { spatialWheelToys } from './spatial-toys.ts';
 import { rotate } from './spatial-pose.ts';
 
 function driveBelt(world: World, belt: SpatialEntry, speed: number, friction: number) {
@@ -24,8 +25,9 @@ function driveBelt(world: World, belt: SpatialEntry, speed: number, friction: nu
   }
 }
 
-/** Use the just-solved normal loads. No conveyor state exists outside the solver snapshot. */
+/** Conveyors, then the wheels of toys. Use the just-solved normal loads. No conveyor state exists outside the solver snapshot. */
 export function spatialConveyorUpdater(world: World, entries: SpatialEntry[], items: Body[]) {
+  const toys = spatialWheelToys(world, entries);
   const belts = entries
     .filter(({ model }) => PARTS[model.kind].belt !== undefined)
     .map((entry) => {
@@ -36,5 +38,6 @@ export function spatialConveyorUpdater(world: World, entries: SpatialEntry[], it
     for (const { entry, speed, friction } of belts) {
       driveBelt(world, entry, isPowered(items, entry.model) ? speed : 0, friction);
     }
+    toys();
   };
 }

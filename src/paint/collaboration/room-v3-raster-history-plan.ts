@@ -1,5 +1,6 @@
 import type { DocumentV3Snapshot } from './document-v3-read';
 import { isV3PlainRaster } from './document-v3-raster-append';
+import { liveRasterHistory } from './room-v3-raster-history-live';
 import type { RasterHistory, RasterHistoryChain } from './room-v3-raster-history-types';
 
 export function lastAuthorRaster(snapshot: DocumentV3Snapshot, memberId: string) {
@@ -10,30 +11,27 @@ export function rasterHistoryIsCurrent(history: RasterHistory, snapshot: Documen
   return history.epoch === snapshot.raster.epoch && history.last === lastAuthorRaster(snapshot, memberId);
 }
 
-export function currentRasterChain(chain: RasterHistoryChain, snapshot: DocumentV3Snapshot, memberId: string) {
+export function editableRasterChain(chain: RasterHistoryChain, snapshot: DocumentV3Snapshot) {
   const layer = snapshot.raster.layers.find((item) => item.id === chain.layerId);
-  const head = snapshot.raster.operations.findLast((op) => op.layerId === chain.layerId);
   return (
     !!layer &&
     !layer.deleted &&
     !layer.locked &&
     layer.visible &&
-    isV3PlainRaster(snapshot.raster.objects.get(chain.layerId)) &&
-    head?.kind === 'patch' &&
-    head.id === chain.head &&
-    head.author === memberId
+    isV3PlainRaster(snapshot.raster.objects.get(chain.layerId))
   );
 }
 
-// Conservative per-layer ownership. Even a same-value peer write breaks
-// the chain; independent layers remain eligible for author-local history.
+// Ownership goes by pixel. Even a same-value peer write on a pixel of a step
+// ends that step. Steps on other pixels stay eligible for author-local history.
 export function planRasterHistory(
-  history: RasterHistory,
+  stored: RasterHistory,
   snapshot: DocumentV3Snapshot,
   memberId: string,
   direction: 'undo' | 'redo',
 ) {
-  if (!rasterHistoryIsCurrent(history, snapshot, memberId)) return null;
+  if (!rasterHistoryIsCurrent(stored, snapshot, memberId)) return null;
+  const history = liveRasterHistory(stored, snapshot, memberId);
   let best:
     | {
         layerId: string;
@@ -44,7 +42,7 @@ export function planRasterHistory(
       }
     | undefined;
   for (const chain of history.chains) {
-    if (!currentRasterChain(chain, snapshot, memberId)) continue;
+    if (!editableRasterChain(chain, snapshot)) continue;
     const step = chain.steps[direction === 'undo' ? chain.cursor - 1 : chain.cursor];
     if (!step) continue;
     const priority = direction === 'undo' ? step.revision : step.undoneAt;

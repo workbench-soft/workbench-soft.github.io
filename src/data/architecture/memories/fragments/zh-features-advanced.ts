@@ -4,7 +4,7 @@ const advanced: Arch['features'] = {
   'Memories Pro':
     'expo-iap 通过 Google Play 和 App Store 出售这项购买。每个锁定功能打开前，由一个模块检查购买。手机上的计数器保存当月的 5 次免费搜索，人物列表把照片最多的 3 个人物标为免费。',
   'Desktop sorter': '一款带 Rust 后端的 Tauri 应用整理电脑上的文件夹。它链接与手机相同的文件夹规则 crate。',
-  Archive: '月份列表读取由触发器维护的每天照片数。点一下就按拍摄时间查询这个月的文件。',
+  Months: '月份列表读取由触发器维护的每天照片数。点一下就按拍摄时间查询这个月的文件。',
   'Trip list and places map':
     '旅行列表把出国旅行和国内自驾合在一起，都来自按天统计。WebView 里的 Leaflet 按小网格的照片数画出地图。 即使日期重叠，出国旅行也会按国家显示在各自的卡片上。',
   People:

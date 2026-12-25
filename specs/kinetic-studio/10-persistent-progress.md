@@ -141,6 +141,8 @@ Round timers and turn expiry use persisted server rules; default pause when
 all active players are absent, explicit timed competition policy may use a
 persisted wall-clock deadline announced before start. Never use client time.
 A corrupt checkpoint cannot erase a prior durable completion.
+Owner decision 2026-12-25: after 450 checkpoints in one UTC day (about 30
+minutes of running) a room saves every 30 seconds, and that is accepted.
 
 ## 5. PRG04 — UX, local projects and retention (P0)
 

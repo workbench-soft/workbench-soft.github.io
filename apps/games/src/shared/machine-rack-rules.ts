@@ -1,3 +1,5 @@
+import type { Space } from './machine-space.ts';
+import { spatialRackPose } from './machine-spatial-rack.ts';
 import { PARTS, type Link, type Part } from './machine.ts';
 
 export function rackPair(a: Part, b: Part) {
@@ -18,8 +20,9 @@ export function rackPose(a: Part, b: Part) {
   return { ...pair, along: dx * c + dy * s, normal: -dx * s + dy * c };
 }
 
-export function rackSpacing(a: Part, b: Part) {
-  const pose = rackPose(a, b);
+export function rackSpacing(a: Part, b: Part, space?: Space) {
+  const pair = rackPair(a, b);
+  const pose = pair && (space === 'spatial' ? spatialRackPose(pair) : rackPose(a, b));
   if (!pose) return false;
   const spec = PARTS[pose.rack.kind];
   const reach = spec.w / 2 - (spec.slide?.travel ?? 0) - 5;

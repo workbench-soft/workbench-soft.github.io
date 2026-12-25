@@ -1,6 +1,5 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import type { PartSpec } from '../shared/machine-materials.ts';
-import { spatialSupport } from '../shared/spatial/spatial-catalog.ts';
 import type { Space } from '../shared/machine-space.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
@@ -22,14 +21,12 @@ export const defaultLibraryFilter: LibraryFilter = {
 const all = Object.keys(PARTS) as Kind[];
 // A chute is drawn through depth, so the 2D sheet has no use for it.
 const kinds = all.filter((kind) => !(PARTS[kind] as PartSpec).drawn);
-// A part without 3D physics would stand still in a spatial world, so its card stays out.
-const spatialKinds = all.filter((kind) => spatialSupport(kind).state === 'ready');
 
 export function libraryRows(parts: Part[], level: number, space?: Space): LibraryRow[] {
   const inventory = getLevel(level)?.inventory;
   const remaining = inventorySnapshot(parts, level);
   const t = libraryRowCopy();
-  return (space === 'spatial' ? spatialKinds : kinds).map((kind) => {
+  return (space === 'spatial' ? all : kinds).map((kind) => {
     const available = remaining(kind);
     const allowed = !inventory || Object.hasOwn(inventory, kind);
     return {
