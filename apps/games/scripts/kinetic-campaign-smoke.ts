@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { campaignId } from '../src/shared/machine-curated-campaign.ts';
 import { AxeBuilder } from '@axe-core/playwright';
 import { campaignHintsSmoke } from './kinetic-campaign-hints-smoke.ts';
 import { generatedCampaignSmoke } from './kinetic-campaign-generated-smoke.ts';
@@ -20,6 +21,7 @@ const open = async (page: Page) => {
 
 async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   const title = 'Against gravity';
+  const listed = campaignId(-3);
   await open(a);
   const dialog = a.getByRole('dialog');
   await selectGravityCampaign(dialog);
@@ -32,19 +34,16 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
     await dialog
       .locator('[data-campaign-card]')
       .evaluateAll((cards) => cards.map((card) => Number(card.getAttribute('data-campaign-card')))),
-    [-3, -32],
+    [listed, campaignId(-32)],
   );
   const original = await a.locator('#current-mission').textContent();
   a.once('dialog', (prompt) => void prompt.dismiss());
-  await dialog.locator('[data-campaign-mission="-3"]').click();
-  assert.equal(
-    await a.locator('#current-mission').textContent(),
-    original,
-    'Cancelled mission change keeps the shared design',
-  );
+  await dialog.locator(`[data-campaign-mission="${listed}"]`).click();
+  const shown = await a.locator('#current-mission').textContent();
+  assert.equal(shown, original, 'Cancelled mission change keeps the shared design');
   assert.equal(await dialog.isVisible(), true, 'Cancelling stays in the campaign');
   a.once('dialog', (prompt) => void prompt.accept());
-  await dialog.locator('[data-campaign-mission="-3"]').click();
+  await dialog.locator(`[data-campaign-mission="${listed}"]`).click();
   await Promise.all(
     [a, b].map((page) =>
       page.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Against gravity'),
@@ -53,12 +52,12 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   await campaignHintsSmoke(a, b, hintRequests);
   await open(a);
   await selectGravityCampaign(dialog);
-  await dialog.locator('[data-campaign-path-completed="-3"]').waitFor();
+  await dialog.locator(`[data-campaign-path-completed="${listed}"]`).waitFor();
   await openCampaignExplorer(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
   await dialog.getByLabel('Completion', { exact: true }).selectOption('solved');
-  await dialog.locator('[data-campaign-card="-3"]').waitFor();
-  assert.match((await dialog.locator('[data-campaign-card="-3"]').textContent()) ?? '', /Best: 1 part/);
+  await dialog.locator(`[data-campaign-card="${listed}"]`).waitFor();
+  assert.match((await dialog.locator(`[data-campaign-card="${listed}"]`).textContent()) ?? '', /Best: 1 part/);
   await dialog.getByRole('tab', { name: 'Generated', exact: true }).click();
   await generatedCampaignSmoke(dialog);
   await dialog.getByRole('tab', { name: 'Custom', exact: true }).click();

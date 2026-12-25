@@ -15,4 +15,16 @@ describe('translated construction hints', () => {
     expect(await hint('?mission=' + missionId + '&lang=ja')).toEqual({ missionId, hint: ja[key] });
     expect(await hint('?mission=' + missionId)).toEqual({ missionId, hint: en[key] });
   });
+
+  it('serves a room that still runs a replaced mission the construction of its revision', async () => {
+    for (const [old, listed] of [
+      [-3, -408],
+      [-388, -461],
+    ]) {
+      // prettier-ignore
+      const now = (await hint('?mission=' + listed + '&lang=ru')) as { hint: string };
+      expect(await hint('?mission=' + old + '&lang=ru')).toEqual({ missionId: old, hint: now.hint });
+      expect(now.hint).toMatch(/[а-я]{4}/);
+    }
+  });
 });

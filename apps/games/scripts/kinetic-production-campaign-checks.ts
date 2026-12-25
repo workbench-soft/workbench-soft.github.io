@@ -4,6 +4,7 @@ import { authoredAt } from '../src/shared/machine-authored.ts';
 import { AUTHORED_LEVELS, authoredId } from '../src/shared/machine-authored-public.ts';
 import { CURATED_CAMPAIGN } from '../src/shared/machine-curated-campaign.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
+import { campaignTitle } from '../src/shared/machine-curated-revisions.ts';
 import { missionDimension } from '../src/kinetic/mission-dimension.ts';
 
 export async function productionCampaignCatalogue(page: Page) {
@@ -12,7 +13,7 @@ export async function productionCampaignCatalogue(page: Page) {
   assert.equal(new Set(authored.map((entry) => entry.id)).size, authored.length, 'Authored IDs stay unique');
   assert.deepEqual(
     CURATED_CAMPAIGN.map(({ id, title }) => ({ id, title })),
-    CURATED_CAMPAIGN.map(({ id }) => authored[-2 - id]),
+    CURATED_CAMPAIGN.map(({ id }) => ({ id, title: campaignTitle(authored[-2 - id].title) })),
     'Visible curated missions agree with the authored source; the editor no longer has a level picker',
   );
   await page.locator('#campaign-open').click();
