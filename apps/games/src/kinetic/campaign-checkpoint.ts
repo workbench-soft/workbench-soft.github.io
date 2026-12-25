@@ -7,8 +7,16 @@ import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
 import { localBackupCopy } from './local-backup-copy.ts';
 import { fill } from './i18n/define.ts';
+import { projectPanels } from './project-panels-loader.ts';
+import { updateFeedback } from './feedback-ui.ts';
+import { lazyContentCopy } from '../components/kinetic/lazy-content-copy.ts';
 
-export function openCampaignCheckpoints() {
+export async function openCampaignCheckpoints() {
+  try {
+    await projectPanels.ready();
+  } catch {
+    return updateFeedback('notice', lazyContentCopy().failed);
+  }
   const details = el('blueprint-backups-panel').querySelector('details');
   if (!details) return;
   revealPanel('inspector');

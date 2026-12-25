@@ -30,7 +30,7 @@ export function updateGoalProgress(s: EditorState, progress: number[] = [], chec
       canReplay,
       onReplay: () => simulationAction(s, 'play'),
       onCheckpoint: () => saveCampaignCheckpoint(s),
-      onOpenCheckpoints: openCampaignCheckpoints,
+      onOpenCheckpoints: () => void openCampaignCheckpoints(),
       onSkip: () => skipCurrentMission(s),
     }),
     el('objective-panel'),

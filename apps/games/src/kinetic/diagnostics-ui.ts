@@ -1,6 +1,5 @@
 import { h, render } from 'preact';
 import { DiagnosticsPanel } from '../components/kinetic/DiagnosticsPanel.tsx';
-import { installClientTelemetry } from './client-telemetry.ts';
 import { diagnosticsReport, type DiagnosticsState } from './diagnostics-report.ts';
 import { el } from './dom.ts';
 
@@ -13,7 +12,6 @@ async function write(text: string) {
 
 // Renders once; the report reads the live state when the person presses Copy.
 export function updateDiagnostics(s: DiagnosticsState) {
-  installClientTelemetry();
   const host = el('diagnostics-panel');
   if (!host || mounted.has(s)) return;
   mounted.add(s);
