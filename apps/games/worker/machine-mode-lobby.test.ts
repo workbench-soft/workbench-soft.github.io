@@ -67,3 +67,19 @@ describe('host of an ownerless room', () => {
     expect((await room.state()).host).toBeUndefined();
   });
 });
+
+describe('start of a round', () => {
+  it('keeps a ready player whose connection dropped a moment ago, not one who left', async () => {
+    const room = await modeRoom();
+    const [host, blip, gone] = [room.join('owner'), room.join('editor'), room.join('editor')];
+    await room.send(host, { ...select, mode: 'competition' });
+    for (const client of [blip, gone]) await room.send(client, { t: 'mode-ready', ready: true });
+    room.leave(gone);
+    await room.send(host, { t: 'mode-wake' });
+    room.tick(30_000);
+    room.leave(blip);
+    await room.send(host, { t: 'mode-start' });
+    const ids = (await room.state()).competition?.competitors.map((one) => one.participantId);
+    expect(ids).toEqual([host.id, blip.id]);
+  });
+});
