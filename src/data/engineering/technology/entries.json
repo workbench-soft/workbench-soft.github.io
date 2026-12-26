@@ -132,6 +132,125 @@
       "alternatives": ["React Aria", "Material UI", "Heroicons"],
       "project": "studio",
       "product": "Workbench Soft site"
+    },
+    {
+      "id": "electron",
+      "name": "Electron, webOS TV CLI",
+      "alternatives": ["Tauri", "A native app per system"],
+      "project": "lumiere-player",
+      "product": "Lumiere Player"
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS, PostCSS",
+      "alternatives": ["CSS Modules", "vanilla-extract"],
+      "project": "media-organizer",
+      "product": "Media Organizer"
+    },
+    {
+      "id": "mui",
+      "name": "Material UI, Emotion",
+      "alternatives": ["Radix UI", "Mantine"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
+    },
+    {
+      "id": "motion",
+      "name": "Reanimated, Gesture Handler",
+      "alternatives": ["React Native Animated", "PanResponder"],
+      "project": "skyaltar",
+      "product": "Sky Altar"
+    },
+    {
+      "id": "lists",
+      "name": "FlashList, TanStack Virtual, TanStack Table",
+      "alternatives": ["FlatList", "react-virtuoso", "AG Grid"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "widget",
+      "name": "React Native Android Widget",
+      "alternatives": ["Jetpack Glance", "RemoteViews"],
+      "project": "memoire",
+      "product": "Memoire"
+    },
+    {
+      "id": "macos",
+      "name": "objc2, core-graphics",
+      "alternatives": ["A Swift helper", "Tauri plugins"],
+      "project": "langflip",
+      "product": "Langflip"
+    },
+    {
+      "id": "tray",
+      "name": "tray-icon, self-replace",
+      "alternatives": ["Tauri", "Native tray code per system"],
+      "project": "langflip",
+      "product": "Langflip"
+    },
+    {
+      "id": "shizuku",
+      "name": "Shizuku",
+      "alternatives": ["Android package installer", "Root access"],
+      "project": "app-updater",
+      "product": "WBS Updater"
+    },
+    {
+      "id": "shared",
+      "name": "Shared Workbench Soft packages",
+      "alternatives": ["A private npm registry", "A copy in each app"],
+      "project": "studio",
+      "product": "Workbench Soft"
+    },
+    {
+      "id": "bridges",
+      "name": "UniFFI, JNA, ts-rs",
+      "alternatives": ["Hand-written JNI", "Types copied by hand"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "fonts",
+      "name": "Fontsource, Expo Google Fonts",
+      "alternatives": ["Google Fonts CDN", "System fonts"],
+      "project": "alina-photo",
+      "product": "Alina Photography"
+    },
+    {
+      "id": "gallery",
+      "name": "PhotoSwipe, client-zip",
+      "alternatives": ["GLightbox", "JSZip"],
+      "project": "alina-photo",
+      "product": "Alina Photography"
+    },
+    {
+      "id": "cms",
+      "name": "Sveltia CMS",
+      "alternatives": ["Decap CMS", "Strapi"],
+      "project": "aspirationstyle",
+      "product": "Aspiration Style"
+    },
+    {
+      "id": "qt",
+      "name": "PySide6, Qt",
+      "alternatives": ["tkinter", "Tauri"],
+      "project": "songfactory",
+      "product": "Songfactory"
+    },
+    {
+      "id": "python-web",
+      "name": "Starlette, Uvicorn",
+      "alternatives": ["FastAPI", "Flask"],
+      "project": "songfactory",
+      "product": "Songfactory"
+    },
+    {
+      "id": "state",
+      "name": "Redux Toolkit, RxJS, Zustand",
+      "alternatives": ["React context", "MobX"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
     }
   ],
   "data": [
@@ -211,6 +330,97 @@
       "alternatives": ["WhatsApp Business Platform", "Discord API"],
       "project": "stock-consensus",
       "product": "Консенсус акций"
+    },
+    {
+      "id": "query",
+      "name": "TanStack Query",
+      "alternatives": ["SWR", "RTK Query"],
+      "project": "property-trends",
+      "product": "Property Trends"
+    },
+    {
+      "id": "spreadsheets",
+      "name": "Papa Parse, SheetJS, calamine",
+      "alternatives": ["DuckDB", "A hand-written parser"],
+      "project": "neurohop",
+      "product": "NeuroHop"
+    },
+    {
+      "id": "serde",
+      "name": "Serde, Zod",
+      "alternatives": ["Hand-written checks", "Valibot"],
+      "project": "tripforge",
+      "product": "Tripforge"
+    },
+    {
+      "id": "signing",
+      "name": "RustCrypto, jose, aws4fetch",
+      "alternatives": ["Web Crypto", "AWS SDK"],
+      "project": "neurohop",
+      "product": "NeuroHop"
+    },
+    {
+      "id": "nostr",
+      "name": "Nostr, noble-curves",
+      "alternatives": ["Firebase", "Supabase"],
+      "project": "farnear",
+      "product": "Farnear"
+    },
+    {
+      "id": "web-push",
+      "name": "Web Push",
+      "alternatives": ["Firebase Cloud Messaging", "A constant connection"],
+      "project": "farnear",
+      "product": "Farnear"
+    },
+    {
+      "id": "account-access",
+      "name": "Google and Microsoft sign-in",
+      "alternatives": ["A password form", "Firebase Authentication"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "android-http",
+      "name": "OkHttp, Retrofit, Coil",
+      "alternatives": ["HttpURLConnection", "Ktor"],
+      "project": "songcatcher",
+      "product": "SongCatcher"
+    },
+    {
+      "id": "nas-access",
+      "name": "Service Discovery, sirv",
+      "alternatives": ["A typed address", "nginx"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "page-parsing",
+      "name": "node-html-parser, xmldom, togeojson",
+      "alternatives": ["Cheerio", "Regular expressions"],
+      "project": "medpoisk",
+      "product": "МедПоиск"
+    },
+    {
+      "id": "dates",
+      "name": "chrono, rrule, opening_hours",
+      "alternatives": ["Temporal", "Hand-written date rules"],
+      "project": "alina-photo",
+      "product": "Alina Photography"
+    },
+    {
+      "id": "repetition",
+      "name": "FSRS",
+      "alternatives": ["A fixed ladder of intervals", "SM-2"],
+      "project": "memoire",
+      "product": "Memoire"
+    },
+    {
+      "id": "words",
+      "name": "wordfreq, RapidFuzz, pluralize",
+      "alternatives": ["A language model", "Word lists by hand"],
+      "project": "songfactory",
+      "product": "Songfactory"
     }
   ],
   "media": [
@@ -360,6 +570,97 @@
       "alternatives": ["VexFlow", "SVG with D3"],
       "project": "guitar-upscale",
       "product": "Guitar Upscale"
+    },
+    {
+      "id": "physics",
+      "name": "Three.js, Rapier, Planck.js",
+      "alternatives": ["Babylon.js", "Matter.js", "Unity"],
+      "project": "games",
+      "product": "Workbench Games"
+    },
+    {
+      "id": "images",
+      "name": "resvg, sharp, Pillow",
+      "alternatives": ["ImageMagick", "A headless browser"],
+      "project": "aspirationstyle",
+      "product": "Aspiration Style"
+    },
+    {
+      "id": "charts",
+      "name": "D3 scales and shapes",
+      "alternatives": ["Chart.js", "Recharts"],
+      "project": "property-trends",
+      "product": "Property Trends"
+    },
+    {
+      "id": "sky-data",
+      "name": "d3-celestial, geomagnetism",
+      "alternatives": ["Stellarium data", "A star service online"],
+      "project": "skyaltar",
+      "product": "Sky Altar"
+    },
+    {
+      "id": "vector-tiles",
+      "name": "PMTiles, geo, shapefile",
+      "alternatives": ["tippecanoe", "A tile server"],
+      "project": "property-trends",
+      "product": "Property Trends"
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap extracts, Turf",
+      "alternatives": ["Overpass API", "PostGIS"],
+      "project": "spotthecam",
+      "product": "SpotTheCam"
+    },
+    {
+      "id": "navigation",
+      "name": "MapLibre Navigation",
+      "alternatives": ["Google Navigation SDK", "Mapbox Navigation SDK"],
+      "project": "spotthecam",
+      "product": "SpotTheCam"
+    },
+    {
+      "id": "phone-speech",
+      "name": "Expo Speech Recognition, Edge voices",
+      "alternatives": ["Whisper", "A paid speech service"],
+      "project": "keeppad",
+      "product": "KeepPad"
+    },
+    {
+      "id": "phone-llm",
+      "name": "Gemini Nano, ExecuTorch",
+      "alternatives": ["A cloud model", "Rules in code"],
+      "project": "memoire",
+      "product": "Memoire"
+    },
+    {
+      "id": "signal-math",
+      "name": "Pitchy, FFT, NumPy",
+      "alternatives": ["An audio service", "Essentia"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
+    },
+    {
+      "id": "midi",
+      "name": "Tonal, MIDI files",
+      "alternatives": ["Tone.js Midi", "Hand-written chord tables"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
+    },
+    {
+      "id": "file-tags",
+      "name": "exifr, music-metadata",
+      "alternatives": ["ExifTool", "TagLib"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "board",
+      "name": "PDF.js, Perfect Freehand",
+      "alternatives": ["A conversion server", "tldraw"],
+      "project": "farnear",
+      "product": "Farnear"
     }
   ],
   "operations": [
@@ -460,6 +761,55 @@
       "alternatives": ["AppLovin MAX", "RevenueCat"],
       "project": "tickalot",
       "product": "Tick-a-Lot"
+    },
+    {
+      "id": "rust-services",
+      "name": "Axum, Tokio",
+      "alternatives": ["Actix Web", "A Node server"],
+      "project": "reddit-desk",
+      "product": "Reddit Desk"
+    },
+    {
+      "id": "rust-tools",
+      "name": "Rayon, clap, Zstandard",
+      "alternatives": ["Python scripts", "Shell tools"],
+      "project": "property-trends",
+      "product": "Property Trends"
+    },
+    {
+      "id": "android-tests",
+      "name": "JUnit, Espresso, Robolectric",
+      "alternatives": ["Maestro", "Manual checks"],
+      "project": "farnear",
+      "product": "Farnear"
+    },
+    {
+      "id": "browser-control",
+      "name": "chromiumoxide, Patchright",
+      "alternatives": ["Playwright", "An official API"],
+      "project": "reddit-desk",
+      "product": "Reddit Desk"
+    },
+    {
+      "id": "static-pages",
+      "name": "marked, generate-license-file",
+      "alternatives": ["Astro", "Hand-written HTML"],
+      "project": "tickalot",
+      "product": "Tick-a-Lot"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube Data API",
+      "alternatives": ["Upload by hand", "Browser automation"],
+      "project": "songfactory",
+      "product": "Songfactory"
+    },
+    {
+      "id": "analytics",
+      "name": "Google Analytics",
+      "alternatives": ["Cloudflare Web Analytics", "Plausible"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
     }
   ]
 }

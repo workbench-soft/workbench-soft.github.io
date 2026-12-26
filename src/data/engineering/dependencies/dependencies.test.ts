@@ -5,6 +5,7 @@ import { technologyGroups } from '../technology';
 import { dependencyCopy } from './copy';
 import index from './manifest-index.json';
 import links from './technology-links.json';
+import unexplained from './unexplained.json';
 import { technologyHref, technologyLinks } from './technology-links';
 
 it('lists each known project and dependency at most once', () => {
@@ -31,6 +32,12 @@ it('explains only packages that a project declares', () => {
   const listed = Object.values(links).flat();
   expect(new Set(listed).size).toBe(listed.length);
   expect(listed.filter((name) => !declared.has(name))).toEqual([]);
+});
+
+it('explains each package or lists it with a reason in specs/engineering.md', () => {
+  const declared = new Set(index.projects.flatMap(({ packages }) => packages));
+  const missing = [...declared].filter((name) => technologyHref(name) === undefined);
+  expect(missing.sort()).toEqual([...unexplained].sort());
 });
 
 it('links known package names to existing technology entries', () => {
