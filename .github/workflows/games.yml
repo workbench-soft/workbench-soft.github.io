@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
       - id: affected
         if: github.event_name == 'push'
-        uses: workbench-soft/ci/actions/affected@2257da4a5bac1aabe93623631b14b1d200d5ba22
+        uses: workbench-soft/ci/actions/affected@277af02cdeaf0e6b97389034471dc22a5b869069
         with:
           since: deploy
           product: games
@@ -54,8 +54,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: workbench-soft/ci/actions/source-lines@277af02cdeaf0e6b97389034471dc22a5b869069 # Reviewed shared guard
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: |
           mise x -- pnpm install --frozen-lockfile
           mise run lint
@@ -76,7 +76,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Node and pnpm come from the mise.toml of each app, the same pins as on the PC.
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           working_directory: apps/${{ matrix.app }}
       - run: mise x -- pnpm install --frozen-lockfile
@@ -101,7 +101,7 @@ jobs:
         working-directory: apps/games
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
@@ -125,7 +125,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           working_directory: apps/games
       - name: Build the games
