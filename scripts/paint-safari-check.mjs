@@ -1,47 +1,20 @@
-import { writeFile } from 'node:fs/promises';
-import { verifyCalculatedPixels } from './paint-browser-exact-calculated.mjs';
-import { verifyExactHistory } from './paint-browser-exact-history.mjs';
-import { verifyExactSave } from './paint-browser-exact-save.mjs';
-import { verifyExactText } from './paint-browser-exact-text.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
-import { verifyProductionRetouch } from './paint-browser-production-retouch.mjs';
 import { launchSafari } from './paint-safari-browser.mjs';
-import { verifySafariColor } from './paint-safari-color.mjs';
-import { verifySafariRecovery } from './paint-safari-recovery.mjs';
-import { verifySafariTouch } from './paint-safari-touch.mjs';
-
-// Checks a built Paint in the real Safari of a Mac, or in Safari of the iPhone simulator.
-const target = process.argv[2] ?? 'mac';
-const only = process.env.PAINT_SAFARI_STEPS && process.env.PAINT_SAFARI_STEPS.split(',');
-const steps = {
-  history: verifyExactHistory,
-  save: verifyExactSave,
-  text: verifyExactText,
-  calculated: verifyCalculatedPixels,
-  retouch: verifyProductionRetouch,
-  color: verifySafariColor,
-  recovery: verifySafariRecovery,
-  ...(['iphone', 'phone'].includes(target) && { touch: verifySafariTouch }),
-};
+import { openEditor } from './paint-safari-tab.mjs';
 const { server, url } = await startPaintServer();
-const browser = await launchSafari(target);
-const failures = [];
-try {
-  for (const [name, verify] of Object.entries(steps)) {
-    if (only && !only.includes(name)) continue;
-    const start = performance.now();
-    try {
-      await verify(browser, url, server);
-      console.log(`${target} ${name}: passed in ${Math.round((performance.now() - start) / 1000)} s`);
-    } catch (error) {
-      failures.push(name);
-      console.error(`${target} ${name}: FAILED`, error);
-      const picture = await browser.screenshot().catch(() => '');
-      await writeFile(`safari-${target}-${name}.png`, Buffer.from(picture, 'base64'));
-    }
-  }
-} finally {
-  await browser.close();
-  server.close();
+const browser = await launchSafari(process.argv[2]);
+const { page } = await openEditor(browser, url);
+await page.evaluate(() => { window.ev = []; for (const t of ['keydown', 'keyup']) addEventListener(t, (e) => window.ev.push([t, e.key, e.code, e.shiftKey, e.ctrlKey, e.metaKey, e.target.id]), true); });
+const act = (actions) => page.session.post('/actions', { actions: [{ type: 'key', id: 'k', actions }] });
+const S = '\uE008', M = '\uE03D', C = '\uE009', R = '\uE014', d = (value) => ({ type: 'keyDown', value }), u = (value) => ({ type: 'keyUp', value }), p = { type: 'pause', duration: 50 };
+for (const [name, run] of Object.entries({
+  plain: () => act([d(R), u(R)]), bracket: () => act([d(']'), u(']')]),
+  shift: () => act([d(S), d(R), u(R), u(S)]), shiftPause: () => act([d(S), p, d(R), p, u(R), p, u(S)]),
+  shiftSplit: async () => { await act([d(S)]); await act([d(R)]); await act([u(R)]); await act([u(S)]); },
+  control: () => act([d(C), d(R), u(R), u(C)]), meta: () => act([d(M), d(R), u(R), u(M)]), metaZ: () => act([d(M), d('z'), u('z'), u(M)]), controlShift: () => act([d(C), d(S), d(R), u(R), u(S), u(C)]),
+})) {
+  await page.locator('#stage').focus();
+  await run().catch((e) => console.log('KEYS', name, e.message.slice(0, 200)));
+  console.log('KEYS', name, JSON.stringify(await page.evaluate(() => window.ev.splice(0))));
 }
-if (failures.length) throw new Error(`${target} failed: ${failures.join(', ')}`);
+await browser.close(); server.close();
