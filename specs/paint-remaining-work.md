@@ -256,6 +256,27 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
       size of the phone (P21). Depends on: D02.
       State: verified on a Pixel 11 Pro XL, see the [phone check](../docs/paint-phone-check.md#result-2026-12-25).
 
+## Screen readers, Safari and Windows contrast (W03, W04, W08, W11, W12)
+
+GitHub's own Windows and Mac machines hold real screen readers, Safari and the
+iPhone simulator. Each check runs by hand against the live editor. It opens no
+room and writes nothing to production. A miss gets a fix in its own PR.
+
+- [ ] D06: NVDA on Windows and VoiceOver on a Mac name the tools, the layers, the
+      dialogs and the results of commands (P21). Depends on: none. Paths:
+      `scripts/paint-screen-reader*.mjs`, `paint-screen-reader.yml`. Acceptance:
+      a drawing by keyboard alone, where the reader says each control and result.
+- [ ] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
+      exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
+      `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
+      each pixel, and a reload keeps the picture and its history.
+- [ ] D08: the same check in Safari of the iPhone simulator, with touch, target
+      size and no sideways scroll (P10, P21). Depends on: D07. The simulator runs
+      the iOS engine, but it is not a phone: memory, speed and the Pencil stay open.
+- [ ] D09: a contrast theme of Windows itself shows the active tool, the active
+      layer, fields and focus (P21). Depends on: none. Paths:
+      `scripts/paint-windows-contrast.mjs`, `paint-screen-reader.yml`.
+
 ## Needs a person
 
 - **W02, W01** Windows acceptance with a real disconnect, then the standalone
@@ -279,8 +300,8 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 ## Continuation
 
 - Updated: 2026-12-26. Baseline: `b11082c8`.
-- Active ownership: none.
-- Next: the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
+- Active ownership: D06 to D09, cloud session of 2026-12-26.
+- Next: D06 to D09, then the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
   W01 removes the standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
