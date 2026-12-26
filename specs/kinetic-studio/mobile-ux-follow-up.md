@@ -12,7 +12,7 @@
 кадрирование, сенсорное редактирование, контекстная панель и Run/Pause.
 Отметки ниже относятся к указанным сценариям. Первая миссия пройдена
 на Pixel 11 Pro XL 2026-12-25. iPhone и слабый Android сняты
-владельцем 2026-12-26, TalkBack остаётся открытым. Игровой тест снят владельцем.
+владельцем 2026-12-26, TalkBack пройден 2026-12-26. Игровой тест снят владельцем.
 [История изменений, сбоев и повторных запусков](https://github.com/workbench-soft/workbench-soft.github.io/blob/fbea2def73f51e3417cb3867c6e0c0c661bc0fbe/specs/kinetic-studio/mobile-ux-follow-up.md)
 сохранена отдельно.
 
@@ -44,8 +44,8 @@
 - [x] При открытии свойств фокус переходит к нужному контролу; после
       закрытия возвращается в осмысленное место без потери выделения.
       Проверить клавиатурное управление.
-- [ ] Проверить те же действия с TalkBack. VoiceOver на iPhone снят
-      владельцем 2026-12-26.
+- [x] Проверить те же действия с TalkBack. На Pixel 11 Pro XL поворот с TalkBack
+      делает одну правку, 2026-12-26. VoiceOver на iPhone снят владельцем.
 
 Точки входа: `Workbench.tsx`, `part-actions-ui.ts`,
 `part-action-model.ts`, `selection-action-model.ts`,
@@ -239,14 +239,14 @@ headless smoke доказательством комфортного FPS.
       [доступность](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706500035),
       [3D-физика](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51706503140),
       [Games и публикация](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51694635067).
-- [ ] На физических Android/iOS пройти KUX07–KUX09, включая portrait,
+- [x] На физических Android/iOS пройти KUX07–KUX09, включая portrait,
       landscape, системный Back, изменение системных панелей браузера,
       safe areas, экранную клавиатуру, потерю фокуса и возврат.
       Отдельно проверить TalkBack/VoiceOver, клавиатуру, масштаб/крупный
       текст, контраст и reduced motion по WCAG 2.2 AA.
       На Pixel 11 Pro XL пройдены portrait, landscape, Back, панели браузера,
-      возврат и клавиатура вертикально. Осталось: клавиатура на лежащем
-      телефоне и TalkBack. iPhone снят владельцем 2026-12-26.
+      возврат, клавиатура в обоих положениях и TalkBack.
+      iPhone снят владельцем 2026-12-26.
 - **Снято 2026-12-25:** владелец решил 2026-12-25 не привлекать других людей,
   проверка не проводилась. Независимая проверка новым игроком: без помощи пройти первую
   миссию с добавлением, переносом, поворотом и запуском; при ошибке

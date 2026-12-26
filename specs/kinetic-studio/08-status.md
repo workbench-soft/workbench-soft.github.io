@@ -1637,20 +1637,20 @@ superseded by #800.
 | ----- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | W01   | PARTIAL  | Откат и журналы в рабочей версии (нужен Cloudflare). Слабый Android и iPhone сняты                                                                                        |
 | W02   | VERIFIED | Ничего, #380 закрыт 2026-12-25                                                                                                                                            |
-| W03   | PARTIAL  | TalkBack. iPhone снят. NVDA и VoiceOver на Mac пройдены. Касания на Pixel 11 Pro XL проверены                                                                             |
-| W04   | PARTIAL  | TalkBack. iPhone снят. NVDA и VoiceOver на Mac пройдены. Android: касания, 240 деталей и запуск меню проверены                                                            |
+| W03   | VERIFIED | Ничего: касания и TalkBack на Pixel 11 Pro XL, NVDA и VoiceOver на Mac пройдены; iPhone снят                                                                              |
+| W04   | VERIFIED | Ничего: касания, 240 деталей, запуск и TalkBack на Pixel, NVDA и VoiceOver на Mac пройдены; iPhone снят                                                                   |
 | W05   | VERIFIED | Ничего: миссии проверены тестами, плейтесты C02 сняты владельцем 2026-12-25                                                                                               |
 | W06   | VERIFIED | Ничего                                                                                                                                                                    |
-| W07   | PARTIAL  | Клавиатура на лежащем телефоне. iPhone снят. Касания и клавиатура вертикально проверены на Pixel                                                                          |
+| W07   | VERIFIED | Ничего: касания и клавиатура в обоих положениях проверены на Pixel; iPhone снят                                                                                           |
 | W08   | VERIFIED | Ничего: 59–60 FPS на Pixel 11 Pro XL, слабого телефона нет; сравнение графики и звук людьми сняты                                                                         |
 | W09   | VERIFIED | Ничего: четыре режима пройдены в рабочей версии ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)); матч с людьми снят       |
 | W10   | PARTIAL  | Приложение Games на телефоне. В Chrome на Android уход и возврат проверены                                                                                                |
 | W11   | PARTIAL  | Ссылка на комнату открывает браузер, а не приложение. Android в Chrome проверен                                                                                           |
 | W12   | VERIFIED | Ничего: личная миссия создана и решена в рабочей версии ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)); публикация снята |
-| W13   | PARTIAL  | TalkBack; iPhone снят; NVDA и VoiceOver на Mac пройдены; вычитка носителями снята                                                                                         |
+| W13   | VERIFIED | Ничего: NVDA, VoiceOver на Mac и TalkBack пройдены; iPhone и вычитка носителями сняты                                                                                     |
 | W14   | PARTIAL  | Нагрузка в рабочей версии                                                                                                                                                 |
 | W15   | OPEN     | Независимая приёмка после пунктов выше                                                                                                                                    |
-| W16   | PARTIAL  | S3D08: два пальца, шаг физики и TalkBack на телефоне. NVDA и VoiceOver на Mac пройдены. 60 FPS в 3D на Pixel проверены                                                    |
+| W16   | PARTIAL  | S3D08: рисование жёлоба на телефоне и общая сверка. Два пальца, шаг физики, 60 FPS на Pixel, NVDA и VoiceOver на Mac пройдены                                             |
 | W17   | PARTIAL  | CH07 отложен владельцем 2026-12-25; CH06 решено не делать                                                                                                                 |
 | W18   | VERIFIED | Ничего, #1637 закрыт 2026-12-25                                                                                                                                           |
 
