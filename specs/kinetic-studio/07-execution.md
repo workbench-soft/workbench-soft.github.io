@@ -124,8 +124,9 @@ N08 (соревнование). Все четыре режима входят в
       stable seeds, regression corpus, legacy compatibility.
       159 миссий в кампании. Плейтесты C02 сняты владельцем 2026-12-25.
       Генератор V2 проверен: W05 и W06 VERIFIED, #383 и #384 закрыты.
-- [ ] CH07: генератор V3 со стенами и нишами ([раздел 15](15-walled-challenges.md)).
-      Отложен владельцем 2026-12-25, кода в main нет.
+- [x] CH07: генератор V3 со стенами и нишами ([раздел 15](15-walled-challenges.md)).
+      324 доски, каждая решена тестом. В рабочей версии с `5585fbb7`
+      ([#2959](https://github.com/workbench-soft/workbench-soft.github.io/pull/2959), [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51897332291), [браузеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51897332340)).
 - [x] U01–U04/V01–V03: polished UI, precise editing, keyboard/touch,
       complete visual/audio feedback, reduced motion, low-quality fallback.
       Касания и 240 деталей проверены на Pixel 11 Pro XL 2026-12-25.
@@ -196,8 +197,9 @@ N08 (соревнование). Все четыре режима входят в
       Локальная репетиция отката пройдена 2026-12-24. Проверки, публикация
       и сценарии рабочей версии прошли на `0fcef9fd` 2026-12-25
       ([запись](mobile-ux-follow-up.md#kux10--приёмка-выпуска-0fcef9fd)).
-      **Осталось:** измерение branch coverage для цели 90% (кода нет),
-      оповещения об ошибках игроков, dashboard и срок хранения журналов,
+      Ветки критических правил измеряются каждую ночь, порог 90% на группу
+      ([замер](06-engineering.md)).
+      **Осталось:** оповещения об ошибках игроков, dashboard и срок хранения журналов,
       откат в рабочей версии. Для журналов и отката нужен доступ к аккаунту
       Cloudflare.
 - [ ] No open P0/P1 blocking issue. P2 features explicitly documented

@@ -1,0 +1,35 @@
+name: Kinetic rules coverage
+
+# Q01: at least 90% of the branches of the permission, budget, goal, schema and signal rules
+# have a test. The groups are in apps/games/scripts/kinetic-critical-rules.ts. It takes about
+# twice as long as the tests alone, so it runs once a night and by hand.
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-rules-coverage
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Measure the branches of the critical rules
+        run: mise run rules-coverage

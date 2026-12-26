@@ -72,6 +72,23 @@ describe('Private room deletion', () => {
     for (const ws of sockets) expect(ws.close).not.toHaveBeenCalled();
   });
 
+  it('answers only a deletion until the room is gone', async () => {
+    const { members, sockets } = room();
+    const deletion = new RoomDeletion(storage);
+    const load = vi.fn<() => Promise<void>>(async () => {});
+    await deletion.start(load);
+    expect(load).toHaveBeenCalledOnce();
+    const session = { sim: { running: false } };
+    const parts = { members, peers: { sockets: () => sockets }, session } as never;
+    const roster = new Request(origin + path.replace('/delete', '/roster'), { method: 'POST' });
+    expect(await deletion.answer(roster, parts)).toBeUndefined();
+    expect((await deletion.answer(request(), parts))?.status).toBe(403);
+    expect(deletion.gone).toBe(false);
+    const owner = await members.issue('owner');
+    expect((await deletion.answer(request(owner.token), parts))?.status).toBe(204);
+    expect((await deletion.answer(roster, parts))?.status).toBe(410);
+  });
+
   it('keeps the room when a running machine cannot be saved', async () => {
     const { members, pause, remove } = room(true);
     const owner = await members.issue('owner');
