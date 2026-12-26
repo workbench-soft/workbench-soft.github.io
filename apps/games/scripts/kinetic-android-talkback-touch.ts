@@ -30,28 +30,34 @@ export async function talkbackFinger(serial: string, program: string, width: num
   await delay(2500);
   let touch = 0;
   const inject = (...events: number[]) => send('inject', { events: [...events, EV.SYN, 0, 0] });
-  async function tap(x: number, y: number, holdMs = 50) {
-    const start = [EV.ABS, AXIS.slot, 0, EV.ABS, AXIS.id, ++touch, EV.ABS, AXIS.x, x, EV.ABS, AXIS.y, y];
-    inject(...start, EV.KEY, BTN_TOUCH, 1);
-    // A real finger is never still, and Chrome looks for the control under it when it moves.
-    for (let moved = 0; moved < holdMs - 100; moved += 60) {
-      inject(EV.ABS, AXIS.x, x + ((moved / 60) % 2 ? 6 : -6));
-      await delay(60);
+  const wait = (duration: number) => send('delay', { duration });
+  const down = (x: number, y: number) =>
+    inject(EV.ABS, AXIS.slot, 0, EV.ABS, AXIS.id, ++touch, EV.ABS, AXIS.x, x, EV.ABS, AXIS.y, y, EV.KEY, BTN_TOUCH, 1);
+  const up = () => inject(EV.ABS, AXIS.id, -1, EV.KEY, BTN_TOUCH, 0);
+  /** A real finger is never still, and Chrome looks for the control under it when it moves. */
+  async function rest(x: number, y: number) {
+    down(x, y);
+    for (let move = 0; move < 10; move++) {
+      wait(60);
+      inject(EV.ABS, AXIS.x, x + (move % 2 ? 6 : -6));
     }
-    await delay(50);
-    inject(EV.ABS, AXIS.id, -1, EV.KEY, BTN_TOUCH, 0);
+    up();
+    await delay(1700);
   }
   return {
-    rest: (x: number, y: number) => tap(x, y, 700),
+    rest,
     /** A resting finger moves the TalkBack focus to what is under it. Two quick taps activate it. */
-    async activate(x: number, y: number, focused?: () => Promise<void>) {
-      await tap(x, y, 700);
-      await delay(1000);
-      await focused?.();
-      await tap(x, y);
-      await delay(90);
-      await tap(x, y);
-      await delay(900);
+    async activate(x: number, y: number, focused: () => Promise<void>) {
+      await rest(x, y);
+      await focused();
+      // The phone times the taps itself, because the cable adds a delay that varies.
+      for (let tap = 0; tap < 2; tap++) {
+        down(x, y);
+        wait(40);
+        up();
+        wait(80);
+      }
+      await delay(1200);
     },
     close: () => void child.stdin.end(),
   };
