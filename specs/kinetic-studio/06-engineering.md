@@ -151,6 +151,21 @@ Coverage: целевой >=90% branch coverage критических pure domai
 rules (permissions, budgets, goals, schema, signal logic); не гнаться
 за бессмысленным 100% UI coverage. Review uncovered paths.
 
+Измерение: `mise run rules-coverage` в `apps/games`, каждую ночь
+`kinetic-rules-coverage.yml`. Список правил лежит в
+`scripts/kinetic-critical-rules.ts`, и порог 90% действует на каждую группу
+отдельно, поэтому хорошо проверенная группа не скрывает слабую.
+
+| Группа, 2026-12-26          | Было  | Стало |
+| --------------------------- | ----- | ----- |
+| Права                       | 85,9% | 96,8% |
+| Бюджеты                     | 87,7% | 95,4% |
+| Цели                        | 92,2% | 92,2% |
+| Схемы, миграции, валидаторы | 90,7% | 90,7% |
+| Логика сигналов             | 96,3% | 96,3% |
+
+Это ветки кода, которые тест хотя бы раз прошёл, а не доля верных правил.
+
 ## Q02 — CI и релиз (P0)
 
 - Каждый PR запускает formatter/lint, TypeScript, Vitest, architecture
