@@ -8,24 +8,23 @@ import { design, launchMission } from './kinetic-ios-first-mission.ts';
 import { iphonePage } from './kinetic-ios-page.ts';
 import { choosePart } from './kinetic-ios-parts-panel.ts';
 
-/** The first mission with TalkBack on: focus with a tap, activate with a double tap. TalkBack goes off at the end. */
+/** Place, turn and run a part of the first mission with TalkBack on: focus with a tap, activate with a double tap. TalkBack goes off at the end. */
 const { ANDROID_SERIAL: serial, KINETIC_SCREENSHOT_DIR: shots = '.', ADB: program = 'adb' } = process.env;
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'https://games.workbench-soft.com';
 assert.ok(serial, 'ANDROID_SERIAL names the connected phone');
 const screenReader = await talkbackSwitch(serial, program);
-const { shell, width, height } = screenReader;
+const { width, height } = screenReader;
 const glass = (name: string) => screenReader.glass(`${shots}/${name}.png`);
 const device = await openAndroid(serial, shots, program);
 const finger = await talkbackFinger(serial, program, width, height);
 let talking = false;
-let touches = 0;
 const spoken = {
   ...device,
   async touch(points: { x: number; y: number }[]) {
     if (!talking) return device.touch(points);
     const ratio = await device.read(() => devicePixelRatio);
     return finger.activate(Math.round(points[0].x * ratio), Math.round(points[0].y * ratio), () =>
-      glass('talkback-focus-' + ++touches),
+      screenReader.focused(shots),
     );
   },
 };
@@ -65,7 +64,6 @@ try {
   await finger.rest(width / 2, Math.round(height * 0.8));
   await delay(3000);
   talking = true;
-  console.log('TALKBACK on, touch exploration', await shell('settings get secure touch_exploration_enabled'));
   await glass('talkback-on');
   await launchMission(page, true);
   await device.read(listen);
@@ -85,7 +83,7 @@ try {
   await page.until('the end of the run', () => document.getElementById('mode')?.textContent !== 'RUNNING');
   console.log('TALKBACK said', JSON.stringify(await device.read(() => (globalThis as { said?: string[] }).said)));
   await glass('talkback-end');
-  console.log('PASS first mission with TalkBack');
+  console.log('PASS place, turn and run a part with TalkBack');
 } catch (error) {
   await glass('talkback-failed');
   throw error;
