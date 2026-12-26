@@ -86,7 +86,7 @@ so visitors can find details and dependencies for each product.
 - [x] ENG-01: Publish the Engineering technology catalog in all 9 languages.
       Check locale parity, verify public product examples and compare the rendered
       English and Russian pages on desktop and mobile.
-- [ ] ENG-02: Reconcile the catalog with direct dependencies and tools across
+- [x] ENG-02: Reconcile the catalog with direct dependencies and tools across
       the public portfolio. Record any entries that still need a documented use,
       reason or alternative. Check the live Engineering section after publication.
 - [x] ENG-03: Add a project library index. List names found in the tracked
@@ -123,7 +123,7 @@ index. Chrome verified keyboard access, the KeepPad dependency list, project
 links, no catalog overflow and no axe-core violations in English at 1365 px
 and Russian at 360 px.
 
-ENG-02 remains open. The snapshot establishes that packages were declared.
+ENG-02 stayed open at that point. The snapshot establishes that packages were declared.
 It does not establish each package's use, the reason for choosing it or an
 alternative. The organization register row is pending while its index file
 is claimed by the Consdr design progress work.
@@ -148,6 +148,14 @@ managed GitHub sync.
 - **Unrecorded reasons** an entry without a decision in its project gives the use
   and the trade-off. Its other options are known alternatives, with no claim
   that the studio tried them.
+- **Delivery** [#2950](https://github.com/workbench-soft/workbench-soft.github.io/pull/2950)
+  merged as `cf9ee588` and [#2951](https://github.com/workbench-soft/workbench-soft.github.io/pull/2951)
+  as `e9d6716e`. [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51870456210)
+  passed.
+- **Live check** on 26 December each of the 9 pages holds 115 entries. In Chromium
+  at 1365 px and 360 px, in English and Russian, each of the 92 link targets
+  opened its entry with no overflow. Axe ran on the built page and found no
+  violation in the catalog.
 - **Outside the index** Archon, git-aliases and gh-review-notify declare no
   package. The repo of Memories for Windows is gone, so its manifest can't be read.
 - **Index** read each manifest on `origin/main` again. Shuttrix and Media
