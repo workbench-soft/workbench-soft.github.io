@@ -37,6 +37,7 @@ export async function talkbackFinger(serial: string, program: string, width: num
     inject(EV.ABS, AXIS.id, -1, EV.KEY, BTN_TOUCH, 0);
   }
   return {
+    rest: (x: number, y: number) => tap(x, y, 700),
     /** A resting finger moves the TalkBack focus to what is under it. Two quick taps activate it. */
     async activate(x: number, y: number, focused?: () => Promise<void>) {
       await tap(x, y, 700);

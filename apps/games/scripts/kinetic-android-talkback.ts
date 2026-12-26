@@ -57,6 +57,9 @@ try {
   await screenReader.on();
   await delay(12_000);
   await device.front();
+  // Chrome lists the controls of a page only after the first touch of a screen reader. This one is on empty space.
+  await finger.rest(width / 2, Math.round(height * 0.8));
+  await delay(4000);
   talking = true;
   console.log('TALKBACK on, touch exploration', await shell('settings get secure touch_exploration_enabled'));
   await glass('talkback-on');
