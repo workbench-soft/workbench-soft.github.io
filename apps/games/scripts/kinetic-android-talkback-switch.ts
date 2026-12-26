@@ -33,7 +33,7 @@ export async function talkbackSwitch(serial: string, program: string) {
       await shell(`settings put secure ${SETTINGS[0]} '${services}'; settings put secure ${SETTINGS[1]} 1`);
     },
     /** The timer goes too, or it would switch TalkBack off in the middle of the next run. */
-    off: () => shell(`${back}; kill $(cat ${TIMER}); rm -f ${TIMER}`),
+    off: () => shell(`${back}; kill -9 $(cat ${TIMER}); rm -f ${TIMER}`),
     /** Without TalkBack the same touches press the buttons, so every step makes sure that it is still on. */
     async focused(shots: string) {
       await glass(`${shots}/talkback-focus-${++pictures}.png`);
