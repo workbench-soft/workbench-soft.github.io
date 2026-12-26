@@ -5,44 +5,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { pageInput } from './paint-safari-input.mjs';
 import { locate } from './paint-safari-locator.mjs';
 import { callPage } from './paint-safari-session.mjs';
-
-/** Runs in the page: keeps uncaught errors, and the files that the page hands over to save. */
-function watchPage() {
-  window.paintErrors ??= [];
-  if (window.paintFiles) return;
-  window.paintFiles = [];
-  addEventListener('error', ({ message }) => window.paintErrors.push(message));
-  addEventListener('unhandledrejection', ({ reason }) => window.paintErrors.push(String(reason)));
-  const native = HTMLAnchorElement.prototype.click;
-  HTMLAnchorElement.prototype.click = function () {
-    if (!this.download) return native.call(this);
-    const name = this.download;
-    const read = async () => new Uint8Array(await (await fetch(this.href)).arrayBuffer());
-    window.paintFiles.push(
-      read().then((bytes) => {
-        let text = '';
-        for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
-        return { name, bytes: btoa(text) };
-      }),
-    );
-  };
-}
-
-async function clearStorage() {
-  localStorage.clear();
-  sessionStorage.clear();
-  const wipe = ({ name }) =>
-    new Promise((resolve, reject) => {
-      const request = indexedDB.deleteDatabase(name);
-      request.onsuccess = resolve;
-      request.onerror = () => reject(request.error);
-    });
-  await Promise.all((await indexedDB.databases()).map(wipe));
-}
+import { clearStorage, watchPage } from './paint-safari-watch.mjs';
 
 /** A page with the Playwright calls of the pixel checks. Each new page starts with empty storage. */
 export function openPage(session, options) {
   const heard = [];
+  const scripts = [];
   const call = (work, ...args) => callPage(session, work, args);
   const report = async () => {
     const errors = await call(() => (window.paintErrors ?? []).splice(0)).catch(() => []);
@@ -51,6 +19,7 @@ export function openPage(session, options) {
   const visit = async (url) => {
     await session.post('/url', { url });
     await call(watchPage);
+    for (const script of scripts) await call(script);
   };
   const waitForFunction = async (work, arg, { timeout = 60_000 } = {}) => {
     // The answer can be an element, which can't leave the page.
@@ -64,10 +33,14 @@ export function openPage(session, options) {
     ...pageInput(session, options),
     locator: (css, { hasText } = {}) => locate(page, [{ css, text: hasText }]),
     getByRole: (role, { name, exact } = {}) => locate(page, [{ role, title: name, exact }]),
+    getByLabel: (name) => locate(page, [{ role: 'field', title: name }]),
+    // WebDriver has no script before the page starts, so this one runs right after the page has loaded.
+    addInitScript: (script) => scripts.push(script),
     on: (event, listener) => event === 'pageerror' && heard.push(listener),
     evaluate: call,
     title: () => session.get('/title'),
     waitForFunction,
+    open: visit,
     async goto(url) {
       await visit(new URL('icon.svg', url).href);
       await call(clearStorage);

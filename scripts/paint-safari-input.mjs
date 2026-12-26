@@ -1,3 +1,5 @@
+import { setTimeout as delay } from 'node:timers/promises';
+
 const keys = {
   Shift: '\uE008',
   Control: '\uE009',
@@ -21,6 +23,7 @@ const keys = {
 export function alignedBox(node) {
   if (node.id === 'stage') {
     const view = node.closest('.viewport');
+    view.scrollIntoView({ block: 'center' });
     view.style.translate = 'none';
     const { x, y } = node.getBoundingClientRect();
     view.style.translate = `${Math.round(x) - x}px ${Math.round(y) - y}px`;
@@ -52,6 +55,8 @@ export function pageInput(session, { pointer = 'mouse', control = 'Control' } = 
       const actions = [...gesture, { type: 'pointerUp', button: 0 }];
       [held, gesture] = [false, []];
       await act([{ type: 'pointer', id: pointer, parameters: { pointerType: pointer }, actions }]);
+      // A browser ignores a tap within 0.1 s of a finger stroke. No hand is that fast.
+      if (pointer === 'touch') await delay(200);
     },
   };
   const press = async (chord) => {
@@ -61,5 +66,20 @@ export function pageInput(session, { pointer = 'mouse', control = 'Control' } = 
     const up = codes.toReversed().map((value) => ({ type: 'keyUp', value }));
     await act([{ type: 'key', id: 'keyboard', actions: [...down, ...up] }]);
   };
-  return { mouse, keyboard: { press } };
+  /** Two fingers start side by side and move apart. */
+  const pinch = (from, to) =>
+    act(
+      from.map((start, finger) => ({
+        type: 'pointer',
+        id: 'finger' + finger,
+        parameters: { pointerType: 'touch' },
+        actions: [
+          moved(start),
+          { type: 'pointerDown', button: 0 },
+          { ...moved(to[finger]), duration: 400 },
+          { type: 'pointerUp', button: 0 },
+        ],
+      })),
+    );
+  return { mouse, pinch, keyboard: { press } };
 }

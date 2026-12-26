@@ -12,6 +12,7 @@ function find(steps) {
     spinbutton: 'input[type=number]',
     combobox: 'select',
     application: '[role=application]',
+    field: 'input, select, textarea',
   };
   const titled = (node) => document.getElementById(node.getAttribute('aria-labelledby'))?.textContent;
   const name = (node) => (node.ariaLabel ?? titled(node) ?? node.labels?.[0]?.innerText ?? node.textContent).trim();
@@ -78,6 +79,7 @@ export function locate(page, steps) {
     waitFor: ({ state = 'visible', timeout } = {}) => until(states[state], timeout),
     setInputFiles: ({ name, mimeType, buffer }) => read(chooseFile, name, mimeType, buffer.toString('base64')),
     locator: (css, { hasText } = {}) => locate(page, [...steps, { css, text: hasText }]),
+    getByLabel: (name) => locate(page, [...steps, { role: 'field', title: name }]),
     getByRole: (role, { name, exact } = {}) => locate(page, [...steps, { role, title: name, exact }]),
   };
 }

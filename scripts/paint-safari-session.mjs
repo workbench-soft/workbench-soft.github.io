@@ -25,12 +25,12 @@ export async function openSession(server, capabilities) {
     capabilities: created.capabilities,
     get: (path) => send('GET', base + path),
     post: (path, body) => send('POST', base + path, body),
-    close: () => send('DELETE', base),
+    close: (path = '') => send('DELETE', base + path),
   };
 }
 
 /** The simulator can take minutes to answer the first time. */
-async function start(create, tries = 4) {
+async function start(create, tries = 8) {
   for (let turn = 1; ; turn++) {
     try {
       return await create();

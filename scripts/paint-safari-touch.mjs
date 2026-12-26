@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { verifyPhoneAccess } from './paint-android-access.mjs';
+import { press, snapshot } from './paint-android-strokes.mjs';
+import { drag } from './paint-browser-pointer.mjs';
+import { openEditor } from './paint-safari-tab.mjs';
+
+/** A finger draws, 2 fingers zoom, and each view of the editor fits a phone. */
+export async function verifySafariTouch(browser, url) {
+  const { page, errors, tab } = await openEditor(browser, url);
+  await press(tab, '[data-tool="brush"]');
+  await page.evaluate(() => {
+    window.paintPointers = [];
+    addEventListener('pointerdown', ({ pointerType }) => window.paintPointers.push(pointerType), true);
+  });
+  const start = await snapshot(tab);
+  await drag(page, { x: 200, y: 200 }, { x: 700, y: 200 });
+  assert.notEqual((await snapshot(tab)).pixels, start.pixels, 'A finger draws');
+  assert.deepEqual(await page.evaluate(() => window.paintPointers), ['touch'], 'Safari names the finger');
+  await press(tab, '#undo');
+  assert.equal((await snapshot(tab)).pixels, start.pixels, 'Undo restores each pixel');
+  const { x, y, width, height } = await page.locator('#stage').boundingBox();
+  const at = (left, top) => [x + left * width, y + top * height];
+  await page.pinch([at(0.42, 0.45), at(0.58, 0.55)], [at(0.15, 0.2), at(0.85, 0.8)]);
+  await tab.wait(300);
+  assert.ok((await page.locator('#stage').boundingBox()).width > width * 1.5, 'Two fingers zoom in');
+  assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'A pinch leaves the picture and history alone');
+  await press(tab, '#fit');
+  const views = await verifyPhoneAccess(tab);
+  await page.close();
+  assert.deepEqual(errors, []);
+  console.log(`Touch: finger, pinch and Undo. Accessibility rules, 44 px targets and width pass in ${views}`);
+}
