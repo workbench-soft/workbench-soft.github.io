@@ -33,7 +33,12 @@ export async function talkbackFinger(serial: string, program: string, width: num
   async function tap(x: number, y: number, holdMs = 50) {
     const start = [EV.ABS, AXIS.slot, 0, EV.ABS, AXIS.id, ++touch, EV.ABS, AXIS.x, x, EV.ABS, AXIS.y, y];
     inject(...start, EV.KEY, BTN_TOUCH, 1);
-    await delay(holdMs);
+    // A real finger is never still, and Chrome looks for the control under it when it moves.
+    for (let moved = 0; moved < holdMs - 100; moved += 60) {
+      inject(EV.ABS, AXIS.x, x + ((moved / 60) % 2 ? 6 : -6));
+      await delay(60);
+    }
+    await delay(50);
     inject(EV.ABS, AXIS.id, -1, EV.KEY, BTN_TOUCH, 0);
   }
   return {
