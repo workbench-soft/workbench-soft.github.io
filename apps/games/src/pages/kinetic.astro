@@ -52,6 +52,8 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
       import { loadLanguagePack } from '../kinetic/i18n/packs.ts';
       import { opensWorkshop } from '../kinetic/entry-route.ts';
       import { startKinetic } from '../kinetic/startup.ts';
+      import { followRoomLinks } from '../game/room-links.ts';
+      void followRoomLinks();
       await startKinetic(async () => {
         await loadLanguagePack();
         if (opensWorkshop(new URL(location.href))) {

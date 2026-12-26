@@ -1,4 +1,5 @@
 // Android App Links: a tap on https://games.workbench-soft.com/games/r/CODE opens the app on that room.
+import { kineticPage } from './kinetic-link.ts';
 import { BASE } from '../shared/paths.ts';
 import { CODE_RE } from '../shared/protocol.ts';
 import { codeFromLocation, isNative } from './platform.ts';
@@ -14,6 +15,8 @@ export function roomFromLink(url: string): string | null {
 
 /** The address of the room of a link, or null when that room is open already or the link is another one. */
 const roomPage = (url: string) => {
+  const kinetic = kineticPage(url);
+  if (kinetic) return kinetic;
   const code = roomFromLink(url);
   return code && code !== codeFromLocation() ? `${BASE}/room/?code=${code}` : null;
 };

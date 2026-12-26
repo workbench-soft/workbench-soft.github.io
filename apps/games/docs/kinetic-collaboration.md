@@ -5,6 +5,10 @@ How people build one machine together in a Kinetic room.
 Private invitations use the Games site in the app and the current site in a browser.
 Only the room ID and the invitation fragment travel with the link.
 
+The app handles Kinetic links delivered at startup or while it runs. It keeps
+only the room and a valid private invitation. Android still opens web links in
+the browser until the app supports authenticated room connections.
+
 ## Room rules
 
 The owner of a private workshop sets three rules under **Room access**, each
