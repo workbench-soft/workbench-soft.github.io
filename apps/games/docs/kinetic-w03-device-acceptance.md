@@ -36,6 +36,8 @@ the quota allows. Record the run URL and source SHA in the release ledger.
 
 ## Physical-device and screen-reader checks
 
+The owner dropped the iPhone and iPad checks on 2026-12-26. They were not run.
+
 1. On an Android phone with Chrome and an iPhone or iPad with Safari,
    place parts, connect them, switch between 2D and 3D, and run and reset
    the lessons by touch. If the device lacks WebGL, confirm the 2D view
