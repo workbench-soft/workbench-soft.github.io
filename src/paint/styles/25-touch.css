@@ -16,13 +16,18 @@
     align-content: center;
   }
 }
-/* The file buttons and the icon keep one header row on narrow phones. The link has its own name. */
+/* The file buttons and the icon keep one header row on narrow phones. The name is the main heading, so it stays for
+   screen readers. */
 @media (pointer: coarse) and (max-width: 400px) {
   .brand {
     justify-content: center;
     min-width: var(--wbs-component-button-minimum);
   }
   .brand strong {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

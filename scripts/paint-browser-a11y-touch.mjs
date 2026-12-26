@@ -34,6 +34,8 @@ async function openEditor(browser, url, viewport) {
   const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true });
   await page.goto(url);
   await page.locator('#layerList .layer-row').first().waitFor();
+  const heading = page.locator('.brand [role="heading"][aria-level="1"]');
+  assert.ok(await heading.evaluate((node) => node.checkVisibility()), 'A screen reader finds the main heading');
   return page;
 }
 
