@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { createInvitation, revokeInvitations } from '../../kinetic/private-room-api.ts';
-import { roomLink } from '../../kinetic/room-address.ts';
+import { inviteLink } from '../../kinetic/invite-link.ts';
 import { lazyContent } from './lazy-content.tsx';
 import { tutorialInvitationCreated } from '../../kinetic/tutorial-bridge.ts';
 import { roomPanelCopy } from './room-panel-copy.ts';
@@ -20,7 +20,7 @@ export function RoomInvitations({ room }: { room: string }) {
     setStatus('');
     try {
       const token = await createInvitation(room, role);
-      setLink(roomLink(new URL(location.href), room, token).href);
+      setLink(inviteLink(room, token));
       setStatus(t.ready);
       tutorialInvitationCreated(room);
     } catch {

@@ -2,6 +2,9 @@
 
 How people build one machine together in a Kinetic room.
 
+Private invitations use the Games site in the app and the current site in a browser.
+Only the room ID and the invitation fragment travel with the link.
+
 ## Room rules
 
 The owner of a private workshop sets three rules under **Room access**, each
