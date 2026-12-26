@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint heading on narrow phones:** a screen reader finds the main heading again on phones up to 400 px wide, such as most iPhones.
 - **Each library explained:** 50 new texts in the Engineering section say what a library does and what it costs. A tap on a package name opens its text.
 - **Library index of 26 December:** the Engineering section lists 38 projects, Media Organizer among them. About half of the package names now open the text that explains them.
 - **Paint shared rooms open again after a crash:** a reopened tab waits up to 5 seconds until the browser frees the room from the closed tab. Before, it could open a local project instead.
