@@ -26,7 +26,8 @@ export async function launchMission(page: IphonePage, local: boolean) {
   if (local) await page.device.read(() => void Object.defineProperty(navigator, 'onLine', { get: () => false }));
   await page.tap('[data-menu-mode="campaigns"]');
   await page.tap(`[data-campaign-series="${series.id}"]`);
-  await page.tap(`[data-campaign-path-next="${first.id}"]`);
+  // A player who has already finished this level finds it under the completed ones.
+  await page.tap(`[data-campaign-path-next="${first.id}"], [data-campaign-path-completed="${first.id}"] button`);
   const status = local ? 'Local project' : 'Connected';
   await page.until(status, (want) => document.getElementById('status')?.textContent === want, status);
 }
