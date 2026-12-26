@@ -76,6 +76,7 @@ try {
   await delay(1200);
   const placed = await design(page);
   assert.equal(placed.parts.length, start.parts.length + 1, 'TalkBack places a part');
+  await page.tap('#close-inspector');
   await page.tap('#part-context-rotate-right');
   await delay(1200);
   assert.notEqual((await design(page)).angle, placed.angle, 'TalkBack turns the part');
