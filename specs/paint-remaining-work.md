@@ -93,6 +93,10 @@ after an interrupted request, in the authenticated local Worker test.
       on: none. Paths: `scripts/paint-live-rooms.mjs`. Evidence: passed on 2026-12-26,
       see [live rooms](../docs/paint-final-acceptance.md#live-editor-and-live-rooms-2026-12-26).
 
+- [x] C13: a PC and an Android phone in one version 3 room (P15, P17, P18). Depends
+      on: C11. Paths: `scripts/paint-two-device-*.mjs`. Evidence: all 5 steps passed, see
+      the [Pixel run](../docs/paint-v3-physical-staging.md#result-on-a-pixel-2026-12-26).
+
 ### Design of C10
 
 Baseline: main `eb98be43`. The journal holds 1 `pending` entry with the exact
@@ -262,11 +266,8 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
   `scripts/person-steps/paint-gemini-real.ps1`.
 - **W06** SeedVR2 and a separate graphics card, see
   [not measured](../docs/paint-upscale-real.md#not-measured).
-- **W09** an unlocked Android phone on USB for 5 minutes, for the
-  [two-device check](../docs/paint-v3-physical-staging.md#run-the-check-with-a-pc-and-an-android-phone).
-  `scripts/person-steps/paint-two-devices.ps1` runs it.
-  It passes with a second browser of the PC. On the phone only its first step has
-  passed so far. Then the owner chooses whether to turn version 3 rooms on.
+- **W09** the owner's choice whether to turn version 3 rooms on in production. The
+  two-device check passed, see C13.
 - **W04** the owner's choice whether Paint asks the browser to keep projects.
 - **W03, W04, W08, W10, W11, W12** an iPhone, Safari, a real stylus, a screen
   reader, Windows high contrast and native speakers for the 9 languages.
@@ -277,9 +278,9 @@ opens a local Paint in one own tab of its Chrome. The check reads no other tab.
 
 ## Continuation
 
-- Updated: 2026-12-26. Baseline: `8a2c0311`.
+- Updated: 2026-12-26. Baseline: `b11082c8`.
 - Active ownership: none.
-- Next: the owner runs the 3 scripts in `TODO.md`. After a pass, W01 removes the
-  standalone page.
+- Next: the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
+  W01 removes the standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.

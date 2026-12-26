@@ -9,9 +9,9 @@ candidate SHA. The public editor and Worker stay outside this run.
 One command starts an empty room service and the test editor on the PC. The
 phone reaches both over the USB cable, so no traffic leaves the 2 devices.
 
-`scripts/person-steps/paint-two-devices.ps1` does the steps below on Windows and
-keeps the screen of the phone on meanwhile. To run them one by one, unlock the
-phone, leave it alone for 5 minutes and run in PowerShell:
+`scripts/person-steps/paint-two-devices.ps1` does the steps below on Windows. It
+keeps the screen of the phone on meanwhile, unless a policy of the phone forbids that. To run them one by one, unlock the
+phone, let no other program use it for 5 minutes and run in PowerShell:
 
 ```powershell
 $env:PUBLIC_PAINT_STAGING_EDITOR_ORIGIN = 'https://localhost:8443'
@@ -39,6 +39,16 @@ mise x -- node scripts/paint-two-device-check.mjs
   settings of the phone stay as they are.
 - **Without a phone** `PAINT_TWO_DEVICE_STAND_IN=1` uses a second browser of the
   PC in its place. It checks the script, and doesn't count as a second device.
+
+### Result on a Pixel (2026-12-26)
+
+All 5 steps passed on a Pixel 11 Pro XL with Android 17 and Chrome 159, together
+with Chrome on the PC. The editor and the service came from `b11082c8`.
+
+- **Not covered** a real loss of the phone's own network, since the USB cable
+  carries the traffic, and the live service. Version 3 rooms stay off there.
+- **First try** steps 1 and 2 passed. Then another program opened its app on the
+  phone during a stroke, so the check stopped.
 
 The sections below describe the same check by hand on any 2 devices.
 
