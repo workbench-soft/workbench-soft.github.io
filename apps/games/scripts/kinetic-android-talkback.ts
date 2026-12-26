@@ -35,6 +35,10 @@ const quiet = async () => {
   await device.open(origin + '/robots.txt');
   await page.until('quiet page', () => location.pathname === '/robots.txt' && document.readyState === 'complete');
 };
+const menu = async () => {
+  await device.open(origin + '/games/kinetic/?lang=en');
+  await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
+};
 /** What the page announces by itself, in order. TalkBack reads the same live regions. */
 const listen = () => {
   const said: string[] = ((globalThis as { said?: string[] }).said = []);
@@ -51,15 +55,15 @@ try {
   await quiet();
   console.log('TALKBACK saved', await device.read(saveUserData));
   await device.read(clearUserData);
-  await device.open(origin + '/games/kinetic/?lang=en');
-  await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
+  await menu();
   await page.calibrate();
   await screenReader.on();
-  await delay(12_000);
+  await delay(8000);
   await device.front();
-  // Chrome lists the controls of a page only after the first touch of a screen reader. This one is on empty space.
+  // Chrome lists the controls for a screen reader only in a page that opens after TalkBack is on.
+  await menu();
   await finger.rest(width / 2, Math.round(height * 0.8));
-  await delay(4000);
+  await delay(3000);
   talking = true;
   console.log('TALKBACK on, touch exploration', await shell('settings get secure touch_exploration_enabled'));
   await glass('talkback-on');
