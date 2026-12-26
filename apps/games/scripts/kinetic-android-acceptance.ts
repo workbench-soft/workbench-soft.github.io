@@ -54,6 +54,7 @@ try {
   await step('start on 4G', async () => {
     await startup(page, device, 'menu', origin + '/games/kinetic/?lang=en');
     await device.read(() => void Object.defineProperty(navigator, 'onLine', { get: () => false }));
+    await page.calibrate();
     await page.tap('[data-menu-mode="workshop"]');
     await page.until('project', () => new URL(location.href).searchParams.has('draft'));
     await startup(page, device, 'local workshop', await device.read(() => location.href));

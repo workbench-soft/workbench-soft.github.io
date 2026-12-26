@@ -132,8 +132,9 @@ N08 (соревнование). Все четыре режима входят в
       Сравнение графики и прослушивание звука людьми сняты владельцем.
       Каждый режим игры проверен клавиатурой, axe и на двух размерах телефона
       ([#2769](https://github.com/workbench-soft/workbench-soft.github.io/pull/2769)).
-- [ ] U01–U04/V01–V03-VERIFY: клавиатура на лежащем телефоне, два пальца
-      в 3D на телефоне. iPhone снят владельцем 2026-12-26.
+- [x] U01–U04/V01–V03-VERIFY: клавиатура на лежащем телефоне и два пальца в 3D
+      пройдены на Pixel 11 Pro XL 2026-12-26 ([замеры](../../apps/games/docs/kinetic-w04-device-acceptance.md#result-record)).
+      iPhone снят владельцем 2026-12-26.
 - [x] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
       Масштаб 100, 200 и 400%, контраст, forced colors и работа
@@ -148,8 +149,10 @@ N08 (соревнование). Все четыре режима входят в
       первую миссию до победы ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51844857128)),
       провод между двумя деталями и глубину детали в 3D ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51862771720)).
       В 3D VoiceOver читает поле и введённое число, но не строку с итогом.
-- [ ] A01-VERIFY, телефон: TalkBack на Android. VoiceOver на iPhone снят
-      владельцем 2026-12-26, проверка не проводилась.
+- [x] A01-VERIFY, телефон: с TalkBack на Pixel 11 Pro XL деталь выбрана, поставлена,
+      повёрнута и запущена, рамка TalkBack стоит на нужной кнопке ([замеры](../../apps/games/docs/kinetic-w04-device-acceptance.md#result-record)).
+      Речь TalkBack не записывалась, миссия до победы не доведена.
+      VoiceOver на iPhone снят владельцем 2026-12-26, проверка не проводилась.
 - [x] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
@@ -183,7 +186,9 @@ N08 (соревнование). Все четыре режима входят в
       reference device/network reports.
       Pixel 11 Pro XL: 59–60 FPS на 240 деталях, меню готово за 1,2 с на 4G.
       Лимит строк держит `apps/games/src/kinetic/architecture.test.ts`.
-- [ ] E01–E04-VERIFY: запуск мастерской на 4G и шаг физики на телефоне.
+- [x] E01–E04-VERIFY: мастерская без кэша на 4G готова за 2,0 с при лимите 2,5 с.
+      Два шага физики вместе с обновлением страницы на 240 деталях: p95 10,4 мс
+      в 2D и 5,7 мс в 3D, в среднем 5,2 и 2,9 мс на шаг при лимитах 8 и 4 мс ([замеры](../../apps/games/docs/kinetic-w04-device-acceptance.md#result-record)).
       Слабый Android и iPhone сняты владельцем 2026-12-26, замеров нет.
 - [ ] Q01–Q03: all required checks green, integration/browser/security/
       stress tests, observability and rollback runbook, production
