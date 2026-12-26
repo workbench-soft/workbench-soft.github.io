@@ -21,7 +21,7 @@
     "@capacitor-community/admob": "^8.5.0",
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
-    "@capacitor/core": "^8.6.3",
+    "@capacitor/core": "^8.7.1",
     "@capacitor/ios": "^8.6.3",
     "@capgo/native-purchases": "8.11.0",
     "@dimforge/rapier3d-deterministic": "0.21.0",
