@@ -133,6 +133,32 @@ explanations. Tailscale and Bitwarden also explain the trade-offs of hosting
 the coordination server or replacing the custom secrets transfer with a
 managed GitHub sync.
 
+### 2026-12-26 Explain each declared package (ENG-02)
+
+- **Baseline** `8e8566dc`. The index of 2026-12-22 holds 468 names. 73 link to an
+  entry of the catalog and 395 don't.
+- **Slice 1** the index of 2026-12-26 holds 486 names in 38 projects. 244 link to
+  an entry. The old scan read no Gradle script besides `build.gradle`, so it
+  missed the libraries of Lumiere Player for Android.
+- **Outside the index** Archon, git-aliases and gh-review-notify declare no
+  package. The repo of Memories for Windows is gone, so its manifest can't be read.
+- **Index** read each manifest on `origin/main` again. Shuttrix and Media
+  Organizer sit in the Memories repo, so each gets its own list and Memories
+  keeps the rest. Projects without a package manifest stay out of the index.
+- **Links** move from code to `technology-links.json`, one list of packages per
+  entry. A package links to an entry only when the text covers its job.
+- **Entries** a package that was a choice of its own gets an entry in all 9
+  languages. The reason comes from the Decisions of that project or from its
+  code. Without a recorded reason, the text gives the use and the trade-off.
+- **Unexplained names** a test fails on a name with no link. A name may stay
+  out only through a list in `unexplained.json`, with its reason here.
+- **Slices** the first PR updates the index, moves the links and adds the
+  companion packages. The second adds the new entries and turns the test on.
+  A docs PR ticks ENG-02 after the live check.
+- **Acceptance** Vitest under `src/data/engineering`, a full build, and the built
+  page at 1365 px and 360 px in English and Russian: no overflow, working links
+  and no axe violations in the catalog.
+
 ### 2026-11-15 First version
 
 - **Why** the owner wants the site to present the studio as a strong
