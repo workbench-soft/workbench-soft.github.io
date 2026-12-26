@@ -226,6 +226,8 @@
   "src/shared/machine-v2-build.ts": 1,
   "src/shared/machine-v2-generator.ts": 1,
   "src/shared/machine-v2-patterns.ts": 23,
+  "src/shared/machine-v3-generator.ts": 1,
+  "src/shared/machine-v3-text.ts": 9,
   "src/shared/machine-verified-credit-ledger.ts": 3,
   "src/shared/machine-verified-credit-merge.ts": 2,
   "src/shared/machine-wood-payload-catalog.ts": 4,

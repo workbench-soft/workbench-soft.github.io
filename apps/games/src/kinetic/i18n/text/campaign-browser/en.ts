@@ -39,6 +39,7 @@ export default {
   clear: 'Clear campaign filters',
   series: {
     v2: 'Generator V2',
+    v3: 'Walls and niches',
     power: 'Power lab',
     remix: 'Invention remix',
     training: 'Gravity training',

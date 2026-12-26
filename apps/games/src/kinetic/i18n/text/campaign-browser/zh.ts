@@ -35,6 +35,7 @@ export default {
   clear: '清除筛选',
   series: {
     v2: '生成器 V2',
+    v3: '墙与凹槽',
     power: '动力实验室',
     remix: '发明混编',
     training: '重力训练',

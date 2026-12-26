@@ -2390,6 +2390,8 @@
   "template.remix.combined": "Termina ambos trabajos en una sola ejecución.",
   "template.power.title": "Laboratorio de energía {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "Muros {n} / {title}",
+  "v3.place": "Coloca la rampa cerca de ({x}, {y}), girada {angle}°.",
   "v2.sentence.fan": "Usa el ventilador para llevar la bola al receptor.",
   "v2.sentence.magnet": "Usa el imán para llevar el acero al receptor.",
   "v2.sentence.hamster": "Usa el hámster para llevar la bola al receptor.",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "Una fuente, dos velocidades",
   "v2.shared-ratios.objective": "Alimenta ambos receptores con un motor compartido, con distintas relaciones de velocidad.",
   "v2.physical-delivery.title": "De la señal al movimiento",
-  "v2.physical-delivery.objective": "Usa un camino de señal causal y un actuador físico para entregar la carga."
+  "v2.physical-delivery.objective": "Usa un camino de señal causal y un actuador físico para entregar la carga.",
+  "v3.bridge.title": "Cruza el foso",
+  "v3.bridge.description": "Lleva la bola por la abertura del muro hasta el hoyo. El foso del suelo tiene un nicho para una plataforma.",
+  "v3.bridge.hint": "La rampa da velocidad a la bola, y la plataforma del nicho cierra el foso.",
+  "v3.pair.title": "Dos fosos",
+  "v3.pair.description": "Lleva la bola por la abertura del muro hasta el hoyo. Hay dos fosos en el camino, y cada nicho admite solo su pieza.",
+  "v3.pair.hint": "La plataforma encaja en el foso ancho y la viga corta en el estrecho.",
+  "v3.choice.title": "Elige el nicho",
+  "v3.choice.description": "Lleva la bola por la abertura del muro hasta el hoyo. La rampa cabe en dos nichos, pero solo uno lleva a la abertura.",
+  "v3.choice.hint": "Mira hacia dónde se inclina cada nicho de rampa y luego cierra el foso con la plataforma."
 }

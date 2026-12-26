@@ -45,6 +45,7 @@ export default {
   clear: '絞り込みを解除',
   series: {
     v2: 'ジェネレーター V2',
+    v3: '壁とくぼみ',
     power: 'パワー研究所',
     remix: '発明リミックス',
     training: '重力トレーニング',

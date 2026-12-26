@@ -11,6 +11,7 @@ export default {
   remixItem: 'Ремикс {n}',
   trainingItem: 'Миссия {n}',
   seedItem: 'Генератор V2 · сид {n}',
+  wallItem: 'Стены и ниши · {n}',
   secureBrowser: 'Для приватных комнат нужен защищённый браузер.',
   notAuthorized: 'Участие в комнате не разрешено.',
   roomDeleted: 'Владелец удалил эту комнату.',

@@ -2,7 +2,7 @@ import { AUTHORED_LEVELS } from '../shared/machine-authored-public.ts';
 import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
 import type { Level } from '../shared/machine-level-types.ts';
 import type { CampaignMission } from '../shared/machine-curated-types.ts';
-import { setV2Generator } from '../shared/machine-v2-deferred.ts';
+import { setSeededLevels } from '../shared/machine-seeded-deferred.ts';
 import { setWalledCopy } from './walled-text-holder.ts';
 
 // LOAD4: the browser build ships these lists empty (scripts/kinetic-mission-data.ts).
@@ -15,7 +15,7 @@ const download = async (): Promise<Lists> => {
     import('../shared/machine-curated-campaign.json', { with: { type: 'json' } }).then(
       (m) => m.default as CampaignMission[],
     ),
-    import('../shared/machine-v2-generator.ts').then((m) => setV2Generator(m.generateV2)),
+    import('../shared/machine-seeded-level.ts').then((m) => setSeededLevels(m.seededLevel)),
     import('./walled-copy.ts').then((m) => setWalledCopy(m.walledCopy)),
   ]);
   return [authored, curated];

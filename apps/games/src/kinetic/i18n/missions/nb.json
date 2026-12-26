@@ -2390,6 +2390,8 @@
   "template.remix.combined": "Fullfør begge oppgavene i én kjøring.",
   "template.power.title": "Kraftlab {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "Vegger {n} / {title}",
+  "v3.place": "Sett rampen nær ({x}, {y}), dreid {angle}°.",
   "v2.sentence.fan": "Bruk viften til å flytte kulen inn i mottakeren.",
   "v2.sentence.magnet": "Bruk magneten til å flytte stålet inn i mottakeren.",
   "v2.sentence.hamster": "Bruk hamsteren til å flytte kulen inn i mottakeren.",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "Én kilde, to hastigheter",
   "v2.shared-ratios.objective": "Gi begge mottakerne kraft fra én felles motor, med ulike hastighetsforhold.",
   "v2.physical-delivery.title": "Signal til bevegelse",
-  "v2.physical-delivery.objective": "Bruk en kausal signalrute og en fysisk aktuator til å levere lasten."
+  "v2.physical-delivery.objective": "Bruk en kausal signalrute og en fysisk aktuator til å levere lasten.",
+  "v3.bridge.title": "Bro over gropa",
+  "v3.bridge.description": "Send kula gjennom åpningen i veggen og ned i hullet. Gropa i gulvet har en nisje til en plattform.",
+  "v3.bridge.hint": "Rampen gir kula fart, og plattformen i nisjen dekker gropa.",
+  "v3.pair.title": "To groper",
+  "v3.pair.description": "Send kula gjennom åpningen i veggen og ned i hullet. Det ligger to groper på veien, og hver nisje tar bare sin egen del.",
+  "v3.pair.hint": "Plattformen passer i den brede gropa og den korte bjelken i den smale.",
+  "v3.choice.title": "Velg nisje",
+  "v3.choice.description": "Send kula gjennom åpningen i veggen og ned i hullet. Rampen passer i to nisjer, men bare én fører til åpningen.",
+  "v3.choice.hint": "Se hvilken vei hver rampenisje heller, og dekk så gropa med plattformen."
 }

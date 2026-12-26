@@ -11,6 +11,7 @@ export default {
   remixItem: 'Remix {n}',
   trainingItem: 'Mission {n}',
   seedItem: 'Generator V2 · Seed {n}',
+  wallItem: 'Wände und Nischen · {n}',
   secureBrowser: 'Private Räume brauchen einen sicheren Browser.',
   notAuthorized: 'Raummitgliedschaft nicht erlaubt.',
   roomDeleted: 'Der Besitzer hat diesen Raum gelöscht.',

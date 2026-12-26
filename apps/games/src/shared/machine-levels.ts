@@ -5,8 +5,8 @@ import { AUTHORED_COUNT, authoredLevelAt } from './machine-authored-public.ts';
 import { REMIX_START } from './machine-remix-builder.ts';
 import { isPowerLevel } from './machine-power-remix-builder.ts';
 import { remixMission, powerMission } from './machine-generated-public.ts';
-import { isV2Level } from './machine-v2-id.ts';
-import { generateV2 } from './machine-v2-generator.ts';
+import { isSeededLevel } from './machine-seeded-id.ts';
+import { seededLevel } from './machine-seeded-level.ts';
 import type { Level } from './machine-level-types.ts';
 import { spaceFields } from './machine-space.ts';
 
@@ -16,12 +16,12 @@ export { SOURCE, RECEIVER } from './machine-classics.ts';
 let cachedIndex = -1;
 let cached: Level | undefined;
 export function getLevel(index: number): Level | undefined {
-  if (index < -1 && !isPowerLevel(index) && !isV2Level(index)) return authoredLevelAt(index);
+  if (index < -1 && !isPowerLevel(index) && !isSeededLevel(index)) return authoredLevelAt(index);
   if (index >= -1 && index < FIRST_CAMPAIGN) return LEVELS[index];
   if (!isLevel(index)) return undefined;
   if (cachedIndex !== index) {
-    cached = isV2Level(index)
-      ? generateV2(index).level
+    cached = isSeededLevel(index)
+      ? seededLevel(index)
       : isPowerLevel(index)
         ? powerMission(index)
         : index >= REMIX_START
@@ -36,7 +36,7 @@ export function isLevel(value: unknown): value is number {
   return (
     typeof value === 'number' &&
     Number.isSafeInteger(value) &&
-    (value >= -1 ? value <= MAX_LEVEL : isV2Level(value) || isPowerLevel(value) || -2 - value < AUTHORED_COUNT)
+    (value >= -1 ? value <= MAX_LEVEL : isSeededLevel(value) || isPowerLevel(value) || -2 - value < AUTHORED_COUNT)
   );
 }
 

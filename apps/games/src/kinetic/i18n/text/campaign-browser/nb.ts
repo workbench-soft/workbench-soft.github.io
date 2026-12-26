@@ -35,6 +35,7 @@ export default {
   clear: 'Nullstill filtrene',
   series: {
     v2: 'Generator V2',
+    v3: 'Vegger og nisjer',
     power: 'Kraftlaben',
     remix: 'Oppfinnelsesremiks',
     training: 'Tyngdekrafttrening',

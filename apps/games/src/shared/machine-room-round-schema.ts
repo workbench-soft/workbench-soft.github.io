@@ -13,7 +13,7 @@ import {
   type RoundLevel,
   type RoundResult,
 } from './machine-room-round.ts';
-import { isV2Level, v2Seed } from './machine-v2-id.ts';
+import { levelSeed } from './machine-seeded-id.ts';
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
@@ -29,7 +29,7 @@ function isRoundResult(value: unknown): value is RoundResult {
 
 function isRoundLevel(value: unknown): value is RoundLevel {
   if (!isObject(value) || !isLevel(value.id)) return false;
-  const seed = isV2Level(value.id) ? v2Seed(value.id) : null;
+  const seed = levelSeed(value.id);
   if (value.seed !== seed) return false;
   if (value.identity === null) return value.id === -1;
   const identity = decodeMissionProgressIdentity(value.identity);

@@ -2390,6 +2390,8 @@
   "template.remix.combined": "두 가지 일을 한 번의 실행에서 끝내세요.",
   "template.power.title": "동력 실험실 {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "벽 {n} / {title}",
+  "v3.place": "경사로를 ({x}, {y}) 근처에 {angle}° 돌려 놓으세요.",
   "v2.sentence.fan": "송풍기로 공을 수신기에 넣으세요.",
   "v2.sentence.magnet": "자석으로 강철을 수신기에 넣으세요.",
   "v2.sentence.hamster": "햄스터로 공을 수신기에 넣으세요.",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "전원 하나, 속도 둘",
   "v2.shared-ratios.objective": "모터 하나를 같이 써서 서로 다른 속도 비율로 두 수신기에 동력을 주세요.",
   "v2.physical-delivery.title": "신호가 움직임으로",
-  "v2.physical-delivery.objective": "인과적인 신호 경로와 물리적 작동기로 짐을 배달하세요."
+  "v2.physical-delivery.objective": "인과적인 신호 경로와 물리적 작동기로 짐을 배달하세요.",
+  "v3.bridge.title": "구덩이 건너기",
+  "v3.bridge.description": "공을 벽의 통로로 보내 홀에 넣으세요. 바닥의 구덩이에는 발판을 넣는 홈이 있습니다.",
+  "v3.bridge.hint": "경사로가 공에 속도를 주고, 홈에 넣은 발판이 구덩이를 덮습니다.",
+  "v3.pair.title": "구덩이 두 개",
+  "v3.pair.description": "공을 벽의 통로로 보내 홀에 넣으세요. 길에 구덩이가 두 개 있고, 홈마다 정해진 부품만 들어갑니다.",
+  "v3.pair.hint": "발판은 넓은 구덩이에, 짧은 들보는 좁은 구덩이에 맞습니다.",
+  "v3.choice.title": "홈 고르기",
+  "v3.choice.description": "공을 벽의 통로로 보내 홀에 넣으세요. 경사로는 두 홈에 들어가지만 하나만 통로로 이어집니다.",
+  "v3.choice.hint": "경사로 홈이 각각 어느 쪽으로 기우는지 보고, 발판으로 구덩이를 덮으세요."
 }

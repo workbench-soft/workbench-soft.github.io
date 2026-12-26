@@ -67,6 +67,16 @@ door, a ball sorter and a one-ramp economy puzzle.
 Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
 Spec: [Walled challenges](../specs/kinetic-studio/15-walled-challenges.md).
 
+## Kinetic generated wall boards
+
+The Generated tab of the campaign has the series Walls and niches with 324
+boards. The ball has to pass a doorway in a wall, cross pits closed by parts in
+the right niches and stop in the cup. Each number is another board, and a test
+solves every one.
+
+Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
+Spec: [Walled challenges](../specs/kinetic-studio/15-walled-challenges.md).
+
 ## Kinetic Workshop Classics chapter
 
 Chapter 13 of the campaign holds 15 long chain missions built from the W18
