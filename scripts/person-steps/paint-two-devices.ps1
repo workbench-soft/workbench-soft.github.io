@@ -30,16 +30,19 @@ try {
   $env:PUBLIC_PAINT_RELEASE = git rev-parse HEAD
   mise x -- pnpm install --frozen-lockfile
   if ($LASTEXITCODE -ne 0) { throw 'The packages did not install.' }
+  # The room service has packages of its own.
+  mise x -- pnpm --dir apps/paint install --frozen-lockfile
+  if ($LASTEXITCODE -ne 0) { throw 'The packages of the room service did not install.' }
   mise x -- pnpm exec astro build --config astro.paint.config.mjs --outDir dist/paint-stage
   if ($LASTEXITCODE -ne 0) { throw 'The test editor did not build.' }
   Write-Host 'done: test editor'
 
   if ($phone) {
     while ($step = Read-Phone) { Read-Host "$step, then press Enter here" | Out-Null }
-    # The screen stays on while the cable is in. The old setting comes back at the end.
+    # The screen stays on while the cable is in, unless a policy of the phone forbids it. The old setting comes back at the end.
     $awake = "$(adb shell settings get global stay_on_while_plugged_in)".Trim()
     adb shell settings put global stay_on_while_plugged_in 7
-    Write-Host 'done: phone. Leave it alone for 5 minutes. The strokes draw by themselves.'
+    Write-Host 'done: phone. Leave it alone for 5 minutes, and let no other program use it. The strokes draw by themselves.'
   }
 
   $env:PAINT_BROWSER_DIST = '1'
