@@ -4,6 +4,7 @@ import { projects } from '../../projects';
 import { technologyGroups } from '../technology';
 import { dependencyCopy } from './copy';
 import index from './manifest-index.json';
+import links from './technology-links.json';
 import { technologyHref, technologyLinks } from './technology-links';
 
 it('lists each known project and dependency at most once', () => {
@@ -23,6 +24,13 @@ it.each(locales)('%s labels the index and explains its scope', (lang) => {
   const copy = dependencyCopy[lang];
   expect(Object.values(copy).every((text) => text.trim())).toBe(true);
   if (lang !== 'en') expect(copy.lead).not.toBe(dependencyCopy.en.lead);
+});
+
+it('explains only packages that a project declares', () => {
+  const declared = new Set(index.projects.flatMap(({ packages }) => packages));
+  const listed = Object.values(links).flat();
+  expect(new Set(listed).size).toBe(listed.length);
+  expect(listed.filter((name) => !declared.has(name))).toEqual([]);
 });
 
 it('links known package names to existing technology entries', () => {

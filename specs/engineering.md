@@ -137,6 +137,11 @@ managed GitHub sync.
 
 - **Baseline** `8e8566dc`. The index of 2026-12-22 holds 468 names. 73 link to an
   entry of the catalog and 395 don't.
+- **Slice 1** the index of 2026-12-26 holds 486 names in 38 projects. 244 link to
+  an entry. The old scan read no Gradle script besides `build.gradle`, so it
+  missed the libraries of Lumiere Player for Android.
+- **Outside the index** Archon, git-aliases and gh-review-notify declare no
+  package. The repo of Memories for Windows is gone, so its manifest can't be read.
 - **Index** read each manifest on `origin/main` again. Shuttrix and Media
   Organizer sit in the Memories repo, so each gets its own list and Memories
   keeps the rest. Projects without a package manifest stay out of the index.
