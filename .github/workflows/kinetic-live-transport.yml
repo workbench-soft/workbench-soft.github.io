@@ -54,7 +54,7 @@ jobs:
         run: mise x -- node scripts/kinetic-live-transport.ts
 
   incident:
-    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     defaults:
@@ -67,7 +67,28 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           working-directory: apps/games
+      - name: Replay the synthetic query without relying on retained logs
+        if: github.event_name == 'push'
+        run: |
+          mise x -- node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          process.env.CLOUDFLARE_ACCOUNT_ID = '0'.repeat(32);
+          process.env.CLOUDFLARE_API_TOKEN = 'fixture';
+          process.env.KINETIC_INCIDENT_AT = '2026-12-07T22:17:08Z';
+          process.env.KINETIC_INCIDENT_RAYS = 'a666e60f2c1c4508-ATL,a666e60f1cf1c5a9-EWR';
+          const seen = [];
+          globalThis.fetch = async (_, options) => {
+            const { parameters } = JSON.parse(options.body);
+            const [service, ray] = parameters.filters.map(filter => filter.value);
+            seen.push(ray);
+            const events = [{ $metadata: { service, rayId: ray, error: 'TypeError' } }];
+            return Response.json({ success: true, result: { events: { events } } });
+          };
+          await import('./scripts/kinetic-incident-observe.ts');
+          assert.deepEqual(seen, ['a666e60f2c1c4508', 'a666e60f1cf1c5a9']);
+          NODE
       - name: Classify exceptions from synthetic incident only
+        if: github.event_name == 'workflow_dispatch'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
