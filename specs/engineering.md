@@ -140,6 +140,14 @@ managed GitHub sync.
 - **Slice 1** the index of 2026-12-26 holds 486 names in 38 projects. 244 link to
   an entry. The old scan read no Gradle script besides `build.gradle`, so it
   missed the libraries of Lumiere Player for Android.
+- **Slice 2** adds 50 entries, 115 in all. 483 of the 486 names link to one.
+- **No entry needed** `unexplained.json` lists three names. `@emnapi/runtime`
+  only pins a version for the lockfile. Guitar Upscale loads
+  `@types/digital-goods-browser` in `tsconfig.json`, and no code calls that API.
+  No code imports `react-native-blob-util` in Memoire.
+- **Unrecorded reasons** an entry without a decision in its project gives the use
+  and the trade-off. Its other options are known alternatives, with no claim
+  that the studio tried them.
 - **Outside the index** Archon, git-aliases and gh-review-notify declare no
   package. The repo of Memories for Windows is gone, so its manifest can't be read.
 - **Index** read each manifest on `origin/main` again. Shuttrix and Media
