@@ -7,7 +7,7 @@ const IMPORT = /^import data from '\.\/([\w-]+\.json)' with \{ type: 'json' \};$
 
 /** Code only missions use. It comes with the mission data, through a holder module. */
 const REDIRECTS: Record<string, readonly [string, string]> = {
-  'src/shared/machine-levels.ts': ['./machine-v2-generator.ts', './machine-v2-deferred.ts'],
+  'src/shared/machine-levels.ts': ['./machine-seeded-level.ts', './machine-seeded-deferred.ts'],
   'src/components/kinetic/MissionObjective.tsx': [
     '../../kinetic/walled-copy.ts',
     '../../kinetic/walled-text-holder.ts',

@@ -1,3 +1,4 @@
+import { V3_END } from '../shared/machine-v3-id.ts';
 import { describe, expect, it } from 'vitest';
 import { curatedMission } from '../shared/machine-curated-campaign.ts';
 import { CAMPAIGN_SERIES } from '../shared/machine-campaign-series.ts';
@@ -10,7 +11,7 @@ import { campaignAddress, campaignLevelId, campaignMax, nextMission } from './ca
 
 describe('Campaign navigation', () => {
   it('round trips the first and last mission of each series', () => {
-    for (const kind of ['training', 'remix', 'power', 'v2'] as const) {
+    for (const kind of ['training', 'remix', 'power', 'v2', 'v3'] as const) {
       for (const number of [1, campaignMax(kind)]) {
         const id = campaignLevelId(kind, number);
         expect(id).toBeDefined();
@@ -27,7 +28,7 @@ describe('Campaign navigation', () => {
   });
 
   it('rejects invalid numbers and never crosses a series boundary', () => {
-    for (const kind of ['training', 'remix', 'power', 'v2'] as const) {
+    for (const kind of ['training', 'remix', 'power', 'v2', 'v3'] as const) {
       for (const number of [0, -1, NaN, Infinity, 1.5, campaignMax(kind) + 1]) {
         expect(campaignLevelId(kind, number)).toBeUndefined();
       }
@@ -36,7 +37,8 @@ describe('Campaign navigation', () => {
     }
     expect(nextMission(REMIX_START - 1)).toBe(REMIX_START - 1);
     expect(campaignAddress(V2_START + 1)).toBeUndefined();
-    expect(campaignAddress(V2_END - 1)).toBeUndefined();
+    expect(campaignAddress(V2_END - 1)).toEqual({ kind: 'v3', number: 1 });
+    expect(campaignAddress(V3_END - 1)).toBeUndefined();
   });
 
   it('advances authored and classic missions without changing stable IDs', () => {

@@ -11,6 +11,7 @@ export default {
   remixItem: 'リミックス {n}',
   trainingItem: 'ミッション {n}',
   seedItem: 'ジェネレーター V2 · シード {n}',
+  wallItem: '壁とくぼみ · {n}',
   secureBrowser: 'プライベートルームには安全なブラウザが必要です。',
   notAuthorized: 'ルームへの参加が許可されていません。',
   roomDeleted: 'オーナーがこのルームを削除しました。',

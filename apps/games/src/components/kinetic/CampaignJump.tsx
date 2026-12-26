@@ -27,6 +27,7 @@ export function CampaignJump({ level, connected, onChoose }: Props) {
       <label htmlFor="campaign-kind">{t.seriesLabel}</label>
       <select id="campaign-kind" value={kind} onChange={(event) => setKind(event.currentTarget.value as CampaignKind)}>
         <option value="v2">{t.series.v2}</option>
+        <option value="v3">{t.series.v3}</option>
         <option value="power">{t.series.power}</option>
         <option value="remix">{t.series.remix}</option>
         <option value="training">{t.series.training}</option>

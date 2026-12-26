@@ -2390,6 +2390,8 @@
   "template.remix.combined": "Finish both jobs in one run.",
   "template.power.title": "Power lab {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "Walls {n} / {title}",
+  "v3.place": "Place the ramp near ({x}, {y}), turned {angle}°.",
   "v2.sentence.fan": "Use the fan to move the ball into the receiver.",
   "v2.sentence.magnet": "Use the magnet to move the steel into the receiver.",
   "v2.sentence.hamster": "Use the hamster to move the ball into the receiver.",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "One source, two speeds",
   "v2.shared-ratios.objective": "Power both receivers through one shared motor, with different speed ratios.",
   "v2.physical-delivery.title": "Signal into motion",
-  "v2.physical-delivery.objective": "Use a causal signal route and physical actuator to deliver the payload."
+  "v2.physical-delivery.objective": "Use a causal signal route and physical actuator to deliver the payload.",
+  "v3.bridge.title": "Bridge the pit",
+  "v3.bridge.description": "Send the ball through the doorway in the wall and into the cup. A pit in the floor has a niche for a platform.",
+  "v3.bridge.hint": "The ramp gives the ball its speed, and the platform in the niche closes the pit.",
+  "v3.pair.title": "Two pits",
+  "v3.pair.description": "Send the ball through the doorway in the wall and into the cup. Two pits lie on the way, and each niche takes only its own part.",
+  "v3.pair.hint": "The platform fits the wide pit and the short beam fits the narrow one.",
+  "v3.choice.title": "Pick a niche",
+  "v3.choice.description": "Send the ball through the doorway in the wall and into the cup. The ramp fits two niches, but only one of them leads to the doorway.",
+  "v3.choice.hint": "Look at which way each ramp niche tilts, then close the pit with the platform."
 }

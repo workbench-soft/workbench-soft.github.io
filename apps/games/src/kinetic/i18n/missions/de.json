@@ -2390,6 +2390,8 @@
   "template.remix.combined": "Erledige beide Aufgaben in einem Durchlauf.",
   "template.power.title": "Kraftlabor {n} / {title}",
   "template.v2.title": "V2 · {seed} / {title}",
+  "template.v3.title": "Wände {n} / {title}",
+  "v3.place": "Setze die Rampe nahe ({x}, {y}), um {angle}° gedreht.",
   "v2.sentence.fan": "Bring die Kugel mit dem Ventilator in den Empfänger.",
   "v2.sentence.magnet": "Bring den Stahl mit dem Magneten in den Empfänger.",
   "v2.sentence.hamster": "Bring die Kugel mit dem Hamster in den Empfänger.",
@@ -2429,5 +2431,14 @@
   "v2.shared-ratios.title": "Eine Quelle, zwei Drehzahlen",
   "v2.shared-ratios.objective": "Versorge beide Empfänger über einen gemeinsamen Motor, mit unterschiedlichen Übersetzungen.",
   "v2.physical-delivery.title": "Signal in Bewegung",
-  "v2.physical-delivery.objective": "Nutze eine ursächliche Signalroute und einen physischen Aktor, um die Last zu liefern."
+  "v2.physical-delivery.objective": "Nutze eine ursächliche Signalroute und einen physischen Aktor, um die Last zu liefern.",
+  "v3.bridge.title": "Über die Grube",
+  "v3.bridge.description": "Bring die Kugel durch die Öffnung in der Wand ins Loch. Die Grube im Boden hat eine Nische für eine Plattform.",
+  "v3.bridge.hint": "Die Rampe gibt der Kugel Schwung, und die Plattform in der Nische schließt die Grube.",
+  "v3.pair.title": "Zwei Gruben",
+  "v3.pair.description": "Bring die Kugel durch die Öffnung in der Wand ins Loch. Auf dem Weg liegen zwei Gruben, und jede Nische nimmt nur ihr eigenes Teil.",
+  "v3.pair.hint": "Die Plattform passt in die breite Grube, der kurze Balken in die schmale.",
+  "v3.choice.title": "Wähl eine Nische",
+  "v3.choice.description": "Bring die Kugel durch die Öffnung in der Wand ins Loch. Die Rampe passt in zwei Nischen, aber nur eine führt zur Öffnung.",
+  "v3.choice.hint": "Achte darauf, wohin jede Rampennische kippt, und schließe dann die Grube mit der Plattform."
 }

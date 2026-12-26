@@ -9,6 +9,7 @@ export default {
   remixItem: 'Remix {n}',
   trainingItem: 'Mission {n}',
   seedItem: 'Generator V2 · seed {n}',
+  wallItem: 'Walls and niches · {n}',
   secureBrowser: 'Private rooms require a secure browser.',
   notAuthorized: 'Room membership is not authorized.',
   roomDeleted: 'The owner deleted this room.',

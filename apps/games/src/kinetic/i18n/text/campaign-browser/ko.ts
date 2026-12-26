@@ -40,6 +40,7 @@ export default {
   clear: '필터 지우기',
   series: {
     v2: '생성기 V2',
+    v3: '벽과 홈',
     power: '동력 연구소',
     remix: '발명 리믹스',
     training: '중력 훈련',

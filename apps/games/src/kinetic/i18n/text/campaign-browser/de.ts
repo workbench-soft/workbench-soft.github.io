@@ -46,6 +46,7 @@ export default {
   clear: 'Filter zurücksetzen',
   series: {
     v2: 'Generator V2',
+    v3: 'Wände und Nischen',
     power: 'Energielabor',
     remix: 'Erfindungs-Remix',
     training: 'Schwerkrafttraining',
