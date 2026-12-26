@@ -1629,21 +1629,25 @@ superseded by #800.
 поэтому запись от 2026-12-24 «код написан во всех пакетах» была неверной.
 Часть пробелов закрыта ([#2763](https://github.com/workbench-soft/workbench-soft.github.io/pull/2763)–[#2814](https://github.com/workbench-soft/workbench-soft.github.io/pull/2814)), остальные указаны в таблице.
 
+**Решение владельца 2026-12-26:** проверки на iPhone и на слабом Android сняты.
+Они не проводились и не считаются пройденными. Единственный телефон для
+приёмки Pixel 11 Pro XL.
+
 | Пакет | Статус   | Что осталось                                                                                                                                                              |
 | ----- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Откат и журналы в рабочей версии (нужен Cloudflare), эталонные устройства                                                                                                 |
+| W01   | PARTIAL  | Откат и журналы в рабочей версии (нужен Cloudflare). Слабый Android и iPhone сняты                                                                                        |
 | W02   | VERIFIED | Ничего, #380 закрыт 2026-12-25                                                                                                                                            |
-| W03   | PARTIAL  | TalkBack, iPhone. NVDA и VoiceOver на Mac пройдены. Касания на Pixel 11 Pro XL проверены                                                                                  |
-| W04   | PARTIAL  | TalkBack, iPhone. NVDA и VoiceOver на Mac пройдены. Android: касания, 240 деталей и запуск меню проверены                                                                 |
+| W03   | PARTIAL  | TalkBack. iPhone снят. NVDA и VoiceOver на Mac пройдены. Касания на Pixel 11 Pro XL проверены                                                                             |
+| W04   | PARTIAL  | TalkBack. iPhone снят. NVDA и VoiceOver на Mac пройдены. Android: касания, 240 деталей и запуск меню проверены                                                            |
 | W05   | VERIFIED | Ничего: миссии проверены тестами, плейтесты C02 сняты владельцем 2026-12-25                                                                                               |
 | W06   | VERIFIED | Ничего                                                                                                                                                                    |
-| W07   | PARTIAL  | Клавиатура на лежащем телефоне, iPhone. Касания и клавиатура вертикально проверены на Pixel                                                                               |
+| W07   | PARTIAL  | Клавиатура на лежащем телефоне. iPhone снят. Касания и клавиатура вертикально проверены на Pixel                                                                          |
 | W08   | VERIFIED | Ничего: 59–60 FPS на Pixel 11 Pro XL, слабого телефона нет; сравнение графики и звук людьми сняты                                                                         |
 | W09   | VERIFIED | Ничего: четыре режима пройдены в рабочей версии ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)); матч с людьми снят       |
 | W10   | PARTIAL  | Приложение Games на телефоне. В Chrome на Android уход и возврат проверены                                                                                                |
 | W11   | PARTIAL  | Ссылка на комнату открывает браузер, а не приложение. Android в Chrome проверен                                                                                           |
 | W12   | VERIFIED | Ничего: личная миссия создана и решена в рабочей версии ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51783095240)); публикация снята |
-| W13   | PARTIAL  | TalkBack и VoiceOver на iPhone; NVDA и VoiceOver на Mac пройдены; вычитка носителями снята                                                                                |
+| W13   | PARTIAL  | TalkBack; iPhone снят; NVDA и VoiceOver на Mac пройдены; вычитка носителями снята                                                                                         |
 | W14   | PARTIAL  | Нагрузка в рабочей версии                                                                                                                                                 |
 | W15   | OPEN     | Независимая приёмка после пунктов выше                                                                                                                                    |
 | W16   | PARTIAL  | S3D08: два пальца, шаг физики и TalkBack на телефоне. NVDA и VoiceOver на Mac пройдены. 60 FPS в 3D на Pixel проверены                                                    |
