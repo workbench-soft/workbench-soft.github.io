@@ -1,0 +1,39 @@
+import { writeFile } from 'node:fs/promises';
+import { verifyCalculatedPixels } from './paint-browser-exact-calculated.mjs';
+import { verifyExactHistory } from './paint-browser-exact-history.mjs';
+import { verifyExactSave } from './paint-browser-exact-save.mjs';
+import { verifyExactText } from './paint-browser-exact-text.mjs';
+import { startPaintServer } from './paint-browser-server.mjs';
+import { launchSafari } from './paint-safari-browser.mjs';
+
+// Checks a built Paint in the real Safari of a Mac, or in Safari of the iPhone simulator.
+const target = process.argv[2] ?? 'mac';
+const only = process.env.PAINT_SAFARI_STEPS && process.env.PAINT_SAFARI_STEPS.split(',');
+const steps = {
+  history: verifyExactHistory,
+  save: verifyExactSave,
+  text: verifyExactText,
+  calculated: verifyCalculatedPixels,
+};
+const { server, url } = await startPaintServer();
+const browser = await launchSafari(target);
+const failures = [];
+try {
+  for (const [name, verify] of Object.entries(steps)) {
+    if (only && !only.includes(name)) continue;
+    const start = performance.now();
+    try {
+      await verify(browser, url, server);
+      console.log(`${target} ${name}: passed in ${Math.round((performance.now() - start) / 1000)} s`);
+    } catch (error) {
+      failures.push(name);
+      console.error(`${target} ${name}: FAILED`, error);
+      const picture = await browser.screenshot().catch(() => '');
+      await writeFile(`safari-${target}-${name}.png`, Buffer.from(picture, 'base64'));
+    }
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+if (failures.length) throw new Error(`${target} failed: ${failures.join(', ')}`);
