@@ -23,7 +23,8 @@ jobs:
       fail-fast: false
       matrix:
         target: [mac, iphone]
-    runs-on: macos-15
+        os: [macos-14, macos-15, macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     env:
       PAINT_BROWSER_DIST: '1'
@@ -48,14 +49,7 @@ jobs:
           xcrun simctl boot "$phone"
           xcrun simctl bootstatus "$phone"
           xcrun simctl list devices booted
-      - name: Check each pixel in Safari
+      - name: Probe
         env:
           TARGET: ${{ matrix.target }}
-        run: mise x -- node scripts/paint-safari-check.mjs "$TARGET"
-      - if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: paint-safari-${{ matrix.target }}
-          path: safari-*.png
-          if-no-files-found: ignore
-          retention-days: 3
+        run: mise x -- node scripts/paint-safari-probe.mjs "$TARGET"
