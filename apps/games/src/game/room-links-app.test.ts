@@ -68,4 +68,18 @@ describe('room links in the apps', () => {
     app.opened[0]({ url: link('ABCDEF') });
     expect(address.href).toBe('');
   });
+
+  it('opens a Kinetic invite once and switches rooms on a second link', async () => {
+    const site = 'https://games.workbench-soft.com';
+    const first = '/games/kinetic/?room=p-' + 'a'.repeat(24) + '#invite=' + 'b'.repeat(64);
+    const second = '/games/kinetic/?room=' + 'c'.repeat(24);
+    start(site + first);
+    expect(await load(HOME)).toBe(first);
+    expect(await load(first)).toBe('');
+    app.opened[0]({ url: site + second });
+    expect(address.href).toBe(second);
+    await load(second);
+    app.opened[0]({ url: site + second });
+    expect(address.href).toBe('');
+  });
 });
