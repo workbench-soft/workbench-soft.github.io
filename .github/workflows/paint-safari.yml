@@ -1,0 +1,61 @@
+name: Paint in Safari
+
+# The exact pixel checks of Paint in the real Safari of a Mac and in Safari of the iPhone simulator, on GitHub's own
+# machines. It builds this commit and serves it on the machine itself, so it writes nothing to production.
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: Steps to run, such as history,save. Empty runs all of them.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [mac, iphone]
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      PAINT_BROWSER_DIST: '1'
+      PAINT_BROWSER_ROOT: dist-paint
+      PAINT_BROWSER_TOOLS: ${{ github.workspace }}/paint-tools
+      PAINT_SAFARI_STEPS: ${{ inputs.steps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm paint:build
+      - name: Install the accessibility rules
+        run: npm install --prefix "$PAINT_BROWSER_TOOLS" --no-audit --no-fund axe-core@4.10.3
+      - name: Let Safari be driven
+        run: sudo safaridriver --enable
+      - name: Start an iPhone
+        if: matrix.target == 'iphone'
+        run: |
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone"))] | last | .udid')
+          xcrun simctl boot "$phone"
+          xcrun simctl bootstatus "$phone"
+          xcrun simctl list devices booted
+      - name: Check each pixel in Safari
+        env:
+          TARGET: ${{ matrix.target }}
+        run: mise x -- node scripts/paint-safari-check.mjs "$TARGET"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paint-safari-${{ matrix.target }}
+          path: safari-*.png
+          if-no-files-found: ignore
+          retention-days: 3
