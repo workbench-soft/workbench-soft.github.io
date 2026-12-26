@@ -2156,6 +2156,14 @@
             [
               "Aplicación para iPhone",
               "Lumiere funciona en iPhone con iOS 17 o posterior. Sus pestañas Películas, Música y Audiolibros muestran archivos locales de la carpeta de la app en Archivos y de las carpetas añadidas desde Archivos. La reproducción recupera la posición guardada, ofrece controles en la pantalla bloqueada e incluye comandos de voz y Hey Lumi opcional; Pro mantiene la voz activa tras siete días gratuitos."
+            ],
+            [
+              "Controles de voz del Magic Remote de LG",
+              "Controla la música activa con el Magic Remote: reproducir/pausar, siguiente/anterior, saltos de 30 segundos, repetir, aleatorio, marcar o quitar Me gusta, subir o bajar un paso el volumen del sistema y añadir canciones a la cola. Añadir busca en la biblioteca musical indexada y muestra durante cuatro segundos una tarjeta con alternativas, Editar y Cancelar. Después añade la canción al final de la cola sin interrumpir la reproducción actual. La app del televisor no puede registrar una frase de activación del sistema ni controlar el volumen absoluto o la alimentación de Bluetooth."
+            ],
+            [
+              "Controles de voz de escritorio",
+              "Haz clic en el micrófono de búsqueda para usar el reconocimiento de voz del navegador en búsquedas y en los mismos comandos del reproductor de música activo. La primera vez se explica que el audio se envía al proveedor del navegador; Lumiere no lo almacena. Electron permite el micrófono solo para lumiere://app. Requiere compatibilidad del navegador e Internet; no hay palabra de activación ni reconocimiento sin conexión."
             ]
           ]
         }

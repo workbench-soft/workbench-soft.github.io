@@ -2168,6 +2168,14 @@
             [
               "iPhone-App",
               "Lumiere läuft auf dem iPhone ab iOS 17. Die Tabs Filme, Musik und Hörbücher durchsuchen lokale Medien im Dateien-Ordner der App und in über Dateien hinzugefügten Ordnern. Die Wiedergabe setzt gespeicherte Positionen fort, unterstützt Steuerelemente auf dem Sperrbildschirm sowie Sprachbefehle und das optional aktivierbare Hey Lumi; Pro schaltet Sprache nach sieben kostenlosen Tagen dauerhaft frei."
+            ],
+            [
+              "Sprachsteuerung mit LG Magic Remote",
+              "Steuere die aktive Musikwiedergabe per Magic Remote: Play/Pause, Weiter/Zurück, 30-Sekunden-Sprung, Wiederholen, Zufallswiedergabe, Titel merken/entmerken, Systemlautstärke in Einzelschritten und Titel zur Warteschlange hinzufügen. Add sucht in indexierten Musikordnern und zeigt vier Sekunden lang eine Bestätigung mit weiteren Treffern, Bearbeiten und Abbrechen. Danach wird der Titel ans Ende der Warteschlange gesetzt, ohne die aktuelle Wiedergabe zu unterbrechen. Die TV-App kann weder ein System-Aufweckwort registrieren noch absolute Lautstärke oder Bluetooth-Strom steuern."
+            ],
+            [
+              "Desktop-Sprachsteuerung",
+              "Klicke auf das Suchmikrofon, um die Browser-Spracherkennung für die Suche und dieselben Befehle für den aktiven Musikplayer zu verwenden. Beim ersten Start wird erklärt, dass Audio an den Browser-Spracherkennungsdienst gesendet wird; Lumiere speichert es nicht. Electron erlaubt Mikrofonzugriff nur für lumiere://app. Erfordert Browserunterstützung und Internet; kein Aufweckwort und keine Offline-Erkennung."
             ]
           ]
         }

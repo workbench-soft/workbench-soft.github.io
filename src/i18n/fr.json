@@ -2207,6 +2207,14 @@
             [
               "Application iPhone",
               "Lumiere fonctionne sur iPhone avec iOS 17 ou version ultérieure. Les onglets Films, Musique et Livres audio parcourent les médias locaux du dossier de l’app dans Fichiers et des dossiers ajoutés depuis Fichiers. La lecture reprend à la position enregistrée, avec commandes sur l’écran verrouillé, commandes vocales et Hey Lumi en option ; Pro maintient la voix après sept jours gratuits."
+            ],
+            [
+              "Commandes vocales de la télécommande Magic Remote LG",
+              "Contrôlez la musique en cours avec la Magic Remote : lecture/pause, suivant/précédent, sauts de 30 secondes, répétition, aléatoire, aimer/ne plus aimer, volume système par pas et ajout à la file. L’ajout recherche dans la bibliothèque musicale indexée et affiche pendant quatre secondes une carte avec d’autres résultats, Modifier et Annuler. Le morceau est ensuite ajouté en fin de file sans interrompre la lecture en cours. Une application TV ne peut pas enregistrer de mot de réveil système ni contrôler le volume absolu ou l’alimentation Bluetooth."
+            ],
+            [
+              "Commandes vocales sur ordinateur",
+              "Cliquez sur le micro de recherche pour utiliser la reconnaissance vocale du navigateur pour la recherche et les mêmes commandes du lecteur de musique actif. La première utilisation précise que l’audio est envoyé au fournisseur du navigateur ; Lumiere ne le stocke pas. Electron autorise le micro uniquement pour lumiere://app. Internet et la prise en charge du navigateur sont requis ; pas de mot de réveil ni de reconnaissance hors ligne."
             ]
           ]
         }

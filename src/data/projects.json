@@ -1544,6 +1544,14 @@
           {
             "name": "iPhone app",
             "text": "Lumiere runs on iPhone with iOS 17 or newer. Its Films, Music and Audiobooks tabs browse local media in the app’s Files folder and folders added through Files. Playback resumes saved positions, supports lock-screen controls, and includes voice commands and opt-in Hey Lumi; Pro keeps voice enabled after seven free days."
+          },
+          {
+            "name": "LG Magic Remote voice controls",
+            "text": "Use the LG Magic Remote to control active music: Play/Pause, Next/Previous, 30-second skips, repeat, shuffle, Like/Unlike, stepped system volume and Add to queue. Add searches indexed music and shows a four-second confirmation card with Other, Edit and Cancel. The selected song is appended to the end of the queue without interrupting the current track. TV apps cannot register a system wake phrase, set absolute volume or control Bluetooth power."
+          },
+          {
+            "name": "Desktop voice controls",
+            "text": "Click the search mic to use browser speech recognition for search and the same commands on the active music player. First use explains that audio is sent to the browser's speech provider; Lumiere does not store it. Electron grants microphone access only to lumiere://app. Requires browser support and internet; no wake phrase or offline recognition."
           }
         ]
       }

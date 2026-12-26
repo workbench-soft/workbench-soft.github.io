@@ -2037,6 +2037,14 @@
             [
               "iPhone-app",
               "Lumiere kjører på iPhone med iOS 17 eller nyere. Film-, Musikk- og Lydbok-fanene viser lokale medier i appens mappe i Filer og i mapper som er lagt til fra Filer. Avspillingen fortsetter fra lagret posisjon, med kontroller på låseskjermen, talekommandoer og valgfri Hey Lumi. Pro beholder talefunksjonene etter sju gratisdager."
+            ],
+            [
+              "Talestyring med LG Magic Remote",
+              "Bruk Magic Remote til å styre musikken som spiller: spill av/pause, neste/forrige, hopp 30 sekunder, gjenta, tilfeldig rekkefølge, lik/ikke lik, trinnvis systemvolum og legg til i køen. Legg til søker i det indekserte musikkbiblioteket og viser et bekreftelseskort i fire sekunder med andre treff, Rediger og Avbryt. Valgt sang legges bakerst i køen uten å avbryte sangen som spiller. TV-appen kan ikke registrere et systemisk vekkeord eller styre absolutt volum eller Bluetooth-strøm."
+            ],
+            [
+              "Talestyring på skrivebordet",
+              "Klikk på søkemikrofonen for å bruke nettleserens talegjenkjenning til søk og de samme kommandoene for musikkspilleren som er aktiv. Første gang forklares det at lyd sendes til nettleserens leverandør; Lumiere lagrer den ikke. Electron gir bare mikrofontilgang til lumiere://app. Krever nettleserstøtte og internett; ingen vekkeord eller frakoblet talegjenkjenning."
             ]
           ]
         }
