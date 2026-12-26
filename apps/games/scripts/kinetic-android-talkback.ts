@@ -18,12 +18,15 @@ const glass = (name: string) => screenReader.glass(`${shots}/${name}.png`);
 const device = await openAndroid(serial, shots, program);
 const finger = await talkbackFinger(serial, program, width, height);
 let talking = false;
+let touches = 0;
 const spoken = {
   ...device,
   async touch(points: { x: number; y: number }[]) {
     if (!talking) return device.touch(points);
     const ratio = await device.read(() => devicePixelRatio);
-    return finger.activate(Math.round(points[0].x * ratio), Math.round(points[0].y * ratio));
+    return finger.activate(Math.round(points[0].x * ratio), Math.round(points[0].y * ratio), () =>
+      glass('talkback-focus-' + ++touches),
+    );
   },
 };
 const page = iphonePage(spoken);
@@ -52,7 +55,7 @@ try {
   await page.until('menu', () => !!document.querySelector('[data-menu-mode="campaigns"]'));
   await page.calibrate();
   await screenReader.on();
-  await delay(6000);
+  await delay(12_000);
   await device.front();
   talking = true;
   console.log('TALKBACK on, touch exploration', await shell('settings get secure touch_exploration_enabled'));

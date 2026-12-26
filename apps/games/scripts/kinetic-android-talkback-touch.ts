@@ -30,17 +30,18 @@ export async function talkbackFinger(serial: string, program: string, width: num
   await delay(2500);
   let touch = 0;
   const inject = (...events: number[]) => send('inject', { events: [...events, EV.SYN, 0, 0] });
-  async function tap(x: number, y: number) {
+  async function tap(x: number, y: number, holdMs = 50) {
     const start = [EV.ABS, AXIS.slot, 0, EV.ABS, AXIS.id, ++touch, EV.ABS, AXIS.x, x, EV.ABS, AXIS.y, y];
     inject(...start, EV.KEY, BTN_TOUCH, 1);
-    await delay(50);
+    await delay(holdMs);
     inject(EV.ABS, AXIS.id, -1, EV.KEY, BTN_TOUCH, 0);
   }
   return {
-    /** One tap moves the TalkBack focus to what is under the finger. Two quick taps activate it. */
-    async activate(x: number, y: number) {
-      await tap(x, y);
-      await delay(1200);
+    /** A resting finger moves the TalkBack focus to what is under it. Two quick taps activate it. */
+    async activate(x: number, y: number, focused?: () => Promise<void>) {
+      await tap(x, y, 700);
+      await delay(1000);
+      await focused?.();
       await tap(x, y);
       await delay(90);
       await tap(x, y);
