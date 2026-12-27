@@ -10,10 +10,10 @@ export function nativeMember(request: Request): { token?: string } | undefined {
   if (headers.has('Cookie')) return;
   if (method === 'GET' && ROOM.test(url.pathname) && headers.get('Upgrade') === 'websocket') {
     if (headers.has('Authorization')) return;
-    const token = SOCKET.exec(headers.get('Sec-WebSocket-Protocol') ?? '')?.[1];
+    const token = SOCKET.exec(headers.get('sec-websocket-protocol') ?? '')?.[1];
     return token ? { token } : undefined;
   }
-  if (method !== 'POST' || headers.has('Upgrade') || headers.get('X-Kinetic-App') !== 'android') return;
+  if (method !== 'POST' || headers.has('Upgrade') || headers.get('x-kinetic-app') !== 'android') return;
   if (!url.pathname.endsWith('/membership') || !ROOM.test(url.pathname.slice(0, -'/membership'.length))) return;
   if (!headers.has('Authorization')) return {};
   const token = BEARER.exec(headers.get('Authorization') ?? '')?.[1];

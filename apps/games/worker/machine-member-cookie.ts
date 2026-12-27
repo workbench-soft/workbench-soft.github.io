@@ -28,6 +28,6 @@ export function memberCookieHeader(roomPath: string, token: string): string {
 }
 
 export function issueMember(headers: Headers, request: Request, path: string, token: string) {
-  if (nativeMember(request)) headers.set('X-Kinetic-Member', token);
-  else headers.set('Set-Cookie', memberCookieHeader(path, token));
+  if (nativeMember(request)) headers.set('x-kinetic-member', token);
+  else headers.set('set-cookie', memberCookieHeader(path, token));
 }
