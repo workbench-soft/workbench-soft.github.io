@@ -1,46 +1,29 @@
+import { OutboxRecovery } from './outbox-reopen.ts';
 import type { EditorState } from './state.ts';
-import { EditFlight } from './outbox-flight.ts';
-import { DurableEditController } from './outbox-controller.ts';
-import { openOutbox } from './outbox-storage.ts';
+import { readRefusal } from './edit-refusal.ts';
+import { prepareEdits } from './outbox-create.ts';
+import type { DurableEditController } from './outbox-controller.ts';
 import { parseEditResult, supportsVersionedEdits } from './revision-sync.ts';
 import { isDurableEdit } from './edit-capability.ts';
-import { emitEditSettlement } from './edit-settlement.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 import { admitDurableEdit } from './outbox-edit-guard.ts';
-import { settleGroupCopies } from './group-action-result.ts';
-import { inspector } from './inspector.ts';
 import { sendReplacement } from './run-outbox-ui.ts';
-import { readRefusal, refusalNotice } from './edit-refusal.ts';
 import { outboxLink } from './outbox-socket.ts';
 import { parseResumeReceipts } from '../shared/machine-resume.ts';
 import { outboxNoticeCopy, outboxQueueCopy } from './outbox-notice-copy.ts';
 import { readQueued } from './save-status-state.ts';
 import { QUEUE_LIMIT, QUEUEABLE } from './outbox-queue.ts';
 
-const controllers = new WeakMap<EditorState, DurableEditController>();
-const failures = new WeakSet<EditorState>();
+const controllers = new OutboxRecovery<DurableEditController>();
 const notice = (message: string) => updateFeedback('notice', message);
 
 export async function prepareOutbox(s: EditorState) {
-  if (!s.member || s.member.role === 'viewer' || controllers.has(s) || failures.has(s)) return;
-  showSaveStatus(s, 'loading');
+  const member = s.member;
+  if (!member || member.role === 'viewer') return;
   try {
-    const storage = await openOutbox();
-    const controller = new DurableEditController(
-      new EditFlight(s.room, s.member.participantId),
-      storage,
-      (message) => notice(refusalNotice(s, message)),
-      (status, queued) => showSaveStatus(s, status, queued),
-      (entry, receipt) => {
-        if (settleGroupCopies(s, entry, receipt)) inspector(s);
-      },
-      (edit, accepted) => emitEditSettlement(s, edit, accepted),
-    );
-    controllers.set(s, controller);
-    await controller.load();
+    await prepareEdits(s, member.participantId, controllers);
   } catch {
-    failures.add(s);
     showSaveStatus(s, 'error');
     notice(outboxNoticeCopy().storageError);
   }
@@ -49,7 +32,7 @@ export async function prepareOutbox(s: EditorState) {
 export function syncOutbox(s: EditorState, socket: WebSocket) {
   if (s.member?.role === 'viewer') return showSaveStatus(s, 'viewer');
   if (!s.member) return showSaveStatus(s, 'legacy');
-  if (failures.has(s)) return showSaveStatus(s, 'error');
+  if (controllers.failed(s)) return showSaveStatus(s, 'error');
   const controller = controllers.get(s);
   if (controller) controller.snapshot(s.revision, outboxLink(s, socket));
   else if (!supportsVersionedEdits(s.revision)) showSaveStatus(s, 'unsupported');
@@ -58,7 +41,7 @@ export function syncOutbox(s: EditorState, socket: WebSocket) {
 export function disconnectOutbox(s: EditorState) {
   const controller = controllers.get(s);
   if (controller) controller.disconnect();
-  else showSaveStatus(s, failures.has(s) ? 'error' : 'offline');
+  else showSaveStatus(s, controllers.failed(s) ? 'error' : 'offline');
 }
 
 export function receiveEditResult(s: EditorState, value: unknown) {
@@ -83,7 +66,7 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     return false;
   }
   const controller = controllers.get(s);
-  const queueable = 't' in value && QUEUEABLE.has(value.t as string);
+  const queueable = QUEUEABLE.has(value.t as string);
   if (!controller || !controller.accepting || (controller.blocked && !queueable)) {
     const full = queueable && readQueued(s) >= QUEUE_LIMIT;
     notice(full ? outboxQueueCopy().full : outboxNoticeCopy().waiting);

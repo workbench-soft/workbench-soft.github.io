@@ -22,6 +22,16 @@ revocations and connection limits as on the web. Android encrypts each room cred
 with a Keystore key and stores it outside backups. The editor requests a fresh
 socket handshake on reconnect. Phone acceptance is pending.
 
+## Recovering saved commands
+
+If a storage error blocks editing or running a machine, the next connection
+as an editor or owner reopens the affected queue. It reads pending commands
+for the same room and participant before sending them. The other queue stays
+available if its storage is healthy.
+
+A failed read leaves saved commands on the device. A command that did not
+reach storage cannot be recovered from that queue.
+
 ## Room rules
 
 The owner of a private workshop sets three rules under **Room access**, each
