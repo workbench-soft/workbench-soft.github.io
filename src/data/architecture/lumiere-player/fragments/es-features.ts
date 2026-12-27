@@ -12,7 +12,7 @@ const features: Arch['features'] = {
   'List item context menus':
     'Android y la página compartida de webOS/escritorio crean las acciones a partir de la identidad de la fila seleccionada, no del elemento que se está reproduciendo. La reproducción, las propiedades y las acciones compatibles de copiar, cola y favoritos permanecen vinculadas a esa fila. Solo la versión de escritorio usa el servicio nativo para mostrar el archivo seleccionado en el Explorador o Finder.',
   Resume:
-    'El reproductor guarda cada posición en SQLite cada 5 segundos y al salir. La lista de archivos lee la misma tabla para la barra bajo cada archivo.',
+    'Lumiere recuerda la posición solo en archivos de más de dos minutos. Elige 0, 1, 2, 5 o 10 minutos en los ajustes de cada dispositivo.',
   'Subtitles and audio':
     'libVLC lista las pistas integradas y los archivos de subtítulos de la carpeta. Los subtítulos de texto se leen como UTF-8, si no como Windows-1251.',
   Controls:
