@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB folders open through the Android file system, and libVLC browses the SMB shares. The saved NAS list stays on the device, out of Android backup. The reversible tree update stores a separate snapshot of expanded folder IDs and focus in device preferences (Android) or local storage (webOS and desktop). It restores only those branches and guards pending playback-driven reveals. If the target is absent from a cached tree, its listing is refreshed once. The iPhone Music screen derives a temporary Playing row from the active queue without changing the library.',
+    'USB folders open through the Android file system, and libVLC browses the SMB shares. The saved NAS list stays on the device, out of Android backup. The reversible tree update stores a separate snapshot of expanded folder IDs and focus in device preferences (Android) or local storage (webOS and desktop). It restores only those branches and guards pending playback-driven reveals. If the target is absent from a cached tree, its listing is refreshed once. The iPhone Music screen derives a temporary Playing row from the active queue without changing the library. The next release prunes the live expanded folder IDs to the selected ancestor chain, preventing a late listing from reopening a closed branch.',
   'Compact lists':
     'Only the rows near the screen exist, on Android through ListView and on the page through a virtual list. A switch gives those rows their new height in place, so no picture loads again. The focused row, or the first one in view, keeps its place on the screen.',
   Queue:
