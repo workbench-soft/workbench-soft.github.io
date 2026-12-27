@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'U 盘文件夹通过 Android 文件系统打开，SMB 共享由 libVLC 浏览。保存的 NAS 列表留在设备上，不进入 Android 备份。 树更新将已展开的文件夹 ID 和焦点作为独立快照保存在 Android 设备偏好设置或 webOS、桌面端的本地存储中。恢复时仅展开这些分支，并忽略过期的播放触发展开请求。 如果缓存的文件树中缺少目标文件，则刷新一次列表。iPhone 音乐页面根据当前播放队列生成临时播放行，不修改资料库。',
+    'U 盘文件夹通过 Android 文件系统打开，SMB 共享由 libVLC 浏览。保存的 NAS 列表留在设备上，不进入 Android 备份。 树更新将已展开的文件夹 ID 和焦点作为独立快照保存在 Android 设备偏好设置或 webOS、桌面端的本地存储中。恢复时仅展开这些分支，并忽略过期的播放触发展开请求。 如果缓存的文件树中缺少目标文件，则刷新一次列表。iPhone 音乐页面根据当前播放队列生成临时播放行，不修改资料库。 下一版本将已展开的文件夹 ID 限制在所选的上级路径内，防止延迟返回的文件列表重新打开已关闭的分支。',
   'Compact lists':
     '只有屏幕附近的行才会存在：Android 使用 ListView，网页使用虚拟列表。切换时这些行在原位改变高度，因此图片不会重新加载。获得焦点的行或第一个可见行保持在原来的位置。',
   Queue:
