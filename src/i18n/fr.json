@@ -1949,7 +1949,11 @@
           "features": [
             [
               "Vue du ciel",
-              "Étoiles, Soleil, Lune, planètes et 88 constellations sur la caméra, ou tournées à la main. Une boussole montre le nord, le haut et le bas."
+              "Étoiles, Soleil, Lune, planètes et 88 constellations sur la caméra, ou tournées à la main. Une boussole montre le nord, le haut et le bas. Le téléphone démarre en mode boussole. Après une sélection, tournez le téléphone de 30° pour réactiver la boussole. Le mode manuel reste actif."
+            ],
+            [
+              "Le ciel dans le navigateur",
+              "Le navigateur démarre en mode manuel. Faites glisser la carte pour explorer le ciel."
             ],
             [
               "Horloge",

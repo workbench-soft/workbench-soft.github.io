@@ -1895,7 +1895,11 @@
           "features": [
             [
               "Vista del cielo",
-              "Estrellas, Sol, Luna, planetas y 88 constelaciones sobre la cámara, o giradas a mano. Una brújula marca el norte, arriba y abajo."
+              "Estrellas, Sol, Luna, planetas y 88 constelaciones sobre la cámara, o giradas a mano. Una brújula marca el norte, arriba y abajo. El móvil inicia en modo brújula. Tras elegir un objeto, gira el móvil 30° para volver a la brújula. El modo manual se mantiene."
+            ],
+            [
+              "El cielo en el navegador",
+              "El navegador empieza en modo manual. Arrastra el mapa para explorar el cielo."
             ],
             [
               "Reloj",

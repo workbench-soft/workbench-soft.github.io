@@ -1304,8 +1304,9 @@
         "features": [
           {
             "name": "Sky view",
-            "text": "Stars, the Sun, the Moon, the planets and 88 constellations over the camera, or turned by hand. A compass shows north, up and down."
+            "text": "Stars, the Sun, the Moon, the planets and 88 constellations over the camera, or turned by hand. A compass shows north, up and down. Phones start in compass mode. After selecting an object, turn the phone 30° to resume tracking. Manual browsing stays on."
           },
+          { "text": "The browser opens in manual mode. Drag to move the sky.", "name": "Sky in the browser" },
           {
             "name": "Clock",
             "text": "A calm clock with the date at the top of the sky, in the theme’s font. It dims with the buttons."
