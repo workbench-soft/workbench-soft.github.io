@@ -199,8 +199,8 @@
       ]
     },
     "memories": {
-      "tagline": "Redécouvrez vos souvenirs sans renoncer à votre vie privée.",
-      "lede": "Retrouvez chaque jour les photos de votre NAS, recherchez des personnes et le contenu des images, explorez les voyages sur une carte, retouchez et partagez des albums. Les originaux restent chez vous.",
+      "tagline": "Retrouvez vos photos de famille, vos voyages préférés et les visages familiers.",
+      "lede": "Vos photos et vidéos restent sur votre NAS. Aucun abonnement au cloud nécessaire.",
       "links": ["Ouvrir le site", "App Store"],
       "groups": [
         {
@@ -477,8 +477,8 @@
       ]
     },
     "guitar-upscale": {
-      "tagline": "Dites le titre d’un morceau et jouez avec ses tablatures, accords et paroles.",
-      "lede": "La recherche vocale charge automatiquement les tablatures, accords et paroles synchronisées disponibles. Jouez d’un instrument virtuel, explorez gammes et doigtés, accordez votre guitare, créez des boucles multipistes et exportez en MIDI.",
+      "tagline": "Apprenez vos chansons préférées et suivez les accords en musique.",
+      "lede": "Enregistrez votre guitare, travaillez vos gammes sur le manche interactif et jouez sur un accompagnement en boucle. Dites le titre pour trouver les tablatures et les paroles.",
       "links": ["guitar-upscale.com"],
       "groups": [
         {
@@ -855,8 +855,8 @@
       ]
     },
     "consdr": {
-      "tagline": "Quelle solution coûte le moins cher : novated lease, crédit auto ou paiement comptant ?",
-      "lede": "Comparez le coût total en Australie, taxes, FBT, dépenses et intérêts perdus compris. Explorez les durées et partagez un calcul transparent avec ses sources.",
+      "tagline": "Combien pouvez-vous économiser sur une voiture en Australie ?",
+      "lede": "Comparez le coût après impôts du leasing via votre employeur, du crédit auto et du paiement comptant.",
       "links": ["consdr.com"],
       "groups": [
         {

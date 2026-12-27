@@ -199,8 +199,8 @@
       ]
     },
     "memories": {
-      "tagline": "Redescubre tus recuerdos sin renunciar a tu privacidad.",
-      "lede": "Recibe recuerdos diarios desde tu NAS, busca personas y contenido de fotos, explora viajes en mapas, edita y comparte álbumes sin sacar los originales de casa.",
+      "tagline": "Redescubre fotos familiares, viajes favoritos y caras conocidas.",
+      "lede": "Tus fotos y vídeos se quedan en tu NAS. No necesitas una suscripción en la nube.",
       "links": ["Abrir el sitio", "App Store"],
       "groups": [
         {
@@ -474,8 +474,8 @@
       ]
     },
     "guitar-upscale": {
-      "tagline": "Di el título de una canción y toca con sus tablaturas, acordes y letras.",
-      "lede": "La búsqueda por voz carga automáticamente las tablaturas, acordes y letras sincronizadas disponibles. Toca un instrumento virtual, explora escalas y digitaciones, afina la guitarra, crea bucles multipista y exporta MIDI.",
+      "tagline": "Aprende tus canciones favoritas y sigue los acordes mientras suenan.",
+      "lede": "Graba tu guitarra, practica escalas en el mástil interactivo y toca con acompañamiento en bucle. Di el título para buscar tablaturas y letras.",
       "links": ["guitar-upscale.com"],
       "groups": [
         {
@@ -837,8 +837,8 @@
       ]
     },
     "consdr": {
-      "tagline": "¿Qué cuesta menos: novated lease, préstamo o compra al contado?",
-      "lede": "Compara el coste total en Australia, incluidos impuestos, FBT, gastos e intereses perdidos. Explora plazos y comparte un cálculo transparente con fuentes.",
+      "tagline": "¿Cuánto puedes ahorrar al comprar un coche en Australia?",
+      "lede": "Compara el coste después de impuestos del leasing a través de tu empresa, el préstamo y el pago al contado.",
       "links": ["consdr.com"],
       "groups": [
         {

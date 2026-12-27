@@ -46,8 +46,8 @@
     "hue": 210,
     "code": "MEM",
     "name": "Memories",
-    "tagline": "Rediscover your life in photos without giving up your privacy.",
-    "lede": "Get daily photo flashbacks from your own NAS, explore trips on a map, find people and search by what a photo shows. Organize, edit and share albums while keeping your original library on your own hardware.",
+    "tagline": "Rediscover family photos, favourite trips and familiar faces.",
+    "lede": "Your photos and videos stay on your own NAS. You do not need a cloud subscription.",
     "platforms": ["Android", "Web", "Windows", "macOS", "NAS", "iOS"],
     "stack": ["Expo", "React Native", "Rust", "Tauri", "WebDAV", "Tailscale"],
     "links": [
@@ -597,8 +597,8 @@
     "hue": 300,
     "code": "GUP",
     "name": "Guitar Upscale",
-    "tagline": "Say a song name. Get the tabs, chords and lyrics. Play along.",
-    "lede": "Ask by voice to find a song and automatically load available tabs, chords and synchronized lyrics for playback. Play a live virtual instrument, explore scales and chord fingerings, tune your guitar, build multitrack loops, edit notes and export MIDI.",
+    "tagline": "Learn your favourite songs and follow the chords as they play.",
+    "lede": "Record your guitar, practise scales on the interactive fretboard and loop a backing track. Say a song title to find available tabs and lyrics.",
     "platforms": ["Web", "Android", "iOS"],
     "stack": ["Next.js", "React", "Web Audio", "MIDI", "Capacitor", "Cloudflare"],
     "links": [
@@ -1745,8 +1745,8 @@
     "hue": 255,
     "code": "CNS",
     "name": "Consdr",
-    "tagline": "Find out whether a novated lease, car loan or cash purchase costs you less.",
-    "lede": "Compare the true cost of all three options in Australia, including tax, FBT, running costs and lost interest. Explore lease terms, see where every dollar goes and share a transparent, source-backed comparison.",
+    "tagline": "See how much you could save on a car in Australia.",
+    "lede": "Compare the after-tax cost of a novated lease, a car loan and paying cash.",
     "platforms": ["Web", "Android", "iOS"],
     "stack": ["React", "Vite", "Cloudflare Workers", "Service worker"],
     "links": [

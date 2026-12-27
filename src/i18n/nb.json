@@ -196,8 +196,8 @@
       ]
     },
     "memories": {
-      "tagline": "Gjenoppdag gode minner uten å gi opp personvernet.",
-      "lede": "Få daglige tilbakeblikk fra din egen NAS, søk etter personer og bildeinnhold, utforsk reiser på kart, rediger og del album. Originalene blir hjemme hos deg.",
+      "tagline": "Gjenoppdag familiebilder, favorittreiser og kjente ansikter.",
+      "lede": "Bildene og videoene blir på din egen NAS. Du trenger ikke noe skyabonnement.",
       "links": ["Åpne nettstedet", "App Store"],
       "groups": [
         {
@@ -448,8 +448,8 @@
       ]
     },
     "guitar-upscale": {
-      "tagline": "Si navnet på en låt og spill med tabulatur, akkorder og tekst.",
-      "lede": "Talesøk laster automatisk tilgjengelig tabulatur, akkorder og synkroniserte sangtekster. Spill et virtuelt instrument, utforsk skalaer og akkordgrep, stem gitaren, lag flersporslooper og eksporter MIDI.",
+      "tagline": "Lær favorittlåtene dine og følg akkordene mens musikken spiller.",
+      "lede": "Ta opp gitarspillet ditt, øv på skalaer på det interaktive gripebrettet og spill til et komp som går i sløyfe. Si låttittelen for å finne tabulatur og sangtekst.",
       "links": ["guitar-upscale.com"],
       "groups": [
         {
@@ -799,8 +799,8 @@
       ]
     },
     "consdr": {
-      "tagline": "Hva koster minst: novated lease, billån eller kontantkjøp?",
-      "lede": "Sammenlign totalkostnader i Australia, inkludert skatt, FBT, driftskostnader og tapte renter. Utforsk avtaleperioder og del beregninger med kilder.",
+      "tagline": "Hvor mye kan du spare på bilkjøp i Australia?",
+      "lede": "Sammenlign kostnadene etter skatt for leasing via arbeidsgiver, billån og kontantkjøp.",
       "links": ["consdr.com"],
       "groups": [
         {
