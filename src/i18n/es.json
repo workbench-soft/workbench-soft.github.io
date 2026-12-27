@@ -2156,6 +2156,14 @@
             [
               "Aplicación para iPhone",
               "Lumiere funciona en iPhone con iOS 17 o posterior. Sus pestañas Películas, Música y Audiolibros muestran archivos locales de la carpeta de la app en Archivos y de las carpetas añadidas desde Archivos. La reproducción recupera la posición guardada, ofrece controles en la pantalla bloqueada e incluye comandos de voz y Hey Lumi opcional; Pro mantiene la voz activa tras siete días gratuitos."
+            ],
+            [
+              "Controles de voz del Magic Remote de LG",
+              "Con el dictado del Magic Remote puedes pausar, cambiar de canción, activar la reproducción aleatoria o la repetición, editar favoritos y ajustar el volumen paso a paso. Pide una canción por su nombre. Tienes cuatro segundos para elegir otra, editar o cancelar. Sonará tras tus otras peticiones, antes de continuar con la carpeta."
+            ],
+            [
+              "Controles de voz de escritorio",
+              "Pulsa el micrófono de búsqueda para buscar o controlar la reproducción. Con tu permiso, un navegador compatible envía el audio a su servicio de voz en línea. Lumiere no guarda el audio ni usa una palabra de activación."
             ]
           ]
         }

@@ -51,6 +51,10 @@ const features: Arch['features'] = {
     '온라인 모듈이 Chaquopy의 Python에서 yt-dlp를 실행합니다. MusicBrainz가 노래 이름을, YouTube가 소리를 주며 64비트 휴대폰의 GitHub APK에만 있습니다.',
   'Lumiere Pro':
     'Google Play Billing이 Pro 상품 하나를 팔고 앱은 시작할 때마다 Google Play에 묻습니다. 앱 안의 검사 하나가 음성 기능을 열고 배너를 숨깁니다.',
+  'LG Magic Remote voice controls':
+    '플레이어는 검색창에서 음성으로 입력한 텍스트를 읽고 곡이 바뀌면 대기 중인 요청을 취소합니다.',
+  'Desktop voice controls':
+    '동의하면 브라우저가 음성을 텍스트로 변환합니다. 기본 프레임만 마이크에 접근할 수 있습니다.',
   'LG webOS app':
     'TypeScript 웹 페이지가 TV 내장 플레이어로 재생해요. 같은 webOS 패키지의 Node 서비스가 USB 메모리와 NAS를 WebDAV로 읽고 파일을 페이지로 보내요.',
   'Optional library setup and NAS finder':

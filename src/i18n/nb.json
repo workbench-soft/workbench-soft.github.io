@@ -2037,6 +2037,14 @@
             [
               "iPhone-app",
               "Lumiere kjører på iPhone med iOS 17 eller nyere. Film-, Musikk- og Lydbok-fanene viser lokale medier i appens mappe i Filer og i mapper som er lagt til fra Filer. Avspillingen fortsetter fra lagret posisjon, med kontroller på låseskjermen, talekommandoer og valgfri Hey Lumi. Pro beholder talefunksjonene etter sju gratisdager."
+            ],
+            [
+              "Talestyring med LG Magic Remote",
+              "Bruk diktering på Magic Remote til å sette på pause, bytte sang, styre tilfeldig avspilling og gjentakelse, endre favoritter eller justere volumet trinnvis. Be om en sang. Du har fire sekunder til å velge et annet treff, endre søket eller avbryte. Sangen spilles etter de andre ønskene dine før mappen fortsetter."
+            ],
+            [
+              "Talestyring på skrivebordet",
+              "Klikk på mikrofonen i søkefeltet for å søke eller styre avspillingen. Med ditt samtykke sender en støttet nettleser lyden til taletjenesten sin på nettet. Lumiere lagrer ikke lyden og bruker ikke aktiveringsord."
             ]
           ]
         }

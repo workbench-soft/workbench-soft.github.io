@@ -2168,6 +2168,14 @@
             [
               "iPhone-App",
               "Lumiere läuft auf dem iPhone ab iOS 17. Die Tabs Filme, Musik und Hörbücher durchsuchen lokale Medien im Dateien-Ordner der App und in über Dateien hinzugefügten Ordnern. Die Wiedergabe setzt gespeicherte Positionen fort, unterstützt Steuerelemente auf dem Sperrbildschirm sowie Sprachbefehle und das optional aktivierbare Hey Lumi; Pro schaltet Sprache nach sieben kostenlosen Tagen dauerhaft frei."
+            ],
+            [
+              "Sprachsteuerung mit LG Magic Remote",
+              "Mit der Diktierfunktion der Magic Remote können Sie pausieren, Titel wechseln, Zufallswiedergabe und Wiederholung steuern, Favoriten ändern oder die Lautstärke stufenweise regeln. Nennen Sie einen Titel. Sie haben vier Sekunden, um die Auswahl zu ändern, die Suche zu bearbeiten oder abzubrechen. Der Titel folgt auf Ihre anderen Wünsche, bevor der Ordner weiterspielt."
+            ],
+            [
+              "Desktop-Sprachsteuerung",
+              "Klicken Sie auf das Mikrofon der Suche, um zu suchen oder die Wiedergabe zu steuern. Mit Ihrer Zustimmung sendet ein unterstützter Browser den Ton an seinen Online-Sprachdienst. Lumiere speichert keinen Ton und reagiert auf kein Aktivierungswort."
             ]
           ]
         }
