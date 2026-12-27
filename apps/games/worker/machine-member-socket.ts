@@ -21,7 +21,7 @@ export async function admitRoomSocket(
   let member: Participant | undefined;
   const denied = () => rejected(peers, 'membership', new Response('Membership not authorized', { status: 403 }));
   const native = nativeMember(request);
-  if (!native && request.headers.get('Sec-WebSocket-Protocol')?.includes('kinetic.v1')) return denied();
+  if (!native && request.headers.get('sec-websocket-protocol')?.includes('kinetic.v1')) return denied();
   const token = memberCookie(request);
   if (token !== undefined) {
     if (!membershipOrigin(request)) return denied();
@@ -38,6 +38,6 @@ export async function admitRoomSocket(
   roomEvent(peers, 'socket_join', { member: !!member, frameAck, sockets: peers.sockets().length });
   sendState(server);
   peers.announce();
-  const headers = native ? { 'Sec-WebSocket-Protocol': 'kinetic.v1' } : undefined;
+  const headers = native ? { 'sec-websocket-protocol': 'kinetic.v1' } : undefined;
   return new Response(null, { status: 101, webSocket: client, headers });
 }
