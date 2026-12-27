@@ -52,6 +52,7 @@ export function PanelSeparator({ id, model, actions }: Props) {
       class="panel-resizer"
       data-panel={id}
       role="separator"
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users resize this separator with arrow keys
       tabIndex={0}
       hidden={model.compact || !model.visible[id]}
       aria-orientation="vertical"
