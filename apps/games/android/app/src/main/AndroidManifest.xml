@@ -16,7 +16,7 @@
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale"
-            android:name=".MainActivity"
+            android:name=".GamesActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
@@ -33,6 +33,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="games.workbench-soft.com" android:pathPrefix="/games/r/" />
+                <data android:scheme="https" android:host="games.workbench-soft.com" android:path="/games/kinetic/" />
             </intent-filter>
 
         </activity>

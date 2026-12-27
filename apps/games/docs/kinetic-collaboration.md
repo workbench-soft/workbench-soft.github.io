@@ -6,8 +6,8 @@ Private invitations use the Games site in the app and the current site in a brow
 Only the room ID and the invitation fragment travel with the link.
 
 The app handles Kinetic links delivered at startup or while it runs. It keeps
-only the room and a valid private invitation. Android still opens web links in
-the browser until the app supports authenticated room connections.
+only the room and a valid private invitation. Android registers the exact
+Kinetic editor path for links on the Games site.
 
 ## Android membership
 
@@ -18,8 +18,9 @@ response header. Keep it in protected device storage and out of URLs and logs.
 
 The socket handshake offers the protocol and the member credential separately.
 The Worker selects only the protocol. The room registry checks the same roles,
-revocations and connection limits as on the web. App storage, transport and
-Android link registration still need integration.
+revocations and connection limits as on the web. Android encrypts each room credential
+with a Keystore key and stores it outside backups. The editor requests a fresh
+socket handshake on reconnect. Phone acceptance is pending.
 
 ## Room rules
 

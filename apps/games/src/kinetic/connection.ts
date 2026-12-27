@@ -1,3 +1,4 @@
+import { androidRooms, androidRoomSocket } from './android-membership.ts';
 import type { EditorState } from './state.ts';
 import { chooseCompatRapier } from '../shared/spatial/rapier-compat.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -48,7 +49,8 @@ function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
   const endpoint = (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room);
-  const socket = new WebSocket(endpoint + '?frameAck=1&space=' + SPACE_PROTOCOL);
+  const query = '?frameAck=1&space=' + SPACE_PROTOCOL;
+  const socket = androidRooms() ? androidRoomSocket(s.room, query) : new WebSocket(endpoint + query);
   s.socket = socket;
   const liveness = watchSocket(socket);
   socket.addEventListener('open', () => {

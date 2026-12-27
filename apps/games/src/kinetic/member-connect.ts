@@ -1,3 +1,4 @@
+import { androidRooms, joinAndroidRoom } from './android-membership.ts';
 import { isParticipant, type Participant } from '../shared/machine-participant.ts';
 import { inviteFrom, privateRoom, roomEndpoint } from './room-address.ts';
 import { offlineWorkshopCopy } from './offline-workshop-copy.ts';
@@ -26,19 +27,21 @@ export function supportsMembership(url: URL): boolean {
 type Enrollment = Participant | undefined;
 
 export async function enrollMember(room: string, url: URL, request: typeof fetch = fetch): Promise<Enrollment> {
-  // Native webviews use a different origin and require a separate secure-storage flow.
-  if (!supportsMembership(url)) {
+  const android = androidRooms();
+  if (!android && !supportsMembership(url)) {
     if (privateRoom(room)) throw new MembershipError(missionMenuCopy().secureBrowser);
     return;
   }
   const invite = inviteFrom(url, room);
-  const response = await request(roomEndpoint(room) + '/membership', {
-    method: 'POST',
-    credentials: 'same-origin',
-    cache: 'no-store',
-    signal: AbortSignal.timeout(10000),
-    ...(invite ? { body: JSON.stringify({ invite }) } : {}),
-  });
+  const response = android
+    ? await joinAndroidRoom(room, invite)
+    : await request(roomEndpoint(room) + '/membership', {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(10000),
+        ...(invite ? { body: JSON.stringify({ invite }) } : {}),
+      });
   if (response.status === 403) throw new MembershipError(missionMenuCopy().notAuthorized);
   if (response.status === 410) throw new MembershipError(missionMenuCopy().roomDeleted);
   if (response.status === 429) {
