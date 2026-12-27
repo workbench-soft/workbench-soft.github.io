@@ -51,6 +51,10 @@ const features: Arch['features'] = {
     'Nettmodulen kjører yt-dlp i Python gjennom Chaquopy. MusicBrainz navngir sangene og YouTube gir lyden, i APK-en fra GitHub på en 64-bits telefon.',
   'Lumiere Pro':
     'Google Play Billing selger ett Pro-produkt, og appen spør Google Play ved hver oppstart. Én sjekk i appen åpner talefunksjonene og skjuler banneret.',
+  'LG Magic Remote voice controls':
+    'Spilleren leser diktert tekst fra søkefeltet og avbryter ventende forespørsler når sporet skifter.',
+  'Desktop voice controls':
+    'Med ditt samtykke gjør nettleseren tale om til tekst. Bare hovedrammen får tilgang til mikrofonen.',
   'LG webOS app':
     'En nettside i TypeScript spiller av med TV-ens egen spiller. En Node-tjeneste i den samme webOS-pakken leser USB-pinner og NAS-en over WebDAV og strømmer filene til siden.',
   'Optional library setup and NAS finder':

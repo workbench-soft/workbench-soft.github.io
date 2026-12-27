@@ -43,6 +43,8 @@ const features: Arch['features'] = {
     '在线模块通过 Chaquopy 在 Python 里运行 yt-dlp。MusicBrainz 提供歌曲名称，YouTube 提供声音，只在 64 位手机上的 GitHub APK 里。',
   'Lumiere Pro':
     'Google Play Billing 出售一个 Pro 商品，应用每次启动都向 Google Play 查询。应用里的一项检查打开语音功能并隐藏横幅。',
+  'LG Magic Remote voice controls': '播放器从搜索框读取语音输入的文字，并在切歌时取消待处理的请求。',
+  'Desktop voice controls': '经你同意后，浏览器会将语音转为文字。只有主框架可以访问麦克风。',
   'LG webOS app':
     '一个 TypeScript 网页用电视自带的播放器播放。同一 webOS 包里的 Node 服务通过 WebDAV 列出 U 盘和 NAS 的文件，并把文件传给网页。',
   'Optional library setup and NAS finder':
