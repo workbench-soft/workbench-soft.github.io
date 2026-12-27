@@ -12,7 +12,7 @@ const features: Arch['features'] = {
   'List item context menus':
     'Android et la page commune webOS/ordinateur construisent les actions à partir de l’identité de la ligne sélectionnée, et non de l’élément en cours de lecture. La lecture, les propriétés et les actions prises en charge de copie, de file d’attente et de favoris restent liées à cette ligne. Seule la version ordinateur utilise le service natif pour afficher le fichier sélectionné dans l’Explorateur ou le Finder.',
   Resume:
-    'Le lecteur enregistre chaque position dans SQLite par intervalles de 5 secondes et à la sortie. La liste des fichiers lit la même table pour la barre sous chaque fichier.',
+    'Lumiere mémorise la position uniquement pour les fichiers de plus de deux minutes. Choisissez 0, 1, 2, 5 ou 10 minutes dans les réglages de chaque appareil.',
   'Subtitles and audio':
     'libVLC liste les pistes intégrées et les fichiers de sous-titres du dossier. Les sous-titres texte se lisent en UTF-8, sinon en Windows-1251.',
   Controls:

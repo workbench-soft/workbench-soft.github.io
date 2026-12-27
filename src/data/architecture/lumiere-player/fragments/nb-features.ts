@@ -12,7 +12,7 @@ const features: Arch['features'] = {
   'List item context menus':
     'Android og den delte webOS-/skrivebordssiden bygger handlingene fra identiteten til den valgte raden, ikke fra elementet som spilles av. Avspilling, egenskaper og støttede handlinger for kopiering, kø og favoritter forblir knyttet til raden. Bare skrivebordsappen bruker den innebygde tjenesten til å vise den valgte filen i Explorer eller Finder.',
   Resume:
-    'Spilleren lagrer hver posisjon i SQLite hvert 5. sekund og ved avslutning. Fillisten leser samme tabell for linjen under hver fil.',
+    'Lumiere husker bare posisjonen i filer som varer lenger enn to minutter. Velg 0, 1, 2, 5 eller 10 minutter i innstillingene på hver enhet.',
   'Subtitles and audio':
     'libVLC viser de innebygde sporene og undertekstfilene i mappen. Tekstundertekster leses som UTF-8, ellers som Windows-1251.',
   Controls:

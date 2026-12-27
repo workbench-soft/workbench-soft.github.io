@@ -12,7 +12,7 @@ const features: Arch['features'] = {
   'List item context menus':
     'Android and the shared webOS/desktop page build actions from the selected row identity, not the active player item. Playback, properties and supported copy, queue and favorite actions stay tied to that row. Only desktop uses the native service to reveal the selected file in Explorer or Finder.',
   Resume:
-    'The player saves each position to SQLite every 5 seconds and on exit. The file list reads the same table for the bar under each file.',
+    'Lumiere remembers your position only in files longer than two minutes. Choose 0, 1, 2, 5 or 10 minutes in Settings on each device.',
   'Subtitles and audio':
     'libVLC lists the embedded tracks and the subtitle files in the folder. Text subtitles read as UTF-8, or as Windows-1251 when they are not.',
   Controls:
