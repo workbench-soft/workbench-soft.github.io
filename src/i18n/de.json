@@ -199,8 +199,8 @@
       ]
     },
     "memories": {
-      "tagline": "Entdecke deine schönsten Erinnerungen, ohne deine Privatsphäre aufzugeben.",
-      "lede": "Tägliche Fotorückblicke vom eigenen NAS, Suche nach Personen und Bildinhalten, Reisekarten, Bildbearbeitung und geteilte Alben – die Originale bleiben zu Hause.",
+      "tagline": "Entdecke Familienfotos, Lieblingsreisen und vertraute Gesichter wieder.",
+      "lede": "Deine Fotos und Videos bleiben auf deinem NAS. Du brauchst kein Cloud-Abo.",
       "links": ["Website öffnen", "App Store"],
       "groups": [
         {
@@ -474,8 +474,8 @@
       ]
     },
     "guitar-upscale": {
-      "tagline": "Sag den Songtitel und spiele mit Tabs, Akkorden und Text mit.",
-      "lede": "Die Sprachsuche lädt verfügbare Tabs, Akkorde und synchronisierte Liedtexte automatisch. Spiele ein virtuelles Instrument, entdecke Tonleitern und Akkordgriffe, stimme die Gitarre, baue Mehrspur-Loops und exportiere MIDI.",
+      "tagline": "Lerne deine Lieblingssongs und verfolge die Akkorde beim Abspielen.",
+      "lede": "Nimm dein Gitarrenspiel auf, übe Tonleitern auf dem interaktiven Griffbrett und spiele die Begleitung in einer Schleife. Nenne einen Songtitel, um Tabs und Liedtexte zu finden.",
       "links": ["guitar-upscale.com"],
       "groups": [
         {
@@ -846,8 +846,8 @@
       ]
     },
     "consdr": {
-      "tagline": "Was kostet dein Auto weniger: Novated Lease, Kredit oder Barzahlung?",
-      "lede": "Vergleiche Gesamtkosten in Australien inklusive Steuern, FBT, Betriebskosten und entgangener Zinsen. Prüfe Laufzeiten und teile die nachvollziehbare Berechnung mit Quellen.",
+      "tagline": "Wie viel kannst du beim Autokauf in Australien sparen?",
+      "lede": "Vergleiche die Kosten nach Steuern für Leasing über den Arbeitgeber, Autokredit und Barkauf.",
       "links": ["consdr.com"],
       "groups": [
         {
