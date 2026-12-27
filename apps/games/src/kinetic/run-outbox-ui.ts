@@ -1,3 +1,4 @@
+import { OutboxRecovery } from './outbox-recovery.ts';
 import { runTextCopy } from './run-text-copy.ts';
 import { submitRunAction } from './run-control-submit.ts';
 import type { EditorState } from './state.ts';
@@ -11,31 +12,31 @@ import { updateRunAvailability } from './run-control-availability.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { transportOperation } from './run-outbox-command.ts';
 
-const controllers = new WeakMap<EditorState, RunOutboxController>();
+const controllers = new OutboxRecovery<RunOutboxController>();
 export async function prepareRunOutbox(s: EditorState) {
   const state = runClient(s);
   if (!s.member || s.member.role === 'viewer') {
     state.status = 'unsupported';
     return;
   }
-  if (controllers.has(s)) return;
+  const actor = s.member.participantId;
   try {
-    const storage = await openRunOutbox();
-    const controller = new RunOutboxController(
-      new RunFlight(s.room, s.member.participantId),
-      storage,
-      (status, message) => {
-        if (state.status === status && message === undefined) return;
-        state.status = status;
-        if (message) {
-          state.message = message;
-          updateFeedback('notice', message);
-        }
-        updateRunAvailability(s);
-      },
+    await controllers.prepare(
+      s,
+      openRunOutbox,
+      (storage, failed) =>
+        new RunOutboxController(new RunFlight(s.room, actor), storage, (status, message) => {
+          if (status === 'error') failed();
+          if (state.status === status && message === undefined) return;
+          if (state.status === 'error') state.message = undefined;
+          state.status = status;
+          if (message) {
+            state.message = message;
+            updateFeedback('notice', message);
+          }
+          updateRunAvailability(s);
+        }),
     );
-    controllers.set(s, controller);
-    await controller.load();
   } catch {
     state.status = 'error';
     state.message = runTextCopy().storageContinue;
