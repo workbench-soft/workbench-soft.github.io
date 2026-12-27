@@ -1922,7 +1922,11 @@
           "features": [
             [
               "Himmelsansicht",
-              "Sterne, Sonne, Mond, Planeten und 88 Sternbilder über der Kamera oder von Hand gedreht. Ein Kompass zeigt Norden, oben und unten."
+              "Sterne, Sonne, Mond, Planeten und 88 Sternbilder über der Kamera oder von Hand gedreht. Ein Kompass zeigt Norden, oben und unten. Das Handy startet im Kompassmodus. Nach der Auswahl schaltet eine Drehung um 30° den Kompass wieder ein. Der manuelle Modus bleibt aktiv."
+            ],
+            [
+              "Himmel im Browser",
+              "Der Browser startet im manuellen Modus. Ziehe die Karte, um den Himmel zu erkunden."
             ],
             [
               "Uhr",

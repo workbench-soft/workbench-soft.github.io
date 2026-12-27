@@ -1791,8 +1791,9 @@
           "features": [
             [
               "Himmelvisning",
-              "Stjerner, solen, månen, planetene og 88 stjernebilder over kameraet, eller snudd med hånden. Et kompass viser nord, opp og ned."
+              "Stjerner, solen, månen, planetene og 88 stjernebilder over kameraet, eller snudd med hånden. Et kompass viser nord, opp og ned. Telefonen starter i kompassmodus. Etter et valg kan du dreie telefonen 30° for å følge retningen igjen. Manuell modus forblir aktiv."
             ],
+            ["Himmelen i nettleseren", "Nettleseren starter i manuell modus. Dra kartet for å utforske himmelen."],
             [
               "Klokke",
               "En rolig klokke med dato øverst på himmelen, i temaets skrift. Den dempes sammen med knappene."
