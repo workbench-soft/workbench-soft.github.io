@@ -1,4 +1,4 @@
-import { OutboxRecovery } from './outbox-recovery.ts';
+import { OutboxRecovery } from './outbox-reopen.ts';
 import type { EditorState } from './state.ts';
 import { readRefusal } from './edit-refusal.ts';
 import { prepareEdits } from './outbox-create.ts';

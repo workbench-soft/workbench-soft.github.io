@@ -1,55 +1,46 @@
-import { expect, it, vi } from 'vitest';
-import { OutboxRecovery } from './outbox-recovery.ts';
+import { describe, expect, it } from 'vitest';
+import { decodePending, outboxKey } from './outbox-record.ts';
+import { matchesResult, pendingEdit, recoveryAction } from './outbox-recovery.ts';
+import type { EditEnvelope } from '../shared/machine-edit-envelope.ts';
 
-function fixture() {
-  const key = {};
-  const close = vi.fn<() => void>();
-  const open = vi.fn<() => Promise<{ close: () => void }>>().mockResolvedValue({ close });
-  const disconnect = vi.fn<() => void>();
-  const load = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
-  const create = (_storage: { close: () => void }, failed: () => void) => ({ load, disconnect, failed });
-  const recovery = new OutboxRecovery<ReturnType<typeof create>>();
-  const prepare = (editor = key) => recovery.prepare(editor, open, create);
-  return { key, close, open, disconnect, load, recovery, prepare };
-}
+const room = 'a'.repeat(24);
+const actor = 'bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb';
+const command: EditEnvelope = {
+  t: 'edit-command',
+  v: 1,
+  commandId: 'cccccccc-cccc-4ccc-cccc-cccccccccccc',
+  expectedRev: 5,
+  edit: { t: 'put', part: { id: 'ball-1', kind: 'ball', x: 100, y: 100, a: 0 } },
+};
+const pending = pendingEdit(room, actor, command);
 
-it('retries a blocked database open on reconnect and reuses the recovered controller', async () => {
-  const { key, open, recovery, prepare, load } = fixture();
-  open.mockRejectedValueOnce(new Error('blocked'));
-  await expect(prepare()).rejects.toThrow('blocked');
-  expect(recovery.failed(key)).toBe(true);
-  await prepare();
-  await prepare();
-  expect(recovery.failed(key)).toBe(false);
-  expect(open).toHaveBeenCalledTimes(2);
-  expect(load).toHaveBeenCalledOnce();
-});
+describe('Kinetic durable outbox records', () => {
+  it('validates records and isolates public/private rooms and participants', () => {
+    expect(decodePending(pending)).toEqual(pending);
+    expect(decodePending(undefined)).toBeUndefined();
+    expect(outboxKey(room, actor)).not.toBe(outboxKey('p-' + room, actor));
+    expect(outboxKey(room, actor)).not.toBe(outboxKey(room, command.commandId));
+    expect(() => decodePending({ ...pending, schemaVersion: 2 })).toThrow('Invalid saved command');
+    expect(() => decodePending({ ...pending, participantId: 'invalid' })).toThrow('Invalid saved command');
+    const invalid = { ...pending, command: { ...command, expectedRev: -1 } };
+    expect(() => decodePending(invalid)).toThrow('Invalid saved command');
+  });
 
-it('reopens failed storage once and ignores late errors from the detached controller', async () => {
-  const { key, open, close, load, disconnect, recovery, prepare } = fixture();
-  await prepare();
-  const old = recovery.get(key)!;
-  old.failed();
-  await Promise.all([prepare(), prepare()]);
-  expect(disconnect).toHaveBeenCalledOnce();
-  expect(close).toHaveBeenCalledOnce();
-  expect(open).toHaveBeenCalledTimes(2);
-  expect(load).toHaveBeenCalledTimes(2);
-  expect(recovery.get(key)).not.toBe(old);
-  old.failed();
-  expect(recovery.failed(key)).toBe(false);
-});
+  it('recovers a lost receipt without rebasing an old command', () => {
+    expect(recoveryAction(pending, 5, 1)).toBe('retry-original');
+    expect(recoveryAction(pending, 10, 1)).toBe('retry-original');
+    expect(recoveryAction(pending, 4, 1)).toBe('hold');
+    expect(recoveryAction(pending, 5, 2)).toBe('unsupported');
+    expect(pending.command).toEqual(command);
+  });
 
-it('keeps another editor intact when reading one queue fails', async () => {
-  const { key, load, recovery, prepare } = fixture();
-  const other = {};
-  await prepare(other);
-  const active = recovery.get(other);
-  load.mockRejectedValueOnce(new Error('unavailable'));
-  await expect(prepare()).rejects.toThrow('unavailable');
-  expect(recovery.failed(key)).toBe(true);
-  await prepare();
-  await prepare(other);
-  expect(recovery.get(other)).toBe(active);
-  expect(load).toHaveBeenCalledTimes(3);
+  it('settles only matching command IDs and valid revision acknowledgments', () => {
+    const ack = { t: 'edit-ack', commandId: command.commandId, rev: 6 } as const;
+    expect(matchesResult(pending, ack)).toBe(true);
+    expect(matchesResult(pending, { ...ack, rev: 7 })).toBe(false);
+    expect(matchesResult(pending, { ...ack, commandId: actor })).toBe(false);
+    const rejection = { t: 'edit-reject', commandId: command.commandId, rev: 10, reason: 'conflict' } as const;
+    expect(matchesResult(pending, rejection)).toBe(true);
+    expect(matchesResult(pending, { ...rejection, rev: 4 })).toBe(false);
+  });
 });

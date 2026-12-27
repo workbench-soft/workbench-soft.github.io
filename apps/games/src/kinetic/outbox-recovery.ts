@@ -1,43 +1,40 @@
-type Controller = { load(): Promise<void>; disconnect(): void };
-type Storage = { close(): void };
-type Slot<T> = { controller?: T; storage?: Storage; failed: boolean; loading?: Promise<void> };
+import {
+  CONCURRENT_PLACEMENT_CAPABILITY,
+  EDIT_PROTOCOL,
+  type EditAck,
+  type EditReject,
+  type EditEnvelope,
+} from '../shared/machine-edit-envelope.ts';
+import type { PendingEdit } from './outbox-record.ts';
+import { editCapability } from './edit-capability.ts';
 
-/** Each editor retries failed storage only when it next prepares an authenticated connection. */
-export class OutboxRecovery<T extends Controller> {
-  private readonly slots = new WeakMap<object, Slot<T>>();
+export function pendingEdit(room: string, participantId: string, command: EditEnvelope): PendingEdit {
+  return { schemaVersion: 1, room, participantId, command };
+}
 
-  get(key: object) {
-    return this.slots.get(key)?.controller;
-  }
+export type Recovery = 'retry-original' | 'hold' | 'unsupported';
 
-  failed(key: object) {
-    return this.slots.get(key)?.failed ?? false;
-  }
+export function recoveryAction(
+  entry: PendingEdit,
+  serverRev: number,
+  protocol: number,
+  capabilities?: readonly string[],
+): Recovery {
+  if (protocol !== EDIT_PROTOCOL) return 'unsupported';
+  const capability = editCapability(entry.command.edit);
+  if (capability && !capabilities?.includes(capability)) return 'unsupported';
+  if (entry.command.allowConcurrentPlacement && !capabilities?.includes(CONCURRENT_PLACEMENT_CAPABILITY))
+    return 'unsupported';
+  if (!Number.isSafeInteger(serverRev) || serverRev < entry.command.expectedRev) return 'hold';
+  // Even if the server advanced, retry exactly the original envelope to recover a lost receipt.
+  // The server can also safely admit an opted-in concurrent placement.
+  return 'retry-original';
+}
 
-  async prepare<S extends Storage>(key: object, open: () => Promise<S>, create: (storage: S, failed: () => void) => T) {
-    const previous = this.slots.get(key);
-    if (previous?.loading) return previous.loading;
-    if (previous && !previous.failed) return;
-
-    previous?.controller?.disconnect();
-    previous?.storage?.close();
-    const slot: Slot<T> = { failed: false };
-    this.slots.set(key, slot);
-    slot.loading = Promise.resolve().then(async () => {
-      const storage = await open();
-      slot.storage = storage;
-      slot.controller = create(storage, () => {
-        slot.failed = true;
-      });
-      await slot.controller.load();
-    });
-    try {
-      await slot.loading;
-    } catch (error) {
-      slot.failed = true;
-      throw error;
-    } finally {
-      slot.loading = undefined;
-    }
-  }
+export function matchesResult(entry: PendingEdit, result: EditAck | EditReject): boolean {
+  if (entry.command.commandId !== result.commandId || !Number.isSafeInteger(result.rev)) return false;
+  return result.t === 'edit-ack'
+    ? result.rev === entry.command.expectedRev + 1 ||
+        (entry.command.allowConcurrentPlacement === true && result.rev > entry.command.expectedRev)
+    : result.rev >= entry.command.expectedRev;
 }

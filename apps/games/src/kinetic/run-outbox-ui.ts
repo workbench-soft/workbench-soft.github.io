@@ -1,4 +1,4 @@
-import { OutboxRecovery } from './outbox-recovery.ts';
+import { OutboxRecovery } from './outbox-reopen.ts';
 import { runTextCopy } from './run-text-copy.ts';
 import { submitRunAction } from './run-control-submit.ts';
 import type { EditorState } from './state.ts';

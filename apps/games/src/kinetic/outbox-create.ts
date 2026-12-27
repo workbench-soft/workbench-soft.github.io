@@ -7,7 +7,7 @@ import { showSaveStatus } from './save-status-ui.ts';
 import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
 import { refusalNotice } from './edit-refusal.ts';
-import type { OutboxRecovery } from './outbox-recovery.ts';
+import type { OutboxRecovery } from './outbox-reopen.ts';
 import type { EditorState } from './state.ts';
 
 export function prepareEdits(s: EditorState, actor: string, controllers: OutboxRecovery<DurableEditController>) {
