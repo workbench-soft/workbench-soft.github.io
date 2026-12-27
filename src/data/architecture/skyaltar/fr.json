@@ -107,6 +107,7 @@
     ]
   },
   "features": {
+    "Sky in the browser": "Le navigateur démarre en mode manuel. Le glissement modifie la direction du regard sans utiliser les capteurs du téléphone.",
     "Sky view": "Le capteur de rotation bouge la vue, et le gyroscope la tient stable entre les corrections de la boussole. Skia dessine les étoiles, les astres et 88 figures depuis les données de l’app.",
     "Clock": "Une couche React Native dessine l’heure et la date dans la police du thème. Un minuteur part chaque minute, et l’horloge s’atténue avec les boutons.",
     "Camera stars": "L’app prend une photo silencieuse toutes les 1,5 seconde et cherche les points lumineux en JavaScript. Les points qui collent au catalogue d’étoiles brillent en or sur le ciel.",

@@ -107,6 +107,7 @@
     ]
   },
   "features": {
+    "Sky in the browser": "The browser starts in manual mode. Dragging changes the viewing direction without using phone sensors.",
     "Sky view": "The rotation sensor moves the view, and the gyro holds it steady between compass fixes. Skia draws the stars, the bodies and 88 figures from data in the app.",
     "Clock": "A React Native layer draws the time and date in the font of the theme. One timer fires each minute, and the clock dims with the buttons.",
     "Camera stars": "The app takes a silent photo every 1.5 seconds and finds the points of light in JavaScript. Points that match the star catalog flash gold over the sky.",

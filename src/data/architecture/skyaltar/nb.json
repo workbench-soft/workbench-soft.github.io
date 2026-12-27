@@ -107,6 +107,7 @@
     ]
   },
   "features": {
+    "Sky in the browser": "Nettleseren starter i manuell modus. Dra for å endre synsretningen uten å bruke sensorene på telefonen.",
     "Sky view": "Rotasjonssensoren flytter visningen, og gyroen holder den rolig mellom kompassrettingene. Skia tegner stjernene, himmellegemene og 88 figurer fra data i appen.",
     "Clock": "Et lag i React Native tegner klokkeslett og dato i temaets skrift. En tidtaker går hvert minutt, og klokken dempes sammen med knappene.",
     "Camera stars": "Appen tar et lydløst bilde hvert 1,5 sekund og finner lyspunktene i JavaScript. Punkter som passer med stjernekatalogen blinker gull over himmelen.",

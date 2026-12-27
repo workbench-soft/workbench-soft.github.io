@@ -107,6 +107,7 @@
     ]
   },
   "features": {
+    "Sky in the browser": "Der Browser startet im manuellen Modus. Ziehen ändert die Blickrichtung ohne die Sensoren des Telefons.",
     "Sky view": "Der Drehsensor bewegt die Ansicht, und das Gyroskop hält sie zwischen Kompasskorrekturen ruhig. Skia zeichnet Sterne, Himmelskörper und 88 Figuren aus Daten in der App.",
     "Clock": "Eine Ebene in React Native zeichnet Uhrzeit und Datum in der Schrift des Themas. Ein Timer läuft jede Minute, und die Uhr dimmt mit den Buttons.",
     "Camera stars": "Die App macht alle 1,5 Sekunden ein stilles Foto und sucht die Lichtpunkte darauf in JavaScript. Punkte, die zum Sternkatalog passen, leuchten golden über dem Himmel.",
