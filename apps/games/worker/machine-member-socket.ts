@@ -1,3 +1,4 @@
+import { nativeMember } from './machine-native-member.ts';
 import { memberCookie, membershipOrigin } from './machine-member-cookie.ts';
 import type { Participant } from './machine-member-capability.ts';
 import type { RoomMembers } from './machine-room-members.ts';
@@ -19,6 +20,8 @@ export async function admitRoomSocket(
 ): Promise<Response> {
   let member: Participant | undefined;
   const denied = () => rejected(peers, 'membership', new Response('Membership not authorized', { status: 403 }));
+  const native = nativeMember(request);
+  if (!native && request.headers.get('Sec-WebSocket-Protocol')?.includes('kinetic.v1')) return denied();
   const token = memberCookie(request);
   if (token !== undefined) {
     if (!membershipOrigin(request)) return denied();
@@ -35,5 +38,6 @@ export async function admitRoomSocket(
   roomEvent(peers, 'socket_join', { member: !!member, frameAck, sockets: peers.sockets().length });
   sendState(server);
   peers.announce();
-  return new Response(null, { status: 101, webSocket: client });
+  const headers = native ? { 'Sec-WebSocket-Protocol': 'kinetic.v1' } : undefined;
+  return new Response(null, { status: 101, webSocket: client, headers });
 }

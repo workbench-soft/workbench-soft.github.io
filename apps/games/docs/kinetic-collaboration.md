@@ -9,6 +9,18 @@ The app handles Kinetic links delivered at startup or while it runs. It keeps
 only the room and a valid private invitation. Android still opens web links in
 the browser until the app supports authenticated room connections.
 
+## Android membership
+
+The Worker accepts native membership requests from the Android app origin
+over HTTPS. The app sends the Android marker on a native POST and supplies a
+bearer credential on return. New memberships return the credential in a
+response header. Keep it in protected device storage and out of URLs and logs.
+
+The socket handshake offers the protocol and the member credential separately.
+The Worker selects only the protocol. The room registry checks the same roles,
+revocations and connection limits as on the web. App storage, transport and
+Android link registration still need integration.
+
 ## Room rules
 
 The owner of a private workshop sets three rules under **Room access**, each

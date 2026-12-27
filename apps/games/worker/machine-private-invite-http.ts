@@ -1,4 +1,4 @@
-import { memberCookie, memberCookieHeader, membershipOrigin } from './machine-member-cookie.ts';
+import { issueMember, memberCookie, membershipOrigin } from './machine-member-cookie.ts';
 import { inviteRole, type PrivateInvites } from './machine-private-invites.ts';
 import { privateMember, privateMembershipResponse } from './machine-private-admission.ts';
 import type { RoomMembers } from './machine-room-members.ts';
@@ -48,6 +48,6 @@ export async function joinPrivateRoom(
   if (!issued) return denied();
   const path = new URL(request.url).pathname.replace(/\/membership$/, '');
   const headers = new Headers(noStore);
-  headers.set('Set-Cookie', memberCookieHeader(path, issued.token));
+  issueMember(headers, request, path, issued.token);
   return Response.json(issued.member, { status: 201, headers });
 }

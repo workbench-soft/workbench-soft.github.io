@@ -1,4 +1,4 @@
-import { memberCookie, memberCookieHeader, membershipOrigin } from './machine-member-cookie.ts';
+import { issueMember, memberCookie, membershipOrigin } from './machine-member-cookie.ts';
 import { PARTICIPANT_LIMIT } from './machine-member-capability.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import type { AdmissionPeers } from './machine-peer-admission.ts';
@@ -35,6 +35,6 @@ export async function membershipResponse(
     throw error;
   }
   const path = new URL(request.url).pathname.replace(/\/membership$/, '');
-  headers.set('Set-Cookie', memberCookieHeader(path, issued.token));
+  issueMember(headers, request, path, issued.token);
   return Response.json(issued.member, { headers, status: 201 });
 }
