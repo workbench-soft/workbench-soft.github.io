@@ -12,6 +12,7 @@ function find(steps) {
     spinbutton: 'input[type=number]',
     combobox: 'select',
     application: '[role=application]',
+    field: 'input, select, textarea',
   };
   const titled = (node) => document.getElementById(node.getAttribute('aria-labelledby'))?.textContent;
   const name = (node) => (node.ariaLabel ?? titled(node) ?? node.labels?.[0]?.innerText ?? node.textContent).trim();
@@ -33,11 +34,17 @@ export function locate(page, steps) {
     throw new Error(`${label} did not reach ${state}`);
   };
   const ready = () => until((node) => !!node?.checkVisibility() && !node.disabled);
-  const click = async () => {
+  const click = async (retry = true) => {
     await ready();
     const script = `const [node] = (${find})(arguments[0]); node.scrollIntoView({ block: 'nearest' }); return node;`;
     const node = await page.session.post('/execute/sync', { script, args: [steps] });
-    await page.session.post(`/element/${node[elementKey]}/click`);
+    try {
+      await page.session.post(`/element/${node[elementKey]}/click`);
+    } catch (error) {
+      // A refreshed list can replace a row before WebDriver dispatches the click.
+      if (retry && error.message.includes(': stale element reference.')) return click(false);
+      throw error;
+    }
   };
   const setChecked = async (on) => {
     await ready();
@@ -78,6 +85,7 @@ export function locate(page, steps) {
     waitFor: ({ state = 'visible', timeout } = {}) => until(states[state], timeout),
     setInputFiles: ({ name, mimeType, buffer }) => read(chooseFile, name, mimeType, buffer.toString('base64')),
     locator: (css, { hasText } = {}) => locate(page, [...steps, { css, text: hasText }]),
+    getByLabel: (name) => locate(page, [...steps, { role: 'field', title: name }]),
     getByRole: (role, { name, exact } = {}) => locate(page, [...steps, { role, title: name, exact }]),
   };
 }

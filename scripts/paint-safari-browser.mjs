@@ -3,7 +3,20 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { openPage } from './paint-safari-page.mjs';
 import { openSession } from './paint-safari-session.mjs';
 
-// Chrome is here to try the check itself on a PC without Safari.
+const chrome = (more) => ({
+  driver: 'chromedriver',
+  capabilities: {
+    browserName: 'chrome',
+    'goog:chromeOptions': {
+      binary: process.env.CHROMIUM,
+      args: ['--headless=new', '--no-sandbox', '--force-color-profile=srgb'],
+      ...more,
+    },
+  },
+});
+const screen = { width: 390, height: 700, pixelRatio: 3, touch: true, mobile: true };
+
+// Chrome and its phone are here to try the check itself on a PC without Safari.
 const targets = {
   mac: { driver: 'safaridriver', capabilities: { browserName: 'safari' }, control: 'Meta' },
   iphone: {
@@ -17,16 +30,8 @@ const targets = {
     control: 'Meta',
     pointer: 'touch',
   },
-  chrome: {
-    driver: 'chromedriver',
-    capabilities: {
-      browserName: 'chrome',
-      'goog:chromeOptions': {
-        binary: process.env.CHROMIUM,
-        args: ['--headless=new', '--no-sandbox', '--force-color-profile=srgb'],
-      },
-    },
-  },
+  chrome: chrome(),
+  phone: { ...chrome({ mobileEmulation: { deviceMetrics: screen } }), pointer: 'touch' },
 };
 
 /** The page needs a view of the size that the checks expect. The window adds its own frame to it. */
@@ -54,9 +59,9 @@ export async function launchSafari(name) {
   console.log(`${name}: ${browserVersion} on ${platformName}`, JSON.stringify(details));
   return {
     version: () => browserVersion,
-    browserType: () => ({ name: () => (name === 'chrome' ? 'chromium' : 'webkit') }),
+    browserType: () => ({ name: () => (target.driver === 'chromedriver' ? 'chromium' : 'webkit') }),
     async newPage({ viewport } = {}) {
-      if (viewport && name !== 'iphone') console.log('view', await fitWindow(session, viewport));
+      if (viewport && target.pointer !== 'touch') console.log('view', await fitWindow(session, viewport));
       return openPage(session, target);
     },
     screenshot: () => session.get('/screenshot'),
