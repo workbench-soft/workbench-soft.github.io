@@ -21,6 +21,13 @@ it('uses the cubic branch for a dark backdrop and accounts for both alphas', () 
 
 it('retains 40 percent of the backdrop when Color Burn at 60 percent produces black', () => {
   const back = new Uint8ClampedArray([37, 53, 71, 255, 255, 0, 200, 255]);
-  blendChannels(back, new Uint8ClampedArray([36, 132, 72, 255, 0, 0, 0, 255]), 0.6, true);
+  blendChannels(back, new Uint8ClampedArray([36, 132, 72, 255, 0, 0, 0, 255]), 0.6, 'color-burn');
   expect([...back]).toEqual([15, 21, 28, 255, 255, 0, 80, 255]);
+});
+
+it('keeps translucent Color Dodge within one stored level of the W3C sample', () => {
+  const back = new Uint8ClampedArray([74, 106, 142, 178]);
+  blendChannels(back, new Uint8ClampedArray([39, 247, 57, 243]), 1, 'color-dodge');
+  expect(back[3]).toBe(251);
+  expect(Math.abs((back[1]! * back[3]!) / 255 - 244.2)).toBeLessThan(1);
 });
