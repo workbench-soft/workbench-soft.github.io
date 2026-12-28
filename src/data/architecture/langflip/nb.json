@@ -63,7 +63,7 @@
     "reliability": [
       "Hendelser fra rettelsen bærer et Langflip-merke, så kroken slipper dem gjennom. Taster som trykkes under en rettelse venter og spilles av etter en sluttmarkør.",
       "Holdte taster venter opptil 500 ms på at vinduet tar det nye oppsettet, og en fastlåst rettelse slipper dem etter 1 sekund.",
-      "Angre skriver ordet tilbake slik det ble skrevet, og en ny Angre på samme ord legger det i beholdlisten.",
+      "Pause gjenoppretter ordet du skrev.",
       "Autostart er en oppføring i Run-nøkkelen, støttet av en oppgave i Oppgaveplanleggeren, i tilfelle Utforskeren hopper over Run-nøkkelen."
     ],
     "security": [
@@ -95,7 +95,7 @@
     "Fix the layout of a word": "Fra 4. bokstav sammenligner kjernen de skrevne bokstavene med de samme tastene i det andre oppsettet. Modellen gir begge poeng, og en klar vinner skrives på nytt.",
     "Short words": "På 1 til 3 bokstaver er poengene for usikre, så kjernen sjekker bare ordlisten. Rettingen venter på mellomrom, Enter eller Tab.",
     "Digits kept": "Et siffer skrives likt i begge oppsett, så ordbufferen holder det på plass. Ordlisten har ord med sifre, som mp3.",
-    "Undo a fix": "Kjernen husker det siste ordet slik det ble skrevet, og Angre skriver det tilbake. Angrer du samme ord 2 ganger, havner det på unntakslisten.",
+    "Undo a fix": "Pause gjenoppretter ordet du skrev. Bare ord du lagrer i listen blir unntak.",
     "Convert by hand": "Kjernen holder ordet du skriver eller det forrige ordet. Hurtigtasten flytter det til det andre oppsettet uten sjekk.",
     "Skip apps and fields": "Systemlaget sammenligner appen foran med listen i innstillingsfilen. Passordfelt og adminvinduer kjennes igjen på signaler fra systemet.",
     "The current layout on the icon": "Windows-laget følger bytter av vindu og fokus og leser oppsettet til vinduet foran. tray-icon tegner EN eller RU på ikonet.",

@@ -63,7 +63,7 @@
     "reliability": [
       "Los eventos de la corrección llevan una marca de Langflip, así que el hook los deja pasar. Las teclas pulsadas durante una corrección esperan y se repiten tras un marcador final.",
       "Las teclas retenidas esperan hasta 500 ms a que la ventana tome la nueva distribución, y una corrección atascada las suelta tras 1 segundo.",
-      "Deshacer vuelve a escribir la palabra como se tecleó, y un segundo Deshacer la añade a la lista de conservar.",
+      "Pausa restaura la palabra original.",
       "El inicio automático es una entrada de la clave Run respaldada por una tarea del Programador de tareas, por si el Explorador omite la clave Run."
     ],
     "security": [
@@ -95,7 +95,7 @@
     "Fix the layout of a word": "Desde la 4.ª letra el núcleo compara las letras escritas con las mismas teclas en la otra distribución. El modelo puntúa ambas, y un claro ganador se escribe de nuevo.",
     "Short words": "Con 1 a 3 letras una puntuación es poco fiable, así que el núcleo mira solo el diccionario. La corrección espera a Espacio, Intro o Tab.",
     "Digits kept": "Un dígito se escribe igual en las 2 distribuciones, así que el búfer de la palabra lo deja en su sitio. El diccionario tiene palabras con dígitos como mp3.",
-    "Undo a fix": "El núcleo guarda la última palabra tal como se escribió, y Deshacer la vuelve a escribir. Un 2.º deshacer de la misma palabra la pone en la lista de excepciones.",
+    "Undo a fix": "Pausa restaura la palabra original. Solo las palabras guardadas en la lista se convierten en excepciones.",
     "Convert by hand": "El núcleo tiene la palabra en curso o la última. El atajo la pasa a la otra distribución sin comprobación.",
     "Skip apps and fields": "La capa del sistema compara la app de delante con la lista del archivo de ajustes. Los campos de contraseña y las ventanas de administrador se detectan por señales del sistema.",
     "The current layout on the icon": "La capa de Windows sigue los cambios de ventana y de foco y lee la distribución de la ventana de delante. tray-icon dibuja EN o RU en el icono.",

@@ -994,7 +994,10 @@
               "Wörter unter 4 Buchstaben ändern sich bei Leertaste, Enter oder Tab, nur wenn das andere Layout ein echtes Wort ergibt."
             ],
             ["Ziffern bleiben", "ьз3 wird zu mp3."],
-            ["Korrektur zurücknehmen", "Pause direkt nach einer Korrektur holt das Wort zurück und merkt es sich."],
+            [
+              "Korrektur zurücknehmen",
+              "Pause stellt das ursprüngliche Wort wieder her. Nur gespeicherte Listeneinträge werden zu Ausnahmen."
+            ],
             ["Von Hand umwandeln", "Shift+Pause wandelt das letzte Wort ins andere Layout um."],
             [
               "Apps und Felder auslassen",

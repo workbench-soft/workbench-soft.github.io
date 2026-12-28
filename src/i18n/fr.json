@@ -1003,7 +1003,10 @@
               "Les mots de moins de 4 lettres changent sur Espace, Entrée ou Tab, seulement si l’autre disposition donne un vrai mot."
             ],
             ["Chiffres gardés", "ьз3 devient mp3."],
-            ["Annuler une correction", "Pause juste après une correction rend le mot et le retient."],
+            [
+              "Annuler une correction",
+              "Pause rétablit le mot saisi. Seuls les mots enregistrés dans la liste deviennent des exceptions."
+            ],
             ["Convertir à la main", "Maj+Pause convertit le dernier mot dans l’autre disposition."],
             [
               "Apps et champs ignorés",
