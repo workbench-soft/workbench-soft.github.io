@@ -1,8 +1,8 @@
 // Some Safari canvases return 238 instead of 227 for this gray pair.
 let fallback: boolean | undefined;
-function needsSoftLight() {
+function needsSoftLight(owner: Document) {
   if (fallback !== undefined) return fallback;
-  const canvas = document.createElement('canvas');
+  const canvas = owner.createElement('canvas');
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext('2d')!;
   const top = canvas.cloneNode() as HTMLCanvasElement;
@@ -44,7 +44,7 @@ export function drawSoftLight(
   sx = x,
   sy = y,
 ) {
-  if (display.globalCompositeOperation !== 'soft-light' || !needsSoftLight()) return false;
+  if (display.globalCompositeOperation !== 'soft-light' || !needsSoftLight(display.canvas.ownerDocument)) return false;
   if (!(source instanceof HTMLCanvasElement)) return false;
   const ctx = source.getContext('2d')!;
   const rows = Math.max(1, Math.floor(65536 / w));

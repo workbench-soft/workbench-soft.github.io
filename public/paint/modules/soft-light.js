@@ -1,8 +1,8 @@
 // Generated from src/paint/engine/soft-light.ts. Do not edit directly.
 let fallback;
-function needsSoftLight() {
+function needsSoftLight(owner) {
   if (fallback !== undefined) return fallback;
-  const canvas = document.createElement('canvas');
+  const canvas = owner.createElement('canvas');
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext('2d');
   const top = canvas.cloneNode();
@@ -32,7 +32,7 @@ export function softLight(back, top, opacity) {
   }
 }
 export function drawSoftLight(display, source, x, y, w, h, sx = x, sy = y) {
-  if (display.globalCompositeOperation !== 'soft-light' || !needsSoftLight()) return false;
+  if (display.globalCompositeOperation !== 'soft-light' || !needsSoftLight(display.canvas.ownerDocument)) return false;
   if (!(source instanceof HTMLCanvasElement)) return false;
   const ctx = source.getContext('2d');
   const rows = Math.max(1, Math.floor(65536 / w));
