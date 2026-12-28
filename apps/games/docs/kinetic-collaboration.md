@@ -32,6 +32,19 @@ available if its storage is healthy.
 A failed read leaves saved commands on the device. A command that did not
 reach storage cannot be recovered from that queue.
 
+## Restarting Android and moving rooms
+
+After a phone restart, opening Games normally returns to the last active Kinetic
+workshop. A link takes priority. Only the room or draft ID is saved for launch.
+Leaving for the menu clears the return destination. A failed launch consumes
+it once so a missing draft or revoked room cannot trap the next launch.
+
+During Worker migration, the client keeps the same room and waits for the
+replacement connection. Messages delayed by mission loading belong to the old
+socket and cannot change the restored workshop. The Worker restores the last
+durable checkpoint paused. Progress after that checkpoint can be lost.
+Clients with changed roles or exhausted frame credits reconnect before play.
+
 ## Room rules
 
 The owner of a private workshop sets three rules under **Room access**, each

@@ -40,7 +40,7 @@ export function socketMessages(
     receiveRoomMessage(s, msg, socket);
     // A snapshot of a mission waits for the mission data, so ask only after it was applied.
     if (msg.t === 'state')
-      inMissionOrder(s, undefined, () => {
+      inMissionOrder(socket, undefined, () => {
         if (s.socket === socket && s.connected) liveness.synchronized();
       });
     if (frameAck && msg.t === 'frame' && ++frameCount % 4 === 0 && socket.readyState === WebSocket.OPEN)

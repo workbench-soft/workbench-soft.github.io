@@ -1,3 +1,4 @@
+import { rememberWorkshop } from './phone-resume.ts';
 import { isCommandId } from '../shared/machine-edit-envelope.ts';
 import { roomLink } from './room-address.ts';
 
@@ -20,8 +21,10 @@ export function lastDraft(): string | undefined {
 
 export function rememberDraft(id?: string) {
   try {
-    if (isCommandId(id)) localStorage.setItem(LAST_DRAFT, id);
-    else localStorage.removeItem(LAST_DRAFT);
+    if (isCommandId(id)) {
+      localStorage.setItem(LAST_DRAFT, id);
+      rememberWorkshop('draft', id);
+    } else localStorage.removeItem(LAST_DRAFT);
   } catch {
     /* The explicit project address still works when preferences are blocked. */
   }

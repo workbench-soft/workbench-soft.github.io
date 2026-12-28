@@ -1,3 +1,4 @@
+import { finishHandoff, onCurrentSocket } from './room-handoff.ts';
 import type { EditorState } from './state.ts';
 import type { Incoming } from './protocol.ts';
 import { applyState } from './room-state.ts';
@@ -19,7 +20,9 @@ import { receiveMemberUpdate } from './room-member-update.ts';
 import { inMissionOrder } from './mission-data-gate.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
-  inMissionOrder(s, msg.t === 'state' ? msg.level : undefined, () => handleRoomMessage(s, msg, socket));
+  inMissionOrder(socket, msg.t === 'state' ? msg.level : undefined, () =>
+    onCurrentSocket(s, socket, () => handleRoomMessage(s, msg, socket)),
+  );
 }
 
 function handleRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
@@ -41,6 +44,7 @@ function handleRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
     s.retry = 0;
     if (!s.connected) rememberRoom(s.room);
     applyState(s, msg);
+    finishHandoff(s);
     rememberRound(s, msg);
     syncOutbox(s, socket);
     syncRunOutbox(s, socket);
