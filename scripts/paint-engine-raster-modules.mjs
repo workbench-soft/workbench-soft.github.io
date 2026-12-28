@@ -64,6 +64,7 @@ export const rasterModules = [
   'liquify-shared-preview',
   'drawing-paths',
   'layer-compositor',
+  'soft-light',
   'stroke-compositor',
   'brush-feather',
   'stroke-pressure',
