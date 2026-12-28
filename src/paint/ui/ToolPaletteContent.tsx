@@ -21,6 +21,7 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
   // These open a dialog and leave the current tool as it is.
   const dialog = item.id === 'upscale' || item.id === 'liquify';
   const [label, hint] = toolText(item.id);
+  const badge = item.id !== 'inpaint' && shortcut;
   const title = shortcut ? `${hint} · ${shortcut}` : hint;
   return (
     <button
@@ -30,14 +31,14 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
       data-paint-react={run ? '' : undefined}
       data-sampling={item.id === 'clone' ? String(sampling) : undefined}
       aria-pressed={dialog ? undefined : active}
-      aria-label={title}
+      aria-label={badge ? `${label} ${badge}` : hint}
+      aria-description={badge && hint !== label ? hint : undefined}
       aria-keyshortcuts={shortcut}
       title={title}
       onClick={run ? (event) => run(event.detail > 0, event.currentTarget) : undefined}
     >
       <item.icon aria-hidden="true" strokeWidth={1.6} />
-      <span>{label}</span>
-      {shortcut && item.id !== 'inpaint' && <kbd>{shortcut}</kbd>}
+      <span>{label}</span> {badge && <kbd>{badge}</kbd>}
     </button>
   );
 }

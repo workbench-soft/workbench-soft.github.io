@@ -17,7 +17,10 @@ export async function verifyPaletteLanguage(browser, url) {
       await tools.waitFor();
       assert.equal(await tools.getAttribute('lang'), lang, 'The palette tells its language');
       const stamp = tools.locator('[data-tool="clone"]');
-      assert.match(await stamp.getAttribute('aria-label'), clone, 'Clone stamp keeps its translated name');
+      assert.match(await stamp.getAttribute('aria-description'), clone, 'Clone stamp keeps its translated hint');
+      const label = await stamp.locator('span').innerText();
+      const key = await stamp.getAttribute('aria-keyshortcuts');
+      assert.equal(await stamp.getAttribute('aria-label'), `${label} ${key}`);
       assert.match(await stamp.getAttribute('title'), clone);
       // Wider letters stand in for the fonts of another system (WCAG 1.4.12).
       await page.addStyleTag({ content: '.tools span { letter-spacing: 0.12em !important }' });
