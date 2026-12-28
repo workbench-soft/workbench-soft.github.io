@@ -1,6 +1,5 @@
 import { roomEvent } from './kinetic-room-telemetry.ts';
-import type { AdmissionPeers } from './machine-peer-admission.ts';
-import type { Peer } from './machine-peer-access.ts';
+import type { AdmissionPeers, Attachment } from './machine-peer-admission.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
 const rooms = new WeakMap<RoomStorage, AdmissionPeers>();
@@ -15,7 +14,7 @@ function occupancy(peers: AdmissionPeers) {
   let anonymous = 0;
   let sockets = 0;
   for (const socket of peers.sockets()) {
-    const peer = socket.deserializeAttachment() as Peer | null;
+    const peer = socket.deserializeAttachment() as Attachment | null;
     if (socket.readyState !== 1 || !peer || peer.revoked) continue;
     sockets++;
     if (peer.member) people.add(peer.member.participantId);

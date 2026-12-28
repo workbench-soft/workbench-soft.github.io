@@ -73,15 +73,15 @@ export async function groupMobileSmoke(page: Page, watches: GroupWatch[], ids: s
   console.log('Group mobile: two/three-finger cancellation followed by a fresh touch translation');
   const baseline = watches.map((watch) => watch.edits.length);
   await withCameraTouch(page, async (session) => {
-    const first = { id: 31, ...point };
+    const first = { id: 1, ...point };
     await dispatchTouch(session, 'touchStart', [first]);
     await dispatchTouch(session, 'touchMove', [{ ...first, x: first.x + 24 }]);
     const contacts = [
       { ...first, x: first.x + 24 },
-      { id: 32, x: first.x + 60, y: first.y + 55 },
+      { id: 2, x: first.x + 60, y: first.y + 55 },
     ];
     await dispatchTouch(session, 'touchStart', contacts);
-    await dispatchTouch(session, 'touchStart', [...contacts, { id: 33, x: first.x + 30, y: first.y - 45 }]);
+    await dispatchTouch(session, 'touchStart', [...contacts, { id: 3, x: first.x + 30, y: first.y - 45 }]);
     await dispatchTouch(session, 'touchEnd');
   });
   assert.deepEqual(
@@ -91,8 +91,8 @@ export async function groupMobileSmoke(page: Page, watches: GroupWatch[], ids: s
   await expectGroup(page, pair);
   await atomicTranslation(watches, pair, () =>
     withCameraTouch(page, async (session) => {
-      await dispatchTouch(session, 'touchStart', [{ id: 34, ...point }]);
-      await dispatchTouch(session, 'touchMove', [{ id: 34, x: point.x + 30, y: point.y }]);
+      await dispatchTouch(session, 'touchStart', [{ id: 4, ...point }]);
+      await dispatchTouch(session, 'touchMove', [{ id: 4, x: point.x + 30, y: point.y }]);
       await dispatchTouch(session, 'touchEnd');
     }),
   );
