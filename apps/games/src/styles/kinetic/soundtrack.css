@@ -51,9 +51,18 @@
   outline: var(--wbs-border-focus, 2px) solid var(--wbs-color-focus, #fff0b3);
 }
 
-.kinetic-menu-page > .soundtrack-control {
-  position: fixed;
-  inset-block-start: calc(env(safe-area-inset-top) + var(--wbs-spacing-sm, 8px));
-  inset-inline-end: calc(env(safe-area-inset-right) + var(--wbs-spacing-sm, 8px));
+.menu-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+}
+#menu-sound {
+  grid-area: 1 / 2;
+  display: flex;
   z-index: 2;
+}
+.menu-controls button {
+  min-inline-size: var(--wbs-size-android-touch-minimum);
+  min-block-size: var(--wbs-size-android-touch-minimum);
 }

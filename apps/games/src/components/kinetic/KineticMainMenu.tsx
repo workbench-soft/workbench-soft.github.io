@@ -1,3 +1,4 @@
+import { MenuControls } from './MenuControls.tsx';
 import { useRef, useState } from 'preact/hooks';
 import { menuCopy } from '../../kinetic/menu-copy.ts';
 import type { MenuDestination } from '../../kinetic/menu-data.ts';
@@ -48,12 +49,8 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
   };
   return (
     <div class="main-menu" lang={t.lang}>
-      {section !== 'home' && (
-        <button id="menu-back" type="button" disabled={busy} onClick={() => setSection('home')}>
-          {'‹ ' + t.home}
-        </button>
-      )}
-      <h1 id="menu-heading">{section === 'home' ? 'KINETIC' : t[section]}</h1>
+      <MenuControls home={section === 'home'} busy={busy} label={t.home} onBack={() => setSection('home')} />
+      {section !== 'home' && <h1 id="menu-heading">{t[section]}</h1>}
       {failed && <p role="alert">{t.failed}</p>}
       {busy && <output>{t.opening}</output>}
       {section === 'home' && (

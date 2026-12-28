@@ -1,3 +1,4 @@
+import { checkMenuControls } from './kinetic-menu-controls.ts';
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { menuMissionLoadSmoke } from './kinetic-menu-mission-load.ts';
@@ -12,6 +13,7 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
     { width: 768, height: 1024 },
     { width: 390, height: 844 },
     { width: 320, height: 640 },
+    { width: 320, height: 568 },
     { width: 844, height: 390 },
   ]) {
     const context = await browser.newContext({ viewport, hasTouch: viewport.width < 850 });
@@ -59,6 +61,9 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       await page.locator('.starter-example-grid').waitFor();
       assert.equal(await page.locator(':focus').getAttribute('id'), 'menu-back');
       await accessibilitySmoke([page]);
+      await checkMenuControls(page);
+      await page.locator('[data-menu-mode=lessons]').click();
+      await page.locator('#menu-back').waitFor();
       await page.goBack();
       await modes.first().waitFor();
       assert.equal(await page.locator(':focus').getAttribute('data-menu-mode'), 'lessons');

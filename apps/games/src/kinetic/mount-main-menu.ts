@@ -20,6 +20,7 @@ export async function mountMainMenu() {
     root.replaceChildren(...startup);
     throw error;
   }
-  mountSoundtrack('menu', document.body);
+  const sound = root.querySelector<HTMLElement>('#menu-sound');
+  if (sound) mountSoundtrack('menu', sound);
   void bindNativeShell();
 }
