@@ -299,3 +299,21 @@ flag means that the write did not include a saved simulation.
 The event shares the existing per-isolate rate limit. It carries no participant
 IDs, storage keys, payloads or error messages. Memory usage and migration under
 load still require separate measurements.
+
+### Summarize a twelve participant export
+
+From apps/games, run the following command with the Worker version and a local
+JSON Lines export. Each nonblank line must be one structured KINETIC_EVENT
+object. Extract the event objects from provider wrappers before use. Limit the
+export to one load scenario and time window. The report combines rooms.
+
+```sh
+mise x -- node scripts/kinetic-write-report.ts VERSION events.jsonl
+```
+
+The report uses the middle pair for an even sample and nearest rank for p95.
+Missing samples produce null. Dropped counts cover the selected version across
+rooms and occupancies. They cannot identify missing twelve member writes.
+Exit 1 means a failed write, invalid record or no qualifying successful writes.
+Exit 2 means invalid arguments, unreadable input or malformed JSON. A zero exit
+code alone does not establish adequate coverage or release acceptance.
