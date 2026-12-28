@@ -63,7 +63,7 @@
     "reliability": [
       "Events the fix sends carry a Langflip tag, so the hook lets them through. Keys typed during a fix wait and replay after an end marker.",
       "Held keys wait up to 500 ms for the window to take the new layout, and a stuck fix lets them go after 1 second.",
-      "Undo types the word back as typed, and a second Undo adds it to the keep list.",
+      "Pause restores the word once.",
       "Autostart is a Run key entry backed by a Task Scheduler task, for when Explorer skips the Run key."
     ],
     "security": [
@@ -95,7 +95,7 @@
     "Fix the layout of a word": "From the 4th letter the core compares the typed letters with the same keys in the other layout. The model scores both, and a clear winner gets typed again.",
     "Short words": "A score on 1 to 3 letters is too noisy, so the core checks the dictionary only. The fix waits for Space, Enter or Tab.",
     "Digits kept": "A digit types the same in both layouts, so the word buffer keeps it in place. The dictionary holds words with digits, such as mp3.",
-    "Undo a fix": "The core keeps the last word as typed, and Undo types it back. A second Undo of the same word adds it to the keep list in the settings file.",
+    "Undo a fix": "Pause restores the word once. Only saved list edits add exceptions.",
     "Convert by hand": "The core holds the word being typed or the last one. The hotkey sends it to the other layout with no check.",
     "Skip apps and fields": "The system layer checks the app in front against the list in the settings file. Password fields and admin windows get skipped through signals of the system.",
     "The current layout on the icon": "The Windows layer follows window and focus changes and reads the layout of the window in front. tray-icon draws EN or RU on the icon.",

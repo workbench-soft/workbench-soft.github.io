@@ -982,7 +982,10 @@
               "Las palabras de menos de 4 letras cambian con Espacio, Intro o Tab, solo si la otra distribución da una palabra real."
             ],
             ["Dígitos intactos", "ьз3 se convierte en mp3."],
-            ["Deshacer una corrección", "Pausa justo después de una corrección devuelve la palabra y la recuerda."],
+            [
+              "Deshacer una corrección",
+              "Pausa restaura la palabra original. Solo las palabras guardadas en la lista se convierten en excepciones."
+            ],
             ["Convertir a mano", "Mayús+Pausa convierte la última palabra a la otra distribución."],
             [
               "Omitir apps y campos",

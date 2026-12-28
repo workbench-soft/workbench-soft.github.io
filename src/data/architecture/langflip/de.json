@@ -63,7 +63,7 @@
     "reliability": [
       "Ereignisse der Korrektur tragen ein Langflip-Tag, daher lässt der Hook sie durch. Tasten während einer Korrektur warten und laufen nach einer Endmarke erneut.",
       "Gehaltene Tasten warten bis zu 500 ms, bis das Fenster das neue Layout übernimmt, und eine hängende Korrektur gibt sie nach 1 Sekunde frei.",
-      "Rückgängig tippt das Wort wie getippt zurück, und ein zweites Rückgängig nimmt es in die Behalten-Liste auf.",
+      "Pause stellt das ursprüngliche Wort wieder her.",
       "Der Autostart ist ein Run-Key-Eintrag, gestützt durch eine Aufgabe der Aufgabenplanung, falls der Explorer den Run-Key überspringt."
     ],
     "security": [
@@ -95,7 +95,7 @@
     "Fix the layout of a word": "Ab dem 4. Buchstaben vergleicht der Kern die getippten Buchstaben mit denselben Tasten im anderen Layout. Das Modell bewertet beide, und ein klarer Sieger wird neu getippt.",
     "Short words": "Bei 1 bis 3 Buchstaben ist ein Wert zu unsicher. Der Kern prüft daher nur das Wörterbuch und wartet auf Leertaste, Enter oder Tab.",
     "Digits kept": "Eine Ziffer tippt sich in beiden Layouts gleich, daher hält der Wortpuffer sie an ihrem Platz. Das Wörterbuch kennt Wörter mit Ziffern wie mp3.",
-    "Undo a fix": "Der Kern merkt sich das letzte Wort so wie getippt. Rückgängig tippt es zurück, und ein zweites Mal setzt das Wort auf die Ausnahmeliste.",
+    "Undo a fix": "Pause stellt das ursprüngliche Wort wieder her. Nur gespeicherte Listeneinträge werden zu Ausnahmen.",
     "Convert by hand": "Der Kern hält das aktuelle oder das letzte Wort. Die Tastenkombination setzt es ohne Prüfung ins andere Layout.",
     "Skip apps and fields": "Die Systemschicht vergleicht die App im Vordergrund mit der Liste in der Einstellungsdatei. Passwortfelder und Admin-Fenster erkennt sie an Signalen des Systems.",
     "The current layout on the icon": "Die Windows-Schicht folgt Fenster- und Fokuswechseln und liest das Layout des Fensters im Vordergrund. tray-icon zeichnet EN oder RU auf das Symbol.",

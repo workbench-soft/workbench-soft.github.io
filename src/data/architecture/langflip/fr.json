@@ -63,7 +63,7 @@
     "reliability": [
       "Les événements de la correction portent une marque Langflip, donc le hook les laisse passer. Les touches tapées pendant une correction attendent et rejouent après un marqueur de fin.",
       "Les touches retenues attendent jusqu'à 500 ms que la fenêtre prenne la nouvelle disposition, et une correction bloquée les libère après 1 seconde.",
-      "Annuler retape le mot tel qu'il avait été tapé, et un second Annuler l'ajoute à la liste à garder.",
+      "Pause rétablit le mot saisi.",
       "Le démarrage automatique est une entrée de clé Run, doublée d'une tâche du Planificateur, au cas où l'Explorateur ignore la clé Run."
     ],
     "security": [
@@ -95,7 +95,7 @@
     "Fix the layout of a word": "Dès la 4e lettre, le noyau compare les lettres tapées aux mêmes touches dans l’autre disposition. Le modèle note les deux, et un net gagnant est retapé.",
     "Short words": "Sur 1 à 3 lettres un score est trop bruité, donc le noyau consulte seulement le dictionnaire. La correction attend Espace, Entrée ou Tab.",
     "Digits kept": "Un chiffre se tape pareil dans les 2 dispositions, donc le tampon du mot le garde à sa place. Le dictionnaire contient des mots avec chiffres comme mp3.",
-    "Undo a fix": "Le noyau garde le dernier mot tel que tapé, et Annuler le retape. Une 2e annulation du même mot l’ajoute à la liste des exceptions.",
+    "Undo a fix": "Pause rétablit le mot saisi. Seuls les mots enregistrés dans la liste deviennent des exceptions.",
     "Convert by hand": "Le noyau tient le mot en cours ou le dernier mot. Le raccourci le passe dans l’autre disposition sans vérification.",
     "Skip apps and fields": "La couche système compare l’app au premier plan avec la liste du fichier de réglages. Les champs de mot de passe et les fenêtres admin sont repérés par des signaux du système.",
     "The current layout on the icon": "La couche Windows suit les changements de fenêtre et de focus et lit la disposition de la fenêtre au premier plan. tray-icon dessine EN ou RU sur l’icône.",

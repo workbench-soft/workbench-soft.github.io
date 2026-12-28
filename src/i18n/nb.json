@@ -929,7 +929,7 @@
               "Ord under 4 bokstaver endres ved mellomrom, Enter eller Tab, bare når det andre oppsettet gir et ekte ord."
             ],
             ["Sifre beholdes", "ьз3 blir til mp3."],
-            ["Angre en retting", "Pause rett etter en retting henter ordet tilbake og husker det."],
+            ["Angre en retting", "Pause gjenoppretter ordet du skrev. Bare ord du lagrer i listen blir unntak."],
             ["Konverter for hånd", "Shift+Pause konverterer det siste ordet til det andre oppsettet."],
             [
               "Hopp over apper og felt",
