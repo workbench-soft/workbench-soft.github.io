@@ -1,3 +1,4 @@
+import { awaitingRoom } from './room-handoff.ts';
 import type { EditorState } from './state.ts';
 import { inviteFrom, privateRoom } from './room-address.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -25,6 +26,7 @@ export function noteRoomFailure(s: EditorState, offline = navigator.onLine === f
     updateFeedback('notice', offlineWorkshopCopy().busy);
   }
   if (leaving.has(s)) return true;
+  if (awaitingRoom(s)) return false;
   const count = (failures.get(s) ?? 0) + (offline ? 0 : 1);
   failures.set(s, count);
   const owned = privateRoom(s.room) || !!inviteFrom(new URL(location.href), s.room);

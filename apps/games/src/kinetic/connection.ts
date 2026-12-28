@@ -1,3 +1,4 @@
+import { beginHandoff } from './room-handoff.ts';
 import { androidRooms, androidRoomSocket } from './android-membership.ts';
 import type { EditorState } from './state.ts';
 import { chooseCompatRapier } from '../shared/spatial/rapier-compat.ts';
@@ -59,6 +60,7 @@ function openSocket(s: EditorState) {
   });
   socket.addEventListener('close', (event) => {
     if (s.socket !== socket) return;
+    if (event.code === 1012) beginHandoff(s);
     disconnectReplay(s);
     disconnectOutbox(s);
     disconnectRunOutbox(s);

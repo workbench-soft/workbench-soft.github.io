@@ -1,3 +1,4 @@
+import { clearWorkshop, rememberWorkshop } from './phone-resume.ts';
 import { privateRoom } from './room-address.ts';
 import { rememberDraft } from './local-route.ts';
 
@@ -25,6 +26,7 @@ export function readLastRoom(): string | null {
 export function rememberRoom(room: string) {
   if (!validRoom(room)) return;
   rememberDraft();
+  rememberWorkshop('room', room);
   try {
     localStorage.setItem(KEY, room);
   } catch {
@@ -35,7 +37,10 @@ export function rememberRoom(room: string) {
 /** A deleted room must not be what Continue opens. */
 export function forgetRoom(room: string) {
   try {
-    if (localStorage.getItem(KEY) === room) localStorage.removeItem(KEY);
+    if (localStorage.getItem(KEY) === room) {
+      localStorage.removeItem(KEY);
+      clearWorkshop();
+    }
   } catch {
     // Without storage there is nothing to forget.
   }

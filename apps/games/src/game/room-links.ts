@@ -1,3 +1,5 @@
+import { clearWorkshop, resumeWorkshop } from '../kinetic/phone-resume.ts';
+import { validRoom } from '../kinetic/room-resume.ts';
 // Android App Links: a tap on https://games.workbench-soft.com/games/r/CODE opens the app on that room.
 import { kineticPage } from './kinetic-link.ts';
 import { BASE } from '../shared/paths.ts';
@@ -31,10 +33,14 @@ export async function followRoomLinks(): Promise<void> {
   if (!sessionStorage.getItem(FOLLOWED)) {
     const launch = await App.getLaunchUrl();
     sessionStorage.setItem(FOLLOWED, '1');
-    const page = launch && roomPage(launch.url);
+    const home = [BASE + '/', BASE + '/index.html', '/', '/index.html'].includes(location.pathname);
+    const page = launch ? roomPage(launch.url) : home && !location.search ? resumeWorkshop(validRoom) : null;
     // The home page that only passed the link on leaves the history, so Back has no hidden step.
     if (page) location.replace(page);
   }
+  const params = new URLSearchParams(location.search);
+  const workshop = ['room', 'draft', 'new', 'resume'].some((key) => params.has(key));
+  if (!location.pathname.startsWith(BASE + '/kinetic/') || !workshop) clearWorkshop();
   await App.addListener('appUrlOpen', ({ url }) => {
     const page = roomPage(url);
     if (page) location.assign(page);

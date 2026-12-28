@@ -1,3 +1,4 @@
+import { beginHandoff } from './room-handoff.ts';
 import { bindContextTools } from './context-tool-ui.ts';
 import { bindEditorDismissal } from './editor-dismissal.ts';
 import { el } from './dom.ts';
@@ -34,6 +35,7 @@ export function start() {
     !['room', 'draft', 'new'].some((key) => new URL(location.href).searchParams.has(key)) &&
     (consumeTutorialWelcome() || (!readLastRoom() && !lastDraft()));
   const url = resumeLocalRoute(new URL(location.href));
+  const resuming = url.searchParams.get('resume') === '1' && url.searchParams.has('room');
   url.searchParams.delete('resume');
   const local = url.searchParams.has('draft');
   const id = draftId(url);
@@ -44,6 +46,7 @@ export function start() {
     history.replaceState(null, '', url);
   } else if (url.href !== location.href) history.replaceState(null, '', url);
   const state = new EditorState(board, context, room);
+  if (!local && resuming) beginHandoff(state);
   // The replay studio covers the board and draw() skips it then, so room events
   // such as presence heartbeats wait; closing the replay invalidates once more.
   state.requestFrame = () => {

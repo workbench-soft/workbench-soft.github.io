@@ -20,9 +20,10 @@ export async function loadMachineRoom(env: unknown, room: RoomParts) {
   telemetryVersion(env);
   bindRoomTelemetry(room.peers, room.session.sim);
   await room.session.load();
-  room.peers.prune(await room.members.roster());
+  const roster = await room.members.roster();
+  room.peers.prune(roster);
   await bindRoomRecords(room.session, () => room.members.cached());
-  reconcileRecoveredPeers(room.session, room.peers);
+  reconcileRecoveredPeers(room.session, room.peers, roster);
   room.inspection.restore(room.peers);
   roomEvent(room.peers, 'room_start', {
     sockets: room.peers.sockets().length,
