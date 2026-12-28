@@ -4,19 +4,33 @@ import { verifyExactHistory } from './paint-browser-exact-history.mjs';
 import { verifyExactSave } from './paint-browser-exact-save.mjs';
 import { verifyExactText } from './paint-browser-exact-text.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
+import { verifyProductionRetouch } from './paint-browser-production-retouch.mjs';
 import { launchSafari } from './paint-safari-browser.mjs';
+import { verifySafariColor } from './paint-safari-color.mjs';
+import { verifySafariRecovery } from './paint-safari-recovery.mjs';
+import { verifySafariTouch } from './paint-safari-touch.mjs';
 
 // Checks a built Paint in the real Safari of a Mac, or in Safari of the iPhone simulator.
 const target = process.argv[2] ?? 'mac';
-const only = process.env.PAINT_SAFARI_STEPS && process.env.PAINT_SAFARI_STEPS.split(',');
+const only = process.env.PAINT_SAFARI_STEPS && process.env.PAINT_SAFARI_STEPS.split(',').map((name) => name.trim());
 const steps = {
   history: verifyExactHistory,
   save: verifyExactSave,
   text: verifyExactText,
   calculated: verifyCalculatedPixels,
+  retouch: verifyProductionRetouch,
+  color: verifySafariColor,
+  recovery: verifySafariRecovery,
+  ...(['iphone', 'phone'].includes(target) && { touch: verifySafariTouch }),
 };
+for (const name of only || []) {
+  if (!Object.hasOwn(steps, name)) throw new Error(`Unknown ${target} check: ${name}`);
+}
 const { server, url } = await startPaintServer();
-const browser = await launchSafari(target);
+const browser = await launchSafari(target).catch((error) => {
+  server.close();
+  throw error;
+});
 const failures = [];
 try {
   for (const [name, verify] of Object.entries(steps)) {
