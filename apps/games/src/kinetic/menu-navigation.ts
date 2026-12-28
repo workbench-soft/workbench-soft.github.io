@@ -21,6 +21,7 @@ function useSectionFocus(section: MenuSection) {
     const previous = previousSection.current;
     if (previous === section) return;
     previousSection.current = section;
+    if (section !== 'home') window.scrollTo(0, 0);
     const target = section === 'home' ? `button[data-menu-mode="${previous}"]` : '#menu-back';
     document.querySelector<HTMLButtonElement>(target)?.focus();
   }, [section]);
