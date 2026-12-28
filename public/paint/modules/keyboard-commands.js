@@ -19,3 +19,7 @@ export function keyboardPanDelta(key, shift) {
 export function isGestureModifier(key) {
   return ['Shift', 'Control', 'Meta'].includes(key);
 }
+export function editorKey({ key, code }) {
+  const value = key.charCodeAt(0);
+  return key.length === 1 && value >= 28 && value <= 31 && code?.startsWith('Arrow') ? code : key;
+}

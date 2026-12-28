@@ -1,6 +1,7 @@
+import { editorKey } from './keyboard-commands.js';
 import type { SmartPoint } from './smart-selection-session-types.js';
 
-type Input = Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'repeat'>;
+type Input = { code?: string } & Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'repeat'>;
 type State = {
   tool: string;
   canvas: boolean;
@@ -15,16 +16,17 @@ type State = {
 
 export function smartKeyboardTarget(event: Input, state: State) {
   if (state.tool !== 'smart' || !state.canvas || event.ctrlKey || event.metaKey || state.busy) return null;
-  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(event.key)) return null;
+  const key = editorKey(event);
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(key)) return null;
   const before = state.point || { x: Math.floor(state.width / 2), y: Math.floor(state.height / 2) };
   const step = event.shiftKey ? 1 : Math.max(1, Math.round(12 / state.zoom));
-  const dx = event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0;
-  const dy = event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0;
+  const dx = key === 'ArrowLeft' ? -step : key === 'ArrowRight' ? step : 0;
+  const dy = key === 'ArrowUp' ? -step : key === 'ArrowDown' ? step : 0;
   const point = {
     x: Math.max(0, Math.min(state.width - 1, before.x + dx)),
     y: Math.max(0, Math.min(state.height - 1, before.y + dy)),
   };
-  const enter = event.key === 'Enter';
+  const enter = key === 'Enter';
   const sx = state.view.x + point.x * state.zoom;
   const sy = state.view.y + point.y * state.zoom;
   const outside = sx < 16 || sx > state.viewport.width - 16 || sy < 16 || sy > state.viewport.height - 16;

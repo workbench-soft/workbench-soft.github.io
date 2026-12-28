@@ -1,4 +1,4 @@
-import { modifiedKeyboardCommand, keyboardPanDelta } from './keyboard-commands.js';
+import { editorKey, modifiedKeyboardCommand, keyboardPanDelta } from './keyboard-commands.js';
 import type { KeyboardInput, KeyboardPorts, KeyboardTarget } from './keyboard-routing-types.js';
 
 export function routeKeyboardNavigation<E extends KeyboardInput>(
@@ -6,7 +6,7 @@ export function routeKeyboardNavigation<E extends KeyboardInput>(
   target: KeyboardTarget,
   ports: KeyboardPorts<E>,
 ) {
-  const key = event.key.toLowerCase();
+  const key = editorKey(event).toLowerCase();
   if (event.ctrlKey || event.metaKey) {
     const command = modifiedKeyboardCommand(key);
     if (command) {

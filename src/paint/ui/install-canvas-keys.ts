@@ -1,3 +1,4 @@
+import { editorKey } from '../engine/keyboard-commands';
 import { canvasKeyCopy } from './canvas-key-copy';
 import { createKeyPointer, keyPointerId } from './canvas-key-pointer';
 import { centerTarget, isArrow, panIntoView, screenPoint, stepTarget, type Point } from './canvas-key-target';
@@ -48,10 +49,10 @@ export function installCanvasKeys(target: Document) {
     const at = client(point!);
     pointer.send(type, at.x, at.y);
   }
-  function aim(event: KeyboardEvent) {
+  function aim(key: string, shiftKey: boolean) {
     const zoom = stage!.getBoundingClientRect().width / image!.width;
     const first = !point;
-    point = stepTarget(point ?? center(), event, zoom, image!);
+    point = stepTarget(point ?? center(), { key, shiftKey }, zoom, image!);
     send('pointermove');
     const pan = panIntoView(client(point), viewport!.getBoundingClientRect());
     if (pan) view?.commands.pan(pan.x, pan.y);
@@ -75,9 +76,10 @@ export function installCanvasKeys(target: Document) {
     if (ownKeys.includes(palette?.getState().active ?? 'hand')) return;
     // Shift is the fine step here, so it must not lock the direction of the drag.
     if (event.key === 'Shift' && pointer.dragging()) return event.preventDefault();
-    if (!isArrow(event.key) && event.key !== 'Enter') return;
+    const key = editorKey(event);
+    if (!isArrow(key) && key !== 'Enter') return;
     event.preventDefault();
-    if (isArrow(event.key)) aim(event);
+    if (isArrow(key)) aim(key, event.shiftKey);
     else if (!event.repeat) press();
   });
   target.addEventListener('keyup', (event) => event.code === 'Space' && (space = false));

@@ -1,7 +1,7 @@
 // Generated from src/paint/engine/keyboard-navigation.ts. Do not edit directly.
-import { modifiedKeyboardCommand, keyboardPanDelta } from './keyboard-commands.js';
+import { editorKey, modifiedKeyboardCommand, keyboardPanDelta } from './keyboard-commands.js';
 export function routeKeyboardNavigation(event, target, ports) {
-  const key = event.key.toLowerCase();
+  const key = editorKey(event).toLowerCase();
   if (event.ctrlKey || event.metaKey) {
     const command = modifiedKeyboardCommand(key);
     if (command) {
