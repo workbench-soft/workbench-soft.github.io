@@ -35,7 +35,7 @@ export function createSharedPresenceSurface(options: Options) {
   const refresh = () => {
     if (!disposed && peers.length && frame === null) frame = request(paint);
   };
-  const port: PresenceEnginePort = {
+  const port: PresenceEnginePort<typeof renderSharedPresence> = {
     getLocal: input.getLocal,
     subscribe(listener, renderer) {
       render = renderer;

@@ -26,7 +26,7 @@ export function connectSharedPresence(options: Options) {
   const { awareness, target, visibility } = options;
   const sender = createPresenceSender(awareness, options.identity, options.size, options.scheduler);
   const participants = publishPresenceParticipants(target);
-  let engine: PresenceEnginePort | undefined;
+  let engine: PresenceEnginePort<typeof renderSharedPresence> | undefined;
   let stopLocal = () => {};
   let disposed = false;
   const receive = () => {
@@ -67,17 +67,21 @@ export function connectSharedPresence(options: Options) {
   try {
     awareness.on('change', receive);
     visibility?.addEventListener('visibilitychange', hide);
-    stopPort = awaitPaintPort(target, 'collaboration-presence', (port: PresenceEnginePort) => {
-      if (disposed) return;
-      engine = port;
-      stopLocal = port.subscribe(
-        (sample, immediate) =>
-          sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : sample, immediate),
-        renderSharedPresence,
-      );
-      sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : port.getLocal(), true);
-      receive();
-    });
+    stopPort = awaitPaintPort(
+      target,
+      'collaboration-presence',
+      (port: PresenceEnginePort<typeof renderSharedPresence>) => {
+        if (disposed) return;
+        engine = port;
+        stopLocal = port.subscribe(
+          (sample, immediate) =>
+            sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : sample, immediate),
+          renderSharedPresence,
+        );
+        sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : port.getLocal(), true);
+        receive();
+      },
+    );
     if (!engine) sender.push(emptyPresence, true);
     receive();
   } catch (error) {
