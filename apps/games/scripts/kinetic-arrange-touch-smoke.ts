@@ -16,14 +16,14 @@ export async function arrangeTouchSmoke(page: Page, watches: HistoryWatch[], ids
   const counts = watches.map((watch) => watch.commands.length);
   await withCameraTouch(page, async (session) => {
     for (const cancel of ['pointercancel', 'second-finger'] as const) {
-      await dispatchTouch(session, 'touchStart', [{ id: 81, ...points.start }]);
-      await dispatchTouch(session, 'touchMove', [{ id: 81, ...points.middle }]);
+      await dispatchTouch(session, 'touchStart', [{ id: 1, ...points.start }]);
+      await dispatchTouch(session, 'touchMove', [{ id: 1, ...points.middle }]);
       assert.notEqual(await renderedBoard(page), before, 'Native touch previews rotation before ' + cancel);
       if (cancel === 'pointercancel') await dispatchTouch(session, 'touchCancel');
       else {
         await dispatchTouch(session, 'touchStart', [
-          { id: 81, ...points.middle },
-          { id: 82, x: points.middle.x + 30, y: points.middle.y + 35 },
+          { id: 1, ...points.middle },
+          { id: 2, x: points.middle.x + 30, y: points.middle.y + 35 },
         ]);
         await dispatchTouch(session, 'touchEnd');
       }
@@ -37,8 +37,8 @@ export async function arrangeTouchSmoke(page: Page, watches: HistoryWatch[], ids
       page,
       watches,
       async () => {
-        await dispatchTouch(session, 'touchStart', [{ id: 83, ...points.start }]);
-        await dispatchTouch(session, 'touchMove', [{ id: 83, ...points.end }]);
+        await dispatchTouch(session, 'touchStart', [{ id: 3, ...points.start }]);
+        await dispatchTouch(session, 'touchMove', [{ id: 3, ...points.end }]);
         await dispatchTouch(session, 'touchEnd');
       },
       undefined,

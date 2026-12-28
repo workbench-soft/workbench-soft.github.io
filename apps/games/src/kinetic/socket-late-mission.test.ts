@@ -14,8 +14,8 @@ vi.mock('./mission-data.ts', () => ({
   },
 }));
 vi.mock('./connection-message.ts', () => ({
-  receiveRoomMessage: (s: EditorState, msg: { level?: number }) =>
-    inMissionOrder(s, msg.level, () => (s.connected = msg.level !== undefined)),
+  receiveRoomMessage: (s: EditorState, msg: { level?: number }, socket: WebSocket) =>
+    inMissionOrder(socket, msg.level, () => (s.connected = msg.level !== undefined)),
 }));
 
 // A guest's snapshot waits for the mission data. The sync timer must still learn that it was applied,

@@ -8,7 +8,7 @@ export type AdmissionSocket = {
   deserializeAttachment(): unknown;
 };
 export type AdmissionPeers = { sockets(): readonly AdmissionSocket[] };
-type Attachment = { member?: Participant; revoked?: boolean };
+export type Attachment = { member?: Participant; revoked?: boolean };
 
 export const ROOM_SOCKET_LIMIT = 12;
 export const MEMBER_SOCKET_LIMIT = 2;
