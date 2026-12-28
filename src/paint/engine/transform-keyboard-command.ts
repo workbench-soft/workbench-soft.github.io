@@ -1,4 +1,4 @@
-import { editorKey } from './keyboard-commands.js';
+import { editorKey, isArrowKey } from './keyboard-commands.js';
 import type { TransformSnapshot } from './transform-update-types.js';
 import { keyboardTransform } from './keyboard-transform.js';
 import { createTransformGesture } from './transform-gesture.js';
@@ -35,8 +35,7 @@ export function transformKeyboardCommand<S extends TransformSnapshot = Transform
   )
     return false;
   const key = editorKey(input);
-  const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key);
-  if (!arrow && key !== '[' && key !== ']') return false;
+  if (!isArrowKey(key) && key !== '[' && key !== ']') return false;
   ports.consume();
   if (!sources.editable() || state.loading) return true;
   const selection = sources.selection();
