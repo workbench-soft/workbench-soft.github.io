@@ -281,3 +281,21 @@ removed on 2026-12-25.
   runs show in GitHub Actions, and `do-quota-alert.yml` watches the daily
   write budget. None of them sees `save_failed`, `run_overload`, join
   success or client errors of real players.
+
+## Room write latency (WBS-65)
+
+Filter KINETIC_EVENT records to event room_write and the target Worker version.
+For the twelve member recovery scenario select participants = 12, anonymous = 0
+and checkpoint = true. Group by source and ok. Report the sample count, median
+and p95 of writeMs for successful writes. Report failures and dropped events
+separately. A second socket for one participant counts once toward participants.
+
+The timer surrounds one storage.put call. It excludes checkpoint serialization,
+queue wait and client round trips. A zero measurement is possible at clock
+resolution. The checkpoint source covers periodic and switch saves, control
+covers run transitions and room covers full record commits. A false checkpoint
+flag means that the write did not include a saved simulation.
+
+The event shares the existing per-isolate rate limit. It carries no participant
+IDs, storage keys, payloads or error messages. Memory usage and migration under
+load still require separate measurements.

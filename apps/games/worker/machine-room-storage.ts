@@ -1,3 +1,4 @@
+import { timedRoomWrite } from './machine-checkpoint-timing.ts';
 import { isRoomRecord, migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
 
 import { receiptWrites, type EditReceipt } from './machine-edit-receipts.ts';
@@ -41,12 +42,17 @@ export async function saveRoom(
   progressWrites: Record<string, unknown> = {},
   stored?: StoredRoom,
 ): Promise<void> {
-  await storage.put({
-    ...roomWrites(record, stored?.record),
-    ...(receipts ? receiptWrites(receipts, stored?.receipts) : {}),
-    ...(campaign ? { [CAMPAIGN_KEY]: campaign } : {}),
-    ...progressWrites,
-  });
+  await timedRoomWrite(
+    storage,
+    {
+      ...roomWrites(record, stored?.record),
+      ...(receipts ? receiptWrites(receipts, stored?.receipts) : {}),
+      ...(campaign ? { [CAMPAIGN_KEY]: campaign } : {}),
+      ...progressWrites,
+    },
+    'room',
+    !!progressWrites[CHECKPOINT_KEY],
+  );
 }
 
 export async function loadRoom(storage: RoomStorage): Promise<RoomRecord> {
