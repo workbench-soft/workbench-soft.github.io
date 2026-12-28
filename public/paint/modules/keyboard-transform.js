@@ -1,8 +1,8 @@
 // Generated from src/paint/engine/keyboard-transform.ts. Do not edit directly.
+import { arrowDelta } from './keyboard-commands.js';
 export function keyboardTransform(bounds, key, shift = false, resize = false) {
   const step = shift ? 10 : 1;
-  const dx = key === 'ArrowLeft' ? -step : key === 'ArrowRight' ? step : 0;
-  const dy = key === 'ArrowUp' ? -step : key === 'ArrowDown' ? step : 0;
+  const { x: dx, y: dy } = arrowDelta(key, step);
   const rotate = key === '[' || key === ']';
   const cx = bounds.x + bounds.w / 2;
   const cy = bounds.y + bounds.h / 2;
