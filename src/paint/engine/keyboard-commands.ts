@@ -20,3 +20,9 @@ export function keyboardPanDelta(key: string, shift: boolean) {
 export function isGestureModifier(key: string) {
   return ['Shift', 'Control', 'Meta'].includes(key);
 }
+
+// Safari can send a control character for a modified arrow while code still names its direction.
+export function editorKey({ key, code }: { key: string; code?: string }) {
+  const value = key.charCodeAt(0);
+  return key.length === 1 && value >= 28 && value <= 31 && code?.startsWith('Arrow') ? code : key;
+}

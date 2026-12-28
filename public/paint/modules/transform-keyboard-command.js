@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/transform-keyboard-command.ts. Do not edit directly.
+import { editorKey } from './keyboard-commands.js';
 import { keyboardTransform } from './keyboard-transform.js';
 import { createTransformGesture } from './transform-gesture.js';
 export function transformKeyboardCommand(input, state, sources, ports) {
@@ -11,15 +12,16 @@ export function transformKeyboardCommand(input, state, sources, ports) {
     state.recognizing
   )
     return false;
-  const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(input.key);
-  if (!arrow && input.key !== '[' && input.key !== ']') return false;
+  const key = editorKey(input);
+  const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key);
+  if (!arrow && key !== '[' && key !== ']') return false;
   ports.consume();
   if (!sources.editable() || state.loading) return true;
   const selection = sources.selection();
   const layer = sources.active();
   const bounds = selection.bounds || sources.frame() || sources.bounds(layer.canvas);
   if (!bounds) return true;
-  const command = keyboardTransform(bounds, input.key, input.shiftKey, input.ctrlKey || input.metaKey);
+  const command = keyboardTransform(bounds, key, input.shiftKey, input.ctrlKey || input.metaKey);
   const gesture = createTransformGesture(layer, bounds, {
     start: command.start,
     handle: command.handle,
