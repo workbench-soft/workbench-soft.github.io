@@ -1,3 +1,4 @@
+import { timedRoomWrite } from './machine-checkpoint-timing.ts';
 import { decodeSavedRun, serializeControlledRun } from '../src/shared/machine-run-checkpoint.ts';
 import { restoreSavedRun } from '../src/shared/machine-run-restore.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
@@ -20,7 +21,7 @@ export async function saveCheckpoint(
   if (sim.won) return false;
   const saved = await serializeControlledRun(record, sim.clock, sim.controlRev, events);
   if (!saved) return false;
-  await storage.put({ [CHECKPOINT_KEY]: saved, ...extra });
+  await timedRoomWrite(storage, { [CHECKPOINT_KEY]: saved, ...extra }, 'checkpoint', true);
   return true;
 }
 

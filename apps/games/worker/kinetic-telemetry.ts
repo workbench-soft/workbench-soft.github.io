@@ -4,6 +4,7 @@ export const TELEMETRY_TAG = 'KINETIC_EVENT';
 export const TELEMETRY_SCHEMA = 1;
 export const TELEMETRY_EVENTS = [
   'room_start',
+  'room_write',
   'room_empty',
   'socket_join',
   'socket_reject',

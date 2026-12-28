@@ -1,3 +1,4 @@
+import { bindCheckpointTiming } from './machine-checkpoint-timing.ts';
 import type { MachineInspection } from './machine-inspection-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RoomMembers } from './machine-room-members.ts';
@@ -19,6 +20,7 @@ export type RoomParts = {
 export async function loadMachineRoom(env: unknown, room: RoomParts) {
   telemetryVersion(env);
   bindRoomTelemetry(room.peers, room.session.sim);
+  bindCheckpointTiming(room.session.storage, room.peers);
   await room.session.load();
   const roster = await room.members.roster();
   room.peers.prune(roster);
