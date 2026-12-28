@@ -17,16 +17,26 @@ function probe(owner: Document, mode: 'soft-light' | 'color-burn') {
   return Math.abs(ctx.getImageData(0, 0, 1, 1).data[1]! - (burn ? 15 : 227)) > 3;
 }
 
+// Recover the stored premultiplied level before division. Color Burn magnifies a second rounding.
+function channel(bytes: Uint8ClampedArray, index: number, alpha: number) {
+  return alpha ? Math.round((bytes[index]! * alpha) / 255) / alpha : 0;
+}
+
 // W3C Compositing and Blending Level 1. ImageData uses straight channels.
 export function blendChannels(back: Uint8ClampedArray, top: Uint8ClampedArray, opacity: number, burn = false) {
   for (let i = 0; i < back.length; i += 4) {
     const a = (top[i + 3]! / 255) * opacity;
     if (!a) continue;
+    if (!back[i + 3]) {
+      back.set(top.subarray(i, i + 3), i);
+      back[i + 3] = a * 255;
+      continue;
+    }
     const b = back[i + 3]! / 255;
     const alpha = a + b * (1 - a);
     for (let j = i; j < i + 3; j++) {
-      const x = back[j]! / 255;
-      const y = top[j]! / 255;
+      const x = channel(back, j, back[i + 3]!);
+      const y = channel(top, j, top[i + 3]!);
       const d = x <= 0.25 ? ((16 * x - 12) * x + 4) * x : Math.sqrt(x);
       const blend = burn
         ? x === 1
