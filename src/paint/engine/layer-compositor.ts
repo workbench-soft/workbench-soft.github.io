@@ -1,4 +1,4 @@
-import { drawSoftLight } from './soft-light.js';
+import { drawCheckedBlend } from './soft-light.js';
 import type { DirtyRegion } from './dirty-region';
 
 type RenderLayer = { visible: boolean; opacity: number; blend: GlobalCompositeOperation; canvas: CanvasImageSource };
@@ -23,9 +23,9 @@ export function renderLayersToCanvas<L extends RenderLayer>(
       displayCtx.globalAlpha = item.opacity;
       displayCtx.globalCompositeOperation = item.blend;
       if (draw?.(item)) continue;
-      if (item.blend === 'soft-light') {
+      if (item.blend === 'soft-light' || item.blend === 'color-burn') {
         const { x, y, w, h } = region ?? { x: 0, y: 0, w: image.width, h: image.height };
-        if (!w || !h || drawSoftLight(displayCtx, item.canvas, x, y, w, h)) continue;
+        if (!w || !h || drawCheckedBlend(displayCtx, item.canvas, x, y, w, h)) continue;
       }
       // The clip bounds the work. Browsers round a cropped source differently from a full redraw.
       displayCtx.drawImage(item.canvas, 0, 0);

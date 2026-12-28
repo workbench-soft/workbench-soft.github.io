@@ -1,4 +1,4 @@
-import { drawSoftLight } from './soft-light.js';
+import { drawCheckedBlend } from './soft-light.js';
 import { paddedRegion, photoMargin } from './color-correction-photo-region.js';
 import { renderLayersToCanvas } from './layer-compositor.js';
 import { createCorrectionDisplayPreparer } from './color-correction-display-prep.js';
@@ -61,7 +61,7 @@ function drawCorrected(
     const tile = source.getImageData(area.x, area.y, area.w, area.h);
     tile.data.set(renderCorrectionRecordTile(tile.data, records, area));
     ctx.putImageData(tile, area.x - x, area.y - y - offset);
-    if (drawSoftLight(display, scratch, x, y + offset, w, count, 0, 0)) continue;
+    if (drawCheckedBlend(display, scratch, x, y + offset, w, count, 0, 0)) continue;
     display.drawImage(scratch, 0, 0, w, count, x, y + offset, w, count);
   }
 }
