@@ -30,7 +30,10 @@ export type PresenceAwareness = {
 };
 export type PresenceEnginePort = {
   getLocal: () => PresenceSample;
-  subscribe: (listener: (sample: PresenceSample, immediate: boolean) => void) => () => void;
+  subscribe: (
+    listener: (sample: PresenceSample, immediate: boolean) => void,
+    render: typeof import('../engine/shared-presence-render').renderSharedPresence,
+  ) => () => void;
   clearLocal: () => void;
   show: (peers: readonly PresencePeer[]) => void;
 };

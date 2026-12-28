@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/shared-presence-surface.ts. Do not edit directly.
 import { createPresenceInput } from './shared-presence-input.js';
-import { renderSharedPresence } from './shared-presence-render.js';
 export function createSharedPresenceSurface(options) {
   const { viewport, view, request, cancel } = options;
   const input = createPresenceInput(view);
@@ -14,6 +13,7 @@ export function createSharedPresenceSurface(options) {
   let peers = [];
   let frame = null;
   let disposed = false;
+  let render;
   const paint = () => {
     frame = null;
     if (disposed) return;
@@ -21,14 +21,17 @@ export function createSharedPresenceSurface(options) {
       height = Math.max(1, viewport.clientHeight);
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
-    renderSharedPresence(context, width, height, view(), peers);
+    render?.(context, width, height, view(), peers);
   };
   const refresh = () => {
     if (!disposed && peers.length && frame === null) frame = request(paint);
   };
   const port = {
     getLocal: input.getLocal,
-    subscribe: input.subscribe,
+    subscribe(listener, renderer) {
+      render = renderer;
+      return input.subscribe(listener);
+    },
     clearLocal: input.clearLocal,
     show(next) {
       if (disposed) return;
