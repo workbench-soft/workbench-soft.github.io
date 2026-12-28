@@ -1,5 +1,5 @@
 import { createPresenceInput } from './shared-presence-input.js';
-import { renderSharedPresence, type PresenceView } from './shared-presence-render.js';
+import type { renderSharedPresence, PresenceView } from './shared-presence-render.js';
 import type { PresenceEnginePort, PresencePeer } from '../collaboration/presence-types';
 
 type Options = {
@@ -22,6 +22,7 @@ export function createSharedPresenceSurface(options: Options) {
   let peers: readonly PresencePeer[] = [];
   let frame: number | null = null;
   let disposed = false;
+  let render: typeof renderSharedPresence | undefined;
   const paint = () => {
     frame = null;
     if (disposed) return;
@@ -29,14 +30,17 @@ export function createSharedPresenceSurface(options: Options) {
       height = Math.max(1, viewport.clientHeight);
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
-    renderSharedPresence(context, width, height, view(), peers);
+    render?.(context, width, height, view(), peers);
   };
   const refresh = () => {
     if (!disposed && peers.length && frame === null) frame = request(paint);
   };
   const port: PresenceEnginePort = {
     getLocal: input.getLocal,
-    subscribe: input.subscribe,
+    subscribe(listener, renderer) {
+      render = renderer;
+      return input.subscribe(listener);
+    },
     clearLocal: input.clearLocal,
     show(next) {
       if (disposed) return;

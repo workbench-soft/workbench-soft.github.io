@@ -1,3 +1,4 @@
+import { renderSharedPresence } from '../engine/shared-presence-render';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { publishPresenceParticipants } from './presence-participants';
 import { readPresencePeers } from './presence-peers';
@@ -69,8 +70,10 @@ export function connectSharedPresence(options: Options) {
     stopPort = awaitPaintPort(target, 'collaboration-presence', (port: PresenceEnginePort) => {
       if (disposed) return;
       engine = port;
-      stopLocal = port.subscribe((sample, immediate) =>
-        sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : sample, immediate),
+      stopLocal = port.subscribe(
+        (sample, immediate) =>
+          sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : sample, immediate),
+        renderSharedPresence,
       );
       sender.push(visibility?.visibilityState === 'hidden' ? emptyPresence : port.getLocal(), true);
       receive();
