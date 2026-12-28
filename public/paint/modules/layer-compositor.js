@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/layer-compositor.ts. Do not edit directly.
+import { drawSoftLight } from './soft-light.js';
 export function renderLayersToCanvas(displayCtx, image, layers, region = null, draw) {
   displayCtx.save();
   try {
@@ -13,6 +14,10 @@ export function renderLayersToCanvas(displayCtx, image, layers, region = null, d
       displayCtx.globalAlpha = item.opacity;
       displayCtx.globalCompositeOperation = item.blend;
       if (draw?.(item)) continue;
+      if (item.blend === 'soft-light') {
+        const { x, y, w, h } = region ?? { x: 0, y: 0, w: image.width, h: image.height };
+        if (!w || !h || drawSoftLight(displayCtx, item.canvas, x, y, w, h)) continue;
+      }
       displayCtx.drawImage(item.canvas, 0, 0);
     }
   } finally {
