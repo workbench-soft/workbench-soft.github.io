@@ -46,13 +46,12 @@ async function start(create, tries = 8) {
 /** Runs a function in the page. The answer travels as JSON, and an error keeps its stack. */
 export async function callPage(session, work, args = []) {
   const script = `const done = arguments[arguments.length - 1];
-    (async () => JSON.stringify({ value: await (${work})(...JSON.parse(arguments[0])) }))().then(
+    (async () => JSON.stringify({ value: await (${work})(...arguments[0]) }))().then(
       done,
       (error) => done(JSON.stringify({ error: String(error) + ' ' + (error?.stack ?? '') })),
     );`;
-  const { value, error } = JSON.parse(
-    await session.post('/execute/async', { script, args: [JSON.stringify(args.map((arg) => arg ?? null))] }),
-  );
+  // WebDriver serializes the argument list. A second JSON string can be truncated by Safari.
+  const { value, error } = JSON.parse(await session.post('/execute/async', { script, args: [args] }));
   if (error) throw new Error(error);
   return value;
 }
