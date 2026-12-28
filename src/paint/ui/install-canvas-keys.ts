@@ -85,7 +85,8 @@ export function installCanvasKeys(target: Document) {
   stage.addEventListener('blur', () => {
     if (pointer.dragging()) {
       send('pointercancel');
-      show(copy.cancelled);
+      point = null;
+      return show(copy.cancelled);
     }
     hide();
   });

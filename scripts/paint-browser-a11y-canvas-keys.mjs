@@ -60,6 +60,11 @@ export async function verifyCanvasKeys(browser, url) {
       await press('Enter', 'Enter', 'ArrowRight', 'Escape');
       assert.match(await status.innerText(), /^Drag cancelled/);
       assert.equal(await digest(page), blank, 'Escape drops the drag');
+      await press('Enter', 'ArrowRight', 'Tab');
+      assert.ok(await page.locator('#keyTarget').isHidden(), 'Tab hides the target');
+      assert.equal(await status.innerText(), 'Drag cancelled.', 'Leaving the canvas announces cancellation');
+      assert.equal(await digest(page), blank, 'Tab drops the drag');
+      assert.ok(await page.locator('#undo').isDisabled(), 'Cancelled strokes leave history empty');
     }
     for (const tool of dragTools) {
       await page.locator(`[data-tool="${tool}"]`).click();
