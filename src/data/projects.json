@@ -1524,7 +1524,7 @@
           },
           {
             "name": "Compact lists",
-            "text": "The rows button in the home bar and in the queue switches between Wide and Compact. Compact makes pictures smaller and rows tighter, so more fits on the screen. Text and buttons keep their size. The choice stays after a restart, on Android, Google TV, LG webOS, Windows and Mac."
+            "text": "The rows button on the home bar or in the queue switches between Wide and Compact. Smaller covers and less space above and below each title leave room for more files. Text keeps its size. Lumiere remembers the choice after a restart."
           },
           {
             "name": "Queue",

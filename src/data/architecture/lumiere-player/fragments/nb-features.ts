@@ -4,7 +4,7 @@ const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'USB-mapper åpnes gjennom filsystemet i Android, og libVLC blar i SMB-delingene. Den lagrede NAS-listen blir på enheten, utenfor Android-sikkerhetskopien. Treoppdateringen lagrer et eget øyeblikksbilde av åpne mappe-ID-er og fokus i enhetsinnstillingene (Android) eller lokal lagring (webOS og datamaskin). Bare disse grenene gjenåpnes, og utdaterte automatiske åpninger ignoreres. Hvis målet mangler i det bufrede treet, oppdateres listen én gang. Musikkvisningen på iPhone oppretter en midlertidig rad fra den aktive køen uten å endre biblioteket. Neste versjon begrenser identifikatorene for åpne mapper til valgt sti, slik at en forsinket filliste ikke åpner en lukket gren igjen.',
   'Compact lists':
-    'Bare radene nær skjermen finnes, på Android med ListView og på siden med en virtuell liste. Et bytte gir disse radene ny høyde på stedet, så ingen bilder lastes på nytt. Raden i fokus, eller den første synlige, beholder plassen.',
+    'Bare radene nær skjermen finnes, på Android med ListView og på siden med en virtuell liste. Et bytte gir disse radene ny høyde på stedet, så ingen bilder lastes på nytt. Raden i fokus, eller den første synlige, beholder plassen. På Android har kompakt visning 4 dp over og under filnavnet. På datamaskinen setter den virtuelle listen av 64 px per fil og 76 px til søkefeltet.',
   Queue:
     'Knappen på startskjermen trykker på køknappen i musikklinjen, så køen åpnes på én måte. Listen tegner bare rader nær skjermen, testet med 100 000 sanger. Når den lukkes, går fokus tilbake til knappen som ble brukt.',
   'Play next and Add to queue':
