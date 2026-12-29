@@ -45,7 +45,11 @@ export async function drawnOnce(page, pixels, block, steps) {
   for (const step of steps) matrix = after(step(frameOf(block, matrix)), matrix);
   const bytes = await page.evaluate(
     ({ width, height, data, matrix }) => {
-      const canvas = () => Object.assign(document.createElement('canvas'), { width, height }).getContext('2d');
+      // The editor's raster layers use read-optimized contexts. GPU sampling can round differently.
+      const canvas = () =>
+        Object.assign(document.createElement('canvas'), { width, height }).getContext('2d', {
+          willReadFrequently: true,
+        });
       const source = canvas();
       source.putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
       const target = canvas();

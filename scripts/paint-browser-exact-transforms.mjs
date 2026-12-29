@@ -58,15 +58,42 @@ export async function verifyRepeatedTransforms(page) {
   assertExactPixels(regrown, original, 'A block shrunk to 10 x 10 px and grown back keeps each pixel');
   await undoAll(page, original);
 
-  const steps = [turned(3), moved(10, 0), turned(-1), resized(10, 0), turned(1)];
-  const keys = [
-    [']', 3],
-    ['Shift+ArrowRight', 1],
-    ['[', 1],
-    ['Control+Shift+ArrowRight', 1],
-    [']', 1],
+  await page.evaluate(() => {
+    const trace = [];
+    window.paintTransformTrace = trace;
+    document.addEventListener(
+      'keydown',
+      ({ key, code, shiftKey, ctrlKey, metaKey }) => {
+        trace.push({ key, code, shiftKey, ctrlKey, metaKey });
+      },
+      true,
+    );
+    const transform = CanvasRenderingContext2D.prototype.transform;
+    CanvasRenderingContext2D.prototype.transform = function (...matrix) {
+      trace.push({ matrix });
+      return transform.apply(this, matrix);
+    };
+  });
+  const steps = [];
+  const commands = [
+    [']', turned(1)],
+    [']', turned(1)],
+    [']', turned(1)],
+    ['Shift+ArrowRight', moved(10, 0)],
+    ['[', turned(-1)],
+    ['Control+Shift+ArrowRight', resized(10, 0)],
+    [']', turned(1)],
   ];
-  const mixed = await press(page, keys);
-  const once = await drawnOnce(page, source, block, steps);
-  assertExactPixels(mixed, once, 'Turns, a move and a resize equal one draw of the original');
+  for (const [key, step] of commands) {
+    const actual = await press(page, [[key, 1]]);
+    steps.push(step);
+    const expected = await drawnOnce(page, source, block, steps);
+    try {
+      assertExactPixels(actual, expected, `Transform ${steps.length} (${key}) draws the original once`);
+    } catch (error) {
+      const trace = await page.evaluate(() => window.paintTransformTrace);
+      console.error('Paint transform inputs and canvas matrices:', JSON.stringify(trace));
+      throw error;
+    }
+  }
 }
