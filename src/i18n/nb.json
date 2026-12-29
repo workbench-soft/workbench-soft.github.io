@@ -2327,7 +2327,7 @@
             ["Åpne med og del", "En fil åpnes i appen du velger, eller sendes med delingsmenyen."],
             [
               "Kopier og flytt",
-              "Velg filer, gå til en annen mappe eller et annet sted og lim inn, med fremdrift og stopp."
+              "Hold inne på en fil og dra for å merke flere. Listen ruller av seg selv ved kanten. Lim inn i en annen mappe og stopp overføringen ved behov."
             ],
             [
               "Mappestørrelser og ikoner",

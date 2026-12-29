@@ -1,5 +1,5 @@
 {
-  "summary": "Una app de Expo dibuja las pantallas para Android, iOS y la web. Los archivos están tras una interfaz con código propio por plataforma.",
+  "summary": "Una app de Expo dibuja las pantallas para Android, iOS y la web. Los archivos están tras una interfaz con código propio por plataforma. Foldwell usa la altura de las filas y la posición de la lista para incluir archivos fuera de la pantalla.",
   "parts": [
     {
       "name": "Kotlin module",

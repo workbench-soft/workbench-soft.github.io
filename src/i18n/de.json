@@ -2494,7 +2494,7 @@
             ["Öffnen mit und Teilen", "Eine Datei öffnet sich in der gewählten App oder geht ins Teilen-Menü."],
             [
               "Kopieren und Verschieben",
-              "Dateien wählen, zu einem anderen Ordner oder Ort gehen und dort einfügen, mit Fortschritt und Stopp."
+              "Eine Datei gedrückt halten und über weitere Dateien ziehen. Am Rand scrollt die Liste automatisch. Dateien im Zielordner einfügen und den Vorgang bei Bedarf stoppen."
             ],
             [
               "Ordnergrößen und Symbole",

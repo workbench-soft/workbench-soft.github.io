@@ -1,5 +1,5 @@
 {
-  "summary": "Én Expo-app tegner skjermene for Android, iOS og nettet. Filene ligger bak ett grensesnitt med egen kode per plattform.",
+  "summary": "Én Expo-app tegner skjermene for Android, iOS og nettet. Filene ligger bak ett grensesnitt med egen kode per plattform. Foldwell bruker radhøyden og rulleposisjonen til å merke filer utenfor skjermen.",
   "parts": [
     {
       "name": "Kotlin module",

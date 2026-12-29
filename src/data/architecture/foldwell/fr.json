@@ -1,5 +1,5 @@
 {
-  "summary": "Une application Expo dessine les écrans pour Android, iOS et le web. Les fichiers passent par une interface avec un code par plateforme.",
+  "summary": "Une application Expo dessine les écrans pour Android, iOS et le web. Les fichiers passent par une interface avec un code par plateforme. La hauteur des lignes et la position de défilement permettent de sélectionner les fichiers hors écran.",
   "parts": [
     {
       "name": "Kotlin module",
