@@ -1,0 +1,74 @@
+{
+  "en": {
+    "Grouped settings": "The sensitivity row appears only while listening is on.",
+    "iPhone video playback": "Lumiere checks the folder and file names to identify cartoons and series.",
+    "Play the next file": "Android and webOS save a separate choice for each category. The library category takes priority over the path.",
+    "Library names": "Lumiere matches bilingual series titles within each author’s books. Ambiguous matches stay separate.",
+    "Phone navigation": "The video and voice card leave space for system navigation. Google TV keeps full screen playback.",
+    "File positions": "The player checks the full duration when saving and resuming. Raising the limit hides older positions without deleting them."
+  },
+  "ru": {
+    "Grouped settings": "Строка чувствительности видна только при включённом прослушивании.",
+    "iPhone video playback": "Lumiere распознаёт мультфильмы и сериалы по именам папок и файлов.",
+    "Play the next file": "Android и webOS хранят выбор для каждой категории отдельно. Категория из медиатеки важнее пути к файлу.",
+    "Library names": "Lumiere сопоставляет названия цикла на двух языках в пределах одного автора. Спорные совпадения остаются отдельно.",
+    "Phone navigation": "Видео и голосовая карточка оставляют место для системной навигации. На Google TV видео занимает весь экран.",
+    "File positions": "Плеер сверяет полную длительность файла с порогом при сохранении и возобновлении. Если поднять порог, старые позиции скроются без удаления."
+  },
+  "de": {
+    "Grouped settings": "Die Zeile für die Empfindlichkeit erscheint nur bei aktivem Zuhören.",
+    "iPhone video playback": "Lumiere erkennt Zeichentrickfilme und Serien an Ordnernamen und Dateinamen.",
+    "Play the next file": "Android und webOS speichern die Auswahl pro Kategorie. Die Bibliothekskategorie hat Vorrang vor dem Pfad.",
+    "Library names": "Lumiere gleicht zweisprachige Reihentitel pro Autor ab. Mehrdeutige Treffer bleiben getrennt.",
+    "Phone navigation": "Video und Sprachkarte lassen Platz für die Systemnavigation. Auf Google TV bleibt das Vollbild erhalten.",
+    "File positions": "Beim Speichern und Fortsetzen zählt die gesamte Dauer. Ein höherer Grenzwert blendet ältere Positionen aus, ohne sie zu löschen."
+  },
+  "fr": {
+    "Grouped settings": "Le réglage de sensibilité apparaît uniquement quand l’écoute est active.",
+    "iPhone video playback": "Lumiere reconnaît les dessins animés et les séries grâce aux noms des dossiers et des fichiers.",
+    "Play the next file": "Android et webOS enregistrent le choix par catégorie. La catégorie de la bibliothèque prime sur le chemin du fichier.",
+    "Library names": "Lumiere associe les titres bilingues des cycles pour un même auteur. Les correspondances ambiguës restent séparées.",
+    "Phone navigation": "La vidéo et la carte vocale laissent de la place à la navigation système. Google TV garde le plein écran.",
+    "File positions": "Le lecteur vérifie la durée totale à l’enregistrement et à la reprise. Relever le seuil masque les anciennes positions sans les effacer."
+  },
+  "es": {
+    "Grouped settings": "La opción de sensibilidad solo aparece cuando la escucha está activa.",
+    "iPhone video playback": "Lumiere reconoce los dibujos animados y las series por los nombres de carpetas y archivos.",
+    "Play the next file": "Android y webOS guardan la elección por categoría. La categoría de la biblioteca tiene prioridad sobre la ruta.",
+    "Library names": "Lumiere relaciona los títulos bilingües de las sagas de un mismo autor. Las coincidencias ambiguas quedan separadas.",
+    "Phone navigation": "El vídeo y la tarjeta de voz dejan espacio para la navegación del sistema. Google TV mantiene la pantalla completa.",
+    "File positions": "El reproductor comprueba la duración total al guardar y al reanudar. Subir el límite oculta las posiciones anteriores sin borrarlas."
+  },
+  "nb": {
+    "Grouped settings": "Raden for følsomhet vises bare når lytting er på.",
+    "iPhone video playback": "Lumiere kjenner igjen tegnefilmer og serier ut fra mappe- og filnavn.",
+    "Play the next file": "Android og webOS lagrer valget for hver kategori. Kategorien i biblioteket har forrang foran filbanen.",
+    "Library names": "Lumiere kobler sammen tospråklige serietitler for samme forfatter. Tvetydige treff holdes atskilt.",
+    "Phone navigation": "Videoen og stemmekortet gir plass til systemnavigasjon. Google TV beholder fullskjerm.",
+    "File positions": "Spilleren sjekker hele varigheten når den lagrer og gjenopptar avspillingen. En høyere grense skjuler eldre posisjoner uten å slette dem."
+  },
+  "zh": {
+    "Grouped settings": "只有开启监听后才会显示灵敏度选项。",
+    "iPhone video playback": "Lumiere 通过文件夹名和文件名识别动画和剧集。",
+    "Play the next file": "Android 和 webOS 分别保存每个类别的选择。媒体库中的类别优先于文件路径。",
+    "Library names": "Lumiere 只在同一作者的作品中匹配双语丛书名。匹配结果有歧义时会分开显示。",
+    "Phone navigation": "视频和语音卡片会为系统导航留出空间。Google TV 仍以全屏播放。",
+    "File positions": "保存和恢复播放位置时，播放器会检查文件总时长。提高时长门槛会隐藏旧位置，但不会删除它们。"
+  },
+  "ja": {
+    "Grouped settings": "感度の項目は音声の待ち受け中だけ表示されます。",
+    "iPhone video playback": "Lumiere はフォルダー名とファイル名からアニメとシリーズを判別します。",
+    "Play the next file": "Android と webOS は種類ごとに設定を保存します。ファイルのパスよりライブラリの分類を優先します。",
+    "Library names": "Lumiere は同じ著者の本に限り、2 言語のシリーズ名を照合します。候補が複数ある場合は別々に表示します。",
+    "Phone navigation": "動画と音声カードはシステムのナビゲーション領域を避けて表示します。Google TV では全画面のままです。",
+    "File positions": "保存時と再開時にファイル全体の長さを確認します。最短時間を長くすると以前の記録は非表示になりますが、削除されません。"
+  },
+  "ko": {
+    "Grouped settings": "듣기 기능을 켰을 때만 감도 항목이 나타납니다.",
+    "iPhone video playback": "Lumiere는 폴더와 파일 이름으로 애니메이션과 시리즈를 구분합니다.",
+    "Play the next file": "Android와 webOS는 종류별로 선택을 저장합니다. 파일 경로보다 라이브러리 분류가 우선합니다.",
+    "Library names": "Lumiere는 같은 저자의 책에서만 두 언어로 된 시리즈 제목을 대조합니다. 일치 여부가 모호하면 따로 표시합니다.",
+    "Phone navigation": "동영상과 음성 카드가 시스템 탐색 영역을 가리지 않습니다. Google TV에서는 전체 화면을 유지합니다.",
+    "File positions": "저장할 때와 이어서 재생할 때 파일의 전체 길이를 확인합니다. 최소 길이를 늘리면 이전 기록은 삭제되지 않고 숨겨집니다."
+  }
+}

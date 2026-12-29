@@ -2039,7 +2039,7 @@
             ],
             [
               "Fortsetzen",
-              "Jede Datei merkt sich die Stelle, die Liste zeigt den Fortschritt. Auf Android, Google TV, LG webOS und am Computer ist der Wiedergabeverlauf nach Inhaltstyp gruppiert. Es ist jeweils eine Gruppe geöffnet."
+              "Die Dateiliste zeigt den gespeicherten Fortschritt. Auf Android, Google TV, LG webOS und am Computer ist der Wiedergabeverlauf nach Inhaltstyp gruppiert. Es ist jeweils eine Gruppe geöffnet."
             ],
             ["Untertitel und Ton", "Eingebettete Spuren und Dateien im selben Ordner, auch Kyrillisch."],
             [
@@ -2183,6 +2183,30 @@
             [
               "Desktop-Sprachsteuerung",
               "Klicken Sie auf das Mikrofon der Suche, um zu suchen oder die Wiedergabe zu steuern. Mit Ihrer Zustimmung sendet ein unterstützter Browser den Ton an seinen Online-Sprachdienst. Lumiere speichert keinen Ton und reagiert auf kein Aktivierungswort."
+            ],
+            [
+              "Einstellungen nach Gruppen",
+              "Auf Android-Smartphones lässt sich Hey Lumi unter Sprachsteuerung ein- und ausschalten. Die Einstellungen bleiben offen."
+            ],
+            [
+              "Videowiedergabe auf dem iPhone",
+              "Wähle in den Einstellungen, welche Videos automatisch weiterlaufen. Die App „Dateien“ gibt mitunter nur ein Video frei."
+            ],
+            [
+              "Nächste Datei abspielen",
+              "Zeichentrickfilme laufen standardmäßig der Reihe nach. Nach einem Film oder einer Folge stoppt der Player."
+            ],
+            [
+              "Namen in der Bibliothek",
+              "Android und LG-Fernseher zeigen Bücher eines Autors trotz unterschiedlicher Schreibweisen zusammen an. Die Dateinamen bleiben erhalten."
+            ],
+            [
+              "Navigation auf dem Smartphone",
+              "Auf Android-Smartphones funktioniert Zurück während eines Videos ohne vorheriges Wischen."
+            ],
+            [
+              "Wiedergabeposition",
+              "Standardmäßig merkt sich Lumiere die Stelle nur bei Dateien über 2 Minuten. Die Mindestdauer lässt sich pro Gerät ändern."
             ]
           ]
         }

@@ -12,6 +12,8 @@ Auf Android, Google TV, LG webOS, Windows und macOS öffnet … das Menü neben 
 
 Sind die Filmsteuerungen ausgeblendet, hält OK auf der Fernbedienung oder die Eingabetaste den Film an oder setzt ihn fort. Die Schaltfläche Zurück erscheint bei pausierter Wiedergabe. Sie und die Zurück-Taste der Fernbedienung führen zur Liste.
 
+Wähle in den Einstellungen jedes Geräts eine Mindestdauer von 0, 1, 2, 5 oder 10 Minuten. Standardmäßig startet ein genau 2 Minuten langer Clip von vorn. Ein längeres Video kann an der letzten Stelle weiterlaufen. Auch in kurzen Clips kannst du spulen.
+
 ## Serien und Weiterschauen
 
 Auf Android, Google TV, LG webOS und Desktop gruppiert die App den Wiedergabeverlauf nach Inhaltstyp. Beim Filter Alle öffnet sich zuerst die Gruppe mit dem neuesten Eintrag. Wenn du eine andere Gruppe öffnest, schließt sich die vorige. Wähle einen Inhaltstyp, um seine Einträge als Liste zu sehen.

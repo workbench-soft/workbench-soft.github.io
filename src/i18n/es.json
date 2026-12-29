@@ -2018,7 +2018,7 @@
             ],
             [
               "Reanudar",
-              "Cada archivo recuerda su posición y la lista muestra cuánto se vio. En Android, Google TV, LG webOS y escritorio, el historial se agrupa por tipo de contenido. Se abre un grupo a la vez."
+              "La lista de archivos muestra el progreso guardado. En Android, Google TV, LG webOS y escritorio, el historial se agrupa por tipo de contenido. Se abre un grupo a la vez."
             ],
             ["Subtítulos y audio", "Pistas incrustadas y archivos de la misma carpeta, cirílico incluido."],
             [
@@ -2171,6 +2171,30 @@
             [
               "Controles de voz de escritorio",
               "Pulsa el micrófono de búsqueda para buscar o controlar la reproducción. Con tu permiso, un navegador compatible envía el audio a su servicio de voz en línea. Lumiere no guarda el audio ni usa una palabra de activación."
+            ],
+            [
+              "Ajustes por grupos",
+              "En teléfonos Android, activa o desactiva Hey Lumi en el control por voz sin salir de los ajustes."
+            ],
+            [
+              "Reproducción de vídeo en iPhone",
+              "Elige en los ajustes qué vídeos se reproducen seguidos. La app Archivos puede dar acceso a un solo vídeo."
+            ],
+            [
+              "Reproducir el siguiente archivo",
+              "Por defecto, los dibujos animados se reproducen en orden. La reproducción se detiene tras una película o un episodio."
+            ],
+            [
+              "Nombres en la biblioteca",
+              "Android y los televisores LG agrupan los libros aunque el nombre del autor se escriba de varias formas. Los archivos conservan su nombre."
+            ],
+            [
+              "Navegación en el teléfono",
+              "En teléfonos Android, usa Atrás durante un vídeo sin deslizar el dedo primero."
+            ],
+            [
+              "Posición de reproducción",
+              "Por defecto, Lumiere solo guarda la posición en archivos de más de 2 minutos. Puedes ajustar el mínimo en cada dispositivo."
             ]
           ]
         }

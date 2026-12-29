@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     'Hver sang i køen har et merke og sin egen identitet, så samme sang kan stå i køen to ganger. Den neste havner sist i den merkede gruppen etter sangen som spilles. Tilfeldig rekkefølge flytter bare sanger uten merke. Elementet i spilleren blir stående, så avspillingen starter ikke på nytt.',
   'List item context menus':
     'Android og den delte webOS-/skrivebordssiden bygger handlingene fra identiteten til den valgte raden, ikke fra elementet som spilles av. Avspilling, egenskaper og støttede handlinger for kopiering, kø og favoritter forblir knyttet til raden. Bare skrivebordsappen bruker den innebygde tjenesten til å vise den valgte filen i Explorer eller Finder.',
-  Resume:
-    'Lumiere husker bare posisjonen i filer som varer lenger enn to minutter. Velg 0, 1, 2, 5 eller 10 minutter i innstillingene på hver enhet.',
+  Resume: 'Spilleren finner den lagrede posisjonen for den valgte filen.',
+  ...playback.nb,
   'Subtitles and audio':
     'libVLC viser de innebygde sporene og undertekstfilene i mappen. Tekstundertekster leses som UTF-8, ellers som Windows-1251.',
   Controls:

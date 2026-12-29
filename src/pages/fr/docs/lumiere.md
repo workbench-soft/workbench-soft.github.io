@@ -12,6 +12,8 @@ Sur Android, Google TV, LG webOS, Windows et macOS, ouvrez … près des command
 
 Lorsque les commandes du film sont masquées, appuyez sur OK sur la télécommande ou sur Entrée pour mettre en pause ou reprendre la lecture. Le bouton Retour apparaît dans les commandes en pause. Ce bouton et la touche Retour de la télécommande ramènent à la liste.
 
+Dans les réglages de chaque appareil, choisissez une durée minimale de 0, 1, 2, 5 ou 10 minutes. Par défaut, une vidéo de 2 minutes exactement repart du début. Une vidéo plus longue peut reprendre là où vous vous êtes arrêté. Vous pouvez aussi avancer dans les vidéos courtes.
+
 ## Séries et reprise
 
 Sur Android, Google TV, LG webOS et ordinateur, l’application regroupe l’historique de lecture par type de contenu. Avec le filtre Tout, le groupe contenant l’élément le plus récent s’ouvre en premier. Lorsque vous ouvrez un autre groupe, le précédent se ferme. Sélectionnez un type de contenu pour afficher ses éléments dans une liste.

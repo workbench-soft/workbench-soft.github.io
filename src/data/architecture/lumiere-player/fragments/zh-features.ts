@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,7 +12,8 @@ const features: Arch['features'] = {
     '每首已添加的歌曲都带有标记和自己的标识，因此同一首歌可以在队列中出现两次。下一首添加的歌曲排在当前歌曲之后那组带标记歌曲的末尾。随机播放只移动没有标记的歌曲。播放器项目保持不变，因此播放不会重新开始。',
   'List item context menus':
     'Android 和 webOS/桌面共用页面根据所选行的标识构建操作菜单，而不是根据当前播放项。播放、属性以及受支持的复制路径、队列和收藏操作都绑定到该行。只有桌面版使用系统服务在 Explorer 或 Finder 中定位所选文件。',
-  Resume: 'Lumiere 默认只记住时长超过两分钟的文件的播放位置。每台设备都可以在设置中选择 0、1、2、5 或 10 分钟。',
+  Resume: '播放器按文件查找上次保存的位置。',
+  ...playback.zh,
   'Subtitles and audio':
     'libVLC 列出内嵌音轨和同一文件夹里的字幕文件。文本字幕先按 UTF-8 读取，不行再按 Windows-1251 读取。',
   Controls:

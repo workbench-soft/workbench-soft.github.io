@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     'Chaque titre ajouté porte une marque et sa propre identité, donc un même titre peut figurer deux fois dans la file. Le suivant se place à la fin du groupe marqué, après le titre en cours. La lecture aléatoire ne déplace que les titres sans marque. L’élément du lecteur reste en place, donc la lecture ne redémarre pas.',
   'List item context menus':
     'Android et la page commune webOS/ordinateur construisent les actions à partir de l’identité de la ligne sélectionnée, et non de l’élément en cours de lecture. La lecture, les propriétés et les actions prises en charge de copie, de file d’attente et de favoris restent liées à cette ligne. Seule la version ordinateur utilise le service natif pour afficher le fichier sélectionné dans l’Explorateur ou le Finder.',
-  Resume:
-    'Lumiere mémorise la position uniquement pour les fichiers de plus de deux minutes. Choisissez 0, 1, 2, 5 ou 10 minutes dans les réglages de chaque appareil.',
+  Resume: 'Le lecteur retrouve la position enregistrée pour le fichier choisi.',
+  ...playback.fr,
   'Subtitles and audio':
     'libVLC liste les pistes intégrées et les fichiers de sous-titres du dossier. Les sous-titres texte se lisent en UTF-8, sinon en Windows-1251.',
   Controls:

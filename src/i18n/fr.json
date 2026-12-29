@@ -2069,7 +2069,7 @@
             ],
             [
               "Reprise",
-              "Chaque fichier garde sa position, et la liste montre où vous en êtes. Sur Android, Google TV, LG webOS et ordinateur, l’historique est regroupé par type de contenu. Un seul groupe peut être ouvert à la fois."
+              "La liste des fichiers indique votre progression enregistrée. Sur Android, Google TV, LG webOS et ordinateur, l’historique est regroupé par type de contenu. Un seul groupe peut être ouvert à la fois."
             ],
             ["Sous-titres et audio", "Pistes intégrées et fichiers du même dossier, cyrillique compris."],
             [
@@ -2222,6 +2222,30 @@
             [
               "Commandes vocales sur ordinateur",
               "Cliquez sur le micro de recherche pour chercher ou contrôler la lecture. Avec votre accord, un navigateur compatible transmet le son à son service vocal en ligne. Lumiere ne conserve pas le son et ne réagit à aucun mot d’activation."
+            ],
+            [
+              "Réglages par groupe",
+              "Sur un téléphone Android, activez ou désactivez Hey Lumi dans la commande vocale sans quitter les réglages."
+            ],
+            [
+              "Lecture vidéo sur iPhone",
+              "Choisissez dans les réglages quelles vidéos enchaîner. L’app Fichiers peut limiter l’accès à une seule vidéo."
+            ],
+            [
+              "Lire le fichier suivant",
+              "Par défaut, les dessins animés passent dans l’ordre. La lecture s’arrête après un film ou un épisode."
+            ],
+            [
+              "Noms dans la bibliothèque",
+              "Sur Android et les téléviseurs LG, les livres restent regroupés malgré les variantes du nom de l’auteur. Les fichiers gardent leur nom."
+            ],
+            [
+              "Navigation sur téléphone",
+              "Sur un téléphone Android, utilisez Retour pendant une vidéo sans balayer l’écran au préalable."
+            ],
+            [
+              "Position de lecture",
+              "Par défaut, Lumiere retient votre position uniquement dans les fichiers de plus de 2 minutes. Chaque appareil a son propre seuil."
             ]
           ]
         }
