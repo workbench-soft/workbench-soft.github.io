@@ -1,5 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 
+export { callPage } from './paint-safari-script.mjs';
+
 /** One WebDriver session. Commands go out one by one, in the order the check asks for them. */
 export async function openSession(server, capabilities) {
   let queue = Promise.resolve();
@@ -41,17 +43,4 @@ async function start(create, tries = 8) {
       await delay(10_000);
     }
   }
-}
-
-/** Runs a function in the page. The answer travels as JSON, and an error keeps its stack. */
-export async function callPage(session, work, args = []) {
-  const script = `const done = arguments[arguments.length - 1];
-    (async () => JSON.stringify({ value: await (${work})(...arguments[0]) }))().then(
-      done,
-      (error) => done(JSON.stringify({ error: String(error) + ' ' + (error?.stack ?? '') })),
-    );`;
-  // WebDriver serializes the argument list. A second JSON string can be truncated by Safari.
-  const { value, error } = JSON.parse(await session.post('/execute/async', { script, args: [args] }));
-  if (error) throw new Error(error);
-  return value;
 }
