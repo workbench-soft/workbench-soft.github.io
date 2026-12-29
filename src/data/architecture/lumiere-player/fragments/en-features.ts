@@ -30,7 +30,7 @@ const features: Arch['features'] = {
     'The player reads the SponsorBlock chapters in the file, or asks the SponsorBlock API by a hash of the video ID. libVLC then jumps over each segment.',
   'Phone speaker':
     'A silent audio track that prefers the built-in speaker pulls the libVLC sound with it. A check each second sends a silent Bluetooth back to the speaker.',
-  Look: 'Plain Android Views built in code share one set of colours, type and the focus pill. The wordmark uses Instrument Serif.',
+  Look: 'Plain Android Views built in code share one set of colours, type and the focus pill. In the Lumière logo, the play symbol splits white light into the colours of the app icon.',
   'Music library':
     'A WorkManager job walks each folder and reads the tags through libVLC. The songs go into SQLite on the device, out of Android backup.',
   'Music player':

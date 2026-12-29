@@ -30,7 +30,7 @@ const features: Arch['features'] = {
     'Spilleren leser SponsorBlock-kapitlene i filen, eller spør SponsorBlock-API-et med en hash av video-ID-en. libVLC hopper så over hvert segment.',
   'Phone speaker':
     'Et stille lydspor som foretrekker den innebygde høyttaleren drar lyden fra libVLC med seg. En sjekk hvert sekund sender stum Bluetooth tilbake til høyttaleren.',
-  Look: 'Enkle Android Views bygget i kode deler ett sett med farger, skrift og fokuspillen. Ordmerket bruker Instrument Serif.',
+  Look: 'Enkle Android Views bygget i kode deler ett sett med farger, skrift og fokuspillen. I Lumière-logoen deler avspillingssymbolet hvitt lys i fargene fra appikonet.',
   'Music library':
     'En WorkManager-jobb går gjennom hver mappe og leser taggene med libVLC. Sangene havner i SQLite på enheten, utenfor Android-sikkerhetskopien.',
   'Music player':

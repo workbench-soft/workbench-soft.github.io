@@ -29,7 +29,7 @@ const features: Arch['features'] = {
     'プレーヤーはファイル内の SponsorBlock チャプターを読むか、動画 ID のハッシュで SponsorBlock API に聞きます。その後 libVLC が各区間を飛ばします。',
   'Phone speaker':
     '内蔵スピーカーを選ぶ無音のオーディオトラックが、libVLC の音も連れていきます。毎秒のチェックで、音の出ない Bluetooth をスピーカーに戻します。',
-  Look: 'コードで組んだシンプルな Android Views が、色、文字、フォーカスのピルを共有します。ロゴは Instrument Serif です。',
+  Look: 'コードで組んだシンプルな Android Views が、色、文字、フォーカスのピルを共有します。Lumière のロゴでは、再生マークを通った白い光がアプリアイコンの色に分かれます。',
   'Music library':
     'WorkManager のジョブが各フォルダを回り、libVLC でタグを読みます。曲は端末の SQLite に入り、Android のバックアップには入りません。',
   'Music player':

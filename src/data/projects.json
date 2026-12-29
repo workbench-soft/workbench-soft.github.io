@@ -1372,7 +1372,14 @@
     "name": "Lumiere Player",
     "tagline": "Your films, music and audiobooks, in one player built for your own files.",
     "lede": "Browse local folders, USB drives or network shares without setting up a library first. Find and play titles by voice on supported devices, resume films and audiobooks where you left off, and enjoy your collection on phones, TVs and computers.",
-    "platforms": ["Android", "Google TV", "Android TV", "LG webOS", "Windows", "macOS"],
+    "platforms": [
+      "Android",
+      "Google TV In the Lumière logo, the play symbol splits white light into the colours of the app icon.",
+      "Android TV",
+      "LG webOS",
+      "Windows",
+      "macOS"
+    ],
     "stack": ["Kotlin", "Android Views", "libVLC", "TypeScript", "Electron"],
     "links": [],
     "groups": [

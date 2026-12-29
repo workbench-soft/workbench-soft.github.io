@@ -30,7 +30,7 @@ const features: Arch['features'] = {
     'Le lecteur lit les chapitres SponsorBlock du fichier, ou interroge l’API SponsorBlock par un hachage de l’ID vidéo. libVLC saute ensuite chaque segment.',
   'Phone speaker':
     'Une piste audio muette qui vise le haut-parleur intégré entraîne le son de libVLC. Un test chaque seconde renvoie un Bluetooth muet vers le haut-parleur.',
-  Look: 'De simples Android Views écrites en code partagent un jeu de couleurs, de polices et la pastille de focus. Le logo utilise Instrument Serif.',
+  Look: 'De simples Android Views écrites en code partagent un jeu de couleurs, de polices et la pastille de focus. Dans le logo Lumière, le symbole de lecture décompose la lumière blanche en reprenant les couleurs de l’icône.',
   'Music library':
     'Une tâche WorkManager parcourt chaque dossier et lit les tags avec libVLC. Les chansons vont dans SQLite sur l’appareil, hors de la sauvegarde Android.',
   'Music player':
