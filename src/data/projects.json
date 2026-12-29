@@ -1388,7 +1388,7 @@
           },
           {
             "name": "Resume",
-            "text": "Each file keeps its position, and the list shows how far you got. On Android, Google TV, LG webOS and desktop, Recent groups playback history by type. One group opens at a time."
+            "text": "The file list shows your saved progress. On Android, Google TV, LG webOS and desktop, Recent groups playback history by type. One group opens at a time."
           },
           {
             "name": "Subtitles and audio",
@@ -1553,6 +1553,30 @@
           {
             "name": "Desktop voice controls",
             "text": "Click the search mic to search or control playback. With your consent, a supported browser sends audio to its online speech service. Lumiere does not save the audio. There is no wake word."
+          },
+          {
+            "name": "Grouped settings",
+            "text": "On Android phones, switch Hey Lumi on or off under Voice control without leaving Settings."
+          },
+          {
+            "name": "iPhone video playback",
+            "text": "On iPhone, choose which videos play next in Settings. Files may grant access to just one video."
+          },
+          {
+            "name": "Play the next file",
+            "text": "By default, cartoons play in order. Movies and series stop after the selected video."
+          },
+          {
+            "name": "Library names",
+            "text": "On Android and LG TVs, spelling variants of an author’s name share one shelf. The files keep their names."
+          },
+          {
+            "name": "Phone navigation",
+            "text": "On Android phones, use Back during a video without swiping first."
+          },
+          {
+            "name": "File positions",
+            "text": "By default, Lumiere saves your place only in files longer than 2 minutes. Set a different minimum on each device."
           }
         ]
       }

@@ -12,6 +12,8 @@ En Android, Google TV, LG webOS, Windows y macOS, abre … junto a los controles
 
 Con los controles de la película ocultos, pulsa OK en el mando o Intro para pausar o reanudar. El botón Atrás aparece en los controles al pausar. Úsalo o pulsa Atrás en el mando para volver a la lista.
 
+En los ajustes de cada dispositivo elige un mínimo de 0, 1, 2, 5 o 10 minutos. Por defecto, un vídeo de 2 minutos exactos empieza desde el principio. Si dura más, puedes reanudarlo donde lo dejaste. También puedes avanzar en los vídeos cortos.
+
 ## Series y continuar viendo
 
 En Android, Google TV, LG webOS y escritorio, la app agrupa el historial de reproducción por tipo de contenido. Con el filtro Todos, se abre primero el grupo con el elemento más reciente. Al abrir otro grupo, se cierra el anterior. Elige un tipo de contenido para ver sus elementos en una lista.

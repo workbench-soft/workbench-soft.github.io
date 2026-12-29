@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     'Cada canción añadida lleva una marca y su propia identidad, así que la misma canción puede estar dos veces en la cola. La siguiente va al final del grupo marcado, tras la actual. El modo aleatorio mueve solo las canciones sin marca. El elemento del reproductor no cambia, así que la reproducción no se reinicia.',
   'List item context menus':
     'Android y la página compartida de webOS/escritorio crean las acciones a partir de la identidad de la fila seleccionada, no del elemento que se está reproduciendo. La reproducción, las propiedades y las acciones compatibles de copiar, cola y favoritos permanecen vinculadas a esa fila. Solo la versión de escritorio usa el servicio nativo para mostrar el archivo seleccionado en el Explorador o Finder.',
-  Resume:
-    'Lumiere recuerda la posición solo en archivos de más de dos minutos. Elige 0, 1, 2, 5 o 10 minutos en los ajustes de cada dispositivo.',
+  Resume: 'El reproductor busca la posición guardada para el archivo elegido.',
+  ...playback.es,
   'Subtitles and audio':
     'libVLC lista las pistas integradas y los archivos de subtítulos de la carpeta. Los subtítulos de texto se leen como UTF-8, si no como Windows-1251.',
   Controls:

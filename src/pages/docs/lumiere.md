@@ -12,6 +12,8 @@ On Android, Google TV, LG webOS, Windows and macOS, open … beside the playback
 
 While the film controls are hidden, press the remote’s OK button or Enter to pause or resume. The on-screen Back button appears with the paused controls. Use it or the remote’s Back button to return to the list.
 
+In Settings on each device, choose a minimum of 0, 1, 2, 5 or 10 minutes. With the default of 2 minutes, a clip exactly 2 minutes long starts from the beginning. A longer video can resume where you stopped. You can still seek in short clips.
+
 ## Series and Continue Watching
 
 On Android, Google TV, LG webOS and desktop, Recent groups playback history by content type. With the All filter, the group with the newest item opens first. Open another group to close the previous one. Choose a content type in the filter to see its items in a flat list.

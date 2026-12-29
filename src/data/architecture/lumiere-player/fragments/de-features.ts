@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     'Jeder eingereihte Song trägt eine Markierung und eine eigene Kennung, daher kann derselbe Song zweimal in der Warteschlange stehen. Der nächste kommt ans Ende der markierten Gruppe hinter dem laufenden Titel. Die Zufallswiedergabe bewegt nur Songs ohne Markierung. Das Player-Element bleibt, daher startet die Wiedergabe nicht neu.',
   'List item context menus':
     'Android und die gemeinsame webOS-/Desktop-Seite erstellen Aktionen anhand der ausgewählten Zeile, nicht anhand des gerade wiedergegebenen Elements. Wiedergabe, Eigenschaften sowie unterstützte Aktionen zum Kopieren, zur Warteschlange und zu Favoriten bleiben an diese Zeile gebunden. Nur die Desktop-App nutzt den nativen Dienst, um die ausgewählte Datei im Explorer oder Finder anzuzeigen.',
-  Resume:
-    'Lumiere merkt sich die Position nur bei Dateien, die länger als zwei Minuten sind. In den Einstellungen jedes Geräts stehen 0, 1, 2, 5 oder 10 Minuten zur Wahl.',
+  Resume: 'Der Player sucht die gespeicherte Position für die gewählte Datei.',
+  ...playback.de,
   'Subtitles and audio':
     'libVLC listet die eingebetteten Spuren und die Untertiteldateien im Ordner. Text-Untertitel gelten als UTF-8 und sonst als Windows-1251.',
   Controls:

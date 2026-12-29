@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     'Each queued song carries a mark and its own identity, so the same song can sit in the queue twice. The next queued song goes to the end of the marked run after the current one. Shuffle moves only songs without a mark. The player item stays, so playback does not restart.',
   'List item context menus':
     'Android and the shared webOS/desktop page build actions from the selected row identity, not the active player item. Playback, properties and supported copy, queue and favorite actions stay tied to that row. Only desktop uses the native service to reveal the selected file in Explorer or Finder.',
-  Resume:
-    'Lumiere remembers your position only in files longer than two minutes. Choose 0, 1, 2, 5 or 10 minutes in Settings on each device.',
+  Resume: 'The player looks up the saved position by file.',
+  ...playback.en,
   'Subtitles and audio':
     'libVLC lists the embedded tracks and the subtitle files in the folder. Text subtitles read as UTF-8, or as Windows-1251 when they are not.',
   Controls:

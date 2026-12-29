@@ -12,6 +12,8 @@ På Android, Google TV, LG webOS, Windows og macOS åpner du … ved avspillings
 
 Når filmkontrollene er skjult, kan du trykke OK på fjernkontrollen eller Enter for å sette filmen på pause eller fortsette. Tilbake-knappen vises sammen med kontrollene når filmen er satt på pause. Bruk den eller Tilbake på fjernkontrollen for å gå til listen.
 
+Velg 0, 1, 2, 5 eller 10 minutter som minste varighet i innstillingene på hver enhet. Som standard starter et klipp på nøyaktig 2 minutter fra begynnelsen. En lengre video kan fortsette der du stoppet. Du kan også spole i korte klipp.
+
 ## Serier og fortsett å se
 
 På Android, Google TV, LG webOS og datamaskin grupperer appen avspillingshistorikken etter innholdstype. Med filteret Alle åpnes gruppen med den nyeste oppføringen først. Når du åpner en annen gruppe, lukkes den forrige. Velg en innholdstype for å se oppføringene i en liste.

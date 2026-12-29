@@ -1902,7 +1902,7 @@
             ],
             [
               "Fortsett",
-              "Hver fil husker posisjonen, og listen viser hvor langt du kom. På Android, Google TV, LG webOS og datamaskin grupperes avspillingshistorikken etter innholdstype. Én gruppe kan være åpen om gangen."
+              "Fillisten viser lagret fremdrift. På Android, Google TV, LG webOS og datamaskin grupperes avspillingshistorikken etter innholdstype. Én gruppe kan være åpen om gangen."
             ],
             ["Undertekster og lyd", "Innebygde spor og filer i samme mappe, kyrillisk også."],
             [
@@ -2046,6 +2046,30 @@
             [
               "Talestyring på skrivebordet",
               "Klikk på mikrofonen i søkefeltet for å søke eller styre avspillingen. Med ditt samtykke sender en støttet nettleser lyden til taletjenesten sin på nettet. Lumiere lagrer ikke lyden og bruker ikke aktiveringsord."
+            ],
+            [
+              "Grupperte innstillinger",
+              "På Android-telefoner kan du slå Hey Lumi av og på under stemmestyring uten å lukke innstillingene."
+            ],
+            [
+              "Videoavspilling på iPhone",
+              "Velg i innstillingene hvilke videoer som skal spilles av etter hverandre. Filer kan gi tilgang til bare én video."
+            ],
+            [
+              "Spill av neste fil",
+              "Som standard spilles tegnefilmer i rekkefølge. Spilleren stopper etter en film eller episode."
+            ],
+            [
+              "Navn i biblioteket",
+              "På Android og LG-TV-er står bøker av samme forfatter sammen selv om navnet staves ulikt. Filene beholder navnene sine."
+            ],
+            [
+              "Navigasjon på telefonen",
+              "På Android-telefoner kan du bruke Tilbake under en video uten å sveipe først."
+            ],
+            [
+              "Avspillingsposisjon",
+              "Som standard husker Lumiere posisjonen bare i filer som varer over 2 minutter. Du kan endre grensen på hver enhet."
             ]
           ]
         }

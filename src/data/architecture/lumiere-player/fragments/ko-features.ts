@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     '추가한 노래마다 표시와 고유 식별자가 있어 같은 노래가 대기열에 두 번 있을 수 있습니다. 다음에 추가한 노래는 현재 노래 뒤에 이어진 표시된 묶음의 끝에 들어갑니다. 셔플은 표시가 없는 노래만 옮깁니다. 플레이어 항목은 그대로여서 재생이 다시 시작되지 않습니다.',
   'List item context menus':
     'Android와 webOS/데스크톱 공용 페이지는 현재 재생 항목이 아니라 선택한 행의 식별 정보를 기준으로 작업 메뉴를 구성합니다. 재생, 속성, 지원되는 경로 복사, 대기열 및 즐겨찾기 작업은 해당 행에 연결됩니다. 선택한 파일을 Explorer 또는 Finder에 표시하는 네이티브 서비스는 데스크톱에서만 사용합니다.',
-  Resume:
-    'Lumiere는 기본적으로 2분을 초과하는 파일만 재생 위치를 기억합니다. 각 기기의 설정에서 0분, 1분, 2분, 5분 또는 10분을 선택할 수 있습니다.',
+  Resume: '플레이어가 선택한 파일의 저장된 재생 위치를 찾습니다.',
+  ...playback.ko,
   'Subtitles and audio':
     'libVLC가 내장 트랙과 폴더 안의 자막 파일을 나열합니다. 텍스트 자막은 UTF-8로 읽고 안 되면 Windows-1251로 읽습니다.',
   Controls:

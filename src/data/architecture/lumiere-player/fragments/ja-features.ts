@@ -1,3 +1,4 @@
+import playback from './playback.json';
 import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
@@ -11,8 +12,8 @@ const features: Arch['features'] = {
     '追加した曲にはそれぞれ印と固有の識別子が付くため、同じ曲をキューに 2 回入れられます。次に追加した曲は、再生中の曲に続く印付きの並びの最後に入ります。シャッフルが動かすのは印のない曲だけです。プレーヤーの項目は変わらないので、再生は最初からになりません。',
   'List item context menus':
     'Android と webOS／デスクトップ共通ページは、再生中の項目ではなく選択された行の識別情報から操作メニューを構成します。再生、プロパティ、対応しているパスのコピー、キュー、お気に入りの操作はその行に結び付きます。選択したファイルを Explorer または Finder に表示するネイティブサービスを使うのはデスクトップ版だけです。',
-  Resume:
-    'Lumiere は初期設定では 2 分を超えるファイルの再生位置だけを記憶します。各端末の設定で 0、1、2、5、10 分から選べます。',
+  Resume: 'プレーヤーは選択したファイルの再生位置を読み出します。',
+  ...playback.ja,
   'Subtitles and audio':
     'libVLC が埋め込みトラックとフォルダ内の字幕ファイルを一覧にします。テキスト字幕は UTF-8 で読み、だめなら Windows-1251 で読みます。',
   Controls:
