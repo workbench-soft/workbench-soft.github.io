@@ -2177,7 +2177,7 @@
             ],
             [
               "Lumiere comme lecteur par défaut",
-              "Choisissez Lumiere une fois dans « Ouvrir avec », et un film ou une chanson venant d’un gestionnaire de fichiers, des téléchargements, d’une messagerie ou de l’Explorateur se lit tout de suite dans Lumiere, sans analyse de la bibliothèque. Sur le téléphone, le Google TV, Windows et le Mac. Le téléviseur LG ne donne aucun type de fichier aux applications."
+              "Choisissez Lumiere une fois dans « Ouvrir avec », et un film ou une chanson venant d’un gestionnaire de fichiers, des téléchargements, d’une messagerie ou de l’Explorateur se lit tout de suite dans Lumiere, sans analyse de la bibliothèque. Sur le téléphone, le Google TV, Windows et le Mac. Le téléviseur LG ne donne aucun type de fichier aux applications. Sur Android, Lumiere fait défiler l’album ou la liste de l’artiste jusqu’au morceau. Si le morceau est absent de la bibliothèque, Lumiere affiche son dossier dans Appareils. Depuis l’Explorateur ou le Finder, Lumiere ouvre toujours le dossier dans Appareils."
             ],
             [
               "Quatre destinations et filtre de contenu",

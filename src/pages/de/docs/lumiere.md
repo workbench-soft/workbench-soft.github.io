@@ -38,6 +38,8 @@ Bei verzerrtem Ton und weiterlaufendem Bild Audio → Resync audio versuchen. Ei
 
 Farbige Erweiterungsmarken wie MP3 oder MKV ergänzen Cover und Status auf Android sowie Desktop/webOS. Android, Google TV, Windows und macOS stellen beim externen Öffnen zugängliche Dateien gleichen Typs aus dem Ordner in die Warteschlange, beginnend mit der gewählten Datei. Gewährt Android nur eine Datei, wird nur diese abgespielt. LG webOS unterstützt kein externes Öffnen mit.
 
+Unter Android scrollt Lumiere im Album oder in der Titelliste des Künstlers zum Lied. Fehlt es in der Bibliothek, zeigt Lumiere seinen Ordner unter „Geräte“. Bei Dateien aus Explorer oder Finder öffnet Lumiere immer den Ordner unter „Geräte“.
+
 Appwechsel oder Sperren unter Android pausiert Video nicht automatisch. Pause und Beenden bleiben wirksam; Android kann die Aktivität bei Speichermangel beenden.
 
 Unter Android pausieren Musik und Hörbücher bei erkannter Mikrofonaufnahme. Sie werden erst nach Ende der Aufnahme und des vorübergehenden Audiofokusverlusts fortgesetzt, sofern du die Wiedergabe nicht pausiert oder beendet hast. Spracherkennung im gemeinsamen Aktivierungswort-Format mit 16 kHz in Mono ist auf den Audiofokus angewiesen. Es werden weder Audioaufnahmen noch die Identitäten aufnehmender Apps erfasst.

@@ -81,7 +81,7 @@ const features: Arch['features'] = {
   'Breadcrumbs and one level up or down':
     'Android의 CrumbTrail.kt와 webOS의 crumbs.ts가 보여 줄 경로 항목을 고릅니다. 4개까지는 모두, 그보다 많으면 첫 항목, 줄임표, 마지막 두 항목입니다. 각 화면은 한 단계 위로 갈 때 포커스할 행을 기억합니다.',
   'Lumiere as the default player':
-    'Android의 OpenActivity가 동영상과 음악 파일을 받아 읽기 권한을 플레이어에 넘깁니다. 데스크톱에서는 설치 프로그램이 형식을 등록하고, 페이지가 /luna/opened에서 파일을 한 번 받아 그 폴더에서 재생합니다.',
+    'Android의 OpenActivity가 동영상과 음악 파일을 받아 읽기 권한을 플레이어에 넘깁니다. 데스크톱에서는 설치 프로그램이 형식을 등록하고, 페이지가 /luna/opened에서 파일을 한 번 받아 그 폴더에서 재생합니다. Android에서는 앨범이나 아티스트 목록에서 선택한 곡까지 스크롤합니다. 라이브러리에 없는 곡은 기기에서 해당 폴더를 표시합니다. 파일 탐색기나 Finder에서 열면 항상 기기에서 해당 폴더를 표시합니다.',
   'Four home destinations and a content filter':
     '홈 메뉴와 미디어 유형 필터는 별개의 상태입니다. 기기 폴더 탐색은 일치하는 파일과 상위 폴더를 유지하고 모두 재생 및 셔플에도 필터를 적용합니다. 이동 위치와 미디어 유형 선택기는 테두리가 있는 독립 컨트롤이며 8단위 간격을 둡니다. 포커스는 선택 상태와 구분됩니다. 영화, 시리즈, 만화, 음악, 오디오북은 화면에 표시되는 이름을 기준으로 오름차순 정렬됩니다. 라이브러리마다 정렬 방향을 따로 저장합니다.',
   'Filter this list':

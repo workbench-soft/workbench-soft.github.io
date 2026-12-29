@@ -81,7 +81,7 @@ const features: Arch['features'] = {
   'Breadcrumbs and one level up or down':
     'CrumbTrail.kt on Android and crumbs.ts on webOS pick the crumbs to show: each one up to 4, else the first, an ellipsis and the last two. Each screen keeps the row to focus when it goes one level up.',
   'Lumiere as the default player':
-    'OpenActivity on Android takes each video and music file and passes the read grant to the player. On the desktop the installer registers the types, and the page takes the file once from /luna/opened and plays it from its own folder.',
+    'OpenActivity on Android takes each video and music file and passes the read grant to the player. On the desktop the installer registers the types, and the page takes the file once from /luna/opened and plays it from its own folder. On Android, Lumiere scrolls to the song in its album or artist list. If the song is outside the library, Lumiere shows its folder under Devices. Files opened from Explorer or Finder always appear in their folder under Devices.',
   'Four home destinations and a content filter':
     'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all. The destination and content-type selectors are separate outlined controls with an 8-unit gap; focus remains distinct from selection. Films, Series, Cartoons, Music and Audiobooks start in ascending order by the names on screen. Each library remembers its sort direction.',
   'Filter this list':
