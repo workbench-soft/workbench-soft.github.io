@@ -25,7 +25,7 @@ const features: Arch['features'] = {
   'Sponsor skip':
     '播放器读取文件里的 SponsorBlock 章节，或用视频 ID 的哈希查询 SponsorBlock API。随后 libVLC 跳过每个片段。',
   'Phone speaker': '一条指定内置扬声器的静音音轨把 libVLC 的声音一起带过去。每秒一次的检查把没声音的蓝牙切回扬声器。',
-  Look: '用代码搭建的普通 Android Views 共用一套颜色、字体和焦点胶囊。文字标志使用 Instrument Serif。',
+  Look: '用代码搭建的普通 Android Views 共用一套颜色、字体和焦点胶囊。在 Lumière 标志中，白光穿过播放符号，分散成应用图标中的几种颜色。',
   'Music library': 'WorkManager 任务逐个遍历文件夹，用 libVLC 读取标签。歌曲存进设备上的 SQLite，不进入 Android 备份。',
   'Music player':
     'Media3 会话通过 libVLC 只播放音频。它绘制通知和锁屏控制，播放栏在每个界面跟随它。 Android 结合音频焦点和录音元数据，不收集音频或应用身份。使用与共享唤醒词监听器相同的 16 kHz 单声道格式进行语音识别时，依赖音频焦点。',

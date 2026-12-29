@@ -30,7 +30,7 @@ const features: Arch['features'] = {
     '플레이어는 파일 속 SponsorBlock 챕터를 읽거나 영상 ID의 해시로 SponsorBlock API에 묻습니다. 그다음 libVLC가 각 구간을 건너뜁니다.',
   'Phone speaker':
     '내장 스피커를 고르는 무음 오디오 트랙이 libVLC 소리도 함께 끌고 갑니다. 1초마다 하는 검사가 소리 없는 블루투스를 스피커로 되돌립니다.',
-  Look: '코드로 만든 단순한 Android Views가 색, 글꼴, 포커스 알약을 함께 씁니다. 로고는 Instrument Serif입니다.',
+  Look: '코드로 만든 단순한 Android Views가 색, 글꼴, 포커스 알약을 함께 씁니다. Lumière 로고에서는 재생 기호를 통과한 흰빛이 앱 아이콘의 여러 색으로 갈라집니다.',
   'Music library':
     'WorkManager 작업이 폴더를 하나씩 돌며 libVLC로 태그를 읽습니다. 노래는 기기의 SQLite에 들어가고 Android 백업에서 빠집니다.',
   'Music player':
