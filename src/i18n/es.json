@@ -2142,7 +2142,7 @@
             ],
             [
               "Listas compactas",
-              "El botón de filas de la barra de inicio y de la cola cambia entre amplia y compacta. La compacta usa imágenes más pequeñas y filas más juntas, así cabe más en la pantalla. El texto y los botones conservan su tamaño. La elección se guarda tras reiniciar, en Android, Google TV, LG webOS, Windows y Mac."
+              "El botón de filas de la barra de inicio y de la cola alterna entre la vista amplia y la compacta. Las portadas más pequeñas y el menor espacio vertical permiten ver más archivos con el mismo tamaño de letra. Lumiere recuerda la vista al reiniciar."
             ],
             [
               "Cola",

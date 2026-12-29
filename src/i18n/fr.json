@@ -2193,7 +2193,7 @@
             ],
             [
               "Listes compactes",
-              "Le bouton à lignes de la barre d’accueil et de la file d’attente passe de large à compact. En compact, les images sont plus petites et les lignes plus serrées, donc l’écran en montre plus. Le texte et les boutons gardent leur taille. Le choix reste après un redémarrage, sur Android, Google TV, LG webOS, Windows et Mac."
+              "Le bouton à lignes de la barre d’accueil et de la file d’attente bascule entre les vues large et compacte. La vue compacte réduit les pochettes et les marges verticales pour afficher plus de fichiers. Le texte garde sa taille. Lumiere conserve le choix au redémarrage."
             ],
             [
               "File d’attente",
