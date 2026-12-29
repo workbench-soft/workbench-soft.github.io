@@ -270,6 +270,10 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
       each pixel, and a reload keeps the picture and its history.
+      State: the Mac run at `4c8a7b57e` passed save, text, retouch, color and
+      recovery. It failed history with a WebDriver JSON error and failed the
+      calculated check on repeated transforms. The WebDriver bridge now splits
+      large project inputs and pixel results. A full Mac rerun remains open.
 - [ ] D08: the same check in Safari of the iPhone simulator, with touch, target
       size and no sideways scroll (P10, P21). Depends on: D07. The simulator runs
       the iOS engine, but it is not a phone: memory, speed and the Pencil stay open.
