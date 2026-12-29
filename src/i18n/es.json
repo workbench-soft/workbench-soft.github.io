@@ -2471,7 +2471,10 @@
               "El archivo sigue marcado en su carpeta. Tras reiniciar, la misma carpeta se abre en ese archivo."
             ],
             ["Abrir con y compartir", "Un archivo se abre en la app elegida o pasa al menú de compartir."],
-            ["Copiar y mover", "Elige archivos, ve a otra carpeta o lugar y pega allí, con progreso y botón de parar."],
+            [
+              "Copiar y mover",
+              "Mantén pulsado un archivo y arrastra para seleccionar varios. La lista se desplaza al llegar al borde. Pega en otra carpeta y detén la transferencia si lo necesitas."
+            ],
             [
               "Tamaños e iconos de carpetas",
               "Cada carpeta muestra su tamaño y un icono de música, películas, dibujos, audiolibros, libros o fotos."

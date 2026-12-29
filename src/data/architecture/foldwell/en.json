@@ -1,5 +1,5 @@
 {
-  "summary": "One Expo app draws the screens for Android, iOS and the web. Files sit behind one interface with its own code per platform.",
+  "summary": "One Expo app draws the screens for Android, iOS and the web. Files sit behind one interface with its own code per platform. The list uses row height and scroll position to select files beyond the screen.",
   "parts": [
     {
       "name": "Kotlin module",

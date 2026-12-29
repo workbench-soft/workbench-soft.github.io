@@ -1,5 +1,5 @@
 {
-  "summary": "一个 Expo 应用为 Android、iOS 和网页绘制界面。文件由统一接口提供，各平台有自己的代码。",
+  "summary": "一个 Expo 应用为 Android、iOS 和网页绘制界面。文件由统一接口提供，各平台有自己的代码。 Foldwell 根据行高和滚动位置确定选择范围，包括屏幕外的文件。",
   "parts": [
     {
       "name": "Kotlin module",

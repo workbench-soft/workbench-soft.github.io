@@ -1,5 +1,5 @@
 {
-  "summary": "Eine Expo-App zeichnet die Ansichten für Android, iOS und Web. Dateien liegen hinter einer Schnittstelle mit eigenem Code je Plattform.",
+  "summary": "Eine Expo-App zeichnet die Ansichten für Android, iOS und Web. Dateien liegen hinter einer Schnittstelle mit eigenem Code je Plattform. Aus Zeilenhöhe und Scrollposition ermittelt Foldwell die Auswahl auch außerhalb des sichtbaren Bereichs.",
   "parts": [
     {
       "name": "Kotlin module",

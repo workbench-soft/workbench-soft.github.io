@@ -3068,7 +3068,7 @@
           },
           {
             "name": "Copy and move",
-            "text": "Pick files, walk to another folder or place and paste there, with progress and Stop."
+            "text": "Hold a file and drag to select a range. The list scrolls at either edge. Paste in another folder and follow or stop the transfer."
           },
           {
             "name": "Folder sizes and icons",
