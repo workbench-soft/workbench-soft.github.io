@@ -1,0 +1,49 @@
+name: Paint screen readers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  speech:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, reader: nvda }
+          - { os: macos-15, reader: voiceOver }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      GUIDEPUP_DIR: ${{ github.workspace }}/paint-screen-reader
+      PAINT_BROWSER_DIST: '1'
+      PAINT_BROWSER_ROOT: dist-paint
+      SCREEN_READER: ${{ matrix.reader }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm paint:build
+      - name: Install Chromium and the screen reader
+        run: |
+          node=$(mise which node)
+          mkdir -p "$GUIDEPUP_DIR"
+          cd "$GUIDEPUP_DIR"
+          printf '%s\n' '{"private":true}' > package.json
+          mise x -- npm install --no-audit --no-fund playwright@1.51.1 @guidepup/guidepup@0.41.0 @guidepup/setup@0.30.0
+          "$node" node_modules/playwright/cli.js install chromium
+          "$node" node_modules/@guidepup/setup/bin/guidepup setup --ci
+          "$node" node_modules/@guidepup/setup/bin/guidepup install
+      - name: Draw and check spoken controls and results
+        run: mise x -- node scripts/paint-screen-reader.ts

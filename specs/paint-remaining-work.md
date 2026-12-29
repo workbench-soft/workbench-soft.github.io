@@ -264,8 +264,11 @@ room and writes nothing to production. A miss gets a fix in its own PR.
 
 - [ ] D06: NVDA on Windows and VoiceOver on a Mac name the tools, the layers, the
       dialogs and the results of commands (P21). Depends on: none. Paths:
-      `scripts/paint-screen-reader*.mjs`, `paint-screen-reader.yml`. Acceptance:
+      `scripts/paint-screen-reader*.ts`, `paint-screen-reader.yml`. Acceptance:
       a drawing by keyboard alone, where the reader says each control and result.
+      State: the workflow builds a local editor and runs the same keyboard
+      journey on both readers. The React build passes the keyboard-only run in
+      Chrome 159 on Windows. Recorded speech from NVDA and VoiceOver remains open.
 - [ ] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
