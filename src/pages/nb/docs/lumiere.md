@@ -38,6 +38,8 @@ Hvis lyden forvrenges mens videoen fortsetter, prøv Audio → Resync audio. Det
 
 Fargede filendelsesmerker som MP3 og MKV supplerer omslag og status på Android og skrivebord/webOS. Android, Google TV, Windows og macOS køer tilgjengelige filer av samme type i mappen når en fil åpnes eksternt, fra valgt fil. Hvis Android gir tilgang til bare én fil, spilles den. LG webOS støtter ikke ekstern Open with.
 
+På Android ruller Lumiere til sangen i albumet eller i listen over artistens sanger. Hvis sangen mangler i biblioteket, viser Lumiere mappen under Enheter. For filer fra Filutforsker eller Finder åpner Lumiere alltid mappen under Enheter.
+
 Appbytte eller skjermlås på Android pauser ikke video automatisk. Eksplisitt pause og avslutning virker normalt. OS kan avslutte aktiviteten ved minnemangel.
 
 På Android pauses musikk og lydbøker når mikrofonopptak registreres. Avspillingen fortsetter når opptaket og det midlertidige tapet av lydfokus er over, med mindre du har pauset eller stoppet den. Talegjenkjenning med samme 16 kHz mono-format som den delte vekkeordlytteren er avhengig av lydfokus. Ingen lydprøver eller identiteter til opptaksapper samles inn.

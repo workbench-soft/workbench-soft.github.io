@@ -72,7 +72,7 @@ const features: Arch['features'] = {
   'Breadcrumbs and one level up or down':
     'Android 上的 CrumbTrail.kt 和 webOS 上的 crumbs.ts 决定显示哪些面包屑：不超过 4 个时全部显示，否则显示第一个、省略号和最后两个。每个界面都会记住上移一级时要聚焦的行。',
   'Lumiere as the default player':
-    'Android 上的 OpenActivity 接收每个视频和音乐文件，并把读取权限交给播放器。在桌面上，安装程序注册这些类型，页面通过 /luna/opened 取一次文件，并从它所在的文件夹播放。',
+    'Android 上的 OpenActivity 接收每个视频和音乐文件，并把读取权限交给播放器。在桌面上，安装程序注册这些类型，页面通过 /luna/opened 取一次文件，并从它所在的文件夹播放。在 Android 上，Lumiere 会在专辑或歌手的歌曲列表中滚动到所选歌曲。如果歌曲不在媒体库中，Lumiere 会在“设备”中显示所在文件夹。从资源管理器或访达打开文件时，始终在“设备”中显示所在文件夹。',
   'Four home destinations and a content filter':
     '首页入口与媒体类型筛选是独立状态。设备目录遍历保留匹配文件及其上级文件夹，筛选也限制全部播放及随机播放。 目的地和媒体类型选择器是各自带边框的独立控件，间隔为 8 个逻辑单位；焦点与选中状态保持区分。 电影、剧集、动画、音乐和有声书默认按显示名称升序排列。各媒体库会分别记住所选的排序方向。',
   'Filter this list':

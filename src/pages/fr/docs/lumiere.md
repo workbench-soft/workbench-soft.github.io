@@ -38,6 +38,8 @@ En cas de distorsion tandis que l’image avance, essayez Audio → Resync audio
 
 Les badges colorés MP3, MKV, etc. complètent jaquettes et indicateurs sur Android et l’interface commune ordinateur/webOS. Android, Google TV, Windows et macOS ajoutent les fichiers accessibles du même type au dossier lors d’une ouverture externe, à partir du fichier choisi. Si Android n’autorise qu’un fichier, seul celui-ci est lu. LG webOS ne prend pas en charge l’ouverture externe.
 
+Sur Android, Lumiere fait défiler l’album ou la liste de l’artiste jusqu’au morceau. Si le morceau est absent de la bibliothèque, Lumiere affiche son dossier dans Appareils. Depuis l’Explorateur ou le Finder, Lumiere ouvre toujours le dossier dans Appareils.
+
 Sous Android, changer d’application ou verrouiller l’écran ne met plus automatiquement la vidéo en pause. Pause et sortie restent normales ; l’OS peut terminer l’activité faute de mémoire.
 
 Sur Android, la musique et les livres audio se mettent en pause lorsqu’une capture du microphone est détectée. La lecture reprend après la fin de la capture et de la perte temporaire de focus audio, sauf si vous l’avez mise en pause ou arrêtée. La reconnaissance utilisant le format mono à 16 kHz du détecteur partagé de mots d’activation dépend du focus audio. Aucun échantillon audio ni identité des applications qui enregistrent n’est recueilli.

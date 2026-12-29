@@ -81,7 +81,7 @@ const features: Arch['features'] = {
   'Breadcrumbs and one level up or down':
     'CrumbTrail.kt på Android og crumbs.ts på webOS velger hvilke brødsmuler som vises: hver av dem opp til 4, ellers den første, en ellipse og de to siste. Hver skjerm husker raden som får fokus når den går ett nivå opp.',
   'Lumiere as the default player':
-    'OpenActivity på Android tar imot hver video- og musikkfil og gir lesetillatelsen videre til spilleren. På datamaskinen registrerer installasjonsprogrammet typene, og siden henter filen én gang fra /luna/opened og spiller den fra mappen dens.',
+    'OpenActivity på Android tar imot hver video- og musikkfil og gir lesetillatelsen videre til spilleren. På datamaskinen registrerer installasjonsprogrammet typene, og siden henter filen én gang fra /luna/opened og spiller den fra mappen dens. På Android ruller Lumiere til sangen i albumet eller i listen over artistens sanger. Hvis sangen mangler i biblioteket, viser Lumiere mappen under Enheter. For filer fra Filutforsker eller Finder åpner Lumiere alltid mappen under Enheter.',
   'Four home destinations and a content filter':
     'Hovedvisning og medietypefilter er uavhengige tilstander. Gjennomgang av enhetsmapper beholder treff og deres overordnede mapper; filteret gjelder også Spill alle og Tilfeldig avspilling. Velgerne for visning og medietype er separate, innrammede kontroller med 8 enheters avstand; fokus skilles fra valget. Filmer, serier, tegnefilmer, musikk og lydbøker sorteres først stigende etter navnet på skjermen. Hvert bibliotek husker sin egen sorteringsretning.',
   'Filter this list':

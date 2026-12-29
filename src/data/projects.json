@@ -1508,7 +1508,7 @@
           },
           {
             "name": "Lumiere as the default player",
-            "text": "Pick Lumiere once in Open with, and a film or a song from a file manager, Downloads, a chat or Explorer plays in Lumiere at once, with no library scan. On the phone, the Google TV, Windows and the Mac. The LG TV gives no app a file type."
+            "text": "Pick Lumiere once in Open with, and a film or a song from a file manager, Downloads, a chat or Explorer plays in Lumiere at once, with no library scan. On the phone, the Google TV, Windows and the Mac. The LG TV gives no app a file type. On Android, Lumiere scrolls to the song in its album or artist list. If the song is outside the library, Lumiere shows its folder under Devices. Files opened from Explorer or Finder always appear in their folder under Devices."
           },
           {
             "name": "Four home destinations and a content filter",

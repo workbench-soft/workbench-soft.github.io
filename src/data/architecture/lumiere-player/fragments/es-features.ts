@@ -81,7 +81,7 @@ const features: Arch['features'] = {
   'Breadcrumbs and one level up or down':
     'CrumbTrail.kt en Android y crumbs.ts en webOS eligen las migas que se muestran: cada una hasta 4, si no la primera, puntos suspensivos y las dos últimas. Cada pantalla guarda la fila que recibe el foco al subir un nivel.',
   'Lumiere as the default player':
-    'OpenActivity en Android recibe cada archivo de vídeo y de música y pasa el permiso de lectura al reproductor. En el escritorio el instalador registra los tipos, y la página toma el archivo una vez desde /luna/opened y lo reproduce desde su carpeta.',
+    'OpenActivity en Android recibe cada archivo de vídeo y de música y pasa el permiso de lectura al reproductor. En el escritorio el instalador registra los tipos, y la página toma el archivo una vez desde /luna/opened y lo reproduce desde su carpeta. En Android, Lumiere se desplaza hasta la canción en el álbum o en la lista del artista. Si la canción no está en la biblioteca, muestra su carpeta en Dispositivos. Desde el Explorador o Finder, siempre abre la carpeta en Dispositivos.',
   'Four home destinations and a content filter':
     'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio. Los selectores de destino y tipo de contenido son controles independientes con borde y 8 unidades de separación; el foco se distingue de la selección. Películas, series, dibujos animados, música y audiolibros se ordenan de forma ascendente por el nombre mostrado. Cada biblioteca guarda su propio orden.',
   'Filter this list':
