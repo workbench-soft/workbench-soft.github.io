@@ -57,6 +57,12 @@ Expo apps get React Native controls for each component in the catalog. The share
 
 A few choices can show as one joined group or as separate chips. Chips suit longer labels and more choices, and a check mark shows the chosen one beside its color. A search field may hide its label from sight. Its name is still read aloud and a search icon shows.
 
+### Draggable scrollbar
+
+On Android, swipe a long list to reveal the FastScroll thumb. Drag it to jump to the middle or either end. The thumb fades after 1.5 seconds so you can tap the row underneath. Short lists need no thumb. On iOS and desktop browsers, use the built-in scrollbar.
+
+FastScroll belongs on the scrolling container. Rows keep their own selection gestures and actions. Use the theme accent for the thumb and keep it clear of fixed controls.
+
 ## Documentation from source
 
 The documentation is designed as one reference for both people and AI agents. It belongs here, inside the Workbench Soft documentation, not on a separate website.
