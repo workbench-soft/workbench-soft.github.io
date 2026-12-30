@@ -178,4 +178,6 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN07a. Separated APK and AAB builds, added the Web App Update adapter, persisted Android transfers, metered prompts, cancellation, release selection and package checks. All 14 focused tests and strict TS passed. CI verifies compiled packages.
 
-Next Android action: verify both binaries and emulator startup, then check live store credentials.
+- [x] KAN04b. Added separate store copy in all nine locales, direct-update privacy text and vault inventory. Checked store text lengths and unique secret names. No account values were committed.
+
+Next Android action: check build evidence, test signed upgrades and confirm Play purchases with production accounts.

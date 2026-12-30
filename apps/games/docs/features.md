@@ -323,3 +323,16 @@ Spec: [U03, U04, P03](../../../specs/kinetic-studio/04-experience.md).
 ## Kinetic compact selection controls
 
 On compact planar and spatial layouts, selecting a part reveals rotate, delete and inspector actions beside it or in a dock outside the canvas. The controls hide during gestures and simulation, use the existing guarded edit pipeline, and preserve Undo/Redo. Device and production acceptance are tracked in [KUX07](../../../specs/kinetic-studio/mobile-ux-follow-up.md#2-kux07--контекстные-действия-выделенной-детали-p0).
+
+## Kinetic for Android
+
+Spec: [Android release readiness](../../../specs/kinetic-studio.md#android-release-readiness).
+
+The Kinetic icon opens the offline game menu. The menu offers a one-time ad
+removal purchase at the price returned by Google Play. Restore purchases
+checks the current account. A network error keeps the previous entitlement.
+
+Direct installations check for new versions when the app opens or returns
+to the foreground. Settings offers a manual check. Android keeps downloading
+in the background. The progress bar shows MB and percent with a cancel button.
+The Play build leaves installation and updates to Google Play.
