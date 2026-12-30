@@ -293,7 +293,10 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       simulator input check.
 - [ ] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
-      `scripts/paint-windows-contrast.mjs`, `paint-screen-reader.yml`.
+      `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.
+      The manual job starts the built-in theme on an isolated Windows runner.
+      Edge must report forced colors without emulation and show the active tool,
+      active layer, canvas focus outline and Filename field edge.
 
 ## Needs a person
 

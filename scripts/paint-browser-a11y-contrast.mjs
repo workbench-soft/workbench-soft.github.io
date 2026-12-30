@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 // WCAG relative luminance of a computed rgb() color.
-function contrast(first, second) {
+export function contrast(first, second) {
   const luminance = (color) => {
     const [r, g, b] = color
       .match(/[\d.]+/g)
