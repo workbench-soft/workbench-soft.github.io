@@ -5,7 +5,11 @@ import { uiText } from './ui-text';
 
 // Initial engine-owned status and viewport controls; the live viewport port mounts into the controls.
 export function PaintStatusContents({
-  status = initialEditorStatus.status,
+  status = (
+    <span id="status" role="status">
+      {initialEditorStatus.status}
+    </span>
+  ),
   dimensions,
   controls,
 }: {
@@ -16,9 +20,7 @@ export function PaintStatusContents({
   const text = uiText().dialog;
   return (
     <>
-      <span id="status" role="status">
-        {status}
-      </span>
+      {status}
       <span id="photoDropHint" data-wbs-theme="dark">
         <svg
           aria-hidden="true"

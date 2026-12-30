@@ -47,6 +47,13 @@ export async function verifySpokenResults(browser, url) {
       ]) {
         await page.keyboard.press(keys);
         await says('#status', text);
+        if (text === copy.undone || text === copy.redone) {
+          const result = page.locator('#statusResult');
+          assert.equal(await page.locator('#status').getAttribute('aria-live'), 'off');
+          assert.equal(await result.getAttribute('aria-live'), 'assertive');
+          assert.equal(await result.getAttribute('lang'), copy.lang);
+          assert.equal(await result.textContent(), text);
+        }
       }
       await page.keyboard.press('Control+=');
       await says('.zoom-controls', copy.zoom);
