@@ -185,3 +185,29 @@ live consent, rotation, banner removal and upgrade persistence before release.
 - [x] KAN07c. All 20 focused tests passed, including three accessibility audits. The repository checker reported zero missing checks. [Build 13](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52765875445) opened the direct APK offline. No production signing or ad IDs were present.
 
 Next Android action: verify updates over an existing signed installation and Play billing with configured accounts.
+
+## Kinetic on the mobile stores
+
+### One-pager
+
+- **Goal** publish standalone Kinetic on Google Play and the App Store with a menu banner.
+- **Build** reuse the Games Capacitor projects and the separate Android package.
+- **Ads** use the Kinetic AdMob app and banner for each platform. Keep the workshop and campaign free of ads.
+- **Review** verify native launch, consent and progress before each store submission.
+
+### Current behavior and scope
+
+The Android build stages `com.workbenchsoft.kinetic` with an offline game entry and a consent-aware menu banner. The [Android workflow](../.github/workflows/kinetic-android.yml) keeps the Play bundle separate from the direct APK. The existing iOS app belongs to Workbench Games. Baseline: `e18efd19fdea5cf1ec2c0e6dea20da64614520c8`.
+
+Keep the Games apps and web entry points on their existing identities. Kinetic keeps missions on the device. Its menu can show a banner after the platform consent check. Ads must fail open for gameplay when the device is offline or Google returns no ad. Test builds use Google demo units. The production iOS app uses `com.workbenchsoft.kinetic` and does not request permission for cross-app tracking.
+
+### Delivery and acceptance
+
+- [ ] KMS01. Connect the Android AdMob app and menu banner to the dedicated build. Verify a signed AAB, offline launch, consent, purchase and restore. Use the existing Play listing and `remove_ads` product. Confirm the production listing.
+- [ ] KMS02. Stage the iOS Capacitor app with a separate identity and the local Kinetic entry. Apply the Kinetic icon and launch artwork. Use the iOS AdMob IDs and the shared consent gate. Verify the cold launch, play and background behavior on the simulator.
+- [ ] KMS03. Archive the iOS build with Xcode 26 or later and upload it to App Store Connect. Supply standalone screenshots, localized metadata, age rating, review notes and the App Privacy disclosures. Verify the public App Store listing.
+- [ ] KMS04. Publish the Kinetic consent settings in AdMob. Link both public listings, verify `app-ads.txt` and confirm the app readiness states.
+
+### Continuation
+
+Created on 2026-12-31. Android and iOS AdMob app records and menu banners exist. The Play Console search returned no Kinetic record. App Store Connect returned a sign-in page. KMS01 and KMS02 can proceed independently.
