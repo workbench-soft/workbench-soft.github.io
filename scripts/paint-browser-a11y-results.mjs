@@ -28,8 +28,8 @@ export async function verifySpokenResults(browser, url) {
   for (const [locale, copy] of Object.entries(expected)) {
     const page = await browser.newPage({ locale, viewport: { width: 1280, height: 900 } });
     const says = async (scope, text) => {
-      const region = page.locator(`${scope}[role="status"], ${scope} [role="status"].spoken`);
-      await region.filter({ hasText: text }).waitFor({ state: 'attached', timeout: 5000 });
+      const region = page.locator(`${scope}[role="status"], ${scope} [role="status"].spoken`).filter({ hasText: text });
+      await region.waitFor({ state: 'attached', timeout: 5000 });
       const lang = await region.evaluate((node) => (node.querySelector('[lang]') ?? node).lang);
       assert.equal(lang, copy.lang, `${text} tells its language`);
     };
