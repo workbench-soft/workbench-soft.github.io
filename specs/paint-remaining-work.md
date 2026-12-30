@@ -276,6 +276,8 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       The first Tab reaches Filename.
       VoiceOver then spoke the stroke result and Export title but missed Undo.
       Undo and Redo now announce their result ahead of autosave.
+      Routine autosave progress and success stay visible in Layers. Storage
+      failures and other recovery messages still announce themselves.
 - [x] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
