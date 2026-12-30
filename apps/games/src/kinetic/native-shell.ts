@@ -37,6 +37,15 @@ export function handleBack(canGoBack: boolean, doc: Document = document) {
 export async function bindNativeShell() {
   if (!isNative()) return;
   const { App } = await import('@capacitor/app');
-  await App.addListener('backButton', ({ canGoBack }) => void handleBack(canGoBack));
+  const standalone = import.meta.env.PUBLIC_KINETIC_ANDROID === '1';
+  const menu = document.getElementById('kinetic-main-menu');
+  if (standalone && menu) {
+    void import('./android-menu-ads.ts').then(({ mountMenuAds }) => mountMenuAds(menu)).catch(() => undefined);
+  }
+  await App.addListener('backButton', ({ canGoBack }) => {
+    if (standalone && menu && !location.hash && !document.querySelector('dialog[open]')) {
+      void App.minimizeApp();
+    } else handleBack(canGoBack);
+  });
   await App.addListener('resume', () => window.dispatchEvent(new Event('kinetic-campaign-updated')));
 }
