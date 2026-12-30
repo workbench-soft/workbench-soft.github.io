@@ -274,18 +274,19 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       result. Paint announces completion and cancellation before passive updates.
       Export starts focus on its title so VoiceOver can announce the dialog.
       The first Tab reaches Filename.
-- [ ] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
+- [x] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
       each pixel, and a reload keeps the picture and its history.
-      State: the Mac run at `20903f32` passed all 21 history actions, save,
-      text, retouch, color and recovery. The calculated check failed on
-      repeated transforms. The reference now uses the same read-optimized
-      Canvas contexts as the editor and checks each key at zero tolerance.
-      Chrome 159 on Windows passes each step. The Mac rerun remains open.
+      Evidence: the [Mac run at `20903f32`](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52623952239/job/162845228406)
+      passed all 21 history actions, save, text, retouch, color and recovery.
+      The [focused Mac rerun at `5e946dd7`](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52749297897/job/163261918951)
+      passed the calculated pixels and every transform step.
 - [ ] D08: the same check in Safari of the iPhone simulator, with touch, target
       size and no sideways scroll (P10, P21). Depends on: D07. The simulator runs
       the iOS engine, but it is not a phone: memory, speed and the Pencil stay open.
+      State: the iPhone runner timed out during history, save and text. The
+      driver now reports which command lost its reply and ends that session.
 - [ ] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-screen-reader.yml`.

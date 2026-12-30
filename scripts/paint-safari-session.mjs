@@ -5,15 +5,24 @@ export { callPage } from './paint-safari-script.mjs';
 /** One WebDriver session. Commands go out one by one, in the order the check asks for them. */
 export async function openSession(server, capabilities) {
   let queue = Promise.resolve();
+  let disconnected;
   const send = (method, path, body) => {
     const run = async () => {
-      const response = await fetch(server + path, {
+      if (disconnected) throw disconnected;
+      const [response, { value }] = await fetch(server + path, {
         method,
         signal: AbortSignal.timeout(135_000),
         headers: { 'content-type': 'application/json' },
         body: method === 'POST' ? JSON.stringify(body ?? {}) : undefined,
-      });
-      const { value } = await response.json();
+      })
+        .then(async (response) => [response, await response.json()])
+        .catch((cause) => {
+          const command = path.replace(/^\/session\/[^/]+/, '/session');
+          const failure = new Error(`${method} ${command}: ${cause.message}`, { cause });
+          // A lost reply leaves the established browser's state unknown.
+          if (path !== '/session') disconnected = failure;
+          throw failure;
+        });
       if (response.ok) return value;
       throw new Error(`${path.split('/').slice(3).join('/')}: ${value?.error}. ${value?.message}`);
     };
