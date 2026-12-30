@@ -9,15 +9,46 @@ export async function verifySafariTouch(browser, url) {
   const { page, errors, tab } = await openEditor(browser, url);
   await press(tab, '[data-tool="brush"]');
   await page.evaluate(() => {
-    window.paintPointers = [];
-    addEventListener('pointerdown', ({ pointerType }) => window.paintPointers.push(pointerType), true);
+    const trace = (window.paintTouchTrace = []);
+    for (const type of [
+      'pointerdown',
+      'gotpointercapture',
+      'pointerup',
+      'pointercancel',
+      'lostpointercapture',
+      'touchstart',
+      'touchend',
+      'touchcancel',
+      'click',
+    ]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          if (trace.length >= 32) return;
+          trace.push({
+            type,
+            target: event.target?.id || event.target?.nodeName,
+            pointer: event.pointerType,
+            id: event.pointerId,
+            touches: event.touches?.length,
+          });
+        },
+        true,
+      );
+    }
   });
   const start = await snapshot(tab);
   assert.equal(start.undo, false, 'The fresh document has no history');
   await drag(page, { x: 200, y: 200 }, { x: 700, y: 200 });
+  const stroke = await snapshot(tab);
+  const events = await page.evaluate(() => window.paintTouchTrace);
+  console.log('iPhone stroke events and history:', JSON.stringify({ events, undo: stroke.undo, redo: stroke.redo }));
+  assert.notEqual(stroke.pixels, start.pixels, 'A finger draws');
+  assert.deepEqual(
+    events.filter(({ type }) => type === 'pointerdown').map(({ pointer }) => pointer),
+    ['touch'],
+  );
   await tab.until(() => document.querySelector('#undo:enabled'), 'finger stroke entered history');
-  assert.notEqual((await snapshot(tab)).pixels, start.pixels, 'A finger draws');
-  assert.deepEqual(await page.evaluate(() => window.paintPointers), ['touch'], 'Safari names the finger');
   await page.locator('#undo').click();
   await tab.until(() => document.querySelector('#redo:enabled'), 'Undo entered the redo stack');
   assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'Undo restores each pixel');
