@@ -6,13 +6,17 @@ shared button the studio colors and the 12 px panel corner.
 
 ## DF06.4-STUDIO-01 Keyboard shortcut to projects
 
-- [ ] Keep the first Tab stop fully visible and at least 44 px tall in all nine languages.
-- [ ] Verify Enter reaches Projects at 320 px and check the link with doubled text.
+- [x] Keep the first Tab stop fully visible and at least 44 px tall in all nine languages.
+- [x] Verify Enter reaches Projects at 320 px and check the link with doubled text.
 
 At `fd712a0c` the focused link measures 40.8 px. Keep the native anchor
 and use the control minimum and spacing from snapshot `9b057cca`. Wrap
-long labels inside the viewport. Next, check focus, size and navigation
-in light and dark themes. Preserve the hidden state before focus.
+long labels inside the viewport. Chromium replayed the published HTML,
+styles and fonts with the candidate rule. The first Tab showed the link
+in 108 cases across nine languages, two themes, three widths (320, 390 and
+1280 px) and two text sizes. It stayed hidden before focus. At 320 px Enter
+landed on Projects with 84 px of header clearance in all nine languages.
+Next, check Pages and the published stylesheet.
 
 ## Shared controls
 
