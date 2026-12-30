@@ -5,6 +5,7 @@ on:
     paths:
       [
         '.github/workflows/kinetic-android.yml',
+        '.github/actions/kinetic-launch/**',
         'apps/games/src/kinetic/android-menu-ads.ts',
         'apps/games/scripts/*kinetic-android.mjs',
       ]
