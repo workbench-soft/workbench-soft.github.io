@@ -1,39 +1,41 @@
+import { h, render } from 'preact';
+import { androidAdsCopy } from './android-ads-copy.ts';
 import { syncBanner, setDevAdsShown } from '../game/admob.ts';
 import { adChoicesNeeded, showAdChoices } from '../game/admob-sdk.ts';
 import { devAdsShown, isDevDevice } from '../game/dev-device.ts';
 
+const privacy = () => {
+  void syncBanner(false)
+    .then(showAdChoices)
+    .then(() => location.reload())
+    .catch(() => undefined);
+};
+
 export async function mountMenuAds(menu: HTMLElement) {
   const controls = document.createElement('div');
-  controls.className = 'main-menu';
   controls.style.paddingBottom = 'calc(var(--ad-space, 0px) + 24px)';
   menu.after(controls);
-  const ru = menu.querySelector('[lang]')?.getAttribute('lang') === 'ru';
-  const button = (label: string, action: () => void) => {
-    const node = document.createElement('button');
-    node.type = 'button';
-    node.textContent = label;
-    node.addEventListener('click', action);
-    controls.append(node);
-    return node;
-  };
   window.addEventListener('pagehide', () => void syncBanner(false), { once: true });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) location.reload();
   });
   await syncBanner(true);
-  if (isDevDevice()) {
-    const toggle = button(ru ? 'Тестовая реклама' : 'Show test ads', () => {
+  const choices = await adChoicesNeeded();
+  const copy = androidAdsCopy();
+  function draw() {
+    const toggle = () => {
       setDevAdsShown(!devAdsShown());
-      toggle.setAttribute('aria-pressed', String(devAdsShown()));
-    });
-    toggle.setAttribute('aria-pressed', String(devAdsShown()));
+      draw();
+    };
+    render(
+      h(
+        'div',
+        { class: 'main-menu', lang: copy.lang },
+        isDevDevice() && h('button', { type: 'button', 'aria-pressed': devAdsShown(), onClick: toggle }, copy.test),
+        choices && h('button', { type: 'button', onClick: privacy }, copy.choices),
+      ),
+      controls,
+    );
   }
-  if (await adChoicesNeeded()) {
-    button(ru ? 'Настройки рекламы' : 'Ad privacy choices', () => {
-      void syncBanner(false)
-        .then(showAdChoices)
-        .then(() => location.reload())
-        .catch(() => undefined);
-    });
-  }
+  if (choices || isDevDevice()) draw();
 }
