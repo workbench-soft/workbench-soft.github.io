@@ -262,30 +262,18 @@ GitHub's own Windows and Mac machines hold real screen readers, Safari and the
 iPhone simulator. Each check runs by hand against the live editor. It opens no
 room and writes nothing to production. A miss gets a fix in its own PR.
 
-- [ ] D06: NVDA on Windows and VoiceOver on a Mac name the tools, the layers, the
-      dialogs and the results of commands (P21). Depends on: none. Paths:
-      `scripts/paint-screen-reader*.ts`, `paint-screen-reader.yml`. Acceptance:
-      a drawing by keyboard alone, where the reader says each control and result.
-      State: the workflow builds a local editor and runs the same keyboard
-      journey on both readers. The first NVDA run spoke every control and result
-      through Export. Escape left the dialog open with NVDA active. The journey
-      now finds and activates Cancel by keyboard. Native confirmation remains open.
-      VoiceOver spoke brush coordinates and autosave but missed the stroke
-      result. Paint announces completion and cancellation before passive updates.
-      Export starts focus on its title so VoiceOver can announce the dialog.
-      The first Tab reaches Filename.
-      VoiceOver then spoke the stroke result and Export title but missed Undo.
-      Undo and Redo now announce their result ahead of autosave.
-      Routine autosave progress and success stay visible in Layers. Storage
-      failures and other recovery messages still announce themselves.
+- [x] D06: NVDA on Windows and VoiceOver on a Mac name the tools, the layers, the
+      dialogs and the results of commands (P21).
+      Evidence: [both readers passed on `13fbe610`](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52758568216).
+      The keyboard journey draws a stroke, restores the original with Undo,
+      opens Export and returns focus with Cancel. Routine autosave stays visible
+      in Layers. Storage failures and other recovery messages still announce themselves.
 - [x] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
       each pixel, and a reload keeps the picture and its history.
-      Evidence: the [Mac run at `20903f32`](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52623952239/job/162845228406)
-      passed all 21 history actions, save, text, retouch, color and recovery.
-      The [focused Mac rerun at `5e946dd7`](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52749297897/job/163261918951)
-      passed the calculated pixels and every transform step.
+      Evidence: [all seven Mac checks passed on `a63b8422`](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52751922515/job/163270775806).
+      Safari passed exact history, saving, text, transforms, retouch, color and recovery.
 - [ ] D08: the same check in Safari of the iPhone simulator, with touch, target
       size and no sideways scroll (P10, P21). Depends on: D07. The simulator runs
       the iOS engine, but it is not a phone: memory, speed and the Pencil stay open.
@@ -324,7 +312,7 @@ room and writes nothing to production. A miss gets a fix in its own PR.
 
 - Updated: 2026-12-26. Baseline: `b11082c8`.
 - Active ownership: D06 to D09, cloud session of 2026-12-26.
-- Next: D06 to D09, then the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
+- Next: D08 and D09, then the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
   W01 removes the standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
