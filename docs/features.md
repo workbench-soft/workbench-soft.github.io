@@ -290,7 +290,8 @@ The drawing viewport has a persistent dashed outline and a labeled photo-drop cu
 
 The canvas works from the keyboard. The arrows move a visible target, Shift makes the step one pixel, Enter clicks or starts and finishes a stroke, and Escape cancels it. Space with the arrows pans the view. Paint announces when a stroke finishes or is cancelled. Spec: [Paint accessibility](../specs/paint-accessibility.md).
 
-Paint announces Undo and Redo ahead of background saves. Spec: [Paint accessibility](../specs/paint-accessibility.md).
+Paint announces Undo, Redo and save problems. Routine autosave progress and
+success appear in Layers. Spec: [Paint accessibility](../specs/paint-accessibility.md).
 
 Export opens with focus on its title. Tab moves to Filename. Cancel returns
 focus to the control that opened the dialog. Spec: [Paint accessibility](../specs/paint-accessibility.md).

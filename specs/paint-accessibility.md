@@ -99,6 +99,8 @@ emulation. Each gap below was reproduced.
 - [x] A08: Announce results of Undo, Redo, zoom, layer order and selection
       commands in nine languages. Depends on: A06.
       Undo and Redo take priority over autosave messages.
+      Routine autosave stays visible. Failures and other recovery messages
+      remain live announcements.
 - [x] A09: Evidence. Depends on: A01 to A08. On 2026-12-25 the full browser suite
       passed in Chromium 134 on the compiled editor and on the standalone page,
       with the code of #2851. The guide names the keyboard and the languages.

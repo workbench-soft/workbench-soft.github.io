@@ -26,6 +26,8 @@ async function verifyFailure(browser, url, fail) {
     await openAdmissionFile(page, project, 'interrupted-autosave.paint.json');
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
     await saved(page);
+    const announcement = page.locator('#recoveryAnnouncement');
+    if (await announcement.count()) assert.equal(await announcement.textContent(), '');
     const original = await readAdmissionPixels(page);
     const [baseline, recent] = await durableRecord(page);
     assert.equal(baseline.id, recent.id.slice('recent-meta:'.length));
@@ -39,6 +41,10 @@ async function verifyFailure(browser, url, fail) {
         document.querySelector('#recoveryStatus').textContent ===
         'Local autosave failed. Save a project file to keep your work.',
     );
+    if (await announcement.count()) {
+      assert.equal(await announcement.getAttribute('role'), 'status');
+      assert.equal(await announcement.textContent(), 'Local autosave failed. Save a project file to keep your work.');
+    }
     if (fail === rejectNextRecoveryMetadataWrite)
       assert.equal(await page.evaluate(() => window.paintMetadataFailureAfterProject), true);
     const edited = await readAdmissionPixels(page);

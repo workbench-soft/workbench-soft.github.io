@@ -28,7 +28,11 @@ export function PaintLayersContents({
   list,
   actions,
   projectActions,
-  status = 'Checking browser storage…',
+  status = (
+    <p className="guide" id="recoveryStatus">
+      Checking browser storage…
+    </p>
+  ),
   openLayerFile,
   openProjectFile,
   layerPicker,
@@ -50,9 +54,7 @@ export function PaintLayersContents({
       </div>
       <div className="layer-actions">{actions ?? <InitialLayerActions />}</div>
       <div className="layer-actions">{projectActions ?? <InitialProjectActions />}</div>
-      <p className="guide" id="recoveryStatus" role="status">
-        {status}
-      </p>
+      {status}
       <input
         ref={layerPicker}
         id="layerFile"
