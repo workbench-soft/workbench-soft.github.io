@@ -281,12 +281,13 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       driver now reports which command lost its reply and ends that session.
       Run the Safari workflow with `target=iphone` and `steps=touch` for the
       simulator input check.
-- [ ] D09: a contrast theme of Windows itself shows the active tool, the active
+- [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.
       The manual job starts the built-in theme on an isolated Windows runner.
-      Edge must report forced colors without emulation and show the active tool,
-      active layer, canvas focus outline and Filename field edge.
+      Evidence: [Edge 159 passed on the Windows runner](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52836120880/job/163557791337).
+      The OS supplied forced colors. The active tool, active layer, canvas focus
+      outline and Filename field edge passed.
 
 ## Needs a person
 
@@ -312,7 +313,7 @@ room and writes nothing to production. A miss gets a fix in its own PR.
 
 - Updated: 2026-12-26. Baseline: `b11082c8`.
 - Active ownership: D06 to D09, cloud session of 2026-12-26.
-- Next: D08 and D09, then the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
+- Next: D08, then the owner runs the 2 scripts in `TODO.md`. After the offline check passes,
   W01 removes the standalone page.
 - Blockers: each line under [Needs a person](#needs-a-person).
 - Each item is ticked in the PR that delivers it, with its evidence in one line.
