@@ -42,9 +42,9 @@ jobs:
           UNIT: ${{ vars.KINETIC_ADMOB_BANNER_ANDROID }}
           KEYS: ${{ secrets.KINETIC_ANDROID_KEYSTORE_BASE64 != '' && secrets.KINETIC_ANDROID_KEYSTORE_PASSWORD != '' }}
         run: |
-          mode=test
+          mode='test'
           if [[ "$REQUEST" == true || ("$GITHUB_EVENT_NAME" == push && -n "$APP" && -n "$UNIT" && "$KEYS" == true) ]]; then
-            mode=release
+            mode='release'
           else
             UNIT=ca-app-pub-3940256099942544/6300978111
             echo "::notice::Test APK only. Signing configured=$KEYS. AdMob app configured=${APP:+yes}."
