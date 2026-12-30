@@ -1,19 +1,23 @@
 import { LIMIT, PARTS, type Kind, type Part } from './machine.ts';
 import { MAX_DRAWN_PARTS } from './machine-drawn-path.ts';
 import type { PartSpec } from './machine-materials.ts';
-import { getLevel, locked, partBudget, usedParts } from './machine-levels.ts';
+import { getLevel, locked, partBudget } from './machine-levels.ts';
 
 export function inventorySnapshot(parts: Part[], level: number) {
   const inventory = getLevel(level)?.inventory;
-  const total = Math.max(0, Math.min(LIMIT - parts.length, partBudget(level) - usedParts(parts)));
   const counts = new Map<Kind, number>();
-  if (inventory)
-    for (const part of parts) {
-      if (!locked(part.id)) counts.set(part.kind, (counts.get(part.kind) ?? 0) + 1);
-    }
+  let used = 0;
+  let drawnLeft = MAX_DRAWN_PARTS;
+  for (const part of parts) {
+    if (part.path) drawnLeft--;
+    if (locked(part.id)) continue;
+    used++;
+    if (inventory) counts.set(part.kind, (counts.get(part.kind) ?? 0) + 1);
+  }
+  const total = Math.max(0, Math.min(LIMIT - parts.length, partBudget(level) - used));
   return (kind: Kind) => {
     const { drawn }: PartSpec = PARTS[kind];
-    const room = drawn ? Math.min(total, MAX_DRAWN_PARTS - parts.filter((part) => part.path).length) : total;
+    const room = drawn ? Math.min(total, drawnLeft) : total;
     return Math.max(0, inventory ? Math.min(room, (inventory[kind] ?? 0) - (counts.get(kind) ?? 0)) : room);
   };
 }
