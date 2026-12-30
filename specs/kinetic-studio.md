@@ -116,3 +116,19 @@ Games run 47013812796: проверки игры, edge, lint и production deplo
 - PR, CI, merge, подтверждение production-деплоя; не ослаблять проверки.
 - Отдельные пакеты задач, не перезаписывать параллельные изменения Paint
   и других приложений. Не мержить конфликт или красный обязательный чек.
+
+## KAN. Kinetic for Android
+
+Keep the website and Workbench Games working independently. Reuse the Capacitor
+project in `apps/games` and bundle the same 2D and 3D game.
+
+- [ ] KAN01. Install `com.workbenchsoft.kinetic` alongside Games. Cold launch
+      opens the local Kinetic menu offline. Keep saved missions across upgrades.
+- [ ] KAN02. Reserve space for an AdMob banner only in the Android menu.
+      Respect consent and privacy choices. Hide ads during play and editing.
+      Use test units for development. An unavailable ad must never block play.
+- [ ] KAN03. Build a signed APK and AAB with separate Kinetic IDs. Check launch,
+      rotation, consent and offline play on Android before publishing. Verify the
+      release and check that the website and Games still open normally.
+
+Next action: check the Android entry page and app identity in an isolated build.
