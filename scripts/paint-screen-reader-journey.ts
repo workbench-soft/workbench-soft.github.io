@@ -51,7 +51,8 @@ export async function verifyReaderJourney(page: Page, reader: Reader, captureSpe
   const dialog = page.getByRole('dialog', { name: 'Export image' });
   await dialog.waitFor();
   await hear('Export dialog', /export image/i);
-  await reader.press('Escape');
+  await focus('#exportCancel', /\bcancel\b/i);
+  await reader.press('Enter');
   await dialog.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement?.id === 'save', null, { timeout: 5000 });
   assert.deepEqual(missing, [], 'The reader says each control and result');
