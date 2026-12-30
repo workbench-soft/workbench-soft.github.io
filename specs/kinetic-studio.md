@@ -174,4 +174,6 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN05a. Added adaptive and legacy launcher resources and the launch theme foreground. All four XML resources parsed and the packaging fixture passed.
 
-Next Android action: verify resources in Android CI and add permanent ad removal.
+- [x] KAN06a. Connected non-consumable remove_ads, localized store price, purchase restoration and cached offline ownership. Strict TypeScript and all 12 focused tests passed. Play sandbox confirmation remains open.
+
+Next Android action: isolate direct updates from Google Play.

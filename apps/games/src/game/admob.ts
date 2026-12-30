@@ -41,6 +41,7 @@ export function setDevAdsShown(on: boolean): void {
 export async function syncBanner(visible: boolean): Promise<void> {
   wanted = visible;
   const call = ++calls;
+  if (import.meta.env.PUBLIC_KINETIC_ANDROID === '1' && !visible && !shown) return;
   try {
     await readDevLinks();
     const dev = isDevDevice();
