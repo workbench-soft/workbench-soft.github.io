@@ -182,4 +182,6 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN07b. The compiled package audit passed in [Android CI](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52765179350). The settings and floating controls share transfer state. 16 focused tests passed.
 
-Next Android action: verify the final Android artifacts and test paid and signed flows with release credentials.
+- [x] KAN07c. All 20 focused tests passed, including three accessibility audits. The repository checker reported zero missing checks. [Build 13](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52765875445) opened the direct APK offline. No production signing or ad IDs were present.
+
+Next Android action: verify updates over an existing signed installation and Play billing with configured accounts.
