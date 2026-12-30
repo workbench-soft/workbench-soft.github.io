@@ -277,10 +277,11 @@ room and writes nothing to production. A miss gets a fix in its own PR.
 - [ ] D08: the same check in Safari of the iPhone simulator, with touch, target
       size and no sideways scroll (P10, P21). Depends on: D07. The simulator runs
       the iOS engine, but it is not a phone: memory, speed and the Pencil stay open.
-      State: the iPhone runner timed out during history, save and text. The
-      driver now reports which command lost its reply and ends that session.
-      Run the Safari workflow with `target=iphone` and `steps=touch` for the
-      simulator input check.
+      Evidence: [the simulator reached the touch check](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52833603406/job/163558050642).
+      Safari reported a finger stroke, then the scripted Undo check failed
+      the exact pixel comparison. The revised check waits for the stroke to
+      enter history, activates Undo through Safari and waits for Redo before
+      comparing every pixel. A fresh `target=iphone`, `steps=touch` run is pending.
 - [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.
