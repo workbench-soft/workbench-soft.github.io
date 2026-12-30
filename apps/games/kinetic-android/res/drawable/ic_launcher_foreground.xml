@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:name="rail" android:strokeColor="#67E8BC"
+        android:strokeLineCap="round" android:strokeWidth="9"
+        android:pathData="M36,35 L36,73" />
+    <path android:name="kineticArm" android:strokeColor="#E2F5E9"
+        android:strokeWidth="9" android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M54,43 L43,54 L68,73" />
+    <path android:fillColor="#FFD166"
+        android:pathData="M58,36 a8,8 0,1 0,16 0 a8,8 0,1 0,-16 0" />
+    <path android:fillColor="#111923" android:fillType="evenOdd"
+        android:pathData="M34,54 a3,3 0,1 0,6 0 a3,3 0,1 0,-6 0" />
+</vector>

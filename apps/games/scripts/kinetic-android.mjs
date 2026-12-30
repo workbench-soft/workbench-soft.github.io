@@ -1,5 +1,6 @@
 // Run from apps/games after cap sync in a fresh build checkout.
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { basename } from 'node:path';
 
 const id = 'com.workbenchsoft.kinetic';
@@ -46,6 +47,9 @@ replace(main + '/res/values/strings.xml', /Workbench Games|com\.workbenchsoft\.g
   value === 'Workbench Games' ? 'Kinetic' : id,
 );
 replace(main + '/AndroidManifest.xml', /<intent-filter android:autoVerify="true">[\s\S]*?<\/intent-filter>/, '');
+const resources = fileURLToPath(new URL('../kinetic-android/res/', import.meta.url));
+cpSync(resources, main + '/res', { recursive: true });
+replace(main + '/AndroidManifest.xml', /@mipmap\/ic_launcher(?:_round)?/g, '@mipmap/kinetic');
 const config = main + '/assets/capacitor.config.json';
 writeFileSync(config, JSON.stringify({ ...JSON.parse(read(config)), appId: id, appName: 'Kinetic' }));
 const root = main + '/assets/public';
