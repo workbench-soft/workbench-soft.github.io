@@ -4,6 +4,16 @@ The studio pages load the shared tokens and `web-button.css` from the pinned
 snapshot in `design/vendor/wbs/`. `src/styles/shared-button.css` gives the
 shared button the studio colors and the 12 px panel corner.
 
+## DF06.4-STUDIO-01 Keyboard shortcut to projects
+
+- [ ] Keep the first Tab stop fully visible and at least 44 px tall in all nine languages.
+- [ ] Verify Enter reaches Projects at 320 px and check the link with doubled text.
+
+At `fd712a0c` the focused link measures 40.8 px. Keep the native anchor
+and use the control minimum and spacing from snapshot `9b057cca`. Wrap
+long labels inside the viewport. Next, check focus, size and navigation
+in light and dark themes. Preserve the hidden state before focus.
+
 ## Shared controls
 
 | Control                                  | Variant     |
