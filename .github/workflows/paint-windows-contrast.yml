@@ -17,8 +17,6 @@ jobs:
     env:
       PAINT_BROWSER_DIST: '1'
       PAINT_BROWSER_ROOT: dist-paint
-      PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-contrast-tools
-      PAINT_CONTRAST_SCREENSHOT: ${{ runner.temp }}/paint-windows-contrast.png
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -26,6 +24,10 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm paint:build
+      - name: Set the temporary browser and evidence paths
+        run: |
+          "PAINT_BROWSER_TOOLS=$env:RUNNER_TEMP/paint-contrast-tools" >> $env:GITHUB_ENV
+          "PAINT_CONTRAST_SCREENSHOT=$env:RUNNER_TEMP/paint-windows-contrast.png" >> $env:GITHUB_ENV
       - name: Install Playwright for the runner's Edge
         run: mise x -- npm install --prefix "$env:PAINT_BROWSER_TOOLS" --no-audit --no-fund playwright@1.51.1
       - name: Apply the built-in black contrast theme
