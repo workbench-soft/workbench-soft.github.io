@@ -12,10 +12,20 @@ const run = (mode, app = '', banner = '') =>
   spawnSync(process.execPath, [resolve('scripts/kinetic-android.mjs'), mode], {
     cwd,
     encoding: 'utf8',
-    env: { KINETIC_ADMOB_APP_ID: app, PUBLIC_ADMOB_BANNER_ANDROID: banner },
+    env: {
+      KINETIC_ADMOB_APP_ID: app,
+      PUBLIC_ADMOB_BANNER_ANDROID: banner,
+      PUBLIC_KINETIC_DIRECT: mode === 'test' ? '1' : '0',
+      KINETIC_VERSION: '2026.12.31.9',
+    },
   });
 try {
-  for (const file of ['app/build.gradle', main + '/AndroidManifest.xml', main + '/res/values/strings.xml']) {
+  for (const file of [
+    'app/build.gradle',
+    main + '/AndroidManifest.xml',
+    main + '/res/values/strings.xml',
+    main + '/java/com/workbenchsoft/games/GamesActivity.kt',
+  ]) {
     cpSync(join('android', file), join(cwd, 'android', file));
   }
   mkdirSync(join(assets, 'public/games/kinetic'), { recursive: true });
@@ -30,6 +40,8 @@ try {
   const test = run('test');
   assert.equal(test.status, 0, test.stderr);
   const read = (file) => readFileSync(join(cwd, 'android-kinetic', file), 'utf8');
+  assert.match(read(main + '/AndroidManifest.xml'), /REQUEST_INSTALL_PACKAGES/);
+  assert.match(read('app/build.gradle'), /versionName "2026.12.31.9"/);
   assert.match(read('app/build.gradle'), /applicationId "com\.workbenchsoft\.kinetic"/);
   assert.doesNotMatch(read('app/build.gradle'), /8598703460892343/);
   assert.ok(read(main + '/assets/public/index.html').includes('/games/kinetic/index.html'));

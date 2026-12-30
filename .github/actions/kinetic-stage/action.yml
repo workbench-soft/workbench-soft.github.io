@@ -1,0 +1,24 @@
+name: Stage Kinetic distributions
+description: Compile separate web assets for the Play bundle and direct APK
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: apps/games
+      run: |
+        export KINETIC_VERSION="$(date -u +%Y.%m.%d).$GITHUB_RUN_NUMBER"
+        echo "KINETIC_VERSION=$KINETIC_VERSION" >> "$GITHUB_ENV"
+        mise x -- pnpm install --frozen-lockfile
+        mise x -- node scripts/check-kinetic-android.mjs
+        for channel in play direct; do
+          export PUBLIC_KINETIC_DIRECT=0
+          if [[ "$channel" == direct ]]; then export PUBLIC_KINETIC_DIRECT=1; fi
+          mise x -- pnpm build
+          mise x -- pnpm exec cap sync android
+          mise x -- node scripts/kinetic-android.mjs "$MODE"
+          if [[ "$channel" == play ]]; then mv android-kinetic android-play; fi
+        done
+        if [[ "$MODE" == test ]]; then
+          (cd android-play && ./gradlew --no-daemon bundleDebug -PversionCode="$GITHUB_RUN_NUMBER")
+          (cd android-kinetic && ./gradlew --no-daemon assembleDebug -PversionCode="$GITHUB_RUN_NUMBER")
+        fi

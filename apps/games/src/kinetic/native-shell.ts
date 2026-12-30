@@ -38,6 +38,9 @@ export async function bindNativeShell() {
   if (!isNative()) return;
   const { App } = await import('@capacitor/app');
   const standalone = import.meta.env.PUBLIC_KINETIC_ANDROID === '1';
+  if (standalone && import.meta.env.PUBLIC_KINETIC_DIRECT === '1') {
+    void import('./android-update.ts').then(({ mountUpdates }) => mountUpdates()).catch(() => undefined);
+  }
   const menu = document.getElementById('kinetic-main-menu');
   if (standalone && menu) {
     void import('./android-menu-ads.ts').then(({ mountMenuAds }) => mountMenuAds(menu)).catch(() => undefined);
