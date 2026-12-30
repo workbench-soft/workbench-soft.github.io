@@ -1,0 +1,71 @@
+/* Buttons */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wbs-layout-group-gap);
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  font: 600 15px var(--sans);
+  padding: 14px 22px;
+  border-radius: var(--wbs-radius-panel);
+  border: 1px solid var(--line-2);
+  background: rgb(var(--tint) / 0.03);
+  color: var(--text);
+  transition:
+    translate 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover {
+  translate: 0 -2px;
+  border-color: var(--cyan);
+}
+.btn.pri {
+  background: var(--cyan);
+  color: var(--bg);
+  border-color: transparent;
+  box-shadow: 0 10px 40px -10px rgb(92 242 255 / 0.7);
+}
+.btn.pri::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: 14px;
+  background: conic-gradient(from var(--spin), var(--cyan), var(--violet), var(--lime), var(--cyan));
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: spin 3s linear infinite;
+}
+.btn.pri:hover::after {
+  opacity: 0.8;
+}
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+.kbtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--muted);
+  font: 500 12px var(--mono);
+  background: rgb(var(--tint) / 0.03);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.kbtn:hover {
+  color: var(--text);
+  border-color: var(--cyan);
+}
