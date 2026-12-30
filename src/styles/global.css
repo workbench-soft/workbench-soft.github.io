@@ -143,7 +143,12 @@ kbd {
   top: var(--wbs-spacing-sm);
   background: var(--cyan);
   color: var(--bg);
-  padding: 8px 12px;
+  display: grid;
+  align-items: center;
+  min-height: var(--wbs-size-control-minimum);
+  max-width: calc(100% - 2 * var(--wbs-spacing-sm));
+  padding: var(--wbs-spacing-sm) var(--wbs-spacing-md);
+  overflow-wrap: anywhere;
   z-index: 100;
 }
 .skip:focus {
