@@ -14,10 +14,17 @@ export async function verifySafariTouch(browser, url) {
   });
   const start = await snapshot(tab);
   await drag(page, { x: 200, y: 200 }, { x: 700, y: 200 });
-  assert.notEqual((await snapshot(tab)).pixels, start.pixels, 'A finger draws');
+  const drawn = await snapshot(tab);
+  assert.notEqual(drawn.pixels, start.pixels, 'A finger draws');
+  assert.equal(drawn.undo, true, 'The stroke adds one available Undo');
   assert.deepEqual(await page.evaluate(() => window.paintPointers), ['touch'], 'Safari names the finger');
-  await press(tab, '#undo');
-  assert.equal((await snapshot(tab)).pixels, start.pixels, 'Undo restores each pixel');
+  await page.locator('#undo').click();
+  await tab.until(() => !document.getElementById('redo').disabled, 'Undo enables Redo');
+  assert.deepEqual(
+    await snapshot(tab),
+    { ...start, redo: true },
+    'Undo restores the pixels and leaves no extra stroke',
+  );
   const { x, y, width, height } = await page.locator('#stage').boundingBox();
   const at = (left, top) => [x + left * width, y + top * height];
   await page.pinch([at(0.42, 0.45), at(0.58, 0.55)], [at(0.15, 0.2), at(0.85, 0.8)]);
