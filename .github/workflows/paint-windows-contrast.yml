@@ -1,0 +1,53 @@
+name: Paint Windows contrast
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  contrast:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      PAINT_BROWSER_DIST: '1'
+      PAINT_BROWSER_ROOT: dist-paint
+      PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-contrast-tools
+      PAINT_CONTRAST_SCREENSHOT: ${{ runner.temp }}/paint-windows-contrast.png
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm paint:build
+      - name: Install Playwright for the runner's Edge
+        run: mise x -- npm install --prefix "$env:PAINT_BROWSER_TOOLS" --no-audit --no-fund playwright@1.51.1
+      - name: Apply the built-in black contrast theme
+        shell: powershell
+        run: |
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'The theme check needs an isolated GitHub runner.' }
+          Add-Type -AssemblyName System.Windows.Forms
+          if (-not [Windows.Forms.SystemInformation]::HighContrast) {
+            $theme = Join-Path $env:WINDIR 'Resources\Ease of Access Themes\hcblack.theme'
+            Start-Process -FilePath $theme -WindowStyle Hidden
+          }
+          for ($attempt = 0; $attempt -lt 20 -and -not [Windows.Forms.SystemInformation]::HighContrast; $attempt++) {
+            Start-Sleep -Seconds 1
+          }
+          if (-not [Windows.Forms.SystemInformation]::HighContrast) { throw 'Windows did not activate the contrast theme.' }
+      - name: Check Paint in Windows contrast mode
+        run: mise x -- node scripts/paint-windows-contrast.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        continue-on-error: true
+        with:
+          name: paint-windows-contrast
+          path: ${{ env.PAINT_CONTRAST_SCREENSHOT }}
+          if-no-files-found: ignore
+          retention-days: 3
