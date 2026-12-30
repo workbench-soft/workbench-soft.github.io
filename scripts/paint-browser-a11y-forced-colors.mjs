@@ -20,15 +20,20 @@ async function checkBoundary(locator, pseudo, minimum) {
   assert.ok(background && contrast(edge, background) >= 3, `Boundary ${edge} contrasts with ${background}`);
 }
 
-// Native mode leaves the browser's media settings alone so Windows supplies the colors.
+// Playwright defaults to forced-colors: none. Remove that override for the native check.
 export async function verifyForcedColors(browser, url, { native = false, screenshot } = {}) {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     ...(native ? {} : { forcedColors: 'active' }),
   });
   try {
+    if (native) await page.emulateMedia({ forcedColors: null, colorScheme: null, contrast: null });
     await page.goto(url);
-    assert.equal(await page.evaluate(() => matchMedia('(forced-colors: active)').matches), true);
+    assert.equal(
+      await page.evaluate(() => matchMedia('(forced-colors: active)').matches),
+      true,
+      native ? 'Edge must report the Windows contrast setting' : 'Browser contrast emulation must be active',
+    );
     await page.locator('#layerList .layer-row').first().waitFor();
     const tool = (id) => page.locator(`[data-tool="${id}"]`);
     await tool('pencil').click();
