@@ -30,19 +30,60 @@ jobs:
           "PAINT_CONTRAST_SCREENSHOT=$env:RUNNER_TEMP/paint-windows-contrast.png" >> $env:GITHUB_ENV
       - name: Install Playwright for the runner's Edge
         run: mise x -- npm install --prefix "$env:PAINT_BROWSER_TOOLS" --no-audit --no-fund playwright@1.51.1
-      - name: Apply the built-in black contrast theme
+      - name: Enable the native Windows contrast theme
         shell: powershell
         run: |
-          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'The theme check needs an isolated GitHub runner.' }
-          Add-Type -AssemblyName System.Windows.Forms
-          if (-not [Windows.Forms.SystemInformation]::HighContrast) {
-            $theme = Join-Path $env:WINDIR 'Resources\Ease of Access Themes\hcblack.theme'
-            Start-Process -FilePath $theme -WindowStyle Hidden
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') {
+              throw 'Changing the contrast theme requires an isolated GitHub runner.'
           }
-          for ($attempt = 0; $attempt -lt 20 -and -not [Windows.Forms.SystemInformation]::HighContrast; $attempt++) {
-            Start-Sleep -Seconds 1
+
+          $assembly = [AppDomain]::CurrentDomain.DefineDynamicAssembly(
+              [Reflection.AssemblyName]::new('PaintNativeContrast'), [Reflection.Emit.AssemblyBuilderAccess]::Run)
+          $type = $assembly.DefineDynamicModule('Paint').DefineType('ContrastNative', [Reflection.TypeAttributes]::Public)
+          $abi = [Runtime.InteropServices.CallingConvention]::Winapi
+          $charset = [Runtime.InteropServices.CharSet]::Unicode
+          $attributes = [Reflection.MethodAttributes]'Public, Static, PinvokeImpl'
+          $convention = [Reflection.CallingConventions]::Standard
+          $parameters = [type[]]@([uint32], [uint32], [IntPtr], [uint32])
+          $methods = @(
+              $type.DefinePInvokeMethod('SystemParametersInfoW', 'user32.dll', $attributes, $convention, [bool], $parameters, $abi, $charset)
+              $type.DefinePInvokeMethod('LocalFree', 'kernel32.dll', $attributes, $convention, [IntPtr], [type[]]@([IntPtr]), $abi, $charset)
+          )
+          foreach ($method in $methods) {
+              $method.SetImplementationFlags($method.GetMethodImplementationFlags() -bor [Reflection.MethodImplAttributes]::PreserveSig)
           }
-          if (-not [Windows.Forms.SystemInformation]::HighContrast) { throw 'Windows did not activate the contrast theme.' }
+          $native = $type.CreateType()
+          $marshal = [Runtime.InteropServices.Marshal]
+
+          # HIGHCONTRASTW holds two 32-bit values and a pointer to the preferred scheme.
+          $size = 8 + [IntPtr]::Size
+          $state = $marshal::AllocHGlobal($size)
+          $scheme = [IntPtr]::Zero
+          try {
+              $marshal::WriteInt32($state, 0, $size)
+              $marshal::WriteInt32($state, 4, 0)
+              $marshal::WriteIntPtr($state, 8, [IntPtr]::Zero)
+              if (-not $native::SystemParametersInfoW(0x0042, $size, $state, 0)) {
+                  throw 'Windows did not return its contrast settings.'
+              }
+              $flags = $marshal::ReadInt32($state, 4)
+              $scheme = $marshal::ReadIntPtr($state, 8)
+              if (-not ($flags -band 1)) {
+                  $marshal::WriteInt32($state, 4, ($flags -bor 1))
+                  if (-not $native::SystemParametersInfoW(0x0043, $size, $state, 3)) {
+                      throw 'Windows refused to enable its contrast theme.'
+                  }
+              }
+              Add-Type -AssemblyName System.Windows.Forms
+              if (-not [Windows.Forms.SystemInformation]::HighContrast) {
+                  throw 'Windows did not report its contrast theme as active.'
+              }
+              Write-Output 'Windows reports that the contrast theme is active.'
+          } finally {
+              if ($scheme -ne [IntPtr]::Zero) { $null = $native::LocalFree($scheme) }
+              $marshal::FreeHGlobal($state)
+          }
       - name: Check Paint in Windows contrast mode
         run: mise x -- node scripts/paint-windows-contrast.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
