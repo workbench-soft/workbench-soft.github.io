@@ -78,3 +78,7 @@ The first main run on the GitHub `ubuntu-24.04` runner, 2026-12-25
   ([#2869](https://github.com/workbench-soft/workbench-soft.github.io/pull/2869)).
 - **Safari panel** a long option let the side panel scroll sideways
   ([#2875](https://github.com/workbench-soft/workbench-soft.github.io/pull/2875)).
+- **Firefox drag release** Firefox could click a panel control under the pointer
+  while the canvas still owned the drag. The browser check releases a rectangle
+  selection over another tool and verifies the tool stays unpressed.
+  [Failing Firefox run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52625390219/job/162850077318).
