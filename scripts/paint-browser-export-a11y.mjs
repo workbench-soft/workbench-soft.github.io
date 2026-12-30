@@ -13,6 +13,12 @@ async function withExportDialog(browser, url, axe, run) {
     await trigger.press('Enter');
     const dialog = page.getByRole('dialog', { name: 'Export image' });
     await dialog.waitFor();
+    await page.waitForFunction(() => {
+      const title = document.querySelector('#exportDialog')?.getAttribute('aria-labelledby');
+      return !!title && document.getElementById(title) === document.activeElement;
+    });
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('#exportName').evaluate((field) => field === document.activeElement), true);
     const audit = await createPaintAudit(page, axe);
     await run(dialog, audit);
     await page.keyboard.press('Escape');

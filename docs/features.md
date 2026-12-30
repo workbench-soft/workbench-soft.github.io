@@ -290,6 +290,9 @@ The drawing viewport has a persistent dashed outline and a labeled photo-drop cu
 
 The canvas works from the keyboard. The arrows move a visible target, Shift makes the step one pixel, Enter clicks or starts and finishes a stroke, and Escape cancels it. Space with the arrows pans the view. Paint announces when a stroke finishes or is cancelled. Spec: [Paint accessibility](../specs/paint-accessibility.md).
 
+Export opens with focus on its title. Tab moves to Filename. Cancel returns
+focus to the control that opened the dialog. Spec: [Paint accessibility](../specs/paint-accessibility.md).
+
 Shared Paint room reconnection retains persisted, completed raster strokes while offline, merges remote changes with the local Yjs outbox, and starts a new connection when an older state request is cancelled. See [offline stroke recovery](../specs/paint-offline-strokes.md). End-to-end physical-device acceptance remains open.
 
 In a version 3 room, which is off in production, a person can draw on without a connection. The finished strokes stay on screen and on the device, and go out in order once the room is connected. See [the stroke queue](paint-shared-correction-outbox.md#stroke-queue).
