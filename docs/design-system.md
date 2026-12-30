@@ -16,7 +16,11 @@ styles and fonts with the candidate rule. The first Tab showed the link
 in 108 cases across nine languages, two themes, three widths (320, 390 and
 1280 px) and two text sizes. It stayed hidden before focus. At 320 px Enter
 landed on Projects with 84 px of header clearance in all nine languages.
-Next, check Pages and the published stylesheet.
+
+- [ ] DF06.4-STUDIO-01a. Split the global stylesheet by responsibility.
+      Pages build 52703029278 rejected its growth from 346 to 351 lines.
+      Keep imports in cascade order, compare the expanded rules, check the
+      100-line limit per file and verify Pages and the deployed link.
 
 ## Shared controls
 
