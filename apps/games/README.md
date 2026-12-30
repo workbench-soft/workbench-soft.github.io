@@ -71,13 +71,22 @@ mise run app:android
 
 ## Kinetic on Android
 
-Use a fresh checkout in `apps/games`. Set `PUBLIC_KINETIC_ANDROID=1` and
-`PUBLIC_ADMOB_BANNER_ANDROID=ca-app-pub-3940256099942544/6300978111` for testing.
-Run `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm exec cap sync android`
-and `node scripts/kinetic-android.mjs test`. In `android-kinetic`, run
-`./gradlew assembleDebug` for emulator checks. Discard the checkout afterwards.
+Kinetic uses `com.workbenchsoft.kinetic`. [Kinetic Android](../../.github/workflows/kinetic-android.yml)
+builds the website twice. The Play bundle omits the external installer. The
+direct APK sets `PUBLIC_KINETIC_DIRECT=1`. Both open the same local menu.
+Use a clean checkout and the [staging action](../../.github/actions/kinetic-stage/action.yml)
+for the commands. The default manual run uses Google test ads.
 
-For release, set Kinetic's own banner before building the pages and set
-`KINETIC_ADMOB_APP_ID`. Pass `release` in place of `test` and sign both outputs
-with the Kinetic release key. Check that consent and the banner appear only
-in the menu and that airplane mode still allows opening the workshop.
+For production, register the Android package in AdMob, add an adaptive banner
+and include Kinetic in the consent message. Set the repository variables
+`KINETIC_ADMOB_APP_ID` and `KINETIC_ADMOB_BANNER_ANDROID`. Store the dedicated
+`KINETIC_ANDROID_KEYSTORE_BASE64` and `KINETIC_ANDROID_KEYSTORE_PASSWORD` in
+Bitwarden and sync to GitHub. Use the alias `upload` with matching passwords.
+Preserve the direct signing key for all APK upgrades.
+
+A game push with those settings publishes only the signed APK to a
+`kinetic-vYYYY.MM.DD.run` release. The signed AAB stays in Actions for Play.
+Use [Kinetic listing](store/kinetic-play-listing.json) and create the
+one-time `remove_ads` product in the Kinetic Play app. Test purchase, restore
+and refund with a licensed tester. Verify the AdMob privacy form, banner
+removal, rotation and upgrading over a saved project on a physical device.
