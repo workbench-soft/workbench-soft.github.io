@@ -5,6 +5,14 @@ name: Paint in Safari
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: Safari platform to check
+        type: choice
+        default: both
+        options:
+          - both
+          - mac
+          - iphone
       steps:
         description: Steps to run, such as history,save. Empty runs all of them.
         type: string
@@ -13,20 +21,17 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref_name }}
-  cancel-in-progress: true
-
 jobs:
   safari:
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref_name }}-${{ matrix.target }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # Safari can't read a canvas back on the virtual Macs with Apple silicon, any page's canvas. Intel is fine.
-          - { target: mac, os: macos-15-intel }
-          - { target: iphone, os: macos-26 }
-    runs-on: ${{ matrix.os }}
+        target: ${{ fromJSON(inputs.target == 'mac' && '["mac"]' || inputs.target == 'iphone' && '["iphone"]' || '["mac","iphone"]') }}
+    # Canvas reads in desktop Safari need an Intel runner.
+    runs-on: ${{ matrix.target == 'mac' && 'macos-15-intel' || 'macos-26' }}
     timeout-minutes: 40
     env:
       PAINT_BROWSER_DIST: '1'
@@ -38,6 +43,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+      - name: Check the WebDriver bridge
+        run: mise x -- node --test scripts/paint-safari-script.test.mjs
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm paint:build
       - name: Install the accessibility rules

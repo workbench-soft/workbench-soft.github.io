@@ -287,6 +287,8 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       the iOS engine, but it is not a phone: memory, speed and the Pencil stay open.
       State: the iPhone runner timed out during history, save and text. The
       driver now reports which command lost its reply and ends that session.
+      Run the Safari workflow with `target=iphone` and `steps=touch` for the
+      simulator input check.
 - [ ] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-screen-reader.yml`.
