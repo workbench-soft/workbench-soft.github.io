@@ -1,0 +1,26 @@
+name: Sign Kinetic
+description: Stage only the release APK for GitHub publication
+outputs:
+  signed:
+    description: Both signed builds completed
+    value: ${{ steps.package.outputs.signed }}
+runs:
+  using: composite
+  steps:
+    - id: package
+      shell: bash
+      working-directory: apps/games
+      run: |
+        test -n "$STORE" && test -n "$PASSWORD" || exit 1
+        cd android-kinetic
+        trap 'rm -f "$RUNNER_TEMP/kinetic.jks"' EXIT
+        echo "$STORE" | base64 -d > "$RUNNER_TEMP/kinetic.jks"
+        ./gradlew --no-daemon assembleRelease bundleRelease -PversionCode="$GITHUB_RUN_NUMBER" \
+          -Pandroid.injected.signing.store.file="$RUNNER_TEMP/kinetic.jks" \
+          -Pandroid.injected.signing.store.password="$PASSWORD" \
+          -Pandroid.injected.signing.key.alias=upload \
+          -Pandroid.injected.signing.key.password="$PASSWORD"
+        version="$(date -u +%Y.%m.%d).$GITHUB_RUN_NUMBER"
+        mkdir "$GITHUB_WORKSPACE/kinetic-out"
+        cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/kinetic-out/Kinetic-$version-android.apk"
+        echo "signed=true" >> "$GITHUB_OUTPUT"
