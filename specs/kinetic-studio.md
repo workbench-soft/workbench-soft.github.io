@@ -172,4 +172,6 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN04a. Added a main-only publisher with separate signing and write permissions. YAML and shell syntax passed. Publication needs signing credentials and both AdMob IDs.
 
-Next Android action: check the launcher assets and packaging.
+- [x] KAN05a. Added adaptive and legacy launcher resources and the launch theme foreground. All four XML resources parsed and the packaging fixture passed.
+
+Next Android action: verify resources in Android CI and add permanent ad removal.

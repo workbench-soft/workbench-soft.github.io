@@ -36,6 +36,10 @@ try {
   assert.equal(readFileSync(join(assets, 'public/index.html'), 'utf8'), appEntry);
   assert.doesNotMatch(read(main + '/AndroidManifest.xml'), /autoVerify/);
   assert.match(read(main + '/res/values/strings.xml'), />Kinetic</);
+  assert.equal(read(main + '/AndroidManifest.xml').match(/@mipmap\/kinetic/g)?.length, 2);
+  assert.match(read(main + '/res/mipmap-anydpi-v26/kinetic.xml'), /@drawable\/ic_launcher_foreground/);
+  assert.match(read(main + '/res/drawable/ic_launcher_foreground.xml'), /kineticArm/);
+  assert.ok(read(main + '/res/mipmap-anydpi/kinetic.xml').includes('@color/ic_launcher_background'));
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }
