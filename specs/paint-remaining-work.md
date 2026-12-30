@@ -267,8 +267,9 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       `scripts/paint-screen-reader*.ts`, `paint-screen-reader.yml`. Acceptance:
       a drawing by keyboard alone, where the reader says each control and result.
       State: the workflow builds a local editor and runs the same keyboard
-      journey on both readers. The React build passes the keyboard-only run in
-      Chrome 159 on Windows. Recorded speech from NVDA and VoiceOver remains open.
+      journey on both readers. The first NVDA run spoke every control and result
+      through Export. Escape left the dialog open with NVDA active. The journey
+      now finds and activates Cancel by keyboard. Native confirmation remains open.
 - [ ] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
