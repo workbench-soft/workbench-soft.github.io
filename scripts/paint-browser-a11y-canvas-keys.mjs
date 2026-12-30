@@ -26,11 +26,13 @@ async function mouseStroke(page, target) {
 export async function verifyCanvasKeys(browser, url) {
   const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1280, height: 900 } });
   const status = page.locator('#keyTargetStatus');
+  const result = page.locator('#keyTargetResult');
   const position = async () => (await status.innerText()).match(/\d+/g).slice(0, 2).map(Number);
   const press = (...keys) => keys.reduce((last, key) => last.then(() => page.keyboard.press(key)), Promise.resolve());
   try {
     await page.goto(url);
     await page.locator('.tools[data-paint-react]').waitFor();
+    assert.equal(await result.getAttribute('aria-live'), 'assertive');
     for (const tool of ['brush', 'rect']) {
       await page.locator(`[data-tool="${tool}"]`).focus();
       await press('Enter');
@@ -49,6 +51,7 @@ export async function verifyCanvasKeys(browser, url) {
       assert.equal(path[2][0] - path[1][0], 1, 'Shift moves the target by one pixel');
       await press('Enter');
       const keys = await changed(page, blank, `${tool} draws from the keyboard`);
+      assert.equal(await result.innerText(), 'Drag finished.');
       await press('Control+z');
       assert.equal(await changed(page, keys, 'One undo step'), blank, `${tool} is one undo step`);
       await mouseStroke(page, path);
@@ -59,6 +62,7 @@ export async function verifyCanvasKeys(browser, url) {
       await changed(page, drawn, 'Undo');
       await press('Enter', 'Enter', 'ArrowRight', 'Escape');
       assert.match(await status.innerText(), /^Drag cancelled/);
+      assert.equal(await result.innerText(), 'Drag cancelled.');
       assert.equal(await digest(page), blank, 'Escape drops the drag');
       await press('Enter', 'ArrowRight', 'Tab');
       assert.ok(await page.locator('#keyTarget').isHidden(), 'Tab hides the target');

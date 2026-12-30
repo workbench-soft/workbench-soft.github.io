@@ -95,6 +95,7 @@ emulation. Each gap below was reproduced.
 - [x] A07: Keyboard on the canvas. Depends on: A05. Arrow keys move a visible
       target, Enter clicks or starts and ends a drag, Escape cancels. It goes
       through the same path as the pointer, so pixels and history match.
+      The stroke result takes priority over the cursor coordinates.
 - [x] A08: Announce results of Undo, Redo, zoom, layer order and selection
       commands in nine languages. Depends on: A06.
 - [x] A09: Evidence. Depends on: A01 to A08. On 2026-12-25 the full browser suite

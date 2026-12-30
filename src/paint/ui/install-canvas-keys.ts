@@ -16,26 +16,28 @@ export function installCanvasKeys(target: Document) {
   const viewport = target.getElementById('viewport');
   const image = target.querySelector<HTMLCanvasElement>('#image');
   const cursor = target.getElementById('keyTarget');
-  const status = target.getElementById('keyTargetStatus');
-  if (!stage || !viewport || !image || !cursor || !status) return;
+  const position = target.getElementById('keyTargetPosition');
+  const result = target.getElementById('keyTargetResult');
+  if (!stage || !viewport || !image || !cursor || !position || !result) return;
   let point: Point | null = null;
   let space = false;
   let palette: ToolPalettePort | undefined;
   let view: ViewportPort | undefined;
   awaitEditorPort(target, 'tool-palette', (port) => (palette = port));
   awaitEditorPort(target, 'viewport-port', (port) => (view = port));
-  status.lang = paintLanguage();
+  position.lang = result.lang = paintLanguage();
   const copy = canvasKeyCopy();
-  const pointer = createKeyPointer(stage, viewport, () => show(copy.cancelled));
+  const pointer = createKeyPointer(stage, viewport, () => show(copy.cancelled, true));
 
-  function show(message: string) {
+  function show(message: string, completed = false) {
     cursor!.hidden = !point;
     cursor!.toggleAttribute('data-dragging', pointer.dragging());
     if (point) {
       cursor!.style.left = (point.x / image!.width) * 100 + '%';
       cursor!.style.top = (point.y / image!.height) * 100 + '%';
     }
-    status!.textContent = message;
+    position!.textContent = completed ? '' : message;
+    result!.textContent = completed ? message : '';
   }
   const client = (at: Point) => screenPoint(at, stage.getBoundingClientRect(), image);
   const center = () => centerTarget(viewport.getBoundingClientRect(), stage.getBoundingClientRect(), image);
@@ -66,7 +68,7 @@ export function installCanvasKeys(target: Document) {
     }
     const ending = pointer.dragging();
     send(ending ? 'pointerup' : 'pointerdown');
-    if (ending) return show(copy.ended);
+    if (ending) return show(copy.ended, true);
     if (pointer.dragging()) return show(copy.started);
     send('pointerup');
   }
@@ -88,7 +90,7 @@ export function installCanvasKeys(target: Document) {
     if (pointer.dragging()) {
       send('pointercancel');
       point = null;
-      return show(copy.cancelled);
+      return show(copy.cancelled, true);
     }
     hide();
   });

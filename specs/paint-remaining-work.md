@@ -270,6 +270,8 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       journey on both readers. The first NVDA run spoke every control and result
       through Export. Escape left the dialog open with NVDA active. The journey
       now finds and activates Cancel by keyboard. Native confirmation remains open.
+      VoiceOver spoke brush coordinates and autosave but missed the stroke
+      result. Paint announces completion and cancellation before passive updates.
 - [ ] D07: Safari on a Mac draws, undoes, saves, reopens and corrects color with
       exact pixels (P05, P07, P10, P25). Depends on: none. Paths:
       `scripts/paint-safari-*.mjs`, `paint-safari.yml`. Acceptance: Undo restores
