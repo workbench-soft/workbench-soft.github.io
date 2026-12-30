@@ -9,12 +9,12 @@ const url = 'https://api.github.com/repos/workbench-soft/workbench-soft.github.i
 
 export async function mountUpdates() {
   await import('../styles/app-update.css');
-  const ui = updateView(),
-    a = actions(),
-    info = await App.getInfo();
+  const ui = updateView();
+  const a = actions();
+  const info = await App.getInfo();
   let busy = false,
-    active = true,
-    timer = 0,
+    active = true;
+  let timer = 0,
     epoch = 0;
   const result = ui.settings(() => void check(true));
   const schedule = () => {
@@ -47,9 +47,9 @@ export async function mountUpdates() {
       const s = await bridge.state();
       if (request !== epoch) return;
       if (s.id) {
-        if (s.status === 16) {
+        if (s.status === 16 || s.version === info.version) {
           await stop(s);
-          result(a.retry);
+          if (s.status === 16) result(a.retry);
           return;
         }
         if (s.status === 8) {

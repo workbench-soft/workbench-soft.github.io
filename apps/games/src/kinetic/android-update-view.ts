@@ -12,7 +12,13 @@ export function updateView() {
   const a = actions(),
     t = transfer();
   const title = 'Kinetic · ' + t.update;
-  const clear = () => render(null, host);
+  let redraw: (() => void) | undefined;
+  let progress: ReturnType<typeof AppUpdate> | null = null;
+  function clear() {
+    progress = null;
+    render(null, host);
+    redraw?.();
+  }
   function ask(message: string, label: string, warn = false) {
     return new Promise<boolean>((resolve) => {
       const end = (value: boolean) => {
@@ -35,6 +41,15 @@ export function updateView() {
     });
   }
   function meter(state: State, cancel: () => void, restart: () => void) {
+    progress = AppUpdate({
+      bytes: state.bytes,
+      total: state.total,
+      lang: a.lang,
+      cancel: t.cancel,
+      name: title,
+      onCancel: cancel,
+    });
+    redraw?.();
     const paused = !state.mobile && !state.wifi;
     render(
       h(
@@ -58,8 +73,10 @@ export function updateView() {
     let last = '';
     let target: HTMLElement | null = null;
     function draw() {
-      if (target) render(h('div', {}, btn(a.check, check), h('output', { 'aria-live': 'polite' }, last)), target);
+      if (target)
+        render(h('div', {}, progress ?? btn(a.check, check), h('output', { 'aria-live': 'polite' }, last)), target);
     }
+    redraw = draw;
     const attach = () => {
       const panel = document.getElementById('kinetic-update-settings');
       if (target === panel) return;

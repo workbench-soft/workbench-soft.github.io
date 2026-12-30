@@ -180,4 +180,6 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN04b. Added separate store copy in all nine locales, direct-update privacy text and vault inventory. Checked store text lengths and unique secret names. No account values were committed.
 
-Next Android action: check build evidence, test signed upgrades and confirm Play purchases with production accounts.
+- [x] KAN07b. The compiled package audit passed in [Android CI](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52765179350). The settings and floating controls share transfer state. 16 focused tests passed.
+
+Next Android action: verify the final Android artifacts and test paid and signed flows with release credentials.
