@@ -149,4 +149,11 @@ project in `apps/games` and bundle the same 2D and 3D game.
       Android catalogue covers all nine game languages. The menu script has
       zero hard-coded English labels and passes the DOM write check.
 
-Next action: confirm the emulator sees the offline menu and provision release IDs.
+- [x] KAN01b. [Android 15 launch](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52698539561)
+      installed the test APK, launched the Kinetic package with airplane mode
+      on and Wi-Fi off, and found the menu in the accessibility tree.
+      [Games checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52697001035)
+      passed, including accessibility. Web production served 2e9a2871.
+
+Next action: provision Kinetic AdMob IDs and signing credentials, then check
+live consent, rotation, banner removal and upgrade persistence before release.
