@@ -137,4 +137,9 @@ project in `apps/games` and bundle the same 2D and 3D game.
 - [x] KAN02a. Connect menu ads to the shared consent gate in the Android build.
       Focused TypeScript and Oxlint checks passed. Device checks remain open.
 
-Next action: build the APK, then verify KAN01 and KAN02 on Android.
+- [x] KAN02b. All nine focused AdMob tests passed, including blocked consent,
+      consent after the form and leaving before a pending ad appears.
+- [x] KAN03a. [Android build](../.github/workflows/kinetic-android.yml) on main.
+      The live web release reported ff57aa78 after the Android integration.
+
+Next action: verify the packaged app on Android and configure release credentials.
