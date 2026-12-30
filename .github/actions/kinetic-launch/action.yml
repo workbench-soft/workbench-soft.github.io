@@ -1,0 +1,34 @@
+name: Launch Kinetic
+description: Check the offline Android menu in an emulator
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: apps/games
+      run: |
+        image='system-images;android-35;google_apis;x86_64'
+        sdkmanager --install 'emulator' "$image"
+        echo no | avdmanager create avd -n kinetic -k "$image" -d pixel_6
+        sudo chown "$(id -un)" /dev/kvm
+        "$ANDROID_HOME/emulator/emulator" -avd kinetic -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+        trap 'tail -30 "$RUNNER_TEMP/emulator.log"; adb emu kill || true' EXIT
+        adb wait-for-device
+        until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done
+        adb shell input keyevent 82
+        adb shell cmd connectivity airplane-mode enable
+        adb shell svc wifi disable
+        adb install android-kinetic/app/build/outputs/apk/debug/app-debug.apk
+        adb shell am start -W -n com.workbenchsoft.kinetic/com.workbenchsoft.games.GamesActivity
+        for attempt in {1..20}; do
+          adb shell uiautomator dump /sdcard/menu.xml || true
+          adb shell cat /sdcard/menu.xml > "$RUNNER_TEMP/menu.xml" || true
+          if grep -Eiq 'Campaigns|Lessons|Free workshop' "$RUNNER_TEMP/menu.xml"; then
+            adb shell dumpsys activity activities > "$RUNNER_TEMP/activity.txt"
+            grep -E '[Rr]esumedActivity.*com.workbenchsoft.kinetic' "$RUNNER_TEMP/activity.txt"
+            exit 0
+          fi
+          sleep 2
+        done
+        cat "$RUNNER_TEMP/menu.xml"
+        adb logcat -d -t 150
+        exit 1
