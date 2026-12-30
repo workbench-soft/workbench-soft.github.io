@@ -1,0 +1,82 @@
+name: Kinetic Android
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        '.github/workflows/kinetic-android.yml',
+        'apps/games/src/kinetic/android-menu-ads.ts',
+        'apps/games/scripts/*kinetic-android.mjs',
+      ]
+  workflow_dispatch:
+    inputs:
+      release:
+        type: boolean
+        default: false
+        description: Sign APK and AAB with Kinetic credentials
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PUBLIC_KINETIC_ANDROID: '1'
+      PUBLIC_ADMOB_BANNER_ANDROID: ${{ inputs.release && vars.KINETIC_ADMOB_BANNER_ANDROID || 'ca-app-pub-3940256099942544/6300978111' }}
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          working_directory: apps/games
+      # Capacitor 8 builds with Java 21.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Bundle the game
+        env:
+          KINETIC_ADMOB_APP_ID: ${{ vars.KINETIC_ADMOB_APP_ID }}
+          MODE: ${{ inputs.release && 'release' || 'test' }}
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- node scripts/check-kinetic-android.mjs
+          mise x -- pnpm build
+          mise x -- pnpm exec cap sync android
+          mise x -- node scripts/kinetic-android.mjs "$MODE"
+      - name: Build with Google test ads
+        if: ${{ !inputs.release }}
+        run: |
+          cd android-kinetic
+          ./gradlew --no-daemon assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          unzip -p "$apk" assets/public/index.html | grep -F '/games/kinetic/index.html'
+      - name: Sign Kinetic
+        if: inputs.release
+        env:
+          STORE: ${{ secrets.KINETIC_ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.KINETIC_ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$STORE" && test -n "$PASSWORD" || exit 1
+          cd android-kinetic
+          trap 'rm -f "$RUNNER_TEMP/kinetic.jks"' EXIT
+          echo "$STORE" | base64 -d > "$RUNNER_TEMP/kinetic.jks"
+          ./gradlew --no-daemon assembleRelease bundleRelease -PversionCode="$GITHUB_RUN_NUMBER" \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/kinetic.jks" \
+            -Pandroid.injected.signing.store.password="$PASSWORD" \
+            -Pandroid.injected.signing.key.alias=upload \
+            -Pandroid.injected.signing.key.password="$PASSWORD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-android-${{ github.run_number }}
+          if-no-files-found: error
+          path: |
+            apps/games/android-kinetic/app/build/outputs/apk/**/*.apk
+            apps/games/android-kinetic/app/build/outputs/bundle/**/*.aab
