@@ -1,5 +1,5 @@
 // AdMob in the Android and iOS apps. Debug builds and the developer's phone get Google's test ads.
-import { admob } from './admob-sdk.ts';
+import { admob, adsAllowed } from './admob-sdk.ts';
 import { bannerUnit, isDebugBuild, TEST_BANNER } from './ad-unit.ts';
 import { reserveAdSpace } from './ad-space.ts';
 import { devAdsShown, isDevDevice, openDevLink, saveDevAdsShown } from './dev-device.ts';
@@ -27,8 +27,9 @@ function readDevLinks(): Promise<void> {
 
 // Drops the banner, so the next one picks the unit for the developer's phone.
 async function resyncBanner(): Promise<void> {
+  const previous = wanted;
   await syncBanner(false);
-  await syncBanner(wanted);
+  await syncBanner(previous);
 }
 
 /** The Show test ads box on the developer's phone. */
@@ -45,6 +46,7 @@ export async function syncBanner(visible: boolean): Promise<void> {
     const dev = isDevDevice();
     const show = visible && (!dev || devAdsShown());
     const mod = await admob();
+    if (import.meta.env.PUBLIC_KINETIC_ANDROID === '1' && (call !== calls || (show && !adsAllowed()))) return;
     const platform =
       (globalThis as { Capacitor?: { getPlatform(): string } }).Capacitor?.getPlatform() === 'ios' ? 'ios' : 'android';
     if (show && !shown) {

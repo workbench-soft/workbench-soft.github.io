@@ -3,6 +3,8 @@ import { reserveAdSpace } from './ad-space.ts';
 
 let ready: Promise<typeof import('@capacitor-community/admob')> | null = null;
 /** Set once the consent check says this region must offer a way to change the answer, such as the EU and the UK. */
+let allowed = false;
+export const adsAllowed = () => allowed;
 let choicesNeeded = false;
 
 export async function admob() {
@@ -12,9 +14,10 @@ export async function admob() {
     // A size comes with each loaded ad, and 0 when the banner goes.
     await mod.AdMob.addListener(mod.BannerAdPluginEvents.SizeChanged, ({ height }) => reserveAdSpace(height));
     // The consent form shows once in the regions that need it, such as the EU and the UK.
-    const consent = await mod.AdMob.requestConsentInfo();
+    let consent = await mod.AdMob.requestConsentInfo();
     if (consent.isConsentFormAvailable && consent.status === mod.AdmobConsentStatus.REQUIRED)
-      await mod.AdMob.showConsentForm();
+      consent = await mod.AdMob.showConsentForm();
+    allowed = consent.canRequestAds;
     choicesNeeded = String(consent.privacyOptionsRequirementStatus) === 'REQUIRED';
     return mod;
   })().catch((error: unknown) => {

@@ -68,3 +68,16 @@ mise run app:android
 - **Remove ads** the `remove_ads` one-time product of Play Console and `games_remove_ads` of App Store Connect, bought through `@capgo/native-purchases`.
 - **App Store** `mise run app-store-listing` writes the texts, then `mise run app-store-setup` the categories, age rating, price, territories, review notes, the purchase and the shots in `store/screenshots/`.
 - **App Links** `well-known/assetlinks.json` holds the Play app signing certificates, and the build copies it to `/.well-known/` of the site.
+
+## Kinetic on Android
+
+Use a fresh checkout in `apps/games`. Set `PUBLIC_KINETIC_ANDROID=1` and
+`PUBLIC_ADMOB_BANNER_ANDROID=ca-app-pub-3940256099942544/6300978111` for testing.
+Run `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm exec cap sync android`
+and `node scripts/kinetic-android.mjs test`. In `android-kinetic`, run
+`./gradlew assembleDebug` for emulator checks. Discard the checkout afterwards.
+
+For release, set Kinetic's own banner before building the pages and set
+`KINETIC_ADMOB_APP_ID`. Pass `release` in place of `test` and sign both outputs
+with the Kinetic release key. Check that consent and the banner appear only
+in the menu and that airplane mode still allows opening the workshop.

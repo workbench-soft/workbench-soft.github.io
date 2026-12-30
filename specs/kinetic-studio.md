@@ -131,4 +131,10 @@ project in `apps/games` and bundle the same 2D and 3D game.
       rotation, consent and offline play on Android before publishing. Verify the
       release and check that the website and Games still open normally.
 
-Next action: check the Android entry page and app identity in an isolated build.
+- [x] KAN01a. Stage a separate Android project. The fixture test in
+      `apps/games/scripts/check-kinetic-android.mjs` checks the package, local entry,
+      original Games entry and rejection of missing or reused Games credentials.
+- [x] KAN02a. Connect menu ads to the shared consent gate in the Android build.
+      Focused TypeScript and Oxlint checks passed. Device checks remain open.
+
+Next action: build the APK, then verify KAN01 and KAN02 on Android.
