@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContext, runInContext } from 'node:vm';
-import { callPage } from './paint-safari-session.mjs';
+import { callPage, openSession } from './paint-safari-session.mjs';
 
 function limitedDriver() {
   const page = createContext();
@@ -33,6 +33,21 @@ test('large project files and canvas snapshots cross WebDriver without losing by
   assert.deepEqual(snapshot, { file: project, art: canvas, length: project.length });
   assert.equal(title, label);
   assert.equal(session.transfers(), 0);
+});
+
+test('a lost WebDriver reply names the command and stops the unusable session', async (t) => {
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', (url) => {
+    const path = new URL(url).pathname;
+    requests.push(path);
+    if (path === '/session') return Promise.resolve(Response.json({ value: { sessionId: 'test-session' } }));
+    if (path.endsWith('/timeouts')) return Promise.resolve(Response.json({ value: null }));
+    return Promise.reject(new DOMException('The driver timed out', 'TimeoutError'));
+  });
+  const session = await openSession('http://driver.test', {});
+  await assert.rejects(session.post('/execute/async', {}), /POST \/session\/execute\/async: The driver timed out/);
+  await assert.rejects(session.get('/screenshot'), /POST \/session\/execute\/async: The driver timed out/);
+  assert.deepEqual(requests, ['/session', '/session/test-session/timeouts', '/session/test-session/execute/async']);
 });
 
 test('small results, undefined and page errors keep their existing meanings', async () => {
