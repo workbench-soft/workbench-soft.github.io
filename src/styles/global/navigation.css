@@ -1,0 +1,39 @@
+.skip {
+  position: absolute;
+  left: -999px;
+  top: var(--wbs-spacing-sm);
+  background: var(--cyan);
+  color: var(--bg);
+  display: grid;
+  align-items: center;
+  min-height: var(--wbs-size-control-minimum);
+  max-width: calc(100% - 2 * var(--wbs-spacing-sm));
+  padding: var(--wbs-spacing-sm) var(--wbs-spacing-md);
+  overflow-wrap: anywhere;
+  z-index: 100;
+}
+.skip:focus {
+  left: var(--wbs-spacing-sm);
+}
+
+/* Reading progress, driven by the page scroll. */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 60;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--lime));
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
