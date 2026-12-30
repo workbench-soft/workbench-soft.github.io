@@ -142,4 +142,7 @@ project in `apps/games` and bundle the same 2D and 3D game.
 - [x] KAN03a. [Android build](../.github/workflows/kinetic-android.yml) on main.
       The live web release reported ff57aa78 after the Android integration.
 
-Next action: verify the packaged app on Android and configure release credentials.
+- [x] KAN03b. [Test APK](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52695653049)
+      built successfully. The packaged entry points at Kinetic.
+
+Next action: confirm the emulator sees the offline menu and provision release IDs.

@@ -80,3 +80,7 @@ jobs:
           path: |
             apps/games/android-kinetic/app/build/outputs/apk/**/*.apk
             apps/games/android-kinetic/app/build/outputs/bundle/**/*.aab
+
+      - if: ${{ !inputs.release }}
+        uses: ./.github/actions/kinetic-launch
+        timeout-minutes: 12
