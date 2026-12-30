@@ -55,3 +55,25 @@ writeFileSync(config, JSON.stringify({ ...JSON.parse(read(config)), appId: id, a
 const root = main + '/assets/public';
 if (!existsSync(root + '/games/kinetic/index.html')) throw Error('Missing bundled Kinetic page');
 replace(root + '/index.html', '/games/index.html', '/games/kinetic/index.html');
+
+const version = process.env.KINETIC_VERSION;
+if (version) {
+  if (!/^\d{4}\.\d{2}\.\d{2}\.\d+$/.test(version)) throw Error('Invalid Kinetic version');
+  replace(app + '/build.gradle', 'versionName "1.0"', 'versionName "' + version + '"');
+}
+if (process.env.PUBLIC_KINETIC_DIRECT === '1') {
+  const dir = main + '/java/com/workbenchsoft/games';
+  cpSync(fileURLToPath(new URL('../kinetic-android/direct/', import.meta.url)), dir, { recursive: true });
+  replace(
+    dir + '/GamesActivity.kt',
+    'registerPlugin(KineticMembership::class.java)',
+    'registerPlugin(KineticUpdate::class.java)\n        registerPlugin(KineticMembership::class.java)',
+  );
+  const permissions = ['ACCESS_NETWORK_STATE', 'REQUEST_INSTALL_PACKAGES', 'POST_NOTIFICATIONS'];
+  replace(
+    main + '/AndroidManifest.xml',
+    '</manifest>',
+    permissions.map((name) => '    <uses-permission android:name="android.permission.' + name + '" />').join('\n') +
+      '\n</manifest>',
+  );
+}

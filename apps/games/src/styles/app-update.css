@@ -1,0 +1,42 @@
+#kinetic-update {
+  position: fixed;
+  inset-block-start: env(safe-area-inset-top, 0px);
+  inset-inline: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+#kinetic-update > * {
+  pointer-events: auto;
+}
+.wbs-app-update,
+#kinetic-update dialog {
+  color: CanvasText;
+  background: Canvas;
+  padding: 1rem;
+  max-width: min(32rem, 95vw);
+  margin-inline: auto;
+  border: 1px solid currentColor;
+  border-radius: var(--wbs-component-button-radius);
+}
+.wbs-app-update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.wbs-app-update progress {
+  display: block;
+  width: 100%;
+  accent-color: Highlight;
+}
+#kinetic-update button {
+  min-height: 44px;
+  margin: 0.25rem;
+}
+#kinetic-update dialog {
+  margin: auto;
+}
+#kinetic-update dialog::backdrop {
+  background: color-mix(in srgb, Canvas 70%, transparent);
+}

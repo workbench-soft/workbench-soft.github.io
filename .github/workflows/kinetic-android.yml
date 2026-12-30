@@ -54,25 +54,15 @@ jobs:
       - name: Bundle the game
         env:
           KINETIC_ADMOB_APP_ID: ${{ vars.KINETIC_ADMOB_APP_ID }}
-        run: |
-          mise x -- pnpm install --frozen-lockfile
-          mise x -- node scripts/check-kinetic-android.mjs
-          mise x -- pnpm build
-          mise x -- pnpm exec cap sync android
-          mise x -- node scripts/kinetic-android.mjs "$MODE"
-      - name: Build with Google test ads
-        if: env.MODE == 'test'
-        run: |
-          cd android-kinetic
-          ./gradlew --no-daemon assembleDebug
-          apk=app/build/outputs/apk/debug/app-debug.apk
-          unzip -p "$apk" assets/public/index.html | grep -F '/games/kinetic/index.html'
+        uses: ./.github/actions/kinetic-stage
       - id: sign
         if: env.MODE == 'release'
         env:
           STORE: ${{ secrets.KINETIC_ANDROID_KEYSTORE_BASE64 }}
           PASSWORD: ${{ secrets.KINETIC_ANDROID_KEYSTORE_PASSWORD }}
         uses: ./.github/actions/kinetic-sign
+      - name: Verify store and direct packages
+        run: mise x -- node scripts/verify-kinetic-packages.mjs "$MODE"
       - if: steps.sign.outputs.signed == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
@@ -84,7 +74,7 @@ jobs:
           if-no-files-found: error
           path: |
             apps/games/android-kinetic/app/build/outputs/apk/**/*.apk
-            apps/games/android-kinetic/app/build/outputs/bundle/**/*.aab
+            apps/games/android-play/app/build/outputs/bundle/**/*.aab
       - if: env.MODE == 'test'
         uses: ./.github/actions/kinetic-launch
         timeout-minutes: 12

@@ -176,4 +176,6 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN06a. Connected non-consumable remove_ads, localized store price, purchase restoration and cached offline ownership. Strict TypeScript and all 12 focused tests passed. Play sandbox confirmation remains open.
 
-Next Android action: isolate direct updates from Google Play.
+- [x] KAN07a. Separated APK and AAB builds, added the Web App Update adapter, persisted Android transfers, metered prompts, cancellation, release selection and package checks. All 14 focused tests and strict TS passed. CI verifies compiled packages.
+
+Next Android action: verify both binaries and emulator startup, then check live store credentials.

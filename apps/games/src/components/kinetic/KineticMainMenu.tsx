@@ -87,6 +87,7 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
           }}
         />
       )}
+      {section === 'settings' && import.meta.env.PUBLIC_KINETIC_DIRECT === '1' && <div id="kinetic-update-settings" />}
       <KineticPrivacyLink locale={t.lang} />
     </div>
   );

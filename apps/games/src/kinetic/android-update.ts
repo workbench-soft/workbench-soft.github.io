@@ -1,0 +1,98 @@
+import { App } from '@capacitor/app';
+import { CapacitorHttp } from '@capacitor/core';
+import { latest } from '../game/kinetic-release.ts';
+import { actions } from './android-actions-copy.ts';
+import { updateView } from './android-update-view.ts';
+
+import { bridge, type State } from './android-update-bridge.ts';
+const url = 'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/releases?per_page=100';
+
+export async function mountUpdates() {
+  await import('../styles/app-update.css');
+  const ui = updateView(),
+    a = actions(),
+    info = await App.getInfo();
+  let busy = false,
+    active = true,
+    timer = 0,
+    epoch = 0;
+  const result = ui.settings(() => void check(true));
+  const schedule = () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => void check(false), 650);
+  };
+  async function stop(s: State, restart = false) {
+    ++epoch;
+    clearTimeout(timer);
+    ui.clear();
+    busy = true;
+    try {
+      await bridge.cancel({ id: s.id });
+      if (restart) {
+        await bridge.start({ version: s.version, size: s.size, mobile: true });
+        schedule();
+      }
+    } catch {
+      result(a.retry);
+    } finally {
+      busy = false;
+    }
+  }
+  async function check(manual: boolean) {
+    if (busy || !active) return;
+    busy = true;
+    const request = epoch;
+    try {
+      if (manual) result('');
+      const s = await bridge.state();
+      if (request !== epoch) return;
+      if (s.id) {
+        if (s.status === 16) {
+          await stop(s);
+          result(a.retry);
+          return;
+        }
+        if (s.status === 8) {
+          ui.clear();
+          if (await ui.ask('Kinetic ' + s.version, a.install)) {
+            await bridge.install({ id: s.id });
+          } else await stop(s);
+          return;
+        }
+        ui.meter(
+          s,
+          () => void stop(s),
+          () => void stop(s, true),
+        );
+        schedule();
+        return;
+      }
+      ui.clear();
+      const response = await CapacitorHttp.get({ url, connectTimeout: 6000, readTimeout: 6000 });
+      if (response.status !== 200 || !Array.isArray(response.data)) throw Error();
+      const apk = latest(response.data, Number(info.build));
+      if (!active || request !== epoch) return;
+      if (!apk) {
+        if (manual) result(a.current + ' · ' + info.version);
+        return;
+      }
+      const size = new Intl.NumberFormat(a.lang, { maximumFractionDigits: 1 }).format(apk.size / 1e6);
+      const message = info.version + ' → ' + apk.version + ' · ' + size + ' MB';
+      if (await ui.ask(message, a.download, !s.wifi)) {
+        await bridge.start({ ...apk, mobile: !s.wifi });
+        schedule();
+      }
+    } catch {
+      if (manual) result(a.retry);
+      ui.clear();
+    } finally {
+      busy = false;
+    }
+  }
+  window.addEventListener('pagehide', () => {
+    active = false;
+    clearTimeout(timer);
+  });
+  await App.addListener('resume', () => void check(false));
+  await check(false);
+}
