@@ -157,3 +157,17 @@ project in `apps/games` and bundle the same 2D and 3D game.
 
 Next action: provision Kinetic AdMob IDs and signing credentials, then check
 live consent, rotation, banner removal and upgrade persistence before release.
+
+## Android release readiness
+
+- [ ] KAN04. Build on game changes. Publish a signed Kinetic APK from trusted
+      main when keys and dedicated IDs exist. Keep test packages out of releases.
+- [ ] KAN05. Use the same Kinetic mark on the launcher and splash, with
+      adaptive masking. Leave Games branding unchanged.
+- [ ] KAN06. Offer one permanent ad removal purchase with the store price.
+      Restore ownership after reinstall, tolerate offline starts and cancellations.
+- [ ] KAN07. Offer updates on launch, resume and manual checks in direct APKs.
+      Show transfer progress, cancellation and mobile network consent. Keep all
+      external installation permissions and update code outside the Play AAB.
+
+Next action: prepare release automation, then verify the two distributions.
