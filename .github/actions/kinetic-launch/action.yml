@@ -22,6 +22,12 @@ runs:
         trap 'tail -30 "$RUNNER_TEMP/emulator.log"; adb emu kill || true' EXIT
         timeout 120 adb wait-for-device
         timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+        adb shell wm size 720x1280
+        adb shell wm density 320
+        for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
+          adb shell settings put global "$scale" 0
+        done
+        adb shell wm dismiss-keyguard
         adb shell input keyevent 82
         adb shell cmd connectivity airplane-mode enable
         adb shell svc wifi disable
@@ -30,6 +36,11 @@ runs:
         for attempt in {1..20}; do
           adb shell uiautomator dump /sdcard/menu.xml || true
           adb shell cat /sdcard/menu.xml > "$RUNNER_TEMP/menu.xml" || true
+          if grep -Fq "Pixel Launcher isn't responding" "$RUNNER_TEMP/menu.xml"; then
+            adb shell am force-stop com.google.android.apps.nexuslauncher
+            adb shell am start -W -n com.workbenchsoft.kinetic/com.workbenchsoft.games.GamesActivity
+            continue
+          fi
           if grep -Eiq 'Campaigns|Lessons|Free workshop' "$RUNNER_TEMP/menu.xml"; then
             adb shell dumpsys activity activities > "$RUNNER_TEMP/activity.txt"
             grep -E '[Rr]esumedActivity.*com.workbenchsoft.kinetic' "$RUNNER_TEMP/activity.txt"
