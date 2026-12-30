@@ -10,6 +10,7 @@ import { installInpaintDialog } from './mount-inpaint-dialog';
 import { installKeepFocus } from './keep-focus';
 import { initializeFocusParity } from '../editor/focus-parity';
 import { initializeNativeSelection } from '../editor/native-selection';
+import { initializeViewportClickGuard } from '../editor/viewport-click-guard';
 import { installCanvasKeys } from './install-canvas-keys';
 import { installSharedRooms } from '../collaboration/install-shared-rooms';
 import { installShellText } from './shell-text';
@@ -39,7 +40,9 @@ function installParts() {
   installFileToolbar();
   installViewportControls();
   installKeepFocus(document);
+  const viewport = document.getElementById('viewport')!;
+  initializeViewportClickGuard(viewport, document.getElementById('stage')!);
   initializeFocusParity(document);
-  initializeNativeSelection(document.getElementById('viewport')!);
+  initializeNativeSelection(viewport);
   installCanvasKeys(document);
 }

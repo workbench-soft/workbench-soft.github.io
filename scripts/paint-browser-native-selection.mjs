@@ -23,8 +23,30 @@ export async function verifyNativeSelection(browser, url) {
         assert.equal(text, '', `A ${tool} drag to ${x},${y} selects no text of the page`);
       }
     }
+    await verifyDragRelease(page);
     console.log('Canvas drags select no text of the page');
   } finally {
     await page.close();
   }
+}
+
+async function verifyDragRelease(page) {
+  await page.locator('[data-tool="rectSelect"]').click();
+  const stage = await page.locator('#stage').boundingBox();
+  const ellipse = page.locator('[data-tool="ellipseSelect"]');
+  const button = await ellipse.boundingBox();
+  await page.mouse.move(stage.x + 80, stage.y + 80);
+  await page.mouse.down();
+  await page.mouse.move(Math.floor(button.x + button.width / 2), Math.floor(button.y + button.height / 2), {
+    steps: 8,
+  });
+  await page.mouse.up();
+  assert.equal(await ellipse.getAttribute('aria-pressed'), 'false', 'A canvas drag does not press the tool under it');
+  assert.equal(
+    await page.locator('#stage').evaluate((stage) => stage === document.activeElement),
+    true,
+    'The canvas keeps focus after a drag',
+  );
+  await ellipse.click();
+  assert.equal(await ellipse.getAttribute('aria-pressed'), 'true', 'A direct click still selects the tool');
 }
