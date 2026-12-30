@@ -281,7 +281,9 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       Safari reported a finger stroke, then the scripted Undo check failed
       the exact pixel comparison. The revised check waits for the stroke to
       enter history, activates Undo through Safari and waits for Redo before
-      comparing every pixel. A fresh `target=iphone`, `steps=touch` run is pending.
+      comparing every pixel. [The revised run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52840660948/job/163573191411)
+      timed out waiting for Undo to enable. The next `target=iphone`, `steps=touch`
+      run records pointer capture, release and cancellation alongside history state.
 - [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.
