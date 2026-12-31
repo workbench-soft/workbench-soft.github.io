@@ -4,7 +4,12 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const BUNDLE = 'com.workbenchsoft.games';
+// Append --kinetic to select the standalone app and its matching listing together.
+const cliArgs = process.argv.slice(2);
+if (cliArgs.length && (cliArgs.length !== 1 || cliArgs[0] !== '--kinetic')) throw new Error('Expected only --kinetic');
+const kinetic = cliArgs.length === 1;
+const BUNDLE = kinetic ? 'com.workbenchsoft.kinetic' : 'com.workbenchsoft.games';
+const listing = kinetic ? 'store/kinetic-app-store-listing.json' : 'store/app-store-listing.json';
 type Doc = { data: { id: string; attributes: Record<string, string> }[] | { id: string } };
 
 /** One call through asc.ts of the workspace repo, which signs the token with the vault key. */
@@ -28,7 +33,7 @@ function upsert(type: string, rowsPath: string, parent: [string, string], locale
 }
 
 if (import.meta.main) {
-  const { urls, locales } = JSON.parse(readFileSync('store/app-store-listing.json', 'utf8')) as {
+  const { urls, locales } = JSON.parse(readFileSync(listing, 'utf8')) as {
     urls: Record<string, string>;
     locales: Record<string, Record<string, string>>;
   };

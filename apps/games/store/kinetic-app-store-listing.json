@@ -1,0 +1,72 @@
+{
+  "urls": {
+    "supportUrl": "https://games.workbench-soft.com/games/about/",
+    "marketingUrl": "https://games.workbench-soft.com/games/kinetic/",
+    "privacyPolicyUrl": "https://games.workbench-soft.com/games/privacy/"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Kinetic: Physics Puzzles",
+      "subtitle": "Build machines in 2D and 3D",
+      "keywords": "ball,ramp,lever,marble,gravity,sandbox,mechanics,engineering,chain reaction",
+      "promotionalText": "Build machines in 2D and 3D. Get the ball to its goal.",
+      "description": "Can a single ramp set a whole machine in motion? Place a ramp, turn a lever and press Play. Watch where the ball goes, then adjust the angle and try again.\n\nFollow the campaign or build your own contraptions in the workshop. Switch between flat puzzles and spatial challenges. Save your designs on this device and return to them later."
+    },
+    "ru": {
+      "name": "Kinetic: Мир физики",
+      "subtitle": "Мастерская механизмов",
+      "keywords": "шарик,рычаг,головоломки,гравитация,конструктор",
+      "promotionalText": "Собирайте механизмы в 2D и 3D и доведите шарик до цели.",
+      "description": "Что произойдёт, если чуть наклонить рампу? Поставьте рычаг, запустите механизм и проследите за шариком. Меняйте расположение деталей, пока всё не заработает.\n\nПроходите кампанию или стройте собственные машины в мастерской. Решайте плоские и объёмные головоломки. Сохраняйте конструкции на устройстве и возвращайтесь к ним позже."
+    },
+    "de-DE": {
+      "name": "Kinetic: Physikrätsel",
+      "subtitle": "Maschinen in 2D und 3D bauen",
+      "keywords": "Kugel,Hebel,Rampe,Mechanik,Schwerkraft,Kettenreaktion",
+      "promotionalText": "Baue Maschinen in 2D und 3D und bringe die Kugel ins Ziel.",
+      "description": "Wie weit rollt die Kugel, wenn du die Rampe neigst? Setze einen Hebel ein, starte die Maschine und beobachte, was passiert.\n\nLöse Aufgaben in der Kampagne oder baue eigene Maschinen in der Werkstatt. Speichere deine Entwürfe auf diesem Gerät."
+    },
+    "fr-FR": {
+      "name": "Kinetic : Défis de physique",
+      "subtitle": "Des machines en 2D et 3D",
+      "keywords": "bille,rampe,levier,gravité,mécanique,casse-tête",
+      "promotionalText": "Construisez des machines en 2D et 3D pour guider la bille vers le but.",
+      "description": "Inclinez une rampe, placez un levier et lancez la machine. Observez la trajectoire de la bille et ajustez chaque pièce.\n\nAvancez dans la campagne ou inventez vos propres machines dans l’atelier. Enregistrez vos créations sur cet appareil."
+    },
+    "es-ES": {
+      "name": "Kinetic: Retos de física",
+      "subtitle": "Crea máquinas en 2D y 3D",
+      "keywords": "bola,rampa,palanca,gravedad,ingeniería,rompecabezas",
+      "promotionalText": "Construye máquinas en 2D y 3D y lleva la bola a la meta.",
+      "description": "Inclina una rampa, coloca una palanca y pon en marcha la máquina. Observa el recorrido de la bola y ajusta las piezas.\n\nResuelve los retos de la campaña o inventa tus propias máquinas en el taller. Guarda tus diseños en este dispositivo."
+    },
+    "zh-Hans": {
+      "name": "Kinetic：物理解谜",
+      "subtitle": "在二维和三维空间搭建机械装置",
+      "keywords": "小球,斜坡,杠杆,重力,沙盒,机械,连锁反应",
+      "promotionalText": "搭建二维和三维机械装置，让小球顺利到达终点。",
+      "description": "调整斜坡角度，放好杠杆，启动机器。观察小球的轨迹，再试试改变零件的位置。\n\n挑战关卡，或在工坊中自由设计机器。作品保存在本设备上，随时可以继续搭建。"
+    },
+    "ja": {
+      "name": "Kinetic：物理パズル",
+      "subtitle": "2Dと3Dで仕掛けを作ろう",
+      "keywords": "ボール,坂道,てこ,重力,装置,連鎖,工作",
+      "promotionalText": "2Dと3Dで仕掛けを作り、ボールをゴールまで導こう。",
+      "description": "坂の角度を変え、てこを置いて装置を動かしてみよう。ボールの軌道を観察し、部品の位置を調整しよう。\n\nキャンペーンに挑戦したり、工房で自由に装置を作ったりできます。設計はこの端末に保存できます。"
+    },
+    "ko": {
+      "name": "Kinetic: 물리 퍼즐",
+      "subtitle": "2D와 3D로 기계 만들기",
+      "keywords": "공,경사로,지렛대,중력,장치,연쇄반응",
+      "promotionalText": "2D와 3D로 기계를 만들어 공을 목표 지점까지 보내세요.",
+      "description": "경사로의 각도를 바꾸고 지렛대를 배치한 뒤 기계를 작동해 보세요. 공이 움직이는 경로를 보며 부품을 조정하세요.\n\n캠페인에 도전하거나 작업실에서 자유롭게 기계를 만들어 보세요. 설계는 이 기기에 저장할 수 있습니다."
+    },
+    "no": {
+      "name": "Kinetic: Fysikkoppgaver",
+      "subtitle": "Bygg maskiner i 2D og 3D",
+      "keywords": "kule,rampe,vektstang,tyngdekraft,mekanikk,kjedereaksjon",
+      "promotionalText": "Bygg maskiner i 2D og 3D og få kulen i mål.",
+      "description": "Vipp rampen, plasser en vektstang og start maskinen. Se hvor kulen ruller og juster delene.\n\nLøs oppgavene i kampanjen eller lag egne maskiner i verkstedet. Lagre det du bygger på denne enheten."
+    }
+  }
+}
