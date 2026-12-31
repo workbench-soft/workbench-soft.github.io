@@ -18,9 +18,8 @@ name: Launch Kinetic and open the workshop
     commands:
       - tapOn: "Don't sell or share my data"
       - tapOn: 'Save and close'
-      - extendedWaitUntil:
-          notVisible: 'Save and close'
-          timeout: 15000
+      - waitForAnimationToEnd:
+          timeout: 10000
 - takeScreenshot: kinetic-menu
 - tapOn: 'Free workshop 2D.*'
 - extendedWaitUntil:
@@ -28,7 +27,7 @@ name: Launch Kinetic and open the workshop
     timeout: 45000
 - assertNotVisible: 'Free workshop 2D.*'
 - takeScreenshot: kinetic-workshop
-- pressKey: Home
+- pressKey: home
 - launchApp:
     stopApp: false
 - extendedWaitUntil:

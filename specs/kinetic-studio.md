@@ -241,3 +241,9 @@ the domain root. Both AdMob listing links and readiness checks remain open.
       built and launched Kinetic. Maestro rejected the resume command before
       running the flow. The flow now uses Home and launches without stopping
       the app. The same workshop must remain open after resume.
+
+[Run 52929369496](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52929369496)
+ran Maestro after the parser fix. The screenshot confirmed that the US
+privacy form closed, but its former button remained in the accessibility
+snapshot. The test now waits for the transition and requires a successful
+tap into the workshop before checking resume.
