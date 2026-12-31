@@ -18,7 +18,7 @@ export function privacyInfo(contact: string) {
         {
           h: 'Ads',
           p: [
-            'Kinetic checks ad removal purchases through Google Play and stores the result on this device. Direct Android installations contact GitHub to check for and download updates.',
+            'Kinetic checks purchases that remove ads through Google Play or the App Store. The result stays on this device. When Kinetic runs on iOS, it requests non-personalized ads. Direct Android installations contact GitHub to check for and download updates.',
             'The site shows ads from Google AdSense, and the Android and iOS apps show ads from Google AdMob. Google may use cookies or device identifiers to pick and measure ads.',
             'In the EU, the UK and Switzerland a consent message asks before personal ads show. In the apps, the Ad privacy choices button on this page changes the answer. Read how Google uses data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.',
           ],
@@ -53,7 +53,7 @@ export function privacyInfo(contact: string) {
         {
           h: 'Реклама',
           p: [
-            'Kinetic проверяет покупку отключения рекламы через Google Play и сохраняет результат на устройстве. При прямой установке APK приложение обращается к GitHub для проверки и загрузки обновлений.',
+            'Kinetic проверяет покупку отключения рекламы через Google Play или App Store. Результат хранится на устройстве. На iOS Kinetic запрашивает неперсонализированную рекламу. При прямой установке APK приложение обращается к GitHub для проверки и загрузки обновлений.',
             'Сайт показывает рекламу Google AdSense, а приложения для Android и iOS показывают рекламу Google AdMob. Google может использовать cookie или идентификаторы устройства, чтобы подбирать и измерять рекламу.',
             'В ЕС, Великобритании и Швейцарии перед персональной рекламой появляется запрос согласия. В приложениях ответ меняет кнопка «Настройки рекламы» на этой странице. Как Google использует данные: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.',
           ],
