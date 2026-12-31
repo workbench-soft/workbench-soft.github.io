@@ -282,8 +282,12 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       the exact pixel comparison. The revised check waits for the stroke to
       enter history, activates Undo through Safari and waits for Redo before
       comparing every pixel. [The revised run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52840660948/job/163573191411)
-      timed out waiting for Undo to enable. The next `target=iphone`, `steps=touch`
-      run records pointer capture, release and cancellation alongside history state.
+      timed out waiting for Undo to enable.
+      [The touch trace](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52876645392/job/163694993444)
+      showed pointer capture but no lift at the first snapshot. Undo stayed disabled.
+      WebDriver now pauses before and after lifting the finger. The check waits for
+      pointerup before reading pixels and prints the trace if the lift is missing.
+      Run `target=iphone`, `steps=touch` again to verify the gesture (WBS-34).
 - [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.

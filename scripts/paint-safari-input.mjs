@@ -52,7 +52,10 @@ export function pageInput(session, { pointer = 'mouse', control = 'Control' } = 
       gesture.push({ type: 'pointerDown', button: 0 });
     },
     async up() {
-      const actions = [...gesture, { type: 'pointerUp', button: 0 }];
+      // Give the simulator separate ticks for the final move, lift and gesture completion.
+      const pause = { type: 'pause', duration: 100 };
+      const lift = { type: 'pointerUp', button: 0 };
+      const actions = [...gesture, ...(pointer === 'touch' ? [pause, lift, pause] : [lift])];
       [held, gesture] = [false, []];
       await act([{ type: 'pointer', id: pointer, parameters: { pointerType: pointer }, actions }]);
       // A browser ignores a tap within 0.1 s of a finger stroke. No hand is that fast.

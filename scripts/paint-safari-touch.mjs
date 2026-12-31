@@ -40,6 +40,14 @@ export async function verifySafariTouch(browser, url) {
   const start = await snapshot(tab);
   assert.equal(start.undo, false, 'The fresh document has no history');
   await drag(page, { x: 200, y: 200 }, { x: 700, y: 200 });
+  try {
+    await page.waitForFunction(() => window.paintTouchTrace.some(({ type }) => type === 'pointerup'), undefined, {
+      timeout: 5000,
+    });
+  } catch (error) {
+    console.log('Incomplete iPhone stroke:', await page.evaluate(() => window.paintTouchTrace));
+    throw error;
+  }
   const stroke = await snapshot(tab);
   const events = await page.evaluate(() => window.paintTouchTrace);
   console.log('iPhone stroke events and history:', JSON.stringify({ events, undo: stroke.undo, redo: stroke.redo }));
