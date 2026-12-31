@@ -3,10 +3,8 @@ import { CapacitorHttp } from '@capacitor/core';
 import { latest } from '../game/kinetic-release.ts';
 import { actions } from './android-actions-copy.ts';
 import { updateView } from './android-update-view.ts';
-
 import { bridge, type State } from './android-update-bridge.ts';
 const url = 'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/releases?per_page=100';
-
 export async function mountUpdates() {
   await import('../styles/app-update.css');
   const ui = updateView();
@@ -17,9 +15,10 @@ export async function mountUpdates() {
   let timer = 0,
     epoch = 0;
   const result = ui.settings(() => void check(true));
-  const schedule = () => {
+  const schedule = (delay = 650) => {
+    if (!active) return;
     clearTimeout(timer);
-    timer = window.setTimeout(() => void check(false), 650);
+    timer = window.setTimeout(() => void check(false), delay);
   };
   async function stop(s: State, restart = false) {
     ++epoch;
@@ -44,8 +43,12 @@ export async function mountUpdates() {
     const request = epoch;
     try {
       if (manual) result('');
-      const s = await bridge.state();
-      if (request !== epoch) return;
+      const s = await bridge.state().catch(() => undefined);
+      if (!active || request !== epoch) return;
+      if (!s) {
+        if (manual) result(a.retry);
+        return schedule(5000);
+      }
       if (s.id) {
         if (s.status === 16 || s.version === info.version) {
           await stop(s);
@@ -54,9 +57,8 @@ export async function mountUpdates() {
         }
         if (s.status === 8) {
           ui.clear();
-          if (await ui.ask('Kinetic ' + s.version, a.install)) {
-            await bridge.install({ id: s.id });
-          } else await stop(s);
+          if (await ui.ask('Kinetic ' + s.version, a.install)) await bridge.install({ id: s.id });
+          else await stop(s);
           return;
         }
         ui.meter(
@@ -64,8 +66,7 @@ export async function mountUpdates() {
           () => void stop(s),
           () => void stop(s, true),
         );
-        schedule();
-        return;
+        return schedule();
       }
       ui.clear();
       const response = await CapacitorHttp.get({ url, connectTimeout: 6000, readTimeout: 6000 });
@@ -83,6 +84,7 @@ export async function mountUpdates() {
         schedule();
       }
     } catch {
+      if (!active || request !== epoch) return;
       if (manual) result(a.retry);
       ui.clear();
     } finally {

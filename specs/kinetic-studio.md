@@ -184,6 +184,8 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN07c. All 20 focused tests passed, including three accessibility audits. The repository checker reported zero missing checks. [Build 13](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52765875445) opened the direct APK offline. No production signing or ad IDs were present.
 
+- [x] KAN07d. Keep the APK progress and cancel controls during a failed Android status read. Retry after five seconds. Two regression tests reproduced the failure and now pass with seven store and release tests.
+
 Next Android action: verify updates over an existing signed installation and Play billing with configured accounts.
 
 ## Kinetic on the mobile stores
