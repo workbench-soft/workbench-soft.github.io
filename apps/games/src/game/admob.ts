@@ -41,13 +41,15 @@ export function setDevAdsShown(on: boolean): void {
 export async function syncBanner(visible: boolean): Promise<void> {
   wanted = visible;
   const call = ++calls;
-  if (import.meta.env.PUBLIC_KINETIC_ANDROID === '1' && !visible && !shown) return;
+  const kineticIos = import.meta.env.PUBLIC_KINETIC_IOS === '1';
+  const kinetic = kineticIos || import.meta.env.PUBLIC_KINETIC_ANDROID === '1';
+  if (kinetic && !visible && !shown) return;
   try {
     await readDevLinks();
     const dev = isDevDevice();
     const show = visible && (!dev || devAdsShown());
     const mod = await admob();
-    if (import.meta.env.PUBLIC_KINETIC_ANDROID === '1' && (call !== calls || (show && !adsAllowed()))) return;
+    if (kinetic && (call !== calls || (show && !adsAllowed()))) return;
     const platform =
       (globalThis as { Capacitor?: { getPlatform(): string } }).Capacitor?.getPlatform() === 'ios' ? 'ios' : 'android';
     if (show && !shown) {
@@ -61,6 +63,7 @@ export async function syncBanner(visible: boolean): Promise<void> {
         position: mod.BannerAdPosition.BOTTOM_CENTER,
         margin: 0,
         isTesting: id === TEST_BANNER[platform],
+        ...(kineticIos ? { npa: true } : {}),
       }).catch((error: unknown) => {
         if (call === calls) shown = false;
         throw error;

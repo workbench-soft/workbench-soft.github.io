@@ -211,3 +211,11 @@ Keep the Games apps and web entry points on their existing identities. Kinetic k
 ### Continuation
 
 Created on 2026-12-31. Android and iOS AdMob app records and menu banners exist. The Play Console search returned no Kinetic record. App Store Connect returned a sign-in page. KMS01 and KMS02 can proceed independently.
+
+The iOS branch stages the shared Capacitor project with the Kinetic identifier,
+local entry page and launcher art. Its simulator uses test ads. The workflow
+requires a passing launch and workshop smoke before it starts the upload job.
+The staging fixture verified the bundle identity, local entry, live AdMob ID
+and opaque 1024 px icon. Seven isolated consent and purchase tests passed.
+The App Store purchase uses `kinetic_remove_ads`. StoreKit sandbox tests,
+privacy disclosures and the live store submission are still open.

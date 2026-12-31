@@ -1,0 +1,66 @@
+name: Kinetic iOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kinetic-ios.yml'
+      - 'apps/games/scripts/kinetic-ios*'
+      - 'apps/games/e2e/kinetic-ios/**'
+      - 'apps/games/ios/**'
+  workflow_dispatch:
+    inputs:
+      upload:
+        type: boolean
+        default: false
+        description: Upload the verified Kinetic build to App Store Connect
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-ios-${{ github.ref }}-${{ inputs.upload && 'upload' || 'smoke' }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    uses: workbench-soft/ci/.github/workflows/ios-simulator.yml@main
+    with:
+      kind: capacitor
+      app_dir: apps/games
+      workspace: ios/App/App.xcodeproj
+      scheme: App
+      runner: '["ubuntu-latest"]'
+      ios_runner: '["macos-26"]'
+      flows: e2e/kinetic-ios
+      web_build: >-
+        mise x -- pnpm install --frozen-lockfile &&
+        PUBLIC_KINETIC_IOS=1 PUBLIC_ADMOB_BANNER_IOS=ca-app-pub-3940256099942544/2934735716 mise x -- pnpm build &&
+        mise x -- node scripts/kinetic-ios.mjs test &&
+        mise x -- node scripts/render-ios-images.ts kinetic
+
+  upload:
+    needs: smoke
+    if: github.ref == 'refs/heads/main' && inputs.upload
+    uses: workbench-soft/ci/.github/workflows/ios-simulator.yml@main
+    with:
+      kind: capacitor
+      app_dir: apps/games
+      workspace: ios/App/App.xcodeproj
+      scheme: App
+      runner: '["ubuntu-latest"]'
+      ios_runner: '["macos-26"]'
+      flows: e2e/kinetic-ios
+      marketing_version: '1.0'
+      upload: true
+      web_build: >-
+        mise x -- pnpm install --frozen-lockfile &&
+        PUBLIC_KINETIC_IOS=1 PUBLIC_ADMOB_BANNER_IOS=ca-app-pub-8598703460892343/8558731309 mise x -- pnpm build &&
+        mise x -- node scripts/kinetic-ios.mjs release &&
+        mise x -- node scripts/render-ios-images.ts kinetic
+    secrets:
+      ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+      ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+      ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+      APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}
+      APPLE_DIST_CERT_PASSWORD: ${{ secrets.APPLE_DIST_CERT_PASSWORD }}
