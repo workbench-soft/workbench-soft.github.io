@@ -787,7 +787,7 @@
           "features": [
             [
               "Activación por voz",
-              "Di «Shazam» con el teléfono bloqueado en el bolsillo y un pitido responde. En la pantalla un gran botón brilla mientras espera, llena un anillo mientras escucha y gira mientras guarda."
+              "Di «Hey Shazam» o «Shazam» incluso con la pantalla bloqueada. Permite que la aplicación se muestre sobre otras para reanudar la escucha tras actualizar o reiniciar."
             ],
             [
               "Reconocimiento de canciones",
@@ -818,6 +818,14 @@
             [
               "Widget de pantalla de inicio",
               "Añade el widget desde el lanzador Android. Tócalo para abrir el reconocimiento y solicitar acceso al micrófono si hace falta. No graba ni consulta periódicamente en segundo plano."
+            ],
+            [
+              "Reconocimiento con un toque y recuperación",
+              "Toca para identificar una canción. Si el micrófono está bloqueado, vuelve a intentarlo o abre Ajustes. Al volver, el micrófono sigue apagado."
+            ],
+            [
+              "Aplicación para iPhone",
+              "Identifica una canción con el botón, Siri o el botón de acción. Hey Shazam solo funciona en Android."
             ]
           ]
         },

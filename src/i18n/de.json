@@ -793,7 +793,7 @@
           "features": [
             [
               "Wecken per Stimme",
-              "Sagen Sie bei gesperrtem Handy in der Tasche „Shazam“, und ein Piepton antwortet. Ein großer Knopf auf dem Bildschirm leuchtet beim Warten, füllt beim Zuhören einen Ring und dreht sich beim Speichern."
+              "Sag „Hey Shazam“ oder „Shazam“, auch bei gesperrtem Bildschirm. Erlaube die Anzeige über anderen Apps, um nach Updates und Neustarts weiterzuhören."
             ],
             [
               "Songerkennung",
@@ -827,6 +827,14 @@
             [
               "Startbildschirm-Widget",
               "Fügen Sie das Widget über den Android-Launcher hinzu. Antippen öffnet die Erkennung, bei Bedarf mit Mikrofonfreigabe. Das Widget zeichnet im Hintergrund nichts auf und fragt nicht regelmäßig ab."
+            ],
+            [
+              "Einmal tippen und erneut versuchen",
+              "Tippe, um einen Song zu erkennen. Bei gesperrtem Mikrofon versuche es erneut oder öffne die Einstellungen. Bei der Rückkehr bleibt das Mikrofon aus."
+            ],
+            [
+              "iPhone-App",
+              "Erkenne einen Song per Taste, Siri oder Aktionstaste. Hey Shazam funktioniert nur auf Android."
             ]
           ]
         },

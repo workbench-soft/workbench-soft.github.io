@@ -7,7 +7,7 @@
     },
     {
       "name": "sherpa-onnx",
-      "role": "nøkkelordsøkeren som hører «Shazam» fra én fraselinje, uten trening."
+      "role": "gjenkjenner begge frasene på telefonen."
     },
     {
       "name": "Signature.kt",
@@ -31,7 +31,7 @@
     }
   ],
   "flow": [
-    "Nøkkelordsøkeren hører «Shazam», tjenesten tar mikrofonen og piper.",
+    "Nøkkelordsøkeren hører «Hey Shazam» eller «Shazam», tjenesten tar mikrofonen og piper.",
     "Fangsten tar opp og bygger fingeravtrykket mens spørringene går til Shazam i bakgrunnen.",
     "Et treff går til Lumiere med broadcast og til Likte sanger i Spotify.",
     "En stemme sier resultatet, og mikrofonen lytter igjen etter hvert vekkeord."
@@ -96,7 +96,7 @@
     ]
   },
   "features": {
-    "Wake by voice": "KeywordAudio.kt kjører sherpa-onnx på linjen i keywords.txt. ListenService.kt holder den delte mikrofonen under fangsten og piper gjennom Voice.kt.",
+    "Wake by voice": "WakeChoice.kt husker valget. WakeReceiver.kt ber om ny start etter oppdatering eller omstart. ResumeActivity.kt sjekker mikrofontilgang før ListenService.kt starter.",
     "Song recognition": "Catch.kt gir rammer på 100 ms til Signature.kt og sender fingeravtrykket ved 3, 6, 9 og 12 sekunder. Shazam.kt leser tittel, artist, album og ISRC. Med ShazamKit SDK og et token tar Recognizer.pick() KitRecognizer.kt og søker i ShazamKit-katalogen.",
     "Liked Songs in Spotify and Lumiere": "Lumiere.kt sender broadcast med artist, tittel, album, ISRC og tid. Spotify.kt søker med ISRC, så med navn, og lagrer i biblioteket.",
     "Spoken answer": "Voice.kt piper og snakker med talesyntesen i Android mens musikken dempes. Bryteren på skjermen slår av stemmen.",
@@ -107,6 +107,8 @@
     "Languages": "Hver tekst som vises eller sies ligger i res/values strings.xml på 9 språk, og CatalogTest sjekker nøklene.",
     "Shared microphone": "WakeShare kobler vekkeappene gjennom en bundet tjeneste. Appen med lavest pakkenavn holder mikrofonen og sender WAKE til appen som eier frasen den hørte.",
     "Wake engine": "wakeword kjører openWakeWord hoder på ONNX Runtime med en kontroll per eier. sherpa søkeren dekker hver frase uten hode, slik SongCatcher gjør nå.",
-    "Home-screen widget": "Android-widgeten sender en eksplisitt og uforanderlig PendingIntent. Aktiviteten behandler gjenkjenningsforespørselen én gang etter gjenopptakelse og bruker den eksisterende handlingen som sjekker tillatelser."
+    "Home-screen widget": "Android-widgeten sender en eksplisitt og uforanderlig PendingIntent. Aktiviteten behandler gjenkjenningsforespørselen én gang etter gjenopptakelse og bruker den eksisterende handlingen som sjekker tillatelser.",
+    "One-tap capture and recovery": "Trykk for å finne én sang. Hvis mikrofonen er sperret, kan du prøve igjen eller åpne innstillingene. Mikrofonen forblir av når du kommer tilbake.",
+    "iPhone app": "Finn en sang med knappen, Siri eller handlingsknappen. Hey Shazam fungerer bare på Android."
   }
 }

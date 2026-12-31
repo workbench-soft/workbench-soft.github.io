@@ -7,7 +7,7 @@
     },
     {
       "name": "sherpa-onnx",
-      "role": "关键词检测器，靠一行短语就能听到“Shazam”，不用训练。"
+      "role": "在手机上识别两条唤醒指令。"
     },
     {
       "name": "Signature.kt",
@@ -31,7 +31,7 @@
     }
   ],
   "flow": [
-    "关键词检测器听到“Shazam”，服务拿到麦克风并发出提示音。",
+    "关键词检测器听到“Hey Shazam”或“Shazam”，服务拿到麦克风并发出提示音。",
     "抓歌时一边录音一边算指纹，后台同时询问 Shazam。",
     "找到的歌通过 broadcast 发给 Lumiere，并存入 Spotify 已点赞歌曲。",
     "语音说出结果，麦克风重新听所有唤醒词。"
@@ -93,7 +93,7 @@
     ]
   },
   "features": {
-    "Wake by voice": "KeywordAudio.kt 用 keywords.txt 的那一行运行 sherpa-onnx。ListenService.kt 在抓歌期间占用共用麦克风，并通过 Voice.kt 发出提示音。",
+    "Wake by voice": "WakeChoice.kt 保存开关状态。更新或重启后，WakeReceiver.kt 请求恢复监听。ResumeActivity.kt 在启动 ListenService.kt 前检查麦克风权限。",
     "Song recognition": "Catch.kt 每次把 100 毫秒交给 Signature.kt，在第 3、6、9、12 秒发出指纹。Shazam.kt 读取歌名、艺人、专辑和 ISRC。有 ShazamKit SDK 和令牌时，Recognizer.pick() 选用 KitRecognizer.kt，在 ShazamKit 曲库中匹配。",
     "Liked Songs in Spotify and Lumiere": "Lumiere.kt 发送带艺人、歌名、专辑、ISRC 和时间的 broadcast。Spotify.kt 先按 ISRC 再按名称搜索，存入资料库。",
     "Spoken answer": "Voice.kt 发出提示音，并用 Android 语音合成说话，同时压低音乐。屏幕上的开关可关掉语音。",
@@ -104,6 +104,8 @@
     "Languages": "所有显示和朗读的文字都在 res/values 的 strings.xml 里，共 9 种语言，CatalogTest 检查键是否一致。",
     "Shared microphone": "WakeShare 通过绑定服务连接各唤醒词应用。包名最小的应用占用麦克风，把 WAKE 发给它听到的唤醒词所属的应用。",
     "Wake engine": "wakeword 在 ONNX Runtime 上运行 openWakeWord 模型，并配有按主人调好的校验器。没有模型的唤醒词由 sherpa 检测器负责，现在的 SongCatcher 就是这样。",
-    "Home-screen widget": "Android 启动器小组件发送显式且不可变的 PendingIntent。活动恢复后只处理一次识别请求，并使用现有的权限检查流程。"
+    "Home-screen widget": "Android 启动器小组件发送显式且不可变的 PendingIntent。活动恢复后只处理一次识别请求，并使用现有的权限检查流程。",
+    "One-tap capture and recovery": "点按即可识别一首歌。若未授予麦克风权限，可以重试或打开设置。返回后麦克风仍保持关闭。",
+    "iPhone app": "使用应用内按钮、Siri 或操作按钮识别歌曲。仅 Android 支持 Hey Shazam。"
   }
 }

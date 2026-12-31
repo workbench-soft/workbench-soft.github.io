@@ -7,7 +7,7 @@
     },
     {
       "name": "sherpa-onnx",
-      "role": "le repérage de mots clés qui entend « Shazam » à partir d’une ligne de phrase, sans entraînement."
+      "role": "détecte les deux phrases sur le téléphone."
     },
     {
       "name": "Signature.kt",
@@ -31,7 +31,7 @@
     }
   ],
   "flow": [
-    "Le repérage entend « Shazam », le service prend le micro et émet un bip.",
+    "Le repérage entend « Hey Shazam » ou « Shazam », le service prend le micro et émet un bip.",
     "La capture enregistre et construit l’empreinte pendant que les requêtes partent vers Shazam en arrière plan.",
     "Un résultat part vers Lumiere par broadcast et vers les titres likés de Spotify.",
     "Une voix dit le résultat, et le micro écoute de nouveau chaque mot de réveil."
@@ -96,7 +96,7 @@
     ]
   },
   "features": {
-    "Wake by voice": "KeywordAudio.kt fait tourner sherpa-onnx sur la ligne de keywords.txt. ListenService.kt tient le micro partagé pendant la capture et émet le bip par Voice.kt.",
+    "Wake by voice": "WakeChoice.kt mémorise le choix. WakeReceiver.kt demande la reprise après une mise à jour ou un redémarrage. ResumeActivity.kt vérifie l’accès au micro avant de lancer ListenService.kt.",
     "Song recognition": "Catch.kt passe des trames de 100 ms à Signature.kt et envoie l’empreinte à 3, 6, 9 et 12 secondes. Shazam.kt lit le titre, l’artiste, l’album et l’ISRC. Avec le SDK ShazamKit et un jeton, Recognizer.pick() prend KitRecognizer.kt et cherche dans le catalogue ShazamKit.",
     "Liked Songs in Spotify and Lumiere": "Lumiere.kt envoie le broadcast avec l’artiste, le titre, l’album, l’ISRC et l’heure. Spotify.kt cherche par ISRC, puis par nom, et ajoute à la bibliothèque.",
     "Spoken answer": "Voice.kt joue le bip et parle par la synthèse vocale d’Android en baissant la musique. L’interrupteur à l’écran coupe la voix.",
@@ -107,6 +107,8 @@
     "Languages": "Chaque texte affiché ou dit est dans res/values strings.xml en 9 langues, et CatalogTest vérifie les clés.",
     "Shared microphone": "WakeShare relie les apps à réveil par un service lié. L’app au plus petit nom de paquet tient le micro et envoie WAKE à l’app dont elle a entendu la phrase.",
     "Wake engine": "wakeword fait tourner les têtes openWakeWord sur ONNX Runtime avec un vérificateur par propriétaire. Le repérage sherpa couvre chaque phrase sans tête, comme SongCatcher aujourd’hui.",
-    "Home-screen widget": "Le widget du lanceur Android envoie un PendingIntent explicite et immuable. Après la reprise, l’activité traite la demande une seule fois via l’action de reconnaissance qui vérifie les autorisations."
+    "Home-screen widget": "Le widget du lanceur Android envoie un PendingIntent explicite et immuable. Après la reprise, l’activité traite la demande une seule fois via l’action de reconnaissance qui vérifie les autorisations.",
+    "One-tap capture and recovery": "Touchez pour identifier un titre. Si le micro est bloqué, réessayez ou ouvrez les réglages. Au retour, le micro reste éteint.",
+    "iPhone app": "Identifiez un titre avec le bouton, Siri ou le bouton Action. Hey Shazam fonctionne uniquement sur Android."
   }
 }

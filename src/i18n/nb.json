@@ -749,7 +749,7 @@
           "features": [
             [
               "Vekking med stemmen",
-              "Si «Shazam» med telefonen låst i lomma, og et pip svarer. På skjermen lyser en stor knapp mens den venter, fyller en ring mens den lytter og snurrer mens den lagrer."
+              "Si «Hey Shazam» eller «Shazam» selv med låst skjerm. Tillat visning over andre apper for å fortsette etter oppdateringer og omstart."
             ],
             [
               "Sanggjenkjenning",
@@ -780,6 +780,14 @@
             [
               "Widget på startskjermen",
               "Legg til widgeten fra Android-startprogrammet. Trykk for å åpne gjenkjenning, med mikrofontillatelse ved behov. Widgeten tar ikke opp lyd eller gjør periodiske oppslag i bakgrunnen."
+            ],
+            [
+              "Gjenkjenning med ett trykk og nytt forsøk",
+              "Trykk for å finne én sang. Hvis mikrofonen er sperret, kan du prøve igjen eller åpne innstillingene. Mikrofonen forblir av når du kommer tilbake."
+            ],
+            [
+              "iPhone-app",
+              "Finn en sang med knappen, Siri eller handlingsknappen. Hey Shazam fungerer bare på Android."
             ]
           ]
         },
