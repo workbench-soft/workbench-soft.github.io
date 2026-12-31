@@ -1,3 +1,4 @@
+import { pinchSimulator } from './paint-safari-pinch.mjs';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { openPage } from './paint-safari-page.mjs';
@@ -62,7 +63,9 @@ export async function launchSafari(name) {
     browserType: () => ({ name: () => (target.driver === 'chromedriver' ? 'chromium' : 'webkit') }),
     async newPage({ viewport } = {}) {
       if (viewport && target.pointer !== 'touch') console.log('view', await fitWindow(session, viewport));
-      return openPage(session, target);
+      const page = openPage(session, target);
+      if (name === 'iphone') page.pinch = pinchSimulator;
+      return page;
     },
     screenshot: () => session.get('/screenshot'),
     async close() {
