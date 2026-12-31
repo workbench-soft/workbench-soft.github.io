@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "1c9fe9d91f75e86a940993862e2f3d5444999b87",
+  "sourceRevision": "b5a19326c3a39354d38f622c1d6efce13f969d02",
   "reactPackage": {
     "name": "@workbench-soft/web-ui",
     "version": "0.34.0"
@@ -576,6 +576,215 @@
           ]
         }
       ]
+    },
+    {
+      "id": "app-update",
+      "kind": "pattern",
+      "name": "App Update",
+      "description": "Show update progress and let people cancel or confirm mobile data use.",
+      "purpose": "Protect mobile data when a download loses Wi-Fi.",
+      "lifecycle": "active",
+      "states": [
+        "loading",
+        "paused"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "The app owns the download."
+            },
+            {
+              "title": "Alternatives",
+              "body": "A store owns the download."
+            },
+            {
+              "title": "Composition",
+              "body": "Mount outside the router and attach to the existing task on return."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "meter",
+              "body": "Required: Show MB and percent when known."
+            },
+            {
+              "title": "cancel",
+              "body": "Required: Stop the current transfer."
+            },
+            {
+              "title": "warning",
+              "body": "Optional: Ask before using mobile data."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "article"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Name the update and the app."
+            },
+            {
+              "title": "Focus",
+              "body": "Keep cancel reachable while loading."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Activate buttons with Enter or Space."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce a network switch without reading every byte."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "download",
+          "purpose": "Keep update actions visible across screens.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.default",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.motion.slow",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.pill",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "card",
+          "relation": "composes"
+        },
+        {
+          "id": "progress",
+          "relation": "composes"
+        },
+        {
+          "id": "button",
+          "relation": "composes"
+        },
+        {
+          "id": "progress",
+          "relation": "relates-to"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "card",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
     },
     {
       "id": "button",
@@ -2435,6 +2644,103 @@
       ]
     },
     {
+      "id": "fast-scroll",
+      "kind": "component",
+      "name": "FastScroll",
+      "description": "A draggable thumb for a vertical scroll container.",
+      "purpose": "Reach distant rows without repeated swipes.",
+      "lifecycle": "active",
+      "states": [
+        "default",
+        "pressed"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "The content can overflow vertically."
+            },
+            {
+              "title": "Alternatives",
+              "body": "The platform already supplies a draggable thumb."
+            },
+            {
+              "title": "Composition",
+              "body": "Wrap the list once with FastScroll. Keep its ref, scroll handlers and safe insets. Use useTouchScrollbar on the scrolling element on Android web."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "viewport",
+              "body": "Required: Host one scrollable child."
+            },
+            {
+              "title": "thumb",
+              "body": "Optional: Drag to a position when content overflows."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "Scroll container"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Keep the list label."
+            },
+            {
+              "title": "Focus",
+              "body": "Leave focus on the content."
+            },
+            {
+              "title": "Keyboard",
+              "body": "PageDown; PageUp"
+            },
+            {
+              "title": "Announcements",
+              "body": "No additional announcements specified."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "vertical",
+          "purpose": "Move through long lists and panels.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.color.dark.accent",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.accent",
+          "relation": "depends-on"
+        },
+        {
+          "id": "list-row",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "icon-button",
       "kind": "component",
       "name": "Icon button",
@@ -2753,7 +3059,7 @@
             },
             {
               "title": "Composition",
-              "body": "Place rows in a list that supplies list semantics. Keep the trailing action beside the row target, so neither sits inside the other. Mark a selected row with more than color."
+              "body": "Place rows in a list that supplies list semantics. Keep the trailing action beside the row target, so neither sits inside the other. Mark a selected row with more than color. For overflow, wrap the Android list container once with FastScroll. Keep native draggable scrollbars on iOS and desktop."
             }
           ]
         },
