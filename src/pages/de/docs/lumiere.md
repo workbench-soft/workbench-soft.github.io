@@ -38,7 +38,7 @@ Bei verzerrtem Ton und weiterlaufendem Bild Audio → Resync audio versuchen. Ei
 
 Farbige Erweiterungsmarken wie MP3 oder MKV ergänzen Cover und Status auf Android sowie Desktop/webOS. Android, Google TV, Windows und macOS stellen beim externen Öffnen zugängliche Dateien gleichen Typs aus dem Ordner in die Warteschlange, beginnend mit der gewählten Datei. Gewährt Android nur eine Datei, wird nur diese abgespielt. LG webOS unterstützt kein externes Öffnen mit.
 
-Unter Android scrollt Lumiere im Album oder in der Titelliste des Künstlers zum Lied. Fehlt es in der Bibliothek, zeigt Lumiere seinen Ordner unter „Geräte“. Bei Dateien aus Explorer oder Finder öffnet Lumiere immer den Ordner unter „Geräte“.
+Unter Android, Google TV, Windows und macOS öffnet Lumiere externe Dateien unter „Geräte“. Lumiere zeigt den zugänglichen Ordner an und markiert die ausgewählte Datei.
 
 Appwechsel oder Sperren unter Android pausiert Video nicht automatisch. Pause und Beenden bleiben wirksam; Android kann die Aktivität bei Speichermangel beenden.
 

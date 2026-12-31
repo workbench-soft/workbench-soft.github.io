@@ -38,7 +38,7 @@ Si se distorsiona el sonido mientras avanza la imagen, prueba Audio → Resync a
 
 Insignias de colores MP3, MKV, etc. complementan carátulas e indicadores en Android y escritorio/webOS. Android, Google TV, Windows y macOS al abrir desde otra aplicación encolan los archivos accesibles del mismo tipo de la carpeta desde el elegido. Si Android solo concede uno, se reproduce ese. LG webOS no admite apertura externa.
 
-En Android, Lumiere se desplaza hasta la canción en el álbum o en la lista del artista. Si la canción no está en la biblioteca, muestra su carpeta en Dispositivos. Desde el Explorador o Finder, siempre abre la carpeta en Dispositivos.
+En Android, Google TV, Windows y macOS, Lumiere abre los archivos externos en Dispositivos. Muestra la carpeta accesible y resalta el archivo elegido.
 
 Cambiar aplicaciones o bloquear Android ya no pausa el vídeo automáticamente. Pausa y salida explícitas funcionan normalmente. El sistema puede cerrar la actividad por falta de memoria.
 
