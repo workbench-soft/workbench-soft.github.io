@@ -5,20 +5,21 @@ import { callPage, openSession } from './paint-safari-session.mjs';
 import { pageInput } from './paint-safari-input.mjs';
 import { safariTab } from './paint-safari-tab.mjs';
 
-test('a finger lifts separately while a mouse drag stays in one command', async () => {
+test('WebDriver releases the held finger while a mouse drag stays in one command', async () => {
   for (const pointer of ['touch', 'mouse']) {
     const sent = [];
     const post = (_, { actions: [source] }) => {
       assert.equal(source.id, pointer);
       sent.push(source.actions.map((a) => a.type));
     };
-    const { mouse } = pageInput({ post }, { pointer });
+    const close = (path) => sent.push('DELETE ' + path);
+    const { mouse } = pageInput({ post, close }, { pointer });
     await mouse.move(10, 20);
     await mouse.down();
     await mouse.move(80, 20);
     await mouse.up();
     const drag = ['pointerMove', 'pointerDown', 'pointerMove'];
-    assert.deepEqual(sent, pointer === 'touch' ? [drag, ['pointerUp']] : [[...drag, 'pointerUp']]);
+    assert.deepEqual(sent, pointer === 'touch' ? [drag, 'DELETE /actions'] : [[...drag, 'pointerUp']]);
   }
 });
 
