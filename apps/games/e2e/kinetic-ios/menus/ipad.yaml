@@ -1,0 +1,23 @@
+appId: com.workbenchsoft.kinetic
+name: Open the Kinetic menu on iPad
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Free workshop 2D.*|Do not consent|Save and close'
+    timeout: 45000
+- runFlow:
+    when:
+      visible: 'Do not consent'
+    commands:
+      - tapOn: 'Do not consent'
+- runFlow:
+    when:
+      visible: 'Save and close'
+    commands:
+      - tapOn: "Don't sell or share my data"
+      - tapOn: 'Save and close'
+- extendedWaitUntil:
+    visible: 'Free workshop 2D.*'
+    timeout: 30000
+- assertNotVisible: 'Save and close|Do not consent'
