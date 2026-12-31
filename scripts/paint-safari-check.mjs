@@ -8,6 +8,7 @@ import { verifyProductionRetouch } from './paint-browser-production-retouch.mjs'
 import { launchSafari } from './paint-safari-browser.mjs';
 import { verifySafariColor } from './paint-safari-color.mjs';
 import { verifySafariRecovery } from './paint-safari-recovery.mjs';
+import { verifySafariAccess } from './paint-safari-access.mjs';
 import { verifySafariTouch } from './paint-safari-touch.mjs';
 
 // Checks a built Paint in the real Safari of a Mac, or in Safari of the iPhone simulator.
@@ -21,7 +22,7 @@ const steps = {
   retouch: verifyProductionRetouch,
   color: verifySafariColor,
   recovery: verifySafariRecovery,
-  ...(['iphone', 'phone'].includes(target) && { touch: verifySafariTouch }),
+  ...(['iphone', 'phone'].includes(target) && { access: verifySafariAccess, touch: verifySafariTouch }),
 };
 for (const name of only || []) {
   if (!Object.hasOwn(steps, name)) throw new Error(`Unknown ${target} check: ${name}`);
@@ -34,7 +35,7 @@ const browser = await launchSafari(target).catch((error) => {
 const failures = [];
 try {
   for (const [name, verify] of Object.entries(steps)) {
-    if (only && !only.includes(name)) continue;
+    if (only && !only.includes(name) && !(name === 'access' && only.includes('touch'))) continue;
     const start = performance.now();
     try {
       await verify(browser, url, server);
