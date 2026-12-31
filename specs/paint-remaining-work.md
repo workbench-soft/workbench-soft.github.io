@@ -293,7 +293,10 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       reproduced the missing lift after eight moves. WebDriver Release Actions
       produced a trusted pointerup with the original ID and touchend in three
       consecutive drags. The check now requires that matching trusted pointerup.
-      Run `target=iphone`, `steps=touch` again to verify the gesture (WBS-34).
+      [Safari recorded the trusted lift](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52928788365)
+      and enabled Undo. The WebDriver element click left Redo disabled.
+      The check now starts a new finger contact at the center of Undo. It
+      requires a trusted touch, Redo and exact pixel restoration (WBS-34).
 - [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.
