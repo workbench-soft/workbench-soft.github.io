@@ -232,3 +232,7 @@ the domain root. Both AdMob listing links and readiness checks remain open.
       regression tests failed before the fix. All five mocked store tests now pass.
 - [ ] KMS02b. Verify purchase, refund, relaunch and repurchase in the StoreKit
       sandbox. Confirm the menu banner follows the current entitlement.
+- [x] KMS02c. Run the iOS smoke workflow when shared purchase or ad code
+      changes on main. Run both store test suites before the simulator build.
+      The workflow passed actionlint and the five isolated tests passed locally.
+      Confirm the simulator result on main before submitting the app.
