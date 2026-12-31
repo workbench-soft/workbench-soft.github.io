@@ -8,6 +8,12 @@ on:
       - 'apps/games/scripts/kinetic-ios*'
       - 'apps/games/e2e/kinetic-ios/**'
       - 'apps/games/ios/**'
+      # The iOS menu shares the original Android purchase and consent modules.
+      - 'apps/games/src/kinetic/android-store.ts'
+      - 'apps/games/src/kinetic/android-menu-ads.ts'
+      - 'apps/games/src/kinetic/ios-store.test.ts'
+      - 'apps/games/src/game/admob.ts'
+      - 'apps/games/src/game/admob-sdk.ts'
   workflow_dispatch:
     inputs:
       upload:
@@ -35,6 +41,7 @@ jobs:
       flows: e2e/kinetic-ios
       web_build: >-
         mise x -- pnpm install --frozen-lockfile &&
+        mise x -- pnpm exec vitest run src/kinetic/android-store.test.ts src/kinetic/ios-store.test.ts &&
         PUBLIC_KINETIC_IOS=1 PUBLIC_ADMOB_BANNER_IOS=ca-app-pub-3940256099942544/2934735716 mise x -- pnpm build &&
         mise x -- node scripts/kinetic-ios.mjs test &&
         mise x -- node scripts/render-ios-images.ts kinetic
