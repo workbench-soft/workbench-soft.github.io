@@ -1,5 +1,13 @@
 import { setTimeout as wait } from 'node:timers/promises';
 
+/** Runs the phone audit library after its source has crossed the WebDriver bridge. */
+function loadAuditScript(source) {
+  const script = document.createElement('script');
+  script.textContent = source;
+  document.head.append(script);
+  script.remove();
+}
+
 /** The page in the shape of the phone tab, so the checks of the Android phone run in Safari too. */
 export function safariTab(page) {
   return {
@@ -10,7 +18,7 @@ export function safariTab(page) {
         throw new Error('Safari did not reach: ' + label, { cause: error });
       }),
     async send(method, { expression, type, key } = {}) {
-      if (method === 'Runtime.evaluate') await page.session.post('/execute/sync', { script: expression, args: [] });
+      if (method === 'Runtime.evaluate') await page.call(loadAuditScript, expression);
       else if (method === 'Input.dispatchKeyEvent' && type === 'keyDown') await page.keyboard.press(key);
     },
   };
