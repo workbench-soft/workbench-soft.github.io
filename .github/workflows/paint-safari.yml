@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
       - name: Check the WebDriver bridge
-        run: mise x -- node --test scripts/paint-safari-script.test.mjs
+        run: mise x -- node --test scripts/paint-safari-*.test.mjs
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm paint:build
       - name: Install the accessibility rules

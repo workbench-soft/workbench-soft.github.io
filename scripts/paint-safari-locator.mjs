@@ -1,6 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { alignedBox } from './paint-safari-input.mjs';
-
+import { tapPoint } from './paint-safari-tap.mjs';
 const elementKey = 'element-6066-11e4-a52e-4f735466cecf';
 
 /** Runs in the page: follows the steps of a locator to the elements it stands for. */
@@ -36,6 +36,7 @@ export function locate(page, steps) {
   const ready = () => until((node) => !!node?.checkVisibility() && !node.disabled);
   const click = async (retry = true) => {
     await ready();
+    if (page.tap) return page.tap(await read(tapPoint));
     const script = `const [node] = (${find})(arguments[0]); node.scrollIntoView({ block: 'nearest' }); return node;`;
     const node = await page.session.post('/execute/sync', { script, args: [steps] });
     try {

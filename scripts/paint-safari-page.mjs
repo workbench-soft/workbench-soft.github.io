@@ -27,10 +27,17 @@ export function openPage(session, options) {
     for (const end = Date.now() + timeout; Date.now() < end; await delay(50)) if (await call(holds, arg)) return;
     throw new Error(`The page did not reach ${work}`);
   };
+  const input = pageInput(session, options);
+  const tap = async ([x, y]) => {
+    await input.mouse.move(x, y);
+    await input.mouse.down();
+    await input.mouse.up();
+  };
   const page = {
     session,
     call,
-    ...pageInput(session, options),
+    ...input,
+    tap: options.pointer === 'touch' ? tap : undefined,
     locator: (css, { hasText } = {}) => locate(page, [{ css, text: hasText }]),
     getByRole: (role, { name, exact } = {}) => locate(page, [{ role, title: name, exact }]),
     getByLabel: (name) => locate(page, [{ role: 'field', title: name }]),
