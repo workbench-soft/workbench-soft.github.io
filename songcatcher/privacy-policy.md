@@ -1,15 +1,15 @@
 ---
 title: SongCatcher Privacy Policy
-description: SongCatcher listens for one word on your phone. After it, only an audio fingerprint of the music goes to Apple's ShazamKit. No sound leaves the phone.
-last_modified_at: 2026-11-26
+description: SongCatcher listens for a wake phrase on your phone. After it, only an audio fingerprint of the music goes to Apple's ShazamKit. No sound leaves the phone.
+last_modified_at: 2026-12-31
 ---
 
 # SongCatcher Privacy Policy
 
-Last updated: 26 November 2026
+Last updated: 31 December 2026
 
 SongCatcher is an Android app that names the song playing around you after
-you say "Shazam". The app sends no data to the developer. It has no ads, no
+you say "Hey Shazam" or "Shazam". The app sends no data to the developer. It has no ads, no
 analytics and no accounts of its own. No sound leaves your phone. The
 services under "Network connections the app makes" get only what is listed
 there.
@@ -19,8 +19,11 @@ there.
 - **Only after you turn it on** the switch "Listen for “Shazam”" starts the
   microphone, and the same switch stops it. While it listens, Android shows
   a notification and the microphone dot.
-- **The wake word** the phone checks the sound for the word "Shazam" on its
-  own. The app keeps none of that sound and sends none of it.
+- **After updates and restarts** the phone remembers your choice. If you
+  allow Display over other apps, a screen can resume listening automatically.
+  Otherwise, tap the reminder or resume in the app. Stop disables recovery.
+  Recognizing one song does not enable continuous listening.
+- **The wake word** the phone checks the sound for either phrase on its own. The app keeps none of that sound and sends none of it.
 - **After the wake word** the app records up to 12 seconds of the music in
   memory and turns it into an audio fingerprint on the phone. The fingerprint
   is a short list of numbers. Music or speech can't be rebuilt from it. The

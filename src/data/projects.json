@@ -1306,7 +1306,10 @@
             "name": "Sky view",
             "text": "Stars, the Sun, the Moon, the planets and 88 constellations over the camera, or turned by hand. A compass shows north, up and down. Phones start in compass mode. After selecting an object, turn the phone 30° to resume tracking. Manual browsing stays on."
           },
-          { "text": "The browser opens in manual mode. Drag to move the sky.", "name": "Sky in the browser" },
+          {
+            "text": "The browser opens in manual mode. Drag to move the sky.",
+            "name": "Sky in the browser"
+          },
           {
             "name": "Clock",
             "text": "A calm clock with the date at the top of the sky, in the theme’s font. It dims with the buttons."
@@ -1708,7 +1711,7 @@
         "features": [
           {
             "name": "Wake by voice",
-            "text": "Say \"Shazam\" with the phone locked in a pocket, and a beep answers. On the screen one big button glows while it waits, fills a ring over the catch and spins while it saves."
+            "text": "Say “Hey Shazam” or “Shazam”, even with the screen locked. Allow Display over other apps to resume after updates and restarts."
           },
           {
             "name": "Song recognition",
@@ -1745,6 +1748,14 @@
           {
             "name": "Home-screen widget",
             "text": "Add the widget from the Android launcher. Tap to open recognition, with a microphone permission prompt if needed. The widget does not record or poll in the background."
+          },
+          {
+            "name": "One-tap capture and recovery",
+            "text": "Tap to identify one song. If microphone access is off, retry or open Settings. Returning from Settings leaves the microphone off."
+          },
+          {
+            "name": "iPhone app",
+            "text": "Use the button, Siri or the Action button to identify a song. Hey Shazam works on Android only."
           }
         ]
       },

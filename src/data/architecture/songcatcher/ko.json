@@ -7,7 +7,7 @@
     },
     {
       "name": "sherpa-onnx",
-      "role": "한 줄의 문구로 \"Shazam\"을 듣는 키워드 검출기. 학습이 필요 없습니다."
+      "role": "휴대전화에서 두 호출 문구를 모두 인식합니다."
     },
     {
       "name": "Signature.kt",
@@ -31,7 +31,7 @@
     }
   ],
   "flow": [
-    "키워드 검출기가 \"Shazam\"을 듣고, 서비스가 마이크를 잡고 삐 소리를 냅니다.",
+    "키워드 검출기가 “Hey Shazam” 또는 “Shazam”을 듣고, 서비스가 마이크를 잡고 삐 소리를 냅니다.",
     "잡기가 녹음하며 지문을 만들고, 그동안 뒤에서 Shazam에 묻습니다.",
     "찾은 노래는 broadcast로 Lumiere에, 그리고 Spotify 좋아요 표시한 곡에 갑니다.",
     "목소리가 결과를 말하고, 마이크는 다시 모든 호출어를 듣습니다."
@@ -96,7 +96,7 @@
     ]
   },
   "features": {
-    "Wake by voice": "KeywordAudio.kt가 keywords.txt의 줄로 sherpa-onnx를 돌립니다. ListenService.kt는 잡는 동안 공유 마이크를 잡고 Voice.kt로 삐 소리를 냅니다.",
+    "Wake by voice": "WakeChoice.kt는 설정을 저장합니다. 업데이트나 재시작 후 WakeReceiver.kt가 재개를 요청합니다. ResumeActivity.kt는 ListenService.kt를 시작하기 전에 마이크 권한을 확인합니다.",
     "Song recognition": "Catch.kt가 100 ms씩 Signature.kt에 넘기고 3, 6, 9, 12초에 지문을 보냅니다. Shazam.kt는 제목, 아티스트, 앨범, ISRC를 읽습니다. ShazamKit SDK와 토큰이 있으면 Recognizer.pick()이 KitRecognizer.kt를 골라 ShazamKit 카탈로그에서 찾습니다.",
     "Liked Songs in Spotify and Lumiere": "Lumiere.kt가 아티스트, 제목, 앨범, ISRC, 시각이 담긴 broadcast를 보냅니다. Spotify.kt는 ISRC로, 다음에 이름으로 찾아 라이브러리에 저장합니다.",
     "Spoken answer": "Voice.kt가 삐 소리를 내고 음악을 줄인 채 Android 음성 합성으로 말합니다. 화면의 스위치로 목소리를 끕니다.",
@@ -107,6 +107,8 @@
     "Languages": "보이고 말하는 텍스트는 모두 res/values의 strings.xml에 9개 언어로 있고, CatalogTest가 키를 맞춥니다.",
     "Shared microphone": "WakeShare가 바인드 서비스로 호출어 앱을 잇습니다. 패키지 이름이 가장 작은 앱이 마이크를 잡고, 들은 문구의 앱에 WAKE를 보냅니다.",
     "Wake engine": "wakeword가 ONNX Runtime에서 openWakeWord 헤드를 주인별 검증기와 함께 돌립니다. 헤드가 없는 문구는 지금의 SongCatcher처럼 sherpa 검출기가 맡습니다.",
-    "Home-screen widget": "Android 런처 위젯은 명시적이고 변경 불가능한 PendingIntent를 전송합니다. 액티비티가 재개된 뒤 인식 요청을 한 번 처리하고 기존 권한 확인 인식 동작을 사용합니다."
+    "Home-screen widget": "Android 런처 위젯은 명시적이고 변경 불가능한 PendingIntent를 전송합니다. 액티비티가 재개된 뒤 인식 요청을 한 번 처리하고 기존 권한 확인 인식 동작을 사용합니다.",
+    "One-tap capture and recovery": "한 번 눌러 노래 한 곡을 찾으세요. 마이크 권한이 없으면 다시 시도하거나 설정을 여세요. 돌아와도 마이크는 꺼져 있습니다.",
+    "iPhone app": "앱 버튼, Siri 또는 동작 버튼으로 노래를 찾으세요. Hey Shazam은 Android에서만 작동합니다."
   }
 }

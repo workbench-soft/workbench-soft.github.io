@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **SongCatcher** The app page and privacy policy explain both wake phrases and how to resume listening after updates.
+
 - **Paint drags in Firefox:** releasing a canvas drag over a tool no longer presses the tool.
 - **Paint heading on narrow phones:** a screen reader finds the main heading again on phones up to 400 px wide, such as most iPhones.
 - **Each library explained:** 50 new texts in the Engineering section say what a library does and what it costs. A tap on a package name opens its text.

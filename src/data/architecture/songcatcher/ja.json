@@ -7,7 +7,7 @@
     },
     {
       "name": "sherpa-onnx",
-      "role": "1 行のフレーズ定義で「Shazam」を聞くキーワード検出。学習は不要です。"
+      "role": "端末上で両方の呼びかけを認識します。"
     },
     {
       "name": "Signature.kt",
@@ -31,7 +31,7 @@
     }
   ],
   "flow": [
-    "キーワード検出が「Shazam」を聞き、サービスがマイクを取ってビープ音を鳴らします。",
+    "キーワード検出が「Hey Shazam」または「Shazam」を聞き、サービスがマイクを取ってビープ音を鳴らします。",
     "キャッチは録音してフィンガープリントを作り、その裏で Shazam に問い合わせます。",
     "見つかった曲は broadcast で Lumiere に、そして Spotify のお気に入りに送られます。",
     "声が結果を伝え、マイクはまたすべてのウェイクフレーズを聞きます。"
@@ -96,7 +96,7 @@
     ]
   },
   "features": {
-    "Wake by voice": "KeywordAudio.kt が keywords.txt の行で sherpa-onnx を走らせます。ListenService.kt はキャッチ中に共有マイクを持ち、Voice.kt でビープ音を鳴らします。",
+    "Wake by voice": "WakeChoice.kt が設定を保存します。更新や再起動の後、WakeReceiver.kt が再開を要求します。ResumeActivity.kt はマイクの権限を確認してから ListenService.kt を起動します。",
     "Song recognition": "Catch.kt が 100 ms ずつ Signature.kt に渡し、3、6、9、12 秒でフィンガープリントを送ります。Shazam.kt は曲名、アーティスト、アルバム、ISRC を読みます。ShazamKit の SDK とトークンがあれば、Recognizer.pick() が KitRecognizer.kt を選び、ShazamKit カタログで照合します。",
     "Liked Songs in Spotify and Lumiere": "Lumiere.kt がアーティスト、曲名、アルバム、ISRC、時刻付きの broadcast を送ります。Spotify.kt は ISRC で、次に名前で探し、ライブラリに保存します。",
     "Spoken answer": "Voice.kt がビープ音を鳴らし、音楽を下げて Android の音声合成で話します。画面のスイッチで声を切れます。",
@@ -107,6 +107,8 @@
     "Languages": "表示と音声のテキストはすべて res/values の strings.xml に 9 言語であり、CatalogTest がキーをそろえます。",
     "Shared microphone": "WakeShare がバインドサービスでウェイクアプリをつなぎます。パッケージ名がいちばん小さいアプリがマイクを持ち、聞いたフレーズのアプリに WAKE を送ります。",
     "Wake engine": "wakeword が ONNX Runtime で openWakeWord ヘッドを持ち主ごとの検証器と共に走らせます。ヘッドのないフレーズは、今の SongCatcher のように sherpa 検出で聞きます。",
-    "Home-screen widget": "Android ランチャーのウィジェットは明示的で変更不可の PendingIntent を送信します。アクティビティの再開後に認識要求を一度だけ処理し、既存の権限確認付き認識操作を使用します。"
+    "Home-screen widget": "Android ランチャーのウィジェットは明示的で変更不可の PendingIntent を送信します。アクティビティの再開後に認識要求を一度だけ処理し、既存の権限確認付き認識操作を使用します。",
+    "One-tap capture and recovery": "タップして曲を一度だけ認識します。マイクの権限がなければ再試行するか設定を開けます。戻ってもマイクはオフのままです。",
+    "iPhone app": "アプリのボタン、Siri、アクションボタンで曲を認識できます。Hey Shazam は Android のみで使えます。"
   }
 }

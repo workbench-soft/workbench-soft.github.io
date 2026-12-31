@@ -802,7 +802,7 @@
           "features": [
             [
               "Réveil à la voix",
-              "Dites « Shazam », téléphone verrouillé dans la poche, et un bip répond. À l’écran, un grand bouton brille en attendant, remplit un anneau pendant l’écoute et tourne pendant l’enregistrement."
+              "Dites « Hey Shazam » ou « Shazam », même écran verrouillé. Autorisez la superposition sur les autres applications pour reprendre après une mise à jour ou un redémarrage."
             ],
             [
               "Reconnaissance du morceau",
@@ -836,6 +836,14 @@
             [
               "Widget d’écran d’accueil",
               "Ajoutez le widget depuis le lanceur Android. Un toucher ouvre la reconnaissance et demande l’accès au micro si nécessaire. Le widget n’enregistre pas et ne lance pas de requêtes périodiques en arrière-plan."
+            ],
+            [
+              "Reconnaissance en un geste et reprise",
+              "Touchez pour identifier un titre. Si le micro est bloqué, réessayez ou ouvrez les réglages. Au retour, le micro reste éteint."
+            ],
+            [
+              "Application iPhone",
+              "Identifiez un titre avec le bouton, Siri ou le bouton Action. Hey Shazam fonctionne uniquement sur Android."
             ]
           ]
         },
