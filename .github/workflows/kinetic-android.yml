@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/test/kinetic-play-screenshots' && github.event_name == 'workflow_dispatch' && !inputs.release
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -78,6 +78,11 @@ jobs:
       - if: env.MODE == 'test'
         uses: ./.github/actions/kinetic-launch
         timeout-minutes: 12
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-android-play-screenshots
+          if-no-files-found: error
+          path: apps/games/kinetic-store-shots/*.png
   publish:
     needs: build
     if: needs.build.outputs.signed == 'true'
