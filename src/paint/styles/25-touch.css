@@ -4,6 +4,10 @@
     min-width: var(--wbs-component-button-minimum);
     min-height: var(--wbs-component-button-minimum);
   }
+  /* iOS can render a native menu below its minimum height. Leave room for larger text. */
+  :root:root select:not([multiple]):not([size]) {
+    height: max(var(--wbs-size-control-minimum), calc(1.5em + 2 * var(--wbs-spacing-sm)));
+  }
   :root:root label:has(> input:is([type='checkbox'], [type='radio'])) {
     min-height: var(--wbs-component-button-minimum);
   }

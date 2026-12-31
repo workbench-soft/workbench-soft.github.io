@@ -301,6 +301,9 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       The pinch did not enlarge the canvas enough. The touch run now reports
       simultaneous contacts and the canvas width. It runs the seven accessibility
       views separately on a fresh page. Select `access` to run just those views.
+      [Safari found six short menus](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52963184192).
+      Touch menus now have an explicit height that grows with text. The pinch
+      reached Safari as one contact and the canvas stayed 298 px wide.
 - [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
       `scripts/paint-windows-contrast.mjs`, `paint-windows-contrast.yml`.
