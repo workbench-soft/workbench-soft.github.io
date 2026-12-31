@@ -24,9 +24,11 @@ def find(text):
     for _ in range(8):
         for node in elements():
             labels = (node.get('text', ''), node.get('content-desc', ''))
-            if any(label.startswith(text) for label in labels):
+            if any(label.casefold().startswith(text.casefold()) for label in labels):
                 return node
         time.sleep(1)
+    labels = sorted({node.get('text') or node.get('content-desc') for node in elements()} - {None, ''})
+    print('Visible labels:', labels, flush=True)
     raise RuntimeError(f'Could not find {text}')
 
 
@@ -55,6 +57,8 @@ try:
     tap('Free workshop 2D')
     find('Main menu')
     tap('Open Parts')
+    tap('Find or filter parts')
+    shot('03-parts-library')
     tap('Brass ball')
     adb('shell', 'input', 'tap', '650', '1020')
     time.sleep(1)
