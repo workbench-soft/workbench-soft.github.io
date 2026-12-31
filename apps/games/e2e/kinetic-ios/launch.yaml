@@ -28,8 +28,9 @@ name: Launch Kinetic and open the workshop
     timeout: 45000
 - assertNotVisible: 'Free workshop 2D.*'
 - takeScreenshot: kinetic-workshop
-- backgroundApp:
-    duration: 3
+- pressKey: Home
+- launchApp:
+    stopApp: false
 - extendedWaitUntil:
     visible: 'Main menu'
     timeout: 15000

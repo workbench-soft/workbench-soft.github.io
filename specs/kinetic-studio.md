@@ -236,3 +236,8 @@ the domain root. Both AdMob listing links and readiness checks remain open.
       changes on main. Run both store test suites before the simulator build.
       The workflow passed actionlint and the five isolated tests passed locally.
       Confirm the simulator result on main before submitting the app.
+- [ ] KMS02d. Verify the workshop survives a trip to the iPhone Home Screen.
+      [Run 52925851855](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52925851855)
+      built and launched Kinetic. Maestro rejected the resume command before
+      running the flow. The flow now uses Home and launches without stopping
+      the app. The same workshop must remain open after resume.
