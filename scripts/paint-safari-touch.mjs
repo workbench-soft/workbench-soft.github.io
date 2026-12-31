@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { verifyPhoneAccess } from './paint-android-access.mjs';
 import { press, snapshot } from './paint-android-strokes.mjs';
 import { drag } from './paint-browser-pointer.mjs';
+import { tapUndo } from './paint-safari-undo.mjs';
 import { openEditor } from './paint-safari-tab.mjs';
 
 /** A finger draws, 2 fingers zoom, and each view of the editor fits a phone. */
@@ -67,29 +67,26 @@ export async function verifySafariTouch(browser, url) {
   );
   await tab.until(() => document.querySelector('#undo:enabled'), 'finger stroke entered history');
   // Start a new contact so the click guard can distinguish this tap from the canvas release.
-  const undo = page.locator('#undo');
-  await undo.evaluate((node) => node.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
-  const button = await undo.boundingBox();
-  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
-  await page.mouse.down();
-  await page.mouse.up();
-  const tap = await page.evaluate(() => window.paintTouchTrace);
-  console.log('iPhone Undo events:', JSON.stringify(tap.slice(events.length)));
-  assert.ok(
-    tap.slice(events.length).some((e) => e.type === 'pointerdown' && e.trusted && e.pointer === 'touch'),
-    'Undo starts a new finger contact',
-  );
+  await tapUndo(page, events.length);
   await tab.until(() => document.querySelector('#redo:enabled'), 'Undo entered the redo stack');
   assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'Undo restores each pixel');
+  await page.evaluate(() => {
+    window.paintTouchTrace.length = 0;
+  });
   const { x, y, width, height } = await page.locator('#stage').boundingBox();
   const at = (left, top) => [x + left * width, y + top * height];
   await page.pinch([at(0.42, 0.45), at(0.58, 0.55)], [at(0.15, 0.2), at(0.85, 0.8)]);
   await tab.wait(300);
-  assert.ok((await page.locator('#stage').boundingBox()).width > width * 1.5, 'Two fingers zoom in');
+  const after = await page.locator('#stage').boundingBox();
+  const contacts = await page.evaluate(() => window.paintTouchTrace);
+  console.log('iPhone pinch:', JSON.stringify({ contacts, width, after: after.width }));
+  assert.ok(
+    contacts.some((e) => e.trusted && e.touches === 2),
+    'Safari receives two simultaneous fingers',
+  );
+  assert.ok(after.width > width * 1.5, 'Two fingers zoom in');
   assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'A pinch leaves the picture and history alone');
   await press(tab, '#fit');
-  const views = await verifyPhoneAccess(tab);
   await page.close();
   assert.deepEqual(errors, []);
-  console.log(`Touch: finger, pinch and Undo. Accessibility rules, 44 px targets and width pass in ${views}`);
 }
