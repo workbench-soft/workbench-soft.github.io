@@ -236,7 +236,7 @@ the domain root. Both AdMob listing links and readiness checks remain open.
       changes on main. Run both store test suites before the simulator build.
       The workflow passed actionlint and the five isolated tests passed locally.
       Confirm the simulator result on main before submitting the app.
-- [ ] KMS02d. Verify the workshop survives a trip to the iPhone Home Screen.
+- [x] KMS02d. Verify the workshop survives a trip to the iPhone Home Screen.
       [Run 52925851855](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52925851855)
       built and launched Kinetic. Maestro rejected the resume command before
       running the flow. The flow now uses Home and launches without stopping
@@ -252,3 +252,12 @@ tap into the workshop before checking resume.
 reached the workshop, but Maestro could no longer find the menu button
 while retrying its tap. The flow now uses the workshop screen to verify
 navigation and still requires that screen after returning from Home.
+
+[Main run 53039512594](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/53039512594)
+passed the iPhone smoke. It launched version 1.0, opened the workshop after
+the consent step and found the workshop after returning from Home. App Store
+Connect requires an available display name before creating the app record.
+The Android upload key and Google Play declarations are still pending.
+The public [app-ads.txt](https://games.workbench-soft.com/app-ads.txt)
+returns the configured AdMob publisher. Both store links and AdMob
+readiness remain open.
