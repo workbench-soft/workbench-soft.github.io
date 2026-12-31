@@ -5,7 +5,7 @@ import { tapUndo } from './paint-safari-undo.mjs';
 import { openEditor } from './paint-safari-tab.mjs';
 
 /** A finger draws, 2 fingers zoom, and each view of the editor fits a phone. */
-export async function verifySafariTouch(browser, url) {
+export async function verifySafariTouch(browser, url, _server, target) {
   const { page, errors, tab } = await openEditor(browser, url);
   await press(tab, '[data-tool="brush"]');
   await page.evaluate(() => {
@@ -70,6 +70,12 @@ export async function verifySafariTouch(browser, url) {
   await tapUndo(page, events.length);
   await tab.until(() => document.querySelector('#redo:enabled'), 'Undo entered the redo stack');
   assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'Undo restores each pixel');
+  // The iPhone runs the native pinch after the driver releases Safari.
+  if (target === 'iphone') {
+    await page.close();
+    assert.deepEqual(errors, []);
+    return;
+  }
   await page.evaluate(() => {
     window.paintTouchTrace.length = 0;
   });
