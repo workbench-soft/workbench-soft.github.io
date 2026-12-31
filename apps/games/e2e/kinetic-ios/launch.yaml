@@ -21,7 +21,10 @@ name: Launch Kinetic and open the workshop
       - waitForAnimationToEnd:
           timeout: 10000
 - takeScreenshot: kinetic-menu
-- tapOn: 'Free workshop 2D.*'
+- tapOn:
+    text: 'Free workshop 2D.*'
+    retryTapIfNoChange: false
+    optional: true
 - extendedWaitUntil:
     visible: 'Main menu'
     timeout: 45000

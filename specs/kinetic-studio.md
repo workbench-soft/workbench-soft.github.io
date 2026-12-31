@@ -247,3 +247,8 @@ ran Maestro after the parser fix. The screenshot confirmed that the US
 privacy form closed, but its former button remained in the accessibility
 snapshot. The test now waits for the transition and requires a successful
 tap into the workshop before checking resume.
+
+[Run 52932794118](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52932794118)
+reached the workshop, but Maestro could no longer find the menu button
+while retrying its tap. The flow now uses the workshop screen to verify
+navigation and still requires that screen after returning from Home.
