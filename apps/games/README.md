@@ -86,7 +86,8 @@ Preserve the direct signing key for all APK upgrades.
 
 A game push with those settings publishes only the signed APK to a
 `kinetic-vYYYY.MM.DD.run` release. The signed AAB stays in Actions for Play.
-Use [Kinetic listing](store/kinetic-play-listing.json) and create the
+Use the [Kinetic listing](store/kinetic-play-listing.json), [Play icon](../../design/store/kinetic-play-icon.png)
+and [feature graphic](../../design/store/kinetic-play-feature.png). Create the
 one-time `remove_ads` product in the Kinetic Play app. Test purchase, restore
 and refund with a licensed tester. Verify the AdMob privacy form, banner
 removal, rotation and upgrading over a saved project on a physical device.
