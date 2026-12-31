@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContext, runInContext } from 'node:vm';
 import { callPage, openSession } from './paint-safari-session.mjs';
+import { safariTab } from './paint-safari-tab.mjs';
 
 function limitedDriver() {
   const page = createContext();
   const limit = 24_000;
   return {
+    run: (script) => runInContext(script, page),
     transfers: () => runInContext('globalThis.paintWebDriverTransfers?.size ?? 0', page),
     async post(path, request) {
       const wire = JSON.stringify(request);
@@ -32,6 +34,19 @@ test('large project files and canvas snapshots cross WebDriver without losing by
   ]);
   assert.deepEqual(snapshot, { file: project, art: canvas, length: project.length });
   assert.equal(title, label);
+  assert.equal(session.transfers(), 0);
+});
+
+test('the iPhone audit library is loaded across the bounded WebDriver bridge', async () => {
+  const session = limitedDriver();
+  session.run(`globalThis.document = {
+    createElement: () => ({ remove() {} }),
+    head: { append: ({ textContent }) => (0, eval)(textContent) },
+  };`);
+  const tab = safariTab({ session, call: (work, ...args) => callPage(session, work, args) });
+  const expression = `globalThis.axe = { run: () => 7 }; /* ${'a'.repeat(500_000)} */`;
+  await tab.send('Runtime.evaluate', { expression });
+  assert.equal(await tab.evaluate(() => globalThis.axe.run()), 7);
   assert.equal(session.transfers(), 0);
 });
 
