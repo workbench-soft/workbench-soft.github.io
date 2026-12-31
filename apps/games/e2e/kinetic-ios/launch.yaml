@@ -9,11 +9,17 @@ name: Launch Kinetic and open the workshop
     commands:
       - tapOn: 'Do not consent'
 - extendedWaitUntil:
-    visible: 'Free workshop'
+    visible: 'Free workshop 2D.*'
     timeout: 45000
 - takeScreenshot: kinetic-menu
-- tapOn: 'Free workshop'
+- tapOn: 'Free workshop 2D.*'
 - extendedWaitUntil:
     visible: 'Main menu'
     timeout: 45000
 - takeScreenshot: kinetic-workshop
+- backgroundApp:
+    duration: 3
+- extendedWaitUntil:
+    visible: 'Main menu'
+    timeout: 15000
+- takeScreenshot: kinetic-resumed
