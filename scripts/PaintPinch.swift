@@ -3,6 +3,7 @@ import XCTest
 final class PaintPinch: XCTestCase {
     func testZoom() {
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.activate()
         XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 10))
         let canvas = safari.webViews.descendants(matching: .any)
             .matching(identifier: "Paint canvas").firstMatch
