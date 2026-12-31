@@ -3,23 +3,35 @@ name: Launch Kinetic and open the workshop
 ---
 - launchApp:
     clearState: true
+- extendedWaitUntil:
+    visible: 'Free workshop 2D.*|Do not consent|Save and close'
+    timeout: 45000
+- waitForAnimationToEnd
 - runFlow:
     when:
       visible: 'Do not consent'
     commands:
       - tapOn: 'Do not consent'
-- extendedWaitUntil:
-    visible: 'Free workshop 2D.*'
-    timeout: 45000
+- runFlow:
+    when:
+      visible: 'Save and close'
+    commands:
+      - tapOn: "Don't sell or share my data"
+      - tapOn: 'Save and close'
+      - extendedWaitUntil:
+          notVisible: 'Save and close'
+          timeout: 15000
 - takeScreenshot: kinetic-menu
 - tapOn: 'Free workshop 2D.*'
 - extendedWaitUntil:
     visible: 'Main menu'
     timeout: 45000
+- assertNotVisible: 'Free workshop 2D.*'
 - takeScreenshot: kinetic-workshop
 - backgroundApp:
     duration: 3
 - extendedWaitUntil:
     visible: 'Main menu'
     timeout: 15000
+- assertNotVisible: 'Free workshop 2D.*'
 - takeScreenshot: kinetic-resumed
