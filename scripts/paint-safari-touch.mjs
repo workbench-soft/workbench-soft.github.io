@@ -27,6 +27,7 @@ export async function verifySafariTouch(browser, url) {
           if (trace.length >= 32) return;
           trace.push({
             type,
+            trusted: event.isTrusted,
             target: event.target?.id || event.target?.nodeName,
             pointer: event.pointerType,
             id: event.pointerId,
@@ -41,9 +42,17 @@ export async function verifySafariTouch(browser, url) {
   assert.equal(start.undo, false, 'The fresh document has no history');
   await drag(page, { x: 200, y: 200 }, { x: 700, y: 200 });
   try {
-    await page.waitForFunction(() => window.paintTouchTrace.some(({ type }) => type === 'pointerup'), undefined, {
-      timeout: 5000,
-    });
+    await page.waitForFunction(
+      () => {
+        const trace = window.paintTouchTrace;
+        const down = trace.find((e) => e.type === 'pointerdown' && e.trusted && e.pointer === 'touch');
+        return (
+          down && trace.some((e) => e.type === 'pointerup' && e.trusted && e.pointer === 'touch' && e.id === down.id)
+        );
+      },
+      undefined,
+      { timeout: 5000 },
+    );
   } catch (error) {
     console.log('Incomplete iPhone stroke:', await page.evaluate(() => window.paintTouchTrace));
     throw error;

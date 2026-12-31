@@ -31,7 +31,7 @@ export function alignedBox(node) {
   return node.getBoundingClientRect().toJSON();
 }
 
-/** Real keys and a real pointer of the browser. A drag goes out as one gesture when the button is released. */
+/** Real keys and a real pointer of the browser. A drag is buffered until the button is released. */
 export function pageInput(session, { pointer = 'mouse', control = 'Control' } = {}) {
   const act = (actions) => session.post('/actions', { actions });
   let place = [0, 0];
@@ -57,9 +57,9 @@ export function pageInput(session, { pointer = 'mouse', control = 'Control' } = 
       const stroke = gesture;
       [held, gesture] = [false, []];
       if (pointer === 'touch') {
-        // Wait for the driver to acknowledge the drag before lifting the same finger.
+        // A separate pointerUp can leave the contact active. Release the held input through WebDriver.
         await send(stroke);
-        await send([lift]);
+        await session.close('/actions');
       } else await send([...stroke, lift]);
       // A browser ignores a tap within 0.1 s of a finger stroke. No hand is that fast.
       if (pointer === 'touch') await delay(200);
