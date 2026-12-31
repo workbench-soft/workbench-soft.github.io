@@ -33,18 +33,20 @@ jobs:
           persist-credentials: false
       - uses: workbench-soft/ci/actions/setup@main
         with:
-          install_args: node pnpm
-          pnpm-install: true
+          install_args: node
+          pnpm-install: false
       - name: Build Kinetic for the simulator
         run: |
-          mise x -- pnpm install --frozen-lockfile
+          mise x node -- npm install --prefix "$RUNNER_TEMP/kinetic-ci" pnpm@11.22.0
+          pnpm="$RUNNER_TEMP/kinetic-ci/node_modules/.bin/pnpm"
+          mise x node -- "$pnpm" install --frozen-lockfile
           # A capture build represents the menu when no banner is available.
           grep -q 'wanted = visible;' src/game/admob.ts
           sed -i '' 's/wanted = visible;/wanted = visible; if (visible) return;/' src/game/admob.ts
-          PUBLIC_KINETIC_IOS=1 PUBLIC_ADMOB_BANNER_IOS=ca-app-pub-3940256099942544/2934735716 mise x -- pnpm build
-          mise x -- node scripts/kinetic-ios.mjs test
-          mise x -- node scripts/render-ios-images.ts kinetic
-          mise x -- pnpm exec cap sync ios
+          PUBLIC_KINETIC_IOS=1 PUBLIC_ADMOB_BANNER_IOS=ca-app-pub-3940256099942544/2934735716 mise x node -- "$pnpm" build
+          mise x node -- node scripts/kinetic-ios.mjs test
+          mise x node -- node scripts/render-ios-images.ts kinetic
+          mise x node -- "$pnpm" exec cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/derived" \
             CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || {
