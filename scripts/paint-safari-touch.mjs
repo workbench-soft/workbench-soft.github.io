@@ -66,7 +66,19 @@ export async function verifySafariTouch(browser, url) {
     ['touch'],
   );
   await tab.until(() => document.querySelector('#undo:enabled'), 'finger stroke entered history');
-  await page.locator('#undo').click();
+  // Start a new contact so the click guard can distinguish this tap from the canvas release.
+  const undo = page.locator('#undo');
+  await undo.evaluate((node) => node.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+  const button = await undo.boundingBox();
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
+  await page.mouse.down();
+  await page.mouse.up();
+  const tap = await page.evaluate(() => window.paintTouchTrace);
+  console.log('iPhone Undo events:', JSON.stringify(tap.slice(events.length)));
+  assert.ok(
+    tap.slice(events.length).some((e) => e.type === 'pointerdown' && e.trusted && e.pointer === 'touch'),
+    'Undo starts a new finger contact',
+  );
   await tab.until(() => document.querySelector('#redo:enabled'), 'Undo entered the redo stack');
   assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'Undo restores each pixel');
   const { x, y, width, height } = await page.locator('#stage').boundingBox();
