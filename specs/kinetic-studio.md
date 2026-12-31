@@ -224,3 +224,9 @@ KMS04 progress on 2026-12-31. AdMob published Kinetic GDPR for Android and
 iOS with a direct opt-out. The domain listed for Kinetic returned 404 for
 `app-ads.txt`. The Games build now copies the studio's publisher file to
 the domain root. Both AdMob listing links and readiness checks remain open.
+
+- [x] KMS02a. Check current StoreKit entitlements on launch and restore.
+      Reject revoked purchases and accept a later repurchase. Both new iOS
+      regression tests failed before the fix. All five mocked store tests now pass.
+- [ ] KMS02b. Verify purchase, refund, relaunch and repurchase in the StoreKit
+      sandbox. Confirm the menu banner follows the current entitlement.
