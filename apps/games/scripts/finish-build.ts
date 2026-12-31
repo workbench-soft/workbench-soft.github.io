@@ -31,6 +31,8 @@ Sitemap: ${site}${BASE}/sitemap-index.xml
 `,
 );
 
+cpSync(new URL('../../../app-ads.txt', import.meta.url), 'dist/app-ads.txt');
+
 // The Android and iOS apps start at dist/index.html. On the web the Worker sends / to /games/ first.
 writeFileSync('dist/index.html', appEntry);
 

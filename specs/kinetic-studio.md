@@ -219,3 +219,8 @@ The staging fixture verified the bundle identity, local entry, live AdMob ID
 and opaque 1024 px icon. Seven isolated consent and purchase tests passed.
 The App Store purchase uses `kinetic_remove_ads`. StoreKit sandbox tests,
 privacy disclosures and the live store submission are still open.
+
+KMS04 progress on 2026-12-31. AdMob published Kinetic GDPR for Android and
+iOS with a direct opt-out. The domain listed for Kinetic returned 404 for
+`app-ads.txt`. The Games build now copies the studio's publisher file to
+the domain root. Both AdMob listing links and readiness checks remain open.
