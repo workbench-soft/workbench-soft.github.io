@@ -2,7 +2,27 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContext, runInContext } from 'node:vm';
 import { callPage, openSession } from './paint-safari-session.mjs';
+import { pageInput } from './paint-safari-input.mjs';
 import { safariTab } from './paint-safari-tab.mjs';
+
+test('a touch drag lifts between pauses without changing mouse timing', async () => {
+  for (const pointer of ['touch', 'mouse']) {
+    const sent = [];
+    const { mouse } = pageInput({ post: (_, body) => sent.push(body) }, { pointer });
+    await mouse.move(10, 20);
+    await mouse.down();
+    await mouse.move(80, 20);
+    await mouse.up();
+    assert.equal(sent.length, 1);
+    const [{ actions }] = sent[0].actions;
+    const end = pointer === 'touch' ? ['pause', 'pointerUp', 'pause'] : ['pointerUp'];
+    assert.deepEqual(
+      actions.map((a) => a.type),
+      ['pointerMove', 'pointerDown', 'pointerMove', ...end],
+    );
+    for (const action of actions) if (action.type === 'pause') assert.ok(action.duration > 0);
+  }
+});
 
 function limitedDriver() {
   const page = createContext();
