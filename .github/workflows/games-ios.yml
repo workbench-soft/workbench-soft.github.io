@@ -10,8 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: workbench-soft/workspace
-          ref: 31614034a05da3e0be28c6ee8aa31cec0cd3c1c708
+          repository: workbench-soft/ci
+          ref: 04e3625cbe72a248c254e2b1f988a4e0951a588e
           path: workspace-support
           persist-credentials: false
       - name: Read the Kinetic app and bundle ID
@@ -21,18 +21,21 @@ jobs:
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
         run: |
           node --input-type=module <<'NODE'
-          import { asc } from './workspace-support/scripts/asc-client.ts';
+          import { ascJwt } from './workspace-support/scripts/asc-jwt.ts';
+          const { ASC_API_KEY_P8: pem, ASC_API_KEY_ID: kid, ASC_API_ISSUER_ID: issuer } = process.env;
+          if (!pem || !kid || !issuer) throw new Error('Missing required App Store Connect secrets');
+          const headers = { Authorization: 'Bearer ' + ascJwt(pem, kid, issuer) };
           const lookups = [
             ['App', '/v1/apps?filter[bundleId]=com.workbenchsoft.kinetic'],
             ['Bundle ID', '/v1/bundleIds?filter[identifier]=com.workbenchsoft.kinetic'],
           ];
           for (const [label, url] of lookups) {
-            const result = await asc('GET', url);
+            const result = await fetch('https://api.appstoreconnect.apple.com' + url, { headers });
             if (result.status !== 200) {
               console.log(label + ': HTTP ' + result.status);
               continue;
             }
-            const rows = result.json.data;
+            const rows = (await result.json()).data;
             console.log(label + ': ' + (rows[0]?.id ?? 'No Kinetic record'));
           }
           NODE
