@@ -5,22 +5,20 @@ import { callPage, openSession } from './paint-safari-session.mjs';
 import { pageInput } from './paint-safari-input.mjs';
 import { safariTab } from './paint-safari-tab.mjs';
 
-test('a touch drag lifts between pauses without changing mouse timing', async () => {
+test('a finger lifts separately while a mouse drag stays in one command', async () => {
   for (const pointer of ['touch', 'mouse']) {
     const sent = [];
-    const { mouse } = pageInput({ post: (_, body) => sent.push(body) }, { pointer });
+    const post = (_, { actions: [source] }) => {
+      assert.equal(source.id, pointer);
+      sent.push(source.actions.map((a) => a.type));
+    };
+    const { mouse } = pageInput({ post }, { pointer });
     await mouse.move(10, 20);
     await mouse.down();
     await mouse.move(80, 20);
     await mouse.up();
-    assert.equal(sent.length, 1);
-    const [{ actions }] = sent[0].actions;
-    const end = pointer === 'touch' ? ['pause', 'pointerUp', 'pause'] : ['pointerUp'];
-    assert.deepEqual(
-      actions.map((a) => a.type),
-      ['pointerMove', 'pointerDown', 'pointerMove', ...end],
-    );
-    for (const action of actions) if (action.type === 'pause') assert.ok(action.duration > 0);
+    const drag = ['pointerMove', 'pointerDown', 'pointerMove'];
+    assert.deepEqual(sent, pointer === 'touch' ? [drag, ['pointerUp']] : [[...drag, 'pointerUp']]);
   }
 });
 
