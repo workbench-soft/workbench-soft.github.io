@@ -54,6 +54,10 @@ try:
     shot('01-menu')
     tap('Free workshop 2D')
     find('Main menu')
+    tap('Open Parts')
+    tap('Brass ball')
+    adb('shell', 'input', 'tap', '650', '1020')
+    time.sleep(1)
     shot('02-workshop')
 finally:
     demo('exit')
