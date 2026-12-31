@@ -82,7 +82,7 @@ if ($vaultKeys.Count -lt $names.Count) {
         }
     }
 
-    $protectedPassword = Get-Content -LiteralPath $savedPassword -Raw | ConvertTo-SecureString
+    $protectedPassword = (Get-Content -LiteralPath $savedPassword -Raw).Trim() | ConvertTo-SecureString
     $env:KINETIC_KEYTOOL_STORE_PASSWORD = (New-Object Management.Automation.PSCredential('upload', $protectedPassword)).GetNetworkCredential().Password
     try {
         if (-not (Test-Path -LiteralPath $keystore)) {
