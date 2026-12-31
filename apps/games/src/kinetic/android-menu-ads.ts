@@ -43,7 +43,7 @@ export async function mountMenuAds(menu: HTMLElement) {
     status = '';
     draw();
     try {
-      owned = await (mode === 'buy' ? buy() : ownership());
+      owned = await (mode === 'buy' ? buy() : ownership(mode === 'restore'));
       if (!owned && mode !== 'auto') status = mode === 'restore' ? store.empty : store.retry;
     } catch {
       if (mode !== 'auto') status = store.retry;

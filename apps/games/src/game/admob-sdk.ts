@@ -10,7 +10,8 @@ let choicesNeeded = false;
 export async function admob() {
   ready ??= (async () => {
     const mod = await import('@capacitor-community/admob');
-    await mod.AdMob.initialize();
+    const kinetic = import.meta.env.PUBLIC_KINETIC_ANDROID === '1' || import.meta.env.PUBLIC_KINETIC_IOS === '1';
+    if (!kinetic) await mod.AdMob.initialize();
     // A size comes with each loaded ad, and 0 when the banner goes.
     await mod.AdMob.addListener(mod.BannerAdPluginEvents.SizeChanged, ({ height }) => reserveAdSpace(height));
     // The consent form shows once in the regions that need it, such as the EU and the UK.
@@ -19,6 +20,7 @@ export async function admob() {
       consent = await mod.AdMob.showConsentForm();
     allowed = consent.canRequestAds;
     choicesNeeded = String(consent.privacyOptionsRequirementStatus) === 'REQUIRED';
+    if (kinetic && allowed) await mod.AdMob.initialize();
     return mod;
   })().catch((error: unknown) => {
     // Offline at launch, the consent check fails. The next banner tries again in place of giving up for the session.

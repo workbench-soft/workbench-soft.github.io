@@ -484,3 +484,14 @@ The true 3D workshop supports drawing supported parts across XY, XZ and YZ work 
 
 Guide: [Kinetic spatial workshop](../apps/games/docs/kinetic-spatial-workshop.md).
 Spec: [Spatial workshop](../specs/kinetic-studio/15-spatial-workshop.md).
+
+## Kinetic native menu ads
+
+The standalone menu can show an AdMob banner after the consent check. The
+workshop and campaign open without a banner. The menu offers ad privacy
+choices where Google requires them. Remove Ads is a one-time store purchase.
+
+The iOS build uses the same menu and a separate App Store product. Store
+publication and purchase verification are pending.
+
+Spec: [Kinetic mobile stores](../specs/kinetic-studio.md#kinetic-on-the-mobile-stores).

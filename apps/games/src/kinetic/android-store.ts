@@ -1,15 +1,17 @@
 import { NativePurchases, PURCHASE_TYPE } from '@capgo/native-purchases';
 import { load, save } from '../game/storage.ts';
 
-const productIdentifier = 'remove_ads';
+const ios = import.meta.env.PUBLIC_KINETIC_IOS === '1';
+const productIdentifier = ios ? 'kinetic_remove_ads' : 'remove_ads';
 const productType = PURCHASE_TYPE.INAPP;
 const key = 'kinetic.remove_ads';
 type Receipt = { productIdentifier: string; purchaseState?: string };
 export function paid(receipt: Receipt) {
-  return receipt.productIdentifier === productIdentifier && receipt.purchaseState === '1';
+  return receipt.productIdentifier === productIdentifier && (receipt.purchaseState ?? (ios ? '1' : '')) === '1';
 }
 export const cachedPurchase = () => load(key) === '1';
-export async function ownership() {
+export async function ownership(restore = false) {
+  if (ios && restore) await NativePurchases.restorePurchases();
   const { purchases } = await NativePurchases.getPurchases({ productType });
   const owned = purchases.some(paid);
   save(key, owned ? '1' : '0');

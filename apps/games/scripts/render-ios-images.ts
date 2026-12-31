@@ -3,6 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
+import { kineticIcon, kineticSplash } from './kinetic-ios-art.ts';
 
 const ASSETS = 'ios/App/App/Assets.xcassets';
 
@@ -71,7 +72,8 @@ function rgbPng(svg: string): Buffer {
   ]);
 }
 
-writeFileSync(`${ASSETS}/AppIcon.appiconset/AppIcon-512@2x.png`, rgbPng(icon));
-const launch = rgbPng(splash);
+const kinetic = process.argv[2] === 'kinetic';
+writeFileSync(`${ASSETS}/AppIcon.appiconset/AppIcon-512@2x.png`, rgbPng(kinetic ? kineticIcon : icon));
+const launch = rgbPng(kinetic ? kineticSplash : splash);
 for (const name of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png'])
   writeFileSync(`${ASSETS}/Splash.imageset/${name}`, launch);

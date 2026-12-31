@@ -16,9 +16,16 @@ vi.mock('@capacitor-community/admob', () => ({
   BannerAdPosition: { BOTTOM_CENTER: 'bottom' },
 }));
 vi.mock('@capacitor/app', () => ({ App: { getLaunchUrl: async () => undefined, addListener: async () => undefined } }));
+vi.mock('./dev-device.ts', () => ({
+  devAdsShown: () => false,
+  isDevDevice: () => false,
+  openDevLink: async () => false,
+  saveDevAdsShown: () => undefined,
+}));
 
-async function menu() {
-  vi.stubEnv('PUBLIC_KINETIC_ANDROID', '1');
+async function menu(platform: 'android' | 'ios' = 'android') {
+  vi.stubEnv(platform === 'android' ? 'PUBLIC_KINETIC_ANDROID' : 'PUBLIC_KINETIC_IOS', '1');
+  vi.stubGlobal('Capacitor', { getPlatform: () => platform, DEBUG: true });
   vi.stubGlobal('addEventListener', vi.fn<() => void>());
   vi.stubGlobal('document', { documentElement: { style: { setProperty: vi.fn<() => void>() } } });
   return import('./admob.ts');
@@ -29,7 +36,7 @@ afterEach(() => {
   vi.clearAllMocks();
   vi.resetModules();
 });
-describe('Kinetic Android banner', () => {
+describe('Kinetic menu banner', () => {
   it('skips ads when consent is unavailable', async () => {
     plugin.requestConsentInfo.mockResolvedValueOnce({
       canRequestAds: false,
@@ -39,6 +46,7 @@ describe('Kinetic Android banner', () => {
     const { syncBanner } = await menu();
     await syncBanner(true);
     expect(plugin.showBanner).not.toHaveBeenCalled();
+    expect(plugin.initialize).not.toHaveBeenCalled();
   });
   it('uses the consent form result and removes the banner before play', async () => {
     plugin.requestConsentInfo.mockResolvedValueOnce({
@@ -52,6 +60,15 @@ describe('Kinetic Android banner', () => {
     expect(plugin.showBanner).toHaveBeenCalledTimes(1);
     await syncBanner(false);
     expect(plugin.removeBanner).toHaveBeenCalledTimes(1);
+  });
+  it('uses the non-personalized iOS test banner after consent', async () => {
+    plugin.requestConsentInfo.mockResolvedValueOnce({ canRequestAds: true });
+    const { syncBanner } = await menu('ios');
+    await syncBanner(true);
+    expect(plugin.requestConsentInfo).toHaveBeenCalledBefore(plugin.initialize);
+    expect(plugin.showBanner).toHaveBeenCalledWith(
+      expect.objectContaining({ adId: 'ca-app-pub-3940256099942544/2934735716', isTesting: true, npa: true }),
+    );
   });
   it('ignores an obsolete request when the player leaves immediately', async () => {
     plugin.requestConsentInfo.mockResolvedValueOnce({ canRequestAds: true });

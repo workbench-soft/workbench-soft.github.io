@@ -37,8 +37,9 @@ export function handleBack(canGoBack: boolean, doc: Document = document) {
 export async function bindNativeShell() {
   if (!isNative()) return;
   const { App } = await import('@capacitor/app');
-  const standalone = import.meta.env.PUBLIC_KINETIC_ANDROID === '1';
-  if (standalone && import.meta.env.PUBLIC_KINETIC_DIRECT === '1') {
+  const android = import.meta.env.PUBLIC_KINETIC_ANDROID === '1';
+  const standalone = android || import.meta.env.PUBLIC_KINETIC_IOS === '1';
+  if (android && import.meta.env.PUBLIC_KINETIC_DIRECT === '1') {
     void import('./android-update.ts').then(({ mountUpdates }) => mountUpdates()).catch(() => undefined);
   }
   const menu = document.getElementById('kinetic-main-menu');
@@ -46,7 +47,7 @@ export async function bindNativeShell() {
     void import('./android-menu-ads.ts').then(({ mountMenuAds }) => mountMenuAds(menu)).catch(() => undefined);
   }
   await App.addListener('backButton', ({ canGoBack }) => {
-    if (standalone && menu && !location.hash && !document.querySelector('dialog[open]')) {
+    if (android && menu && !location.hash && !document.querySelector('dialog[open]')) {
       void App.minimizeApp();
     } else handleBack(canGoBack);
   });

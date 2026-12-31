@@ -1,0 +1,19 @@
+appId: com.workbenchsoft.kinetic
+name: Launch Kinetic and open the workshop
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: 'Do not consent'
+    commands:
+      - tapOn: 'Do not consent'
+- extendedWaitUntil:
+    visible: 'Free workshop'
+    timeout: 45000
+- takeScreenshot: kinetic-menu
+- tapOn: 'Free workshop'
+- extendedWaitUntil:
+    visible: 'Main menu'
+    timeout: 45000
+- takeScreenshot: kinetic-workshop

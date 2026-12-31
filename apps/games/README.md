@@ -1,4 +1,4 @@
-﻿# Workbench Games
+# Workbench Games
 
 Free party games at [games.workbench-soft.com/games](https://games.workbench-soft.com/games/): guess the drawing, drawing telephone and clue duel. A person makes a room, sends the link, and friends play in the browser or in the Android and iOS apps.
 
@@ -90,3 +90,16 @@ Use [Kinetic listing](store/kinetic-play-listing.json) and create the
 one-time `remove_ads` product in the Kinetic Play app. Test purchase, restore
 and refund with a licensed tester. Verify the AdMob privacy form, banner
 removal, rotation and upgrading over a saved project on a physical device.
+
+## Kinetic on iOS
+
+The [Kinetic iOS workflow](../../.github/workflows/kinetic-ios.yml) starts the
+standalone game on an iPhone simulator. It stages `com.workbenchsoft.kinetic`
+and uses Google's test banner. A manual upload runs the simulator check first
+and sends a signed build to App Store Connect with the Kinetic banner ID.
+
+Use the existing Apple distribution certificate and App Store Connect key.
+Register a separate Kinetic bundle ID and app record. Create
+`kinetic_remove_ads` as a non-consumable purchase. Test the purchase and
+restore in TestFlight before submitting the app. The banner only appears in
+the main menu when the consent SDK permits an ad request.
