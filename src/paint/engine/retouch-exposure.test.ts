@@ -27,7 +27,21 @@ describe('Paint R05 exposure brush', () => {
   it('limits dodge by the brightest channel without whitening the other channels', () => {
     const image = patch([245, 160, 110, 255], [255, 160, 110, 255]);
     expect(applyExposureDab(image, full)).toEqual({ x: 0, y: 0, w: 1, h: 1 });
-    expect([...image.data]).toEqual([255, 167, 115, 255, 255, 160, 110, 255]);
+    expect([...image.data]).toEqual([250, 163, 112, 255, 255, 160, 110, 255]);
+  });
+
+  it('keeps distinct highlights across a warm gradient at full strength', () => {
+    const levels = [190, 205, 220, 235, 250];
+    const image = patch(...levels.map((r) => [r, 140, 100, 180]));
+    applyExposureDab(image, full);
+    for (const [i, level] of levels.entries()) {
+      expect(red(image, i)).toBeGreaterThan(level);
+      expect(red(image, i)).toBeLessThan(255);
+      if (i) expect(red(image, i)).toBeGreaterThan(red(image, i - 1));
+      const gain = srgbToLinear[red(image, i)] / srgbToLinear[level];
+      expect(srgbToLinear[image.data[i * 4 + 1]] / srgbToLinear[140]).toBeCloseTo(gain, 1);
+      expect(image.data[i * 4 + 3]).toBe(180);
+    }
   });
 
   it('feathers the brush, uses selection coverage and ignores transparent pixels', () => {

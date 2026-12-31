@@ -598,8 +598,12 @@ Shared rooms take the pixels of the same kernel.
   `healing-edge.test.ts` failed before the change and now preserve the skin
   tone and donor texture. Edges that split the ring evenly still need portrait
   review.
-- **Known limit** Dodge at a high strength brings the red of skin to its limit
-  first, so the skin turns flat. Use about 15%.
+- **R05 Dodge highlights** At full strength, five red levels from 190 to 250
+  used to reach 255 in one dab. They now stay distinct. Above half intensity
+  in linear light, each extra stop halves the distance to white for the
+  brightest channel. The same gain applies to all three channels. Burn stays
+  unchanged. The gradient test covers one dab. Repeated strokes can still
+  lose fine differences when the editor rounds to eight bits.
 - **Known limit** a spot on an edge, such as the outline of a cheek, still
   gets a soft fill across the edge.
 

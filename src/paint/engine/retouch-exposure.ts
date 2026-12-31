@@ -13,6 +13,14 @@ function tonalWeight(value: number, tone: Tone) {
   return tone === 'midtones' ? aboveShadows * (1 - highlights) : 1;
 }
 
+// Above half light, each extra stop halves the remaining headroom.
+// Split a crossing at 0.5 so a sequence of smaller gains follows the same curve.
+function exposureGain(peak: number, gain: number) {
+  if (gain <= 1 || peak * gain <= 0.5) return gain;
+  const remaining = peak >= 0.5 ? (1 - peak) / gain : 0.25 / (peak * gain);
+  return (1 - remaining) / peak;
+}
+
 // The caller supplies a clipped, straight-RGBA brush patch and optional selection alpha.
 // Coordinates and the returned changed bounds are relative to that patch.
 export function applyExposureDab(patch: RetouchPatch, dab: Dab, selection?: RetouchSelection): DirtyRegion | null {
@@ -41,9 +49,8 @@ export function applyExposureDab(patch: RetouchPatch, dab: Dab, selection?: Reto
       if (!peak) continue;
       const weight = tone === 'all' ? 1 : tonalWeight(luminance(red, green, blue), tone);
       if (!weight) continue;
-      // One gain for all channels preserves linear RGB ratios. Limit positive
-      // gain to the brightest channel's headroom before quantizing to sRGB.
-      const gain = Math.min(1 / peak, 2 ** (exposure * brush * coverage * weight));
+      // A shared gain preserves linear RGB ratios.
+      const gain = exposureGain(peak, 2 ** (exposure * brush * coverage * weight));
       const r = linearToSrgb8(red * gain);
       const g = linearToSrgb8(green * gain);
       const b = linearToSrgb8(blue * gain);

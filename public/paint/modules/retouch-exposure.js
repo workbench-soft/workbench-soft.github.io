@@ -8,6 +8,11 @@ function tonalWeight(value, tone) {
   if (tone === 'highlights') return highlights;
   return tone === 'midtones' ? aboveShadows * (1 - highlights) : 1;
 }
+function exposureGain(peak, gain) {
+  if (gain <= 1 || peak * gain <= 0.5) return gain;
+  const remaining = peak >= 0.5 ? (1 - peak) / gain : 0.25 / (peak * gain);
+  return (1 - remaining) / peak;
+}
 export function applyExposureDab(patch, dab, selection) {
   const { width, data } = patch;
   const { ev, tone } = dab;
@@ -34,7 +39,7 @@ export function applyExposureDab(patch, dab, selection) {
       if (!peak) continue;
       const weight = tone === 'all' ? 1 : tonalWeight(luminance(red, green, blue), tone);
       if (!weight) continue;
-      const gain = Math.min(1 / peak, 2 ** (exposure * brush * coverage * weight));
+      const gain = exposureGain(peak, 2 ** (exposure * brush * coverage * weight));
       const r = linearToSrgb8(red * gain);
       const g = linearToSrgb8(green * gain);
       const b = linearToSrgb8(blue * gain);
