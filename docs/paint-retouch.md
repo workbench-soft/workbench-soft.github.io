@@ -590,8 +590,14 @@ Healed skin measured 66% to 156% and a flat fill at most 34%, so 50% parts the
 two with room on both sides. With the old kernel the check fails at 7 of 14.
 Shared rooms take the pixels of the same kernel.
 
-- **Known limit** Healing Brush next to a dark edge, such as the jaw or the
-  lips, pulls that color into the healed skin. Use a smaller brush there.
+- **R04 Healing Brush near edges** A dark jawline or a bright background can
+  skew the skin tone inside the brush. The fit now ignores a separate band of
+  color differences when at least 75% of the sample weight lies on the other
+  side and the gap exceeds that side's range by at least one level. The gap
+  must span at least 48 levels in one channel. The two synthetic edge cases in
+  `healing-edge.test.ts` failed before the change and now preserve the skin
+  tone and donor texture. Edges that split the ring evenly still need portrait
+  review.
 - **Known limit** Dodge at a high strength brings the red of skin to its limit
   first, so the skin turns flat. Use about 15%.
 - **Known limit** a spot on an edge, such as the outline of a cheek, still
