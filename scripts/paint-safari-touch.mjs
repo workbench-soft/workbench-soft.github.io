@@ -66,7 +66,7 @@ export async function verifySafariTouch(browser, url) {
     ['touch'],
   );
   await tab.until(() => document.querySelector('#undo:enabled'), 'finger stroke entered history');
-  await page.locator('#undo').click();
+  await press(tab, '#undo');
   await tab.until(() => document.querySelector('#redo:enabled'), 'Undo entered the redo stack');
   assert.deepEqual(await snapshot(tab), { ...start, redo: true }, 'Undo restores each pixel');
   const { x, y, width, height } = await page.locator('#stage').boundingBox();
