@@ -52,12 +52,15 @@ export function pageInput(session, { pointer = 'mouse', control = 'Control' } = 
       gesture.push({ type: 'pointerDown', button: 0 });
     },
     async up() {
-      // Give the simulator separate ticks for the final move, lift and gesture completion.
-      const pause = { type: 'pause', duration: 100 };
+      const send = (actions) => act([{ type: 'pointer', id: pointer, parameters: { pointerType: pointer }, actions }]);
       const lift = { type: 'pointerUp', button: 0 };
-      const actions = [...gesture, ...(pointer === 'touch' ? [pause, lift, pause] : [lift])];
+      const stroke = gesture;
       [held, gesture] = [false, []];
-      await act([{ type: 'pointer', id: pointer, parameters: { pointerType: pointer }, actions }]);
+      if (pointer === 'touch') {
+        // Wait for the driver to acknowledge the drag before lifting the same finger.
+        await send(stroke);
+        await send([lift]);
+      } else await send([...stroke, lift]);
       // A browser ignores a tap within 0.1 s of a finger stroke. No hand is that fast.
       if (pointer === 'touch') await delay(200);
     },

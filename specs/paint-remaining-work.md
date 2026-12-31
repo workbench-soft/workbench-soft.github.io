@@ -285,8 +285,9 @@ room and writes nothing to production. A miss gets a fix in its own PR.
       timed out waiting for Undo to enable.
       [The touch trace](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52876645392/job/163694993444)
       showed pointer capture but no lift at the first snapshot. Undo stayed disabled.
-      WebDriver now pauses before and after lifting the finger. The check waits for
-      pointerup before reading pixels and prints the trace if the lift is missing.
+      [Pauses around the lift](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52879430646)
+      still produced no pointerup or touchend. WebDriver now sends the lift as a
+      separate command for the same finger. The check requires pointerup.
       Run `target=iphone`, `steps=touch` again to verify the gesture (WBS-34).
 - [x] D09: a contrast theme of Windows itself shows the active tool, the active
       layer, fields and focus (P21). Depends on: none. Paths:
