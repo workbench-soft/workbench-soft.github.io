@@ -38,7 +38,7 @@ Hvis lyden forvrenges mens videoen fortsetter, prøv Audio → Resync audio. Det
 
 Fargede filendelsesmerker som MP3 og MKV supplerer omslag og status på Android og skrivebord/webOS. Android, Google TV, Windows og macOS køer tilgjengelige filer av samme type i mappen når en fil åpnes eksternt, fra valgt fil. Hvis Android gir tilgang til bare én fil, spilles den. LG webOS støtter ikke ekstern Open with.
 
-På Android ruller Lumiere til sangen i albumet eller i listen over artistens sanger. Hvis sangen mangler i biblioteket, viser Lumiere mappen under Enheter. For filer fra Filutforsker eller Finder åpner Lumiere alltid mappen under Enheter.
+På Android, Google TV, Windows og macOS åpner Lumiere eksterne filer under Enheter. Lumiere viser den tilgjengelige mappen og fremhever den valgte filen.
 
 Appbytte eller skjermlås på Android pauser ikke video automatisk. Eksplisitt pause og avslutning virker normalt. OS kan avslutte aktiviteten ved minnemangel.
 

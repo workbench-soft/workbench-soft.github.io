@@ -38,7 +38,7 @@ description: 在手机、电脑和电视上浏览剧集、有声书、定位播�
 
 Android 与桌面/webOS 显示 MP3、MKV 等彩色扩展名标记，保留封面和观看状态。Android、Google TV、Windows、macOS 外部打开文件时，将目录内可访问的同类文件加入队列，从选中文件开始。只获准访问一个文件时只播放该文件。LG webOS 不支持外部打开方式。
 
-在 Android 上，Lumiere 会在专辑或歌手的歌曲列表中滚动到所选歌曲。如果歌曲不在媒体库中，Lumiere 会在“设备”中显示所在文件夹。从资源管理器或访达打开文件时，始终在“设备”中显示所在文件夹。
+在 Android、Google TV、Windows 和 macOS 上，Lumiere 在“设备”中打开外部文件。如果可以访问所在文件夹，Lumiere 会显示文件夹并突出选中的文件。
 
 Android 切换应用或锁屏不自动暂停视频。主动暂停和退出仍有效；内存不足时系统可能终止 Activity。
 
