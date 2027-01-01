@@ -149,7 +149,9 @@ minutes of running) a room saves every 30 seconds, and that is accepted.
       project switch. The first Gravity and Depth missions on `74bc076f`
       kept running after an immediate pause and resume. The campaign browser
       test now requires one pause and an unchanged blueprint after reset.
-      Verify both missions on the deployed revision.
+      On `169dde0b` the first mission in each of five campaigns paused once,
+      reopened the same record and resumed the same run in mobile Chromium.
+      Verify the native lifecycle on a phone next.
 
 ## 5. PRG04 — UX, local projects and retention (P0)
 
