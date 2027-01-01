@@ -74,8 +74,13 @@ public class KineticUpdate extends Plugin {
     public synchronized void cancel(PluginCall call) {
         long id = current();
         if (id != -1 && Long.toString(id).equals(call.getString("id"))) {
-            prefs().edit().clear().apply();
-            downloads().remove(id);
+            try {
+                downloads().remove(id);
+                prefs().edit().clear().apply();
+            } catch (RuntimeException e) {
+                call.reject("cancel", e);
+                return;
+            }
         }
         call.resolve();
     }

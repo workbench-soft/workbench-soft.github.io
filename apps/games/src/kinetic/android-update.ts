@@ -20,19 +20,22 @@ export async function mountUpdates() {
     clearTimeout(timer);
     timer = window.setTimeout(() => void check(false), delay);
   };
-  async function stop(s: State, restart = false) {
+  async function stop(s: State, mode: 'discard' | 'cancel' | 'mobile' = 'discard') {
+    let recover = mode !== 'discard';
     ++epoch;
     clearTimeout(timer);
     ui.clear();
     busy = true;
     try {
       await bridge.cancel({ id: s.id });
-      if (restart) {
+      recover = false;
+      if (mode === 'mobile') {
         await bridge.start({ version: s.version, size: s.size, mobile: true });
         schedule();
       }
     } catch {
       result(a.retry);
+      if (recover) schedule();
     } finally {
       busy = false;
     }
@@ -61,11 +64,8 @@ export async function mountUpdates() {
           else await stop(s);
           return;
         }
-        ui.meter(
-          s,
-          () => void stop(s),
-          () => void stop(s, true),
-        );
+        const cancel = () => void stop(s, 'cancel');
+        ui.meter(s, cancel, () => void stop(s, 'mobile'));
         return schedule();
       }
       ui.clear();

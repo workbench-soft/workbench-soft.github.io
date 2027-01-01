@@ -76,3 +76,18 @@ it('still offers a newer downloaded APK and installs only after confirmation', a
   expect(mocks.install).toHaveBeenCalledWith({ id: transfer.id });
   expect(mocks.cancel).not.toHaveBeenCalled();
 });
+
+it('restores the live download after cancellation fails and lets the next attempt succeed', async () => {
+  const next = { ...transfer, bytes: 50 };
+  mocks.state.mockResolvedValueOnce(transfer).mockResolvedValueOnce(next);
+  mocks.cancel.mockRejectedValueOnce(Error()).mockResolvedValueOnce(undefined);
+  await mountUpdates();
+  mocks.meter.mock.calls[0][1]();
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(mocks.meter).toHaveBeenLastCalledWith(next, expect.any(Function), expect.any(Function));
+  mocks.meter.mock.calls[1][1]();
+  await vi.advanceTimersByTimeAsync(10000);
+  expect(mocks.cancel).toHaveBeenCalledTimes(2);
+  expect(mocks.cancel).toHaveBeenLastCalledWith({ id: transfer.id });
+  expect(mocks.state).toHaveBeenCalledTimes(2);
+});
