@@ -181,7 +181,8 @@ so a closed panel does not silence it. A quick normal save stays silent.
       Commit the name and matching checkpoint together. Preserve the original
       run ID, tick, timing and blueprint hash. Never carry a run across design
       edits. On `169dde0b` renaming a paused Gravity project reopened Edit.
-      Check both 2D and 3D after deployment.
+      On `8f4be87d`, all five campaign openers retained the paused checkpoint
+      and resumed the same attempt after rename and reload.
 
 ## 6. PRG05 — Acceptance matrix (P0)
 
