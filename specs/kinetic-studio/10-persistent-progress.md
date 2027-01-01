@@ -177,6 +177,12 @@ so a closed panel does not silence it. A quick normal save stays silent.
       progress. Two regression cases failed before the fix. Check owner deletion
       and a second participant receiving HTTP 410 in the deployed game next.
 
+- [x] PRG04-R2. Rename a local project without restarting its saved attempt.
+      Commit the name and matching checkpoint together. Preserve the original
+      run ID, tick, timing and blueprint hash. Never carry a run across design
+      edits. On `169dde0b` renaming a paused Gravity project reopened Edit.
+      Check both 2D and 3D after deployment.
+
 ## 6. PRG05 — Acceptance matrix (P0)
 
 - Solo: build and complete multiple missions; reload, close browser, reboot
