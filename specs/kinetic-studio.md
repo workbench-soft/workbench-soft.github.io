@@ -188,6 +188,8 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN07e. Compare saved APKs with the installed Android build before showing progress or offering installation. Four regression cases failed before the fix. All seven transfer tests passed, including confirmation for a newer build.
 
+- [x] KAN07f. Keep the download ID if Android rejects cancellation. Refresh the controls so the user can retry. A Java harness reproduced the lost ID and verified the retry. The controller test also failed before the fix and passed after it.
+
 Next Android action: verify updates over an existing signed installation and Play billing with configured accounts.
 
 ## Kinetic on the mobile stores
