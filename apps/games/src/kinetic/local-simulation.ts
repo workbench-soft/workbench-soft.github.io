@@ -16,6 +16,7 @@ import { onAppBackground } from './app-lifecycle.ts';
 
 export function createLocalSimulation(s: EditorState) {
   let disposed = false;
+  let pausePending = false;
   let frameCallbacks = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
   const context: LocalSimulationContext = {
@@ -30,7 +31,9 @@ export function createLocalSimulation(s: EditorState) {
   const releaseInspection = registerLocalInspection(context);
   function show(committed = false) {
     if (disposed) return;
-    if (context.run?.phase === 'running' && document.visibilityState === 'hidden') {
+    const pauseRequested = pausePending || document.visibilityState === 'hidden';
+    pausePending = false;
+    if (context.run?.phase === 'running' && pauseRequested) {
       dispatchLocalSimulation(context, { t: 'pause' });
       return;
     }
@@ -48,7 +51,9 @@ export function createLocalSimulation(s: EditorState) {
     }
   }
   const pause = () => {
-    if (context.run?.phase === 'running') dispatchLocalSimulation(context, { t: 'pause' });
+    // Play can still be preparing physics or writing its first checkpoint.
+    if (context.busy) pausePending = true;
+    else if (context.run?.phase === 'running') dispatchLocalSimulation(context, { t: 'pause' });
   };
   // Hidden tabs, page exit, frozen pages and native app pause all checkpoint a running attempt.
   const releaseLifecycle = onAppBackground(pause);
@@ -58,6 +63,7 @@ export function createLocalSimulation(s: EditorState) {
     },
     async reset(draft: LocalDraft) {
       const generation = ++context.generation;
+      pausePending = false;
       clearInterval(timer);
       timer = undefined;
       context.busy = true;
