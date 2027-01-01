@@ -186,6 +186,8 @@ live consent, rotation, banner removal and upgrade persistence before release.
 
 - [x] KAN07d. Keep the APK progress and cancel controls during a failed Android status read. Retry after five seconds. Two regression tests reproduced the failure and now pass with seven store and release tests.
 
+- [x] KAN07e. Compare saved APKs with the installed Android build before showing progress or offering installation. Four regression cases failed before the fix. All seven transfer tests passed, including confirmation for a newer build.
+
 Next Android action: verify updates over an existing signed installation and Play billing with configured accounts.
 
 ## Kinetic on the mobile stores
