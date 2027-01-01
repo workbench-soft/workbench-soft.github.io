@@ -1,6 +1,6 @@
 import { App } from '@capacitor/app';
 import { CapacitorHttp } from '@capacitor/core';
-import { latest } from '../game/kinetic-release.ts';
+import { buildNumber, latest } from '../game/kinetic-release.ts';
 import { actions } from './android-actions-copy.ts';
 import { updateView } from './android-update-view.ts';
 import { bridge, type State } from './android-update-bridge.ts';
@@ -50,7 +50,7 @@ export async function mountUpdates() {
         return schedule(5000);
       }
       if (s.id) {
-        if (s.status === 16 || s.version === info.version) {
+        if (s.status === 16 || buildNumber(s.version) <= Number(info.build)) {
           await stop(s);
           if (s.status === 16) result(a.retry);
           return;
