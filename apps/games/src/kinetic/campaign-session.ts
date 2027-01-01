@@ -46,3 +46,16 @@ export function startedCampaigns(room: string, level: number) {
   );
   return new Set(started.map(({ id }) => id));
 }
+
+/** A room can have been used in several campaigns. Never remove a local draft or completion. */
+export function forgetCampaignRoom(room: string) {
+  for (const { id } of CAMPAIGN_SERIES) {
+    try {
+      const route = key(id, false);
+      const saved: unknown = JSON.parse(localStorage.getItem(route) ?? 'null');
+      if (saved && typeof saved === 'object' && 'room' in saved && saved.room === room) localStorage.removeItem(route);
+    } catch {
+      // A damaged entry must not hide the other campaign routes.
+    }
+  }
+}

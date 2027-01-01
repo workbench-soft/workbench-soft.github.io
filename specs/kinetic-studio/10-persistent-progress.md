@@ -163,6 +163,11 @@ reader status and no permanent blocking spinner.
 A status that lasts one second is announced from a region outside the inspector,
 so a closed panel does not silence it. A quick normal save stays silent.
 
+- [x] PRG04-R1. Remove confirmed deleted rooms from Continue, recent projects
+      and online campaign routes. Keep local drafts, unrelated rooms and earned
+      progress. Two regression cases failed before the fix. Check owner deletion
+      and a second participant receiving HTTP 410 in the deployed game next.
+
 ## 6. PRG05 — Acceptance matrix (P0)
 
 - Solo: build and complete multiple missions; reload, close browser, reboot

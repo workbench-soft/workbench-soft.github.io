@@ -16,9 +16,10 @@ export function rememberWorkshop(kind: 'draft' | 'room', id: string) {
   }
 }
 
-export function clearWorkshop() {
+export function clearWorkshop(room?: string) {
   if (!android()) return;
   try {
+    if (room !== undefined && localStorage.getItem(key) !== 'room:' + room) return;
     localStorage.removeItem(key);
   } catch {
     // A blocked preference store must not prevent navigation.

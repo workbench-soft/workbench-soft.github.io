@@ -37,9 +37,9 @@ export function rememberRoom(room: string) {
 /** A deleted room must not be what Continue opens. */
 export function forgetRoom(room: string) {
   try {
+    clearWorkshop(room);
     if (localStorage.getItem(KEY) === room) {
       localStorage.removeItem(KEY);
-      clearWorkshop();
     }
   } catch {
     // Without storage there is nothing to forget.

@@ -43,7 +43,10 @@ export async function enrollMember(room: string, url: URL, request: typeof fetch
         ...(invite ? { body: JSON.stringify({ invite }) } : {}),
       });
   if (response.status === 403) throw new MembershipError(missionMenuCopy().notAuthorized);
-  if (response.status === 410) throw new MembershipError(missionMenuCopy().roomDeleted);
+  if (response.status === 410) {
+    await import('./room-delete.ts').then(({ forgetDeletedRoom }) => forgetDeletedRoom(room)).catch(() => undefined);
+    throw new MembershipError(missionMenuCopy().roomDeleted);
+  }
   if (response.status === 429) {
     const reason = (await response.text().catch(() => '')).trim().slice(0, 160);
     throw new MembershipError(reason ? serverText(reason) : missionMenuCopy().limit);
