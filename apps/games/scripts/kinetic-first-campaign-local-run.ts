@@ -1,3 +1,4 @@
+import { verifyLaunchPause } from './kinetic-launch-pause.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { pinchCampaignView, savedCamera } from './kinetic-first-campaign-gesture.ts';
@@ -52,6 +53,7 @@ export async function verifyLocalCampaignRun(page: Page, moved: Awaited<ReturnTy
   await runShot(page, 'kux08-first-campaign-local');
   await verifyMissionResetLayout(page, moved);
   await verifyBackgroundResume(page, moved);
+  await verifyLaunchPause(page);
   return { reloadToReadyObservedMs, editingDocument, reopenedDocument };
 }
 

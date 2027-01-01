@@ -144,6 +144,13 @@ A corrupt checkpoint cannot erase a prior durable completion.
 Owner decision 2026-12-25: after 450 checkpoints in one UTC day (about 30
 minutes of running) a room saves every 30 seconds, and that is accepted.
 
+- [x] PRG03-L1. Keep a background pause while local Play or a checkpoint
+      write is pending. Coalesce repeated signals and clear the request on a
+      project switch. The first Gravity and Depth missions on `74bc076f`
+      kept running after an immediate pause and resume. The campaign browser
+      test now requires one pause and an unchanged blueprint after reset.
+      Verify both missions on the deployed revision.
+
 ## 5. PRG04 — UX, local projects and retention (P0)
 
 Autosave without a manual Save button requirement; display Saving / Saved /
