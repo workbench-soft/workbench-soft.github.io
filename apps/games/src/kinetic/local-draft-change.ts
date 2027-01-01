@@ -1,6 +1,6 @@
 import { completed } from './outbox-idb.ts';
 import { decodeDraft, editDraft, type LocalDraft } from './local-draft-record.ts';
-import { DRAFT_STORE, DRAFT_HISTORY, DRAFT_LEGACY } from './local-draft-database.ts';
+import { DRAFT_STORE, DRAFT_HISTORY, DRAFT_LEGACY, LOCAL_RUN_STORE } from './local-draft-database.ts';
 import { rememberDraft, recoverySnapshot } from './local-draft-history.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import type { Command } from '../shared/machine-commands.ts';
@@ -32,7 +32,10 @@ export async function changeDraft(
     'command' in change && change.command.t === 'level'
       ? await currentMissionProgressIdentity(change.command.level as number)
       : undefined;
-  const tx = db.transaction([DRAFT_STORE, DRAFT_HISTORY, DRAFT_LEGACY], 'readwrite');
+  const rename = 'name' in change ? await import('./local-rename-run.ts') : undefined;
+  const stores = [DRAFT_STORE, DRAFT_HISTORY, DRAFT_LEGACY];
+  if (rename) stores.push(LOCAL_RUN_STORE);
+  const tx = db.transaction(stores, 'readwrite');
   const done = completed(tx);
   const store = tx.objectStore(DRAFT_STORE);
   const request = store.get(id);
@@ -51,6 +54,7 @@ export async function changeDraft(
         try {
           rememberDraft(tx, draft);
           store.put(next);
+          rename?.carryRenamedRun(tx, id, revision);
         } catch {
           tx.abort();
         }
