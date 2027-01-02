@@ -74,4 +74,24 @@ export async function offlineVictorySmoke(page: Page) {
       }),
   );
   assert.deepEqual(await records(), [result]);
+  const project = page.url();
+  const goal = page.locator('#objective-panel');
+  const previousMission = await goal.textContent();
+  let prompted = false;
+  page.once('dialog', async (dialog) => {
+    prompted = true;
+    await dialog.dismiss();
+  });
+  await page.locator('#next-level').click();
+  await page.locator('#victory').waitFor({ state: 'detached' });
+  await locallySaved(page);
+  assert.equal(prompted, false);
+  assert.equal(page.url(), project);
+  const nextMission = await goal.textContent();
+  assert.notEqual(nextMission, previousMission);
+  assert.deepEqual(await records(), [result]);
+  await page.reload();
+  await localReady(page);
+  await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  assert.equal(await goal.textContent(), nextMission);
 }
