@@ -22,7 +22,7 @@
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.7.1",
-    "@capacitor/ios": "^8.6.3",
+    "@capacitor/ios": "^8.7.2",
     "@capgo/native-purchases": "8.11.2",
     "@dimforge/rapier3d-deterministic": "0.21.0",
     "@dimforge/rapier3d-deterministic-compat": "0.21.0",
