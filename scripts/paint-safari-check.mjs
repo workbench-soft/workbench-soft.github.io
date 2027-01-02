@@ -9,6 +9,7 @@ import { launchSafari } from './paint-safari-browser.mjs';
 import { verifySafariColor } from './paint-safari-color.mjs';
 import { verifySafariRecovery } from './paint-safari-recovery.mjs';
 import { verifySafariAccess } from './paint-safari-access.mjs';
+import { pinchSimulator } from './paint-safari-pinch.mjs';
 import { verifySafariTouch } from './paint-safari-touch.mjs';
 
 // Checks a built Paint in the real Safari of a Mac, or in Safari of the iPhone simulator.
@@ -38,7 +39,7 @@ try {
     if (only && !only.includes(name) && !(name === 'access' && only.includes('touch'))) continue;
     const start = performance.now();
     try {
-      await verify(browser, url, server);
+      await verify(browser, url, server, target);
       console.log(`${target} ${name}: passed in ${Math.round((performance.now() - start) / 1000)} s`);
     } catch (error) {
       failures.push(name);
@@ -51,4 +52,5 @@ try {
   await browser.close();
   server.close();
 }
+if (target === 'iphone' && (!only || only.includes('touch'))) await pinchSimulator();
 if (failures.length) throw new Error(`${target} failed: ${failures.join(', ')}`);
