@@ -15,6 +15,7 @@ const engines = [
   'sound-engine-output',
   'sound-engine-scene',
   'sound-engine-state',
+  'sound-fade',
   'sound-voice',
   'sound-voices',
   'sound-score',

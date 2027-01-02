@@ -35,3 +35,15 @@ it('bounds cleanup if the audio clock stalls', async () => {
   expect(vi.getTimerCount()).toBe(0);
   engine.dispose();
 });
+
+it('waits for ended even when the audio clock already passed the stop', async () => {
+  const { context, engine } = fading();
+  context.currentTime = 0.2;
+  await vi.advanceTimersByTimeAsync(120);
+  expect(context.active()).toHaveLength(1);
+  expect(context.suspends).toBe(0);
+  context.advance(0);
+  await vi.advanceTimersByTimeAsync(20);
+  expect(context.suspends).toBe(1);
+  engine.dispose();
+});
