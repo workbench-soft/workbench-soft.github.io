@@ -1,8 +1,8 @@
-from pathlib import Path
 import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 OUTPUT = Path('kinetic-store-shots')
 
@@ -12,7 +12,16 @@ def adb(*args):
 
 
 def demo(*args):
-    adb('shell', 'am', 'broadcast', '-a', 'com.android.systemui.demo', '-e', 'command', *args)
+    adb(
+        'shell',
+        'am',
+        'broadcast',
+        '-a',
+        'com.android.systemui.demo',
+        '-e',
+        'command',
+        *args,
+    )
 
 
 def elements():
@@ -20,7 +29,8 @@ def elements():
     return ET.fromstring(adb('exec-out', 'cat', '/sdcard/kinetic-shots.xml')).iter('node')
 
 
-def find(text, attempts=8):
+def find(text, attempts=8, *, exact=False):
+    target = text.casefold()
     for _ in range(attempts):
         try:
             nodes = list(elements())
@@ -29,8 +39,11 @@ def find(text, attempts=8):
             continue
         nodes.sort(key=lambda item: item.get('clickable') != 'true')
         for node in nodes:
-            labels = (node.get('text', ''), node.get('content-desc', ''))
-            if any(label.casefold().startswith(text.casefold()) for label in labels):
+            labels = (
+                node.get('text', '').casefold(),
+                node.get('content-desc', '').casefold(),
+            )
+            if target in labels or (not exact and any(label.startswith(target) for label in labels)):
                 return node
         time.sleep(1)
     if attempts == 1:
@@ -40,8 +53,8 @@ def find(text, attempts=8):
     raise RuntimeError(f'Could not find {text}')
 
 
-def tap(text):
-    node = find(text)
+def tap(text, *, exact=False):
+    node = find(text, exact=exact)
     left, top, right, bottom = map(int, re.findall(r'\d+', node.attrib['bounds']))
     adb('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
 
@@ -66,7 +79,7 @@ try:
     find('Main menu')
     if find('Got it', 1) is not None:
         tap('Got it')
-    tap('Open Parts')
+    tap('Parts', exact=True)
     if find('Find or filter parts', 1) is not None:
         tap('Find or filter parts')
     find('Brass ball')

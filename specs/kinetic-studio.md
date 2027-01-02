@@ -226,6 +226,11 @@ and opaque 1024 px icon. Seven isolated consent and purchase tests passed.
 The App Store purchase uses `kinetic_remove_ads`. StoreKit sandbox tests,
 privacy disclosures and the live store submission are still open.
 
+For KMS01 Play screenshots, run Kinetic Android on main with `screenshots`
+enabled and `release` disabled. The test build captures the menu, workshop
+and parts library. After dismissing the workshop hint, the capture opens the
+editor's **Parts** control by its exact accessible name.
+
 KMS04 progress on 2026-12-31. AdMob published Kinetic GDPR for Android and
 iOS with a direct opt-out. The domain listed for Kinetic returned 404 for
 `app-ads.txt`. The Games build now copies the studio's publisher file to
