@@ -2,7 +2,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { SoundEffects } from './sound.ts';
 import { TestAudioContext } from './sound-engine-test-context.ts';
 
-beforeEach(() => vi.useFakeTimers());
+beforeEach(async () => {
+  // Keep the initial module transform outside the fake clock used by activation polling.
+  await import('./sound-engine.ts');
+  vi.useFakeTimers();
+});
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
