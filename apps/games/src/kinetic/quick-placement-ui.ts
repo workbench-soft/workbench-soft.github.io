@@ -1,3 +1,4 @@
+import { drawnPathCopy } from './drawn-path-copy.ts';
 import { starterButton } from './starter-placement-button.ts';
 import { partsPanelCopy } from '../components/kinetic/parts-panel-copy.ts';
 import { placementUnchanged } from './placement-context.ts';
@@ -23,12 +24,14 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
     context,
     next,
     model.suggested,
+    model.finish,
   ]);
   if (rendered.get(s) === key) return;
   rendered.set(s, key);
   const copy = libraryEntryCopy();
   const cancel = partsPanelCopy();
-  const title = model.suggested ? starterBuildCopy().addRamp : copy.placeTitle;
+  const chute = drawnPathCopy();
+  const title = model.finish ? chute.finish : model.suggested ? starterBuildCopy().addRamp : copy.placeTitle;
   render(
     model.name
       ? h(
@@ -41,7 +44,7 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
               type: 'button',
               class: 'primary',
               lang: copy.lang,
-              'aria-label': model.suggested ? title : copy.place + ': ' + model.name + ' — ' + title,
+              'aria-label': model.finish || model.suggested ? title : copy.place + ': ' + model.name + ' — ' + title,
               'data-suggested': model.suggested,
               title: model.canPlace ? title : model.status,
               disabled: !model.canPlace,
@@ -49,8 +52,8 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
                 if (placeAtCentre(s, context, model.suggested)) s.board.focus({ preventScroll: true });
               },
             },
-            h('span', { class: 'quick-place-label' }, copy.place),
-            h('span', { class: 'quick-place-icon', 'aria-hidden': true }, '＋'),
+            h('span', { class: 'quick-place-label' }, model.finish ? chute.finish : copy.place),
+            h('span', { class: 'quick-place-icon', 'aria-hidden': true }, model.finish ? '✓' : '＋'),
           ),
           h(
             'button',

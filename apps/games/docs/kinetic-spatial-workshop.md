@@ -6,7 +6,7 @@ Build machines in a true 3D workspace. Choose **Free workshop 3D**; existing 2D 
 
 1. Open **Structure** and choose **Drawn chute**.
 2. Click or tap where the chute starts, then where it turns and ends. Points land on the build height in the perspective and top views, and in the plane of the screen in the front and side views.
-3. Change the height between points with Page Up, Page Down or Shift with the wheel, so the chute runs downhill. You can turn the camera while you draw.
+3. In Top or Perspective, set **Height** above the floor before tapping the next point. Change the height between points so the chute runs downhill. Page Up, Page Down and Shift with the wheel also change the height. You can turn the camera while you draw.
 4. The preview shows the real solid with rounded bends. A bend that is too tight, a wall or another part in the way refuses the point and says why.
 5. Press Enter or **Finish the chute** to place it as one part, which is one undo step. Backspace or a tap on the last point takes that point back. Escape cancels the drawing.
 

@@ -30,8 +30,8 @@ export function placementModel(s: EditorState) {
   const reason = point ? placementPreview(s, point, status).reason : base;
   const targetValid = s.ghost && target ? placementPreview(s, target.point, status).valid : !!s.ghost || !reason;
   const guide = drawingStatus(s);
-  const drawn = !!guide && drawing(s).points.length > 0;
-  const canPlace = !base && (drawn || targetValid);
+  const drawn = drawsPath(s);
+  const canPlace = !base && (drawn ? drawing(s).points.length >= 2 : targetValid);
   return {
     ...placementDescription(s),
     text: draft.text,
@@ -39,7 +39,7 @@ export function placementModel(s: EditorState) {
     canPlace,
     suggested: target?.suggested ?? false,
     finish: drawn,
-    drawn: drawsPath(s),
+    drawn,
     state: !draft.kind ? 'idle' : (drawn ? base : reason) ? 'invalid' : 'valid',
     status:
       (drawn ? base || guide : reason || guide) ||
