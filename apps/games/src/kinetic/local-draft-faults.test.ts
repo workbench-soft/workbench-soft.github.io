@@ -81,4 +81,15 @@ describe('Kinetic project write failures', () => {
     expect(await reopened.read(draft.id)).toMatchObject({ revision: 1, backup: { name: 'Closed during save' } });
     reopened.close();
   });
+
+  it('drains concurrent renames but rejects new writes after close', async () => {
+    const factory = new IDBFactory();
+    const db = await openLocalDrafts(factory);
+    const first = await db.create(projectBackup);
+    const second = await db.create(projectBackup);
+    const saves = [db.rename(first.id, 0, 'First'), db.rename(second.id, 0, 'Second')];
+    db.close();
+    await expect(db.rename(first.id, 1, 'Late')).rejects.toMatchObject({ name: 'InvalidStateError' });
+    expect(await Promise.all(saves)).toMatchObject([{ kind: 'saved' }, { kind: 'saved' }]);
+  });
 });

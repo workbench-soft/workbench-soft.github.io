@@ -16,7 +16,27 @@ export async function openLocalDrafts(factory: IDBFactory = indexedDB) {
 }
 
 export class LocalDraftStorage {
-  constructor(private readonly db: IDBDatabase) {}
+  private pending = 0;
+  private closing = false;
+
+  constructor(private readonly connection: IDBDatabase) {}
+
+  private get db() {
+    if (this.closing) throw new DOMException('Draft storage closed', 'InvalidStateError');
+    return this.connection;
+  }
+
+  // Renames and level changes can load code or mission data before starting their transaction.
+  private async change(id: string, revision: number, change: Parameters<typeof changeDraft>[3]) {
+    const db = this.db;
+    this.pending++;
+    try {
+      return await changeDraft(db, id, revision, change);
+    } finally {
+      this.pending--;
+      if (this.closing && !this.pending) this.connection.close();
+    }
+  }
 
   async list() {
     return (await draftLibrary(this.db)).drafts;
@@ -32,10 +52,10 @@ export class LocalDraftStorage {
     return createDraft(this.db, backup);
   }
   edit(id: string, expectedRevision: number, command: Command) {
-    return changeDraft(this.db, id, expectedRevision, { command });
+    return this.change(id, expectedRevision, { command });
   }
   rename(id: string, expectedRevision: number, name: string) {
-    return changeDraft(this.db, id, expectedRevision, { name });
+    return this.change(id, expectedRevision, { name });
   }
   duplicate(id: string, expectedRevision: number, name?: string) {
     return duplicateDraft(this.db, id, expectedRevision, name);
@@ -44,7 +64,7 @@ export class LocalDraftStorage {
     return draftHistory(this.db, id);
   }
   restore(id: string, expectedRevision: number, snapshotRevision: number) {
-    return changeDraft(this.db, id, expectedRevision, { snapshot: snapshotRevision });
+    return this.change(id, expectedRevision, { snapshot: snapshotRevision });
   }
   recoverCorrupt(id: string, snapshotRevision: number) {
     return recoverCorruptDraft(this.db, id, snapshotRevision);
@@ -56,6 +76,7 @@ export class LocalDraftStorage {
     return removeDraft(this.db, id);
   }
   close() {
-    this.db.close();
+    this.closing = true;
+    if (!this.pending) this.connection.close();
   }
 }
