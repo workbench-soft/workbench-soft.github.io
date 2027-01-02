@@ -90,6 +90,14 @@ The release jobs push with the `RELEASES_TOKEN` secret of each app repo. It is a
 
 The browser image editor lives in [public/paint/](public/paint/). See the [Paint architecture and dependency policy](docs/paint-architecture.md) for shared libraries, candidate replacements and quality requirements.
 
+## WBS Updater catalog
+
+Each standalone app needs its own entry in [the catalog](src/pages/apps/catalog.json.ts).
+Check the generated entries before adding one for a nested app such as Kinetic.
+Use a stable ID matching the APK name and test it in [the catalog test](src/data/updater-catalog.test.ts).
+Before the first signed release, Open takes players to [Kinetic](https://games.workbench-soft.com/games/kinetic/).
+After publication, refresh WBS Updater on a phone without the app and verify a single card with Install.
+
 ## Kinetic local projects
 
 Kinetic in `apps/games` supports named local projects with revision recovery and portable progress backups.
