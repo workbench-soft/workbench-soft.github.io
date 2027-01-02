@@ -40,10 +40,14 @@ function graph(entries: string[]) {
 describe('W05 browser reference boundary', () => {
   it('keeps authoring and reference corpora unreachable from browser entry points', () => {
     const modules = graph(['kinetic/editor.ts', 'kinetic/feedback-ui.ts']);
-    expect(modules).toContain('shared/machine-authored-public.ts');
-    expect(modules).toContain('shared/machine-generated-public.ts');
-    expect(modules).toContain('shared/machine-v2-generator.ts');
-    expect(modules).toContain('shared/machine-mission-validation.ts');
+    const reachable = new Set(modules);
+    const required = [
+      'shared/machine-authored-public.ts',
+      'shared/machine-generated-public.ts',
+      'shared/machine-v2-generator.ts',
+      'shared/machine-mission-validation.ts',
+    ];
+    expect(required.filter((path) => !reachable.has(path))).toEqual([]);
     const privateModules = modules.filter(
       (path) =>
         /machine-authored(?:\.ts|-(?!public)[^/]+\.ts)$/.test(path) ||
