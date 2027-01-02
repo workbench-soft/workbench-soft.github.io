@@ -480,7 +480,7 @@ Spec: [Song catalog](https://github.com/workbench-soft/songfactory/blob/main/spe
 
 ## Kinetic spatial workshop
 
-The true 3D workshop supports drawing supported parts across XY, XZ and YZ work planes, surface/socket picking, depth and exact-coordinate controls, and a preview that shares geometry with the physical collider. A stroke commits as one undoable operation; camera orbit preserves its draft. The spatial signal set includes the server-authoritative six-tick Pulse button, SET/RESET latch, timers and snapshot recovery for in-progress signals. Unsupported catalogue parts remain unavailable in spatial mode.
+The true 3D workshop supports drawing supported parts across XY, XZ and YZ work planes, surface/socket picking, depth and exact-coordinate controls, and a preview that shares geometry with the physical collider. A drawn chute commits as one undoable operation. Set each point’s height and finish the chute from the touch controls. Camera orbit preserves the draft. The spatial signal set includes the server-authoritative six-tick Pulse button, SET/RESET latch, timers and snapshot recovery for in-progress signals. Unsupported catalogue parts remain unavailable in spatial mode.
 
 Guide: [Kinetic spatial workshop](../apps/games/docs/kinetic-spatial-workshop.md).
 Spec: [Spatial workshop](../specs/kinetic-studio/15-spatial-workshop.md).

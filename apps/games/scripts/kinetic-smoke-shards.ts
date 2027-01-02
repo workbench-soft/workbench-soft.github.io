@@ -26,6 +26,7 @@ import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { reconnectStorm } from './kinetic-reconnect-storm.ts';
 import { scriptTextSmoke } from './kinetic-script-text-smoke.ts';
 import { modesSmoke } from './kinetic-modes-smoke.ts';
+import { drawnChuteTouch } from './kinetic-drawn-chute-touch.ts';
 import { drawnChuteSmoke } from './kinetic-drawn-chute-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
 import { roomDeleteSmoke } from './kinetic-room-delete-smoke.ts';
@@ -82,6 +83,7 @@ export const smokeShards: Record<string, Shard> = {
       await wallBoardSmoke(a);
       await drawnChuteSmoke(a);
     });
+    await drawnChuteTouch(browser, origin);
     await modesSmoke(browser, origin);
     await reconnectStorm(origin);
   },

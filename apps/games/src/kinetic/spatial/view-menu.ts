@@ -1,3 +1,4 @@
+import { chuteHeightControl, syncChuteHeight } from './chute-height-control.ts';
 import type { EditorState } from '../state.ts';
 import { saveSpatialView, spatialSession } from './session.ts';
 import { finishSpatialPointer } from './pointer-motion.ts';
@@ -40,7 +41,7 @@ function build(s: EditorState) {
     saveSpatialView(session);
     s.invalidate();
   });
-  wrap.append(select, cut);
+  wrap.append(select, cut, chuteHeightControl(s));
   return wrap;
 }
 
@@ -58,4 +59,5 @@ export function syncSpatialViewMenu(s: EditorState, visible = true) {
   const cut = wrap.querySelector<HTMLInputElement>('#' + CUT)!;
   cut.hidden = session.view === 'perspective';
   cut.value = String(session.cut);
+  if (visible) syncChuteHeight(s);
 }

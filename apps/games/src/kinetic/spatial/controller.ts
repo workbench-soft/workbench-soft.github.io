@@ -1,3 +1,4 @@
+import { syncChuteHeight } from './chute-height-control.ts';
 import { finishChute } from './chute-draw.ts';
 import { updateOrbitIndicator } from '../orbit-indicator.ts';
 import type { EditorState } from '../state.ts';
@@ -25,6 +26,7 @@ export function createController(s: EditorState): SpatialController {
         syncSpatialViewMenu(state);
         updateSpatialPose(state);
       }
+      syncChuteHeight(state);
       updateOrbitIndicator(state, compassView(spatialSession(state)));
       drawSpatial(state, runtime, now, reducedMotion);
     },

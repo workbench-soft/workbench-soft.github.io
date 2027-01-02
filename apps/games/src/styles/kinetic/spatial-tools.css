@@ -1,12 +1,38 @@
 /* The view picker and depth cut of a 3D mission. The cut shows in the front, top and side views. */
 .spatial-view-controls:not([hidden]) {
   display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
   gap: var(--wbs-layout-control-gap);
 }
 
 #spatial-cut {
   height: var(--wbs-size-control-minimum);
   margin: 0;
+  min-inline-size: var(--wbs-size-control-minimum);
+}
+
+.chute-height:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  font-size: var(--wbs-typography-label-size);
+}
+
+#chute-height {
+  inline-size: calc(1.5 * var(--wbs-size-control-minimum));
+  min-block-size: var(--wbs-size-control-minimum);
+  padding-inline: var(--wbs-spacing-xs);
+  border: 1px solid var(--wbs-color-border);
+  border-radius: var(--wbs-component-field-radius);
+  background: var(--wbs-color-surface);
+  color: var(--wbs-color-text);
+  font: inherit;
+}
+
+#chute-height:focus-visible {
+  outline: 2px solid var(--wbs-color-focus);
+  outline-offset: -2px;
 }
 
 /* On a narrow board the cut takes a second row of tools, so the goals start below it. */
