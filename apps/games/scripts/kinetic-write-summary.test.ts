@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { WriteSummary } from './kinetic-write-summary.ts';
 
@@ -39,4 +43,17 @@ it('counts reported drops across the release and excludes unrelated saves', () =
     checkpoint: { successful: 1, medianMs: 0, p95Ms: 0 },
   });
   expect(JSON.stringify(summary.report())).not.toContain('sensitive');
+});
+
+it('runs the documented command in Node without a TypeScript loader', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kinetic-report-'));
+  try {
+    const file = join(dir, 'events.jsonl');
+    writeFileSync(file, JSON.stringify(event) + '\n');
+    const script = join(import.meta.dirname, 'kinetic-write-report.ts');
+    const output = execFileSync(process.execPath, [script, 'release', file], { encoding: 'utf8' });
+    expect(JSON.parse(output)).toMatchObject({ checkpoint: { successful: 1, failed: 0, p95Ms: 0 } });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
