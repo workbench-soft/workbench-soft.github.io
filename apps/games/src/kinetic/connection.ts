@@ -40,8 +40,14 @@ export async function connect(s: EditorState) {
     await Promise.all([prepareOutbox(s), prepareRunOutbox(s)]);
     openSocket(s);
   } catch (error) {
-    if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
-    else reconnectOrLeave(s, () => connect(s), undefined, error instanceof MembershipError && error.busy);
+    if (error instanceof MembershipError && !error.retryable) {
+      denyMembership(s, error.message);
+      if (error.denied && !s.member && !s.revision && !androidRooms()) {
+        await import('./campaign-recovery.ts')
+          .then(({ offerLocalCampaign }) => offerLocalCampaign(s.room, new URL(location.href)))
+          .catch(() => updateFeedback('notice', error.message));
+      }
+    } else reconnectOrLeave(s, () => connect(s), undefined, error instanceof MembershipError && error.busy);
   } finally {
     s.connecting = false;
   }
