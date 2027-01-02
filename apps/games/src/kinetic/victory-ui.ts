@@ -23,7 +23,7 @@ export function updateVictory(s: EditorState) {
       onReplay: () => simulationAction(s, 'play'),
       onNext: (level) => {
         const current = victoryModel(s);
-        if (current?.canAdvance && current.next === level) chooseLevel(s, level);
+        if (current?.canAdvance && current.next === level) chooseLevel(s, level, 'victory');
       },
       onMap: () => click(document.body.classList.contains('kinetic-focused') ? 'kinetic-home' : 'campaign-open'),
       mapLabel: document.body.classList.contains('kinetic-focused') ? menuCopy().home : undefined,

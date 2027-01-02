@@ -44,6 +44,8 @@
 - **Results:** A labelled strip shows whether the mission is complete or still unsolved. Wins add a brief sparkle when motion is enabled. The win panel shows stars, parts, time and a personal best. A timed-out run shows goal progress and offers a retry.
 - **Android and iOS:** Back closes the open dialog first, and returning to the app refreshes campaign progress.
 
+- **Next mission** after a local win, one tap saves the next mission. Revision history retains the finished design.
+
 Guide: [Kinetic campaign](kinetic-campaign.md).
 Spec: [product flow](../../../specs/kinetic-studio/product-flow.md).
 

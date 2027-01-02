@@ -11,6 +11,7 @@ import { translateSelection } from './group-translation.ts';
 import { performGroupAction } from './group-actions.ts';
 import { performArrangement } from './arrange-actions.ts';
 import { localRoom } from './local-route.ts';
+import { localVictoryAdvance } from './local-victory-advance.ts';
 import { policyBlock } from './room-policy-state.ts';
 import { workshopActionsCopy } from './workshop-actions-copy.ts';
 import { constructionNotice } from './planar-placement-guard.ts';
@@ -66,7 +67,7 @@ export function duplicate(s: EditorState) {
   }
 }
 
-export function chooseLevel(s: EditorState, next: number) {
+export function chooseLevel(s: EditorState, next: number, source?: 'victory') {
   // Start a free workshop from the main menu, never by replacing a mission.
   if (next === -1 || !isLevel(next) || next === s.level || s.member?.role === 'viewer') return false;
   const blocked = policyBlock(s, 'mission');
@@ -75,6 +76,7 @@ export function chooseLevel(s: EditorState, next: number) {
     return false;
   }
   const message = workshopActionsCopy()[localRoom(s.room) ? 'newMissionLocal' : 'newMissionShared'];
-  if (!s.connected || !confirm(message)) return false;
+  const advance = source === 'victory' && localVictoryAdvance(s, next);
+  if (!s.connected || (!advance && !confirm(message))) return false;
   return s.send({ t: 'level', level: next });
 }

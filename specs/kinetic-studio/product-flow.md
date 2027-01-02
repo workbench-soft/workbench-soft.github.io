@@ -23,6 +23,7 @@ to do next.
 4. On the map the player picks a chapter, or presses Continue for the last mission played.
 5. Skip for now marks the mission as skipped and opens the next one. The map keeps it playable with a Skipped status.
 6. A win shows stars and run metrics. Next, Replay, Campaign map and Invite a friend follow.
+   Next saves the following mission directly in a local project. Revision history retains the completed design.
 7. A run that times out lists the objectives still pending.
 8. In the Android app, Back closes the open dialog first, then goes back a page.
 
@@ -56,7 +57,7 @@ to do next.
 - KPF02. Open the existing Parts panel when a workshop starts on a compact screen. Keep the board usable and let the player dismiss the panel. The mission rail tells the player to choose a part and tap the board. Check portrait, landscape, and a second language.
 - KPF03. On a fresh install, start with sound on and respect a saved mute setting. Exercise the first usable playback gesture in the Android shell or its browser equivalent.
 
-State: planned. Baseline: bbbcdbcbd4fd2e3f95f51e8711c4d38bad5c28ab.
+KPF01 passed the local Chromium phone test. One tap saved the next mission and it reopened offline. KPF02 and KPF03 remain open. Baseline: bbbcdbcbd4fd2e3f95f51e8711c4d38bad5c28ab.
 
 ### 2026-12-10 Landing, campaign map, progression, results and platform parity (W11 / #389)
 

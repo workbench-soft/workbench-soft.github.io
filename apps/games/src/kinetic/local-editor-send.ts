@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { localProjectCopy } from './local-project-copy.ts';
+import { localVictoryAdvance } from './local-victory-advance.ts';
 
 type Controller = { blocked: boolean; submit(value: object): boolean };
 type Simulation = { blocked: boolean; dispatch(value: object): boolean };
@@ -17,7 +18,9 @@ export function localEditorSender(
       return false;
     }
     if (simulation.dispatch(value)) return true;
-    if (s.phase !== 'edit' && !('t' in value && value.t === 'reset-mission')) {
+    const reset = 't' in value && value.t === 'reset-mission';
+    const advance = 't' in value && value.t === 'level' && 'level' in value && localVictoryAdvance(s, value.level);
+    if (s.phase !== 'edit' && !reset && !advance) {
       updateFeedback('notice', localProjectCopy().resetFirst);
       return false;
     }

@@ -46,6 +46,8 @@ Each mission gives up to three stars, all kept on this device:
 2. Use at most two hints.
 3. Use no more parts than its par, the part count of the reference solution.
 
+After a local win, **Next mission** opens the next puzzle in one tap. The completed design stays in revision history.
+
 **Skip for now** under the goals moves to the next mission and marks this one
 as skipped. Skipped missions leave the recommended path and show a Skipped tag;
 solving one later clears the tag. The win panel shows the stars earned, the
