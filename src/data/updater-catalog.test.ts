@@ -8,6 +8,12 @@ describe('public app catalog', () => {
     const names = new Set(apps.map((app) => app.id));
     expect(names).toContain('archon');
     expect(names).toContain('guitarup-tuner');
+    expect(names).toContain('games');
+    expect(apps.find((app) => app.id === 'kinetic')).toMatchObject({
+      name: 'Kinetic',
+      platforms: ['Android', 'Web'],
+      url: 'https://games.workbench-soft.com/games/kinetic/',
+    });
     expect(names).toContain('shuttrix');
     expect(names).toContain('memories');
     expect(names).toContain('neurohop');

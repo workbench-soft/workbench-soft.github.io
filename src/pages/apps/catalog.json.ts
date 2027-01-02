@@ -22,7 +22,13 @@ export function GET(): Response {
       };
     });
 
-  // A separately installable APK inside the Guitar Upscale repository.
+  // Standalone apps inside larger projects need their own cards before the first APK.
+  apps.push({
+    id: 'kinetic',
+    name: 'Kinetic',
+    platforms: ['Android', 'Web'],
+    url: 'https://games.workbench-soft.com/games/kinetic/',
+  });
   apps.push({
     id: 'guitarup-tuner',
     name: 'GuitarUp Tuner',
