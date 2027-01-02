@@ -186,11 +186,12 @@ so a closed panel does not silence it. A quick normal save stays silent.
 
 - [x] PRG04-R4. Isolate unreadable recent rooms. Keep Continue available
       for valid projects and allow new links without replacing unknown records.
-      The mixed-schema test failed before the fix. Verify on the deployed menu.
+      The mixed-schema test failed before the fix. Verified on Games in [#3087](https://github.com/workbench-soft/workbench-soft.github.io/pull/3087) at `2de4b08b`.
 
 - [x] PRG04-R5. Keep the campaign menu usable when one completion is
       unreadable. Count only valid wins, retain unknown records and keep the
-      full backup reader strict. Verify the mixed-data case in Chromium.
+      full backup reader strict. Chromium showed five campaigns and one
+      valid win at `2de4b08b` after [#3088](https://github.com/workbench-soft/workbench-soft.github.io/pull/3088).
 
 ## 6. PRG05 — Acceptance matrix (P0)
 
