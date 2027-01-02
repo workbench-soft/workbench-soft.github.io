@@ -95,6 +95,7 @@ The browser image editor lives in [public/paint/](public/paint/). See the [Paint
 Each standalone app needs its own entry in [the catalog](src/pages/apps/catalog.json.ts).
 Check the generated entries before adding one for a nested app such as Kinetic.
 Use a stable ID matching the APK name and test it in [the catalog test](src/data/updater-catalog.test.ts).
+Open prefers Google Play when a store listing is available, including [Consdr](https://play.google.com/store/apps/details?id=com.workbenchsoft.consdr).
 Before the first signed release, Open takes players to [Kinetic](https://games.workbench-soft.com/games/kinetic/).
 After publication, refresh WBS Updater on a phone without the app and verify a single card with Install.
 
