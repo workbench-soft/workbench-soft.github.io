@@ -1,4 +1,4 @@
-import { SOUND_FADE } from './sound-voice.ts';
+import { afterFade } from './sound-fade.ts';
 import { SoundContextActions } from './sound-engine-actions.ts';
 import { observeEngineState, readEngineState, type SoundEngineState } from './sound-engine-state.ts';
 
@@ -7,7 +7,7 @@ export class SoundContext {
   private disposed = false;
   private quiet = false;
   private reported?: SoundEngineState;
-  private timer?: ReturnType<typeof setTimeout>;
+  private cancelFade?: () => void;
   private readonly actions: SoundContextActions;
   private readonly unlisten: () => void;
 
@@ -43,8 +43,8 @@ export class SoundContext {
     const changed = !this.awake;
     this.awake = true;
     this.quiet = false;
-    clearTimeout(this.timer);
-    this.timer = undefined;
+    this.cancelFade?.();
+    this.cancelFade = undefined;
     if (state === 'running' && !this.actions.pending.suspend) this.changed(changed);
     else this.actions.run('resume');
   }
@@ -55,20 +55,17 @@ export class SoundContext {
     this.awake = false;
     this.volume(false);
     if (readEngineState(this.context) !== 'running') return;
-    this.timer = setTimeout(
-      () => {
-        this.timer = undefined;
-        if (!this.awake) this.suspend();
-      },
-      SOUND_FADE * 1000 + 20,
-    );
+    this.cancelFade = afterFade(this.context, 'suspend', () => {
+      this.cancelFade = undefined;
+      if (!this.awake) this.suspend();
+    });
   }
 
   private changed(force = false) {
     if (this.disposed) return;
     const state = readEngineState(this.context);
     if (state === 'running' && this.quiet) {
-      this.suspend();
+      if (!this.cancelFade) this.suspend();
       return;
     }
     this.volume(this.awake && state === 'running');
@@ -92,7 +89,7 @@ export class SoundContext {
     this.disposed = true;
     this.awake = false;
     this.unlisten();
-    clearTimeout(this.timer);
+    this.cancelFade?.();
     this.actions.dispose();
   }
 }

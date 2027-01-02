@@ -1,0 +1,37 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { SoundEngine } from './sound-engine.ts';
+import { TestAudioContext } from './sound-engine-test-context.ts';
+
+afterEach(() => vi.useRealTimers());
+
+function fading() {
+  vi.useFakeTimers();
+  const context = Object.assign(new TestAudioContext(), { sampleRate: 48000 });
+  const engine = new SoundEngine(context.api());
+  engine.wake();
+  engine.play('click');
+  engine.silence();
+  return { context, engine };
+}
+
+it('lets the audio thread render the stop before disconnecting and suspending', async () => {
+  const { context, engine } = fading();
+  context.advance(0.02);
+  await vi.advanceTimersByTimeAsync(80);
+  expect(context.suspends).toBe(0);
+  expect(context.active()).toHaveLength(1);
+  context.advance(0.06);
+  await vi.advanceTimersByTimeAsync(20);
+  expect(context.suspends).toBe(1);
+  expect(context.active()).toHaveLength(0);
+  engine.dispose();
+});
+
+it('bounds cleanup if the audio clock stalls', async () => {
+  const { context, engine } = fading();
+  await vi.advanceTimersByTimeAsync(500);
+  expect(context.suspends).toBe(1);
+  expect(context.active()).toHaveLength(0);
+  expect(vi.getTimerCount()).toBe(0);
+  engine.dispose();
+});
