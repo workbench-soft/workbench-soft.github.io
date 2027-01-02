@@ -1,7 +1,9 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
 import { migrateDeviceHistory } from './personal-progress-record.ts';
-import { openPersonalProgress } from './personal-progress-storage.ts';
+import { completed, result } from './outbox-idb.ts';
+import { MISSIONS } from './personal-progress-write.ts';
+import { PROGRESS_DB, openPersonalProgress } from './personal-progress-storage.ts';
 import { REMIX_START } from '../shared/machine-remix.ts';
 
 describe('Kinetic personal device progress', () => {
@@ -59,4 +61,26 @@ describe('Kinetic personal device progress', () => {
       db.close();
     }
   });
+});
+
+it('keeps valid campaign victories visible without exporting or overwriting damaged rows', async () => {
+  const factory = new IDBFactory();
+  const db = await openPersonalProgress(factory);
+  const raw = await result(factory.open(PROGRESS_DB));
+  try {
+    await db.record(3);
+    const tx = raw.transaction(MISSIONS, 'readwrite');
+    const done = completed(tx);
+    const damaged = { level: 4, schemaVersion: 99 };
+    tx.objectStore(MISSIONS).put(damaged);
+    await done;
+    expect(await db.campaignLevels()).toEqual(new Set([3]));
+    await expect(db.list()).rejects.toThrow('Invalid completed mission');
+    await db.record(5);
+    expect(await db.campaignLevels()).toEqual(new Set([3, 5]));
+    expect(await result(raw.transaction(MISSIONS).objectStore(MISSIONS).get(4))).toEqual(damaged);
+  } finally {
+    db.close();
+    raw.close();
+  }
 });
