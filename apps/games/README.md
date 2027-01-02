@@ -84,8 +84,9 @@ and include Kinetic in the consent message. Set the repository variables
 Bitwarden and sync to GitHub. Use the alias `upload` with matching passwords.
 Preserve the direct signing key for all APK upgrades.
 
-A game push with those settings publishes only the signed APK to a
-`kinetic-vYYYY.MM.DD.run` release. The signed AAB stays in Actions for Play.
+A game push with those settings opens the signed APK offline in an emulator
+before publishing it to a `kinetic-vYYYY.MM.DD.run` release. The signed AAB
+stays in Actions for Play.
 Use the [Kinetic listing](store/kinetic-play-listing.json), [Play icon](../../design/store/kinetic-play-icon.png)
 and [feature graphic](../../design/store/kinetic-play-feature.png). Create the
 one-time `remove_ads` product in the Kinetic Play app. Test purchase, restore

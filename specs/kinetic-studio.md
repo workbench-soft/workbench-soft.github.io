@@ -155,12 +155,15 @@ project in `apps/games` and bundle the same 2D and 3D game.
       [Games checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/52697001035)
       passed, including accessibility. Web production served 2e9a2871.
 
-Next action: provision Kinetic AdMob IDs and signing credentials, then check
-live consent, rotation, banner removal and upgrade persistence before release.
+The dedicated Android signing credentials are configured. The
+[Android release](https://github.com/workbench-soft/workbench-soft.github.io/releases/tag/kinetic-v2027.01.02.55)
+contains a verified APK for `com.workbenchsoft.kinetic`. The signed build
+must open the offline menu in an emulator before automatic publication.
+Physical consent, rotation, banner removal and upgrade checks remain open.
 
 ## Android release readiness
 
-- [ ] KAN04. Build on game changes. Publish a signed Kinetic APK from trusted
+- [x] KAN04. Build on game changes. Publish a signed Kinetic APK from trusted
       main when keys and dedicated IDs exist. Keep test packages out of releases.
 - [ ] KAN05. Use the same Kinetic mark on the launcher and splash, with
       adaptive masking. Leave Games branding unchanged.

@@ -36,7 +36,8 @@ runs:
         adb shell input keyevent 82
         adb shell cmd connectivity airplane-mode enable
         adb shell svc wifi disable
-        adb install android-kinetic/app/build/outputs/apk/debug/app-debug.apk
+        test -s "$KINETIC_LAUNCH_APK"
+        adb install "$KINETIC_LAUNCH_APK"
         adb shell am start -W -n com.workbenchsoft.kinetic/com.workbenchsoft.games.GamesActivity
         for _ in {1..20}; do
           adb shell uiautomator dump /sdcard/menu.xml || true
