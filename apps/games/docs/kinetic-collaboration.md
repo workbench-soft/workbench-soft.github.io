@@ -9,6 +9,10 @@ The app handles Kinetic links delivered at startup or while it runs. It keeps
 only the room and a valid private invitation. Android registers the exact
 Kinetic editor path for links on the Games site.
 
+If Games denies access, open a fresh invitation from the owner. Games reloads
+the open room to try the invitation. Back skips the failed attempt. Opening
+the same link again while the invitation is pending does nothing.
+
 ## Android membership
 
 The Worker accepts native membership requests from the Android app origin

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic in Games on Android: opening a new invitation to the room already on screen now retries entry, even after access was denied.
+
 - Kinetic: Run no longer shows a tip about moving parts just as the machine starts, so a screen reader gets to say that it is running.
 - Kinetic 3D: you can type whole numbers into the position and rotation fields again. The field used to take the first digit and close. It also keeps the focus, so you can press the arrow keys several times.
 - Kinetic: after you apply an exact position, the confirmation stays on screen and VoiceOver reads it. Before, it vanished at once.
