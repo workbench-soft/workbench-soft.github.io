@@ -40,3 +40,25 @@ it('discards damaged destinations and stays on the menu if storage is blocked', 
   vi.stubGlobal('localStorage', undefined);
   expect(resumeWorkshop(validRoom)).toBeNull();
 });
+
+vi.mock('@capacitor/app', () => ({
+  App: { getLaunchUrl: async () => undefined, addListener: async () => undefined },
+}));
+
+it.each(['/games/kinetic/index.html', '/games/kinetic/'])(
+  'resumes on Android cold start at %s only once',
+  async (pathname) => {
+    const { followRoomLinks } = await import('../game/room-links.ts');
+    const replace = vi.fn<(url: string) => void>();
+    vi.stubGlobal('location', { pathname, search: '', replace });
+    const session = new Map<string, string>();
+    vi.stubGlobal('sessionStorage', { getItem: session.get.bind(session), setItem: session.set.bind(session) });
+    rememberWorkshop('draft', draft);
+    await followRoomLinks();
+    expect(replace).toHaveBeenCalledWith('/games/kinetic/?draft=' + draft);
+    rememberWorkshop('room', room);
+    await followRoomLinks();
+    expect(replace).toHaveBeenCalledTimes(1);
+    expect(resumeWorkshop(validRoom)).toBeNull();
+  },
+);

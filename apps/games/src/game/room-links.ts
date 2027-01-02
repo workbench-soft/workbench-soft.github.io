@@ -44,7 +44,9 @@ export async function followRoomLinks(): Promise<void> {
   if (claimLaunch()) {
     const launch = await App.getLaunchUrl().catch(() => undefined);
     const home = [BASE + '/', BASE + '/index.html', '/', '/index.html'].includes(location.pathname);
-    const page = launch ? roomPage(launch.url) : home && !location.search ? resumeWorkshop(validRoom) : null;
+    const kineticHome = [BASE + '/kinetic/', BASE + '/kinetic/index.html'].includes(location.pathname);
+    const canResume = (home || kineticHome) && !location.search && !location.hash;
+    const page = launch ? roomPage(launch.url) : canResume ? resumeWorkshop(validRoom) : null;
     // The home page that only passed the link on leaves the history, so Back has no hidden step.
     if (page) location.replace(page);
   }
