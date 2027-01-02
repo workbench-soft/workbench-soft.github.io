@@ -12,6 +12,10 @@
   min-inline-size: var(--wbs-size-control-minimum);
 }
 
+.chute-height-host {
+  display: contents;
+}
+
 .chute-height:not([hidden]) {
   display: inline-flex;
   align-items: center;
