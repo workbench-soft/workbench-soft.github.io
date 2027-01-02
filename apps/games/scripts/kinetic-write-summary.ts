@@ -19,7 +19,11 @@ export class WriteSummary {
   private dropped = 0;
   private invalid = 0;
 
-  constructor(private readonly version: string) {}
+  private readonly version: string;
+
+  constructor(version: string) {
+    this.version = version;
+  }
 
   add(value: unknown) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) {
