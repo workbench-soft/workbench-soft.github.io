@@ -50,6 +50,14 @@ to do next.
 
 ## Changes
 
+### WBS-120 First mission and progression
+
+- KPF01. After a local win, Next saves the prescribed successor in one tap. The completed design stays in revision history. Show the existing saving status and reject repeated or stale requests. A direct mission replacement keeps its confirmation. Prove the offline flow with a win and a saved next mission.
+- KPF02. Open the existing Parts panel when a workshop starts on a compact screen. Keep the board usable and let the player dismiss the panel. The mission rail tells the player to choose a part and tap the board. Check portrait, landscape, and a second language.
+- KPF03. On a fresh install, start with sound on and respect a saved mute setting. Exercise the first usable playback gesture in the Android shell or its browser equivalent.
+
+State: planned. Baseline: bbbcdbcbd4fd2e3f95f51e8711c4d38bad5c28ab.
+
 ### 2026-12-10 Landing, campaign map, progression, results and platform parity (W11 / #389)
 
 - **Why** W11 shipped guided practice only. The spec still needs a landing, a chapter map, progression, results and platform parity (P01, P02, C05, P07).
