@@ -1,12 +1,14 @@
 import type { SoundTone } from './sound-synthesis.ts';
 
-export const SOUND_FADE = 0.04;
+import { afterFade, SOUND_FADE } from './sound-fade.ts';
+
+export { SOUND_FADE };
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
 export class SoundVoice {
   private oscillator?: OscillatorNode;
   private gain?: GainNode;
-  private timer?: ReturnType<typeof setTimeout>;
+  private cancelFade?: () => void;
   private disposed = false;
   private frequency = 0;
   private level = 0;
@@ -55,7 +57,7 @@ export class SoundVoice {
   }
 
   stop() {
-    if (this.disposed || this.timer || !this.oscillator || !this.gain) return;
+    if (this.disposed || this.cancelFade || !this.oscillator || !this.gain) return;
     const now = this.context.currentTime;
     const current = Math.max(0, this.gain.gain.value);
     this.gain.gain.cancelScheduledValues(now);
@@ -66,13 +68,13 @@ export class SoundVoice {
     } catch {
       /* A closed source is already silent. */
     }
-    this.timer = setTimeout(() => this.dispose(), SOUND_FADE * 1000 + 10);
+    this.cancelFade = afterFade(this.context, 'disconnect', () => this.dispose());
   }
 
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
-    clearTimeout(this.timer);
+    this.cancelFade?.();
     try {
       this.oscillator?.stop();
     } catch {
