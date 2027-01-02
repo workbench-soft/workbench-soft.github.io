@@ -12,8 +12,8 @@ importers:
         specifier: ^8.5.1
         version: 8.5.1
       '@capacitor/android':
-        specifier: ^8.6.3
-        version: 8.6.3(@capacitor/core@8.7.2)
+        specifier: ^8.7.2
+        version: 8.7.2(@capacitor/core@8.7.2)
       '@capacitor/app':
         specifier: ^8.1.2
         version: 8.1.2(@capacitor/core@8.7.2)
@@ -419,10 +419,10 @@ packages:
     resolution: {integrity: sha512-6wtL37gqdx1EY2eSawDXGU46eTbymDtS2XXtVbnnPnsO7bxdVhLIKG4aMWrvNSZN1len1kU3nH2JwRWyhxL9Pw==}
     engines: {node: '>=22.0.0'}
 
-  '@capacitor/android@8.6.3':
-    resolution: {integrity: sha512-hTRLGYBUr7UoFSvn+1dnTwgPV7q0FgcTAVA6Y2i0wYzEkq3vR3oSaIs6ERO8WiqeIAupbbL74iG3OwM7BA1bcQ==}
+  '@capacitor/android@8.7.2':
+    resolution: {integrity: sha512-X9ZGpz7UFBwJUHpQngEX7dVn1fcrjW/ZQ4nuLl61j74hVc4Yp9xuXhSgmgoizPC0AdUMXnA7gVqbw+lRehBLAA==}
     peerDependencies:
-      '@capacitor/core': ^8.6.0
+      '@capacitor/core': ^8.7.0
 
   '@capacitor/app@8.1.2':
     resolution: {integrity: sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA==}
@@ -4152,7 +4152,7 @@ snapshots:
     transitivePeerDependencies:
       - '@ionic/core'
 
-  '@capacitor/android@8.6.3(@capacitor/core@8.7.2)':
+  '@capacitor/android@8.7.2(@capacitor/core@8.7.2)':
     dependencies:
       '@capacitor/core': 8.7.2
 
