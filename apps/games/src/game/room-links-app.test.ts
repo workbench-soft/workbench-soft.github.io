@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const app = vi.hoisted(() => ({ launch: '', opened: [] as ((event: { url: string }) => void)[] }));
 vi.mock('@capacitor/app', () => ({
   App: {
-    getLaunchUrl: async () => (app.launch ? { url: app.launch } : undefined),
+    getLaunchUrl: async () => {
+      if (app.launch === 'failed') throw new Error('Launch URL unavailable');
+      return app.launch ? { url: app.launch } : undefined;
+    },
     addListener: async (_: string, open: (event: { url: string }) => void) => app.opened.push(open),
   },
 }));
@@ -13,7 +16,6 @@ const link = (code: string) => `https://games.workbench-soft.com/games/r/${code}
 const HOME = '/games/index.html';
 let address = { pathname: HOME, search: '', href: '' };
 
-/** Loads a page of the app and returns where its script goes on to, or an empty text. */
 async function load(path: string): Promise<string> {
   const { pathname, search } = new URL(path, 'https://localhost');
   address = { pathname, search, href: '' };
@@ -24,7 +26,6 @@ async function load(path: string): Promise<string> {
   return address.href;
 }
 
-/** The app starts anew: its session storage is empty. */
 function start(launch = '') {
   app.launch = launch;
   const stored = new Map<string, string>();
@@ -81,5 +82,19 @@ describe('room links in the apps', () => {
     await load(second);
     app.opened[0]({ url: site + second });
     expect(address.href).toBe('');
+  });
+
+  it.each(['getItem', 'setItem', 'getLaunchUrl'])('keeps live Kinetic links when %s fails', async (method) => {
+    start(method === 'getLaunchUrl' ? 'failed' : link('ABCDEF'));
+    vi.stubGlobal('sessionStorage', {
+      getItem: () => null,
+      [method]: () => {
+        throw new DOMException('Storage blocked', 'SecurityError');
+      },
+    });
+    expect(await load(HOME)).toBe('');
+    const path = '/games/kinetic/?room=' + 'c'.repeat(24);
+    app.opened[0]({ url: 'https://games.workbench-soft.com' + path });
+    expect(address.href).toBe(path);
   });
 });

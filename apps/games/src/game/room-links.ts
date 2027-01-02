@@ -9,6 +9,17 @@ import { codeFromLocation, isNative } from './platform.ts';
 /** Set on the first page of an app start. The web view drops its session storage when the app closes. */
 const FOLLOWED = 'launch-link-followed';
 
+// Without a durable session marker, replaying the launch URL could trap Back in a loop.
+function claimLaunch(): boolean {
+  try {
+    if (sessionStorage.getItem(FOLLOWED)) return false;
+    sessionStorage.setItem(FOLLOWED, '1');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** The room code of a shared room link, or null for any other address. */
 export function roomFromLink(url: string): string | null {
   const code = url.match(/^https:\/\/games\.workbench-soft\.com\/games\/r\/([A-Za-z0-9]{6})\/?(?:[?#].*)?$/)?.[1];
@@ -30,9 +41,8 @@ const roomPage = (url: string) => {
 export async function followRoomLinks(): Promise<void> {
   if (!isNative()) return;
   const { App } = await import('@capacitor/app');
-  if (!sessionStorage.getItem(FOLLOWED)) {
-    const launch = await App.getLaunchUrl();
-    sessionStorage.setItem(FOLLOWED, '1');
+  if (claimLaunch()) {
+    const launch = await App.getLaunchUrl().catch(() => undefined);
     const home = [BASE + '/', BASE + '/index.html', '/', '/index.html'].includes(location.pathname);
     const page = launch ? roomPage(launch.url) : home && !location.search ? resumeWorkshop(validRoom) : null;
     // The home page that only passed the link on leaves the history, so Back has no hidden step.
