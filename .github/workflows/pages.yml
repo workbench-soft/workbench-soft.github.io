@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       - env:
           GH_TOKEN: ${{ github.token }}
         run: mise run deploy
@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
       - id: affected
         if: github.event_name == 'push'
-        uses: workbench-soft/ci/actions/affected@277af02cdeaf0e6b97389034471dc22a5b869069
+        uses: workbench-soft/ci/actions/affected@bd6ddf28b49c41d9df82b4e53f60f4d209abc6f1
         with:
           since: deploy
           product: site
@@ -82,7 +82,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: workbench-soft/ci/actions/setup@277af02cdeaf0e6b97389034471dc22a5b869069 # v2026.12.17.5
+      - uses: workbench-soft/ci/actions/setup@bd6ddf28b49c41d9df82b4e53f60f4d209abc6f1 # v2026.12.26.5
       - run: |
           mise run lint
           mise run test
@@ -106,8 +106,8 @@ jobs:
         with:
           fetch-depth: 0
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: workbench-soft/ci/actions/source-lines@277af02cdeaf0e6b97389034471dc22a5b869069 # Reviewed shared guard
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: workbench-soft/ci/actions/source-lines@bd6ddf28b49c41d9df82b4e53f60f4d209abc6f1 # Reviewed shared guard
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       - name: Count the code on GitHub
         # CODE_STATS_TOKEN reads the private repos. Without it the site hides the numbers, since the public repos alone undercount.
         env:
@@ -257,7 +257,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: node
       - run: mise x -- node scripts/design-catalog-live-check.mjs
