@@ -22,8 +22,13 @@ runs:
         trap 'tail -30 "$RUNNER_TEMP/emulator.log"; adb emu kill || true' EXIT
         timeout 120 adb wait-for-device
         timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
-        adb shell wm size 720x1280
-        adb shell wm density 320
+        if [[ "$STORE_SHOTS" == true ]]; then
+          adb shell wm size 1080x1920
+          adb shell wm density 480
+        else
+          adb shell wm size 720x1280
+          adb shell wm density 320
+        fi
         for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
           adb shell settings put global "$scale" 0
         done
@@ -33,7 +38,7 @@ runs:
         adb shell svc wifi disable
         adb install android-kinetic/app/build/outputs/apk/debug/app-debug.apk
         adb shell am start -W -n com.workbenchsoft.kinetic/com.workbenchsoft.games.GamesActivity
-        for attempt in {1..20}; do
+        for _ in {1..20}; do
           adb shell uiautomator dump /sdcard/menu.xml || true
           adb shell cat /sdcard/menu.xml > "$RUNNER_TEMP/menu.xml" || true
           if grep -Fq "Pixel Launcher isn't responding" "$RUNNER_TEMP/menu.xml"; then
@@ -44,6 +49,7 @@ runs:
           if grep -Eiq 'Campaigns|Lessons|Free workshop' "$RUNNER_TEMP/menu.xml"; then
             adb shell dumpsys activity activities > "$RUNNER_TEMP/activity.txt"
             grep -E '[Rr]esumedActivity.*com.workbenchsoft.kinetic' "$RUNNER_TEMP/activity.txt"
+            if [[ "$STORE_SHOTS" == true ]]; then python3 scripts/capture-kinetic-play.py; fi
             exit 0
           fi
           sleep 2

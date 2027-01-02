@@ -5,6 +5,10 @@ on:
     paths: ['apps/games/**', '.github/workflows/kinetic-*.yml', '.github/actions/kinetic-*/**']
   workflow_dispatch:
     inputs:
+      screenshots:
+        type: boolean
+        default: false
+        description: Capture Google Play screenshots in a test build
       release:
         type: boolean
         default: false
@@ -77,7 +81,15 @@ jobs:
             apps/games/android-play/app/build/outputs/bundle/**/*.aab
       - if: env.MODE == 'test'
         uses: ./.github/actions/kinetic-launch
+        env:
+          STORE_SHOTS: ${{ inputs.screenshots }}
         timeout-minutes: 12
+      - if: env.MODE == 'test' && inputs.screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-android-play-screenshots
+          if-no-files-found: error
+          path: apps/games/kinetic-store-shots/*.png
   publish:
     needs: build
     if: needs.build.outputs.signed == 'true'
