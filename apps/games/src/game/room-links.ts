@@ -34,6 +34,15 @@ const roomPage = (url: string) => {
   return code && code !== codeFromLocation() ? `${BASE}/room/?code=${code}` : null;
 };
 
+function openPage(page: string, launch: boolean) {
+  // Changing only the fragment leaves the old membership (including a denial) in memory.
+  if (page.startsWith(location.pathname + location.search + '#invite=')) {
+    history.replaceState(null, '', page);
+    location.reload();
+  } else if (launch) location.replace(page);
+  else location.assign(page);
+}
+
 /**
  * Opens the room of the link that started the app once, and of each link that reaches it while it runs.
  * Each page runs this, and the app reports the same launch link to all of them until it closes.
@@ -48,13 +57,13 @@ export async function followRoomLinks(): Promise<void> {
     const canResume = (home || kineticHome) && !location.search && !location.hash;
     const page = launch ? roomPage(launch.url) : canResume ? resumeWorkshop(validRoom) : null;
     // The home page that only passed the link on leaves the history, so Back has no hidden step.
-    if (page) location.replace(page);
+    if (page) openPage(page, true);
   }
   const params = new URLSearchParams(location.search);
   const workshop = ['room', 'draft', 'new', 'resume'].some((key) => params.has(key));
   if (!location.pathname.startsWith(BASE + '/kinetic/') || !workshop) clearWorkshop();
   await App.addListener('appUrlOpen', ({ url }) => {
     const page = roomPage(url);
-    if (page) location.assign(page);
+    if (page) openPage(page, false);
   });
 }

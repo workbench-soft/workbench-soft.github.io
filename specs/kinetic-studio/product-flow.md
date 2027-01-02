@@ -6,7 +6,7 @@
 - **Campaign map** each chapter shows a picture, its difficulty range, a status, solved missions and stars. Continue opens the last mission played.
 - **Progression** every mission stays playable. The map recommends a path, and Skip for now moves past a hard mission without blocking the campaign.
 - **Results** a win shows the mission's stars, parts and run time, a new best, Replay, Next, Campaign map and Invite a friend. A status strip identifies each completed attempt. Wins add a brief sparkle, and a timed-out attempt names the reason.
-- **Platforms** the Android and iOS apps handle the Back button and app resume. Local workshops work there; Kinetic App Links and the native room API wait for W14 native identity, so a link keeps opening the working web page.
+- **Platforms** the Android and iOS apps handle the Back button and app resume. Local workshops work there. Games on Android handles Kinetic room links. The standalone Kinetic package omits the Games link filter.
 
 ## What it does for the person
 
@@ -39,7 +39,7 @@ to do next.
 - **Skip** `campaign-skips.ts` keeps skipped mission ids on the device, capped at 200. A later win clears the skip.
 - **Status** a chapter is Complete, In progress, Recommended (the first chapter with unsolved missions) or Open. Every chapter stays playable.
 - **Results** `run-outcome-model.ts` turns the phase and objectives into a reason. `MissionVictory.tsx` shows stars and metrics from the notebook record.
-- **Native** `native-shell.ts` adds the Capacitor Back button and resume refresh. Socket host and App Link changes wait for W14, since a native room cannot join without its identity.
+- **Native** `native-shell.ts` adds the Capacitor Back button and resume refresh. Games on Android uses native membership and a WebSocket to Games. A fresh invite for the open room must restart membership even after access was denied. Keep the invite in the fragment and replace the current history entry. An identical pending invite does nothing. Signed phone verification remains open (P07, WBS-55).
 
 ## Limits
 
