@@ -47,3 +47,17 @@ it('waits for ended even when the audio clock already passed the stop', async ()
   expect(context.suspends).toBe(1);
   engine.dispose();
 });
+
+it('lets a buffered device resume after its first output block stalls', async () => {
+  const { context, engine } = fading();
+  Object.assign(context, { baseLatency: 0.012 });
+  context.advance(0.01);
+  await vi.advanceTimersByTimeAsync(1600);
+  expect(context.suspends).toBe(0);
+  expect(context.active()).toHaveLength(1);
+  context.advance(0.08);
+  await vi.advanceTimersByTimeAsync(120);
+  expect(context.suspends).toBe(1);
+  expect(context.active()).toHaveLength(0);
+  engine.dispose();
+});
