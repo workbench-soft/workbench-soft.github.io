@@ -14,6 +14,7 @@ export class MembershipError extends Error {
     readonly retryable = false,
     /** The daily Durable Objects write budget ran out; it resets at 00:00 UTC. */
     readonly busy = false,
+    readonly denied = false,
   ) {
     super(message);
   }
@@ -42,7 +43,7 @@ export async function enrollMember(room: string, url: URL, request: typeof fetch
         signal: AbortSignal.timeout(10000),
         ...(invite ? { body: JSON.stringify({ invite }) } : {}),
       });
-  if (response.status === 403) throw new MembershipError(missionMenuCopy().notAuthorized);
+  if (response.status === 403) throw new MembershipError(missionMenuCopy().notAuthorized, false, false, true);
   if (response.status === 410) {
     await import('./room-delete.ts').then(({ forgetDeletedRoom }) => forgetDeletedRoom(room)).catch(() => undefined);
     throw new MembershipError(missionMenuCopy().roomDeleted);

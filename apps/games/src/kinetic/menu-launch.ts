@@ -29,8 +29,8 @@ export function menuEditorUrl(editor: URL, destination: MenuDestination, hash = 
   return url;
 }
 
-async function createWorkshop(backup: BlueprintBackup): Promise<MenuDestination> {
-  if (!menuUsesLocal()) return { kind: 'room', id: await forkPrivateRoom(backup) };
+async function createWorkshop(backup: BlueprintBackup, local = menuUsesLocal()): Promise<MenuDestination> {
+  if (!local) return { kind: 'room', id: await forkPrivateRoom(backup) };
   const db = await openLocalDrafts();
   try {
     return { kind: 'draft', id: (await db.create(backup)).id };
@@ -39,7 +39,7 @@ async function createWorkshop(backup: BlueprintBackup): Promise<MenuDestination>
   }
 }
 
-export async function launchMenuMission(editor: URL, level: number, data: MenuData) {
+export async function launchMenuMission(editor: URL, level: number, data: MenuData, localOnly = menuUsesLocal()) {
   const series = campaignSeriesFor(level);
   const store = browserStorage();
   if (series && !store) throw Error('campaign-storage-unavailable');
@@ -50,20 +50,23 @@ export async function launchMenuMission(editor: URL, level: number, data: MenuDa
     const online = readCampaignSession(store, series.id, false);
     const draft = local && data.drafts.find((entry) => entry.id === local.room.slice(6));
     const project = online && data.recent.find((entry) => entry.room === online.room);
-    const preferDraft = menuUsesLocal() || !online || draft?.id === lastDraft();
+    const preferDraft = localOnly || !online || draft?.id === lastDraft();
     if (draft && same(draft.backup.level) && preferDraft) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
-    if (online && !menuUsesLocal() && same(project?.level ?? online.level))
+    if (online && !localOnly && same(project?.level ?? online.level))
       return menuEditorUrl(editor, { kind: 'room', id: online.room });
     if (draft && same(draft.backup.level)) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
   }
-  const destination = await createWorkshop({
-    schemaVersion: 1,
-    catalogVersion: 1,
-    name: (missionTitle(level) ?? menuCopy().workshop).slice(0, 80),
-    savedAt: Date.now(),
-    level,
-    design: levelBlueprint(level),
-  });
+  const destination = await createWorkshop(
+    {
+      schemaVersion: 1,
+      catalogVersion: 1,
+      name: (missionTitle(level) ?? menuCopy().workshop).slice(0, 80),
+      savedAt: Date.now(),
+      level,
+      design: levelBlueprint(level),
+    },
+    localOnly,
+  );
   if (series && store)
     rememberCampaignSession(store, destination.kind === 'draft' ? 'local-' + destination.id : destination.id, level);
   return menuEditorUrl(editor, destination);
