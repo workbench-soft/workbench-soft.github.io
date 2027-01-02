@@ -15,7 +15,7 @@
 - [ ] **Paint without a network** run the Windows check, about 25 minutes with the internet off for 15 (admin): `git -C "$env:WBS_ROOT\workbench-soft.github.io" pull --ff-only; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-windows-offline.ps1"` [paint-spec-100]
 - [ ] **Paint with Gemini** send the 2 test pictures (payment): `git -C "$env:WBS_ROOT\workbench-soft.github.io" pull --ff-only; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\paint-gemini-real.ps1"` [paint-spec-100]
 
-- [ ] **Kinetic mobile stores** create the iOS record under Workbench Soft, certify the Play declarations and provision the Android upload key (login) (secret). `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\kinetic-mobile-stores.ps1"` [kinetic-store-release]
+- [ ] **Kinetic mobile stores** sign in to App Store Connect and verify the iOS record. Complete the five outstanding app content declarations in Play Console (login) (admin). `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\kinetic-mobile-stores.ps1"` [kinetic-store-release]
 
 ## Other
 
