@@ -269,7 +269,10 @@ navigation and still requires that screen after returning from Home.
 passed the iPhone smoke. It launched version 1.0, opened the workshop after
 the consent step and found the workshop after returning from Home. App Store
 Connect requires an available display name before creating the app record.
-The Android upload key and Google Play declarations are still pending.
+The Android upload key is configured. Play Console contains Kinetic: Physics
+Puzzles. Its internal track has no release. Play still lists five app content
+declarations for review. App Store Connect requires sign-in to verify the iOS
+record.
 The public [app-ads.txt](https://games.workbench-soft.com/app-ads.txt)
 returns the configured AdMob publisher. Both store links and AdMob
 readiness remain open.
