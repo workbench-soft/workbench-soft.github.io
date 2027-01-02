@@ -30,6 +30,19 @@
       в 3D пройдены на нём же, NVDA и VoiceOver на Mac читают поле глубины.
       Рисование жёлоба на телефоне не проверено.
 
+### SW-CHUTE02 · Touch height and finish
+
+- [ ] Before placing a point in Top or Perspective, a player can enter its
+      build height above the floor using a labeled field. The next point uses
+      that height. Earlier points keep their positions. Front and Side let
+      the player select height directly on the board.
+- [ ] After at least two points, the existing placement button says that it
+      finishes the chute. Completing the chute uses the same edit and save
+      flow as pressing Enter.
+- [ ] An isolated browser check uses a phone-sized touch viewport to draw,
+      finish and simulate the first Spatial Workshop mission without a mouse
+      or hardware keyboard. A physical phone check remains part of S3D08.
+
 ### Что решено не делать
 
 | Пункт                                                        | Почему                                                                                                                                    |
