@@ -188,6 +188,10 @@ so a closed panel does not silence it. A quick normal save stays silent.
       for valid projects and allow new links without replacing unknown records.
       The mixed-schema test failed before the fix. Verify on the deployed menu.
 
+- [x] PRG04-R5. Keep the campaign menu usable when one completion is
+      unreadable. Count only valid wins, retain unknown records and keep the
+      full backup reader strict. Verify the mixed-data case in Chromium.
+
 ## 6. PRG05 — Acceptance matrix (P0)
 
 - Solo: build and complete multiple missions; reload, close browser, reboot

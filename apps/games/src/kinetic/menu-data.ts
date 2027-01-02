@@ -21,7 +21,7 @@ export type MenuData = {
 async function progress() {
   const db = await openPersonalProgress();
   try {
-    return new Set((await db.list()).map((entry) => entry.level));
+    return await db.campaignLevels();
   } finally {
     db.close();
   }

@@ -84,3 +84,16 @@ export function migrateDeviceHistory(raw: string | null): DeviceCompletion[] {
   }
   return [...levels].map((level) => deviceCompletion(level, 'legacy-device'));
 }
+
+/** The menu can show valid completions independently. Backups still require every entry to decode. */
+export function campaignWins(rows: unknown[]) {
+  const levels = new Set<number>();
+  for (const row of rows) {
+    try {
+      levels.add(decodeDeviceCompletion(row).level);
+    } catch {
+      // Keep unrecognized entries on disk without granting credit.
+    }
+  }
+  return levels;
+}

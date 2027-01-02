@@ -3,7 +3,12 @@ import type { VerifiedCredits } from '../shared/machine-verified-credit-ledger.t
 import { deviceCredits } from './personal-progress-credit-import.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { completed, result } from './outbox-idb.ts';
-import { decodeDeviceCompletion, deviceCompletion, type DeviceCompletion } from './personal-progress-record.ts';
+import {
+  campaignWins,
+  decodeDeviceCompletion,
+  deviceCompletion,
+  type DeviceCompletion,
+} from './personal-progress-record.ts';
 import { MISSIONS, META, PENDING_PROGRESS, writeCompletions } from './personal-progress-write.ts';
 import { MIGRATED, migratePersonalProgress } from './personal-progress-migration.ts';
 
@@ -44,6 +49,9 @@ export class PersonalProgressStorage {
 
   async count() {
     return (await this.list()).length;
+  }
+  async campaignLevels() {
+    return campaignWins(await result(this.db.transaction(MISSIONS).objectStore(MISSIONS).getAll()));
   }
 
   async list(): Promise<DeviceCompletion[]> {
