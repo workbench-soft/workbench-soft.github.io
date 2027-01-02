@@ -63,8 +63,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: workbench-soft/ci/actions/source-lines@277af02cdeaf0e6b97389034471dc22a5b869069 # Reviewed shared guard
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: workbench-soft/ci/actions/source-lines@bd6ddf28b49c41d9df82b4e53f60f4d209abc6f1 # Reviewed shared guard
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           working_directory: apps/paint
       - run: mise x -- pnpm install --frozen-lockfile
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       - name: Install pinned client and service dependencies
         run: |
           mise x -- pnpm install --frozen-lockfile
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           working_directory: apps/paint
       - run: mise x -- pnpm install --frozen-lockfile
