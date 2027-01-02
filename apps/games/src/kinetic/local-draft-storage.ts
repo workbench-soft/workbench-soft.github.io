@@ -22,7 +22,7 @@ export class LocalDraftStorage {
   constructor(private readonly connection: IDBDatabase) {}
 
   private get db() {
-    if (this.closing) throw new DOMException('Draft storage closed', 'InvalidStateError');
+    if (this.closing) throw new DOMException('', 'InvalidStateError');
     return this.connection;
   }
 
