@@ -184,6 +184,10 @@ so a closed panel does not silence it. A quick normal save stays silent.
       On `8f4be87d`, all five campaign openers retained the paused checkpoint
       and resumed the same attempt after rename and reload.
 
+- [x] PRG04-R4. Isolate unreadable recent rooms. Keep Continue available
+      for valid projects and allow new links without replacing unknown records.
+      The mixed-schema test failed before the fix. Verify on the deployed menu.
+
 ## 6. PRG05 — Acceptance matrix (P0)
 
 - Solo: build and complete multiple missions; reload, close browser, reboot

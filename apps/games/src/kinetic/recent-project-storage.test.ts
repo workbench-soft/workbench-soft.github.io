@@ -1,6 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
 import { decodeRecent, RECENT_LIMIT, type RecentProject } from './recent-project-record.ts';
+import { completed, result } from './outbox-idb.ts';
 import { openRecentProjects } from './recent-project-storage.ts';
 
 const project = (id: number, rev = 1, lastSeen = id): RecentProject => ({
@@ -64,4 +65,27 @@ describe('Kinetic recent workshops', () => {
       expect(() => decodeRecent({ ...project(1), ...invalid })).toThrow('Invalid recent project');
     }
   });
+});
+
+it('isolates an unreadable room without losing valid links or blocking new saves', async () => {
+  const factory = new IDBFactory();
+  const db = await openRecentProjects(factory);
+  const raw = await result(factory.open('kinetic-recent-projects-v1'));
+  try {
+    await db.remember(project(1));
+    const unknown = { ...project(2), schemaVersion: 99 };
+    const tx = raw.transaction('rooms', 'readwrite');
+    const done = completed(tx);
+    tx.objectStore('rooms').put(unknown);
+    await done;
+    expect(await db.list()).toEqual([project(1)]);
+    await db.remember(project(3));
+    await db.remember(project(2));
+    expect(await db.list()).toEqual([project(3), project(1)]);
+    expect(await result(raw.transaction('rooms').objectStore('rooms').get(unknown.room))).toEqual(unknown);
+    await expect(db.remember({ ...project(4), rev: -1 })).rejects.toThrow('Invalid recent project');
+  } finally {
+    db.close();
+    raw.close();
+  }
 });

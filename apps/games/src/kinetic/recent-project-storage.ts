@@ -12,12 +12,25 @@ export async function openRecentProjects(factory: IDBFactory = indexedDB) {
   return new RecentProjects(db);
 }
 
+function readableRooms(rows: unknown[], writing?: string) {
+  const projects: RecentProject[] = [];
+  for (const row of rows) {
+    try {
+      projects.push(decodeRecent(row));
+    } catch {
+      // An older client must not replace metadata it cannot read.
+      if (writing && row && typeof row === 'object' && 'room' in row && row.room === writing) return;
+    }
+  }
+  return projects;
+}
+
 export class RecentProjects {
   constructor(private readonly db: IDBDatabase) {}
 
   async list() {
     const store = this.db.transaction(STORE, 'readonly').objectStore(STORE);
-    return orderedRecent((await result(store.getAll())).map(decodeRecent));
+    return orderedRecent(readableRooms(await result(store.getAll())) ?? []);
   }
 
   async remember(value: RecentProject) {
@@ -28,7 +41,8 @@ export class RecentProjects {
     const request = store.getAll();
     request.addEventListener('success', () => {
       try {
-        const current = (request.result as unknown[]).map(decodeRecent);
+        const current = readableRooms(request.result, entry.room);
+        if (!current) return;
         const previous = current.find((p) => p.room === entry.room);
         if (previous && previous.rev > entry.rev) return;
         const next = orderedRecent([
