@@ -13,7 +13,11 @@ export function GET(): Response {
     )
     .map((project) => {
       const repo = project.repo?.split('/')[0];
-      const link = project.links[0]?.href ?? (repo ? `https://github.com/workbench-soft/${repo}` : null);
+      // Prefer the Android install page when the project offers a store build.
+      const play = project.links.find((link) => link.href.startsWith('https://play.google.com/store/apps/details?'));
+      const store =
+        project.id === 'consdr' ? 'https://play.google.com/store/apps/details?id=com.workbenchsoft.consdr' : play?.href;
+      const link = store ?? project.links[0]?.href ?? (repo ? `https://github.com/workbench-soft/${repo}` : null);
       return {
         id: project.id,
         name: project.name,

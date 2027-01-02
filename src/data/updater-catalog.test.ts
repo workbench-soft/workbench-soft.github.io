@@ -8,6 +8,9 @@ describe('public app catalog', () => {
     const names = new Set(apps.map((app) => app.id));
     expect(names).toContain('archon');
     expect(names).toContain('guitarup-tuner');
+    expect(apps.find((app) => app.id === 'consdr')?.url).toBe(
+      'https://play.google.com/store/apps/details?id=com.workbenchsoft.consdr',
+    );
     expect(names).toContain('games');
     expect(apps.find((app) => app.id === 'kinetic')).toMatchObject({
       name: 'Kinetic',
